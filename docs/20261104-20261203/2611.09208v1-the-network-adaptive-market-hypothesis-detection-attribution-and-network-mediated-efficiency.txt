@@ -1,0 +1,1082 @@
+Title: The Network Adaptive Market Hypothesis: Detection, Attribution, and Network-Mediated Efficiency
+
+URL Source: https://arxiv.org/pdf/2611.09208v1
+
+Published Time: Mon, 09 Nov 2026 02:28:17 GMT
+
+Number of Pages: 40
+
+Markdown Content:
+# The Network Adaptive Market Hypothesis: Detection, Attribution, and Network-Mediated Efficiency 
+
+Avishek Bhandari ∗1 , Hitesh Kumar Sahu 1, and Ipsita Parida 11Indian Institute of Technology Bhubaneswar September 2026 
+
+Abstract 
+
+We introduce the Network Adaptive Market Hypothesis (NAMH), a network-mediated ex-tension of the adaptive markets framework in which equilibrium market efficiency is a fixed point that evolves with the topology of cross-market information flows. The efficiency of each asset is determined jointly by its own long-memory predictability and by directed, source-quality-weighted information arriving from other markets; the resulting system ad-mits a unique solution whose spectral and community structure furnish a diagnostic for the network signature of systemic stress. Applied to a common-calendar daily panel of seventeen G20 equity indices and five commodity futures from 2001 to 2026, the framework yields three findings. The hub of the estimated information network is Japan, while the United States acts as a broadcaster rather than an attractor. The dense-network amplification associated with systemic fragility is not a signature of any of the four crises in the sample: the spectral radius is no higher in the Global Financial Crisis, the European sovereign-debt crisis, or the COVID-19 and Russia-Ukraine dislocations than in calm windows. The crisis-window contributions to the spectral radius are led by Australia and the United States. A fourth set of results reads the framework through a data-driven partition of the panel into efficiency tiers. Variance-decomposition connectedness in the clustered identification of Buchwalter, Diebold and Yilmaz is bracketed by its generalised and orthogonalised polar cases in ev-ery rolling window, moves inversely with NAMH modularity rather than with the NAMH spectral radius, and rises in crises through its cross-cluster component; the efficiency tiers themselves organise the connectedness network only marginally beyond a random partition of the same shape, whereas geography and asset class do so decisively. The middle efficiency tier is the most idiosyncratic under both the variance-decomposition and the NAMH effi-ciency accounting. The clustered layer is accompanied by propositions with proofs and a self-contained replication package. 
+
+Keywords: Network Adaptive Market Hypothesis, Market Efficiency, Hurst Exponent, Transfer Entropy, Long Memory, Network Analysis, Information Economics, Systemic Risk, Adaptive Markets, Clustered Connectedness, Variance Decomposition 
+
+> ∗
+
+Corresponding author. avishekb@iitbbs.ac.in . We thank seminar audiences for helpful comments. All errors are our own. 
+
+1arXiv:2611.09208v1 [econ.GN] 6 Nov 2026 JEL Classification: G14, G15, D82, D85, C58, C62 
+
+21 Introduction 
+
+The Efficient Market Hypothesis [Fama, 1970, 1991] provided the dominant scaffolding for asset-pricing theory for half a century, but its assumption of frictionless information aggregation has long sat uneasily with two well-documented features of real markets. First, Grossman and Stiglitz [1980] showed that informationally efficient prices are incompatible with costly information acquisition: equilibrium efficiency is strictly interior, neither zero nor one. Second, equity returns at horizons beyond one trading day exhibit serial structure that is inconsistent with the random-walk benchmark [Lo and MacKinlay, 1988, Lo, 1991, Baillie, 1996], consistent with the long-memory characterisation of Mandelbrot and Van Ness [1968]. Lo [2004] responded with the Adaptive Market Hypothesis (AMH): efficiency is not a binary property but a slowly evolving consequence of adaptation in a heterogeneous-trader population. Lo [2017] formalises and extends this view. Yet neither AMH nor its empirical literature embeds the adaptation process in a network . The past two decades of empirical finance, however, has made unmistakable that the topology of cross-market information flow – not merely the within-market adjustment of any one asset – is what shapes risk and price discovery. The connectedness literature of Billio et al. [2012], Diebold and Yilmaz [2014], and Barigozzi and Hallin [2016] documents in three different formalisms that the cross-market information-flow network contracts and consolidates around a small set of focal markets during crises. This paper develops the Network Adaptive Market Hypothesis (NAMH), in which the equi-librium efficiency of an asset is a fixed-point quantity that depends on both the asset’s own long-memory characteristics and on the spillover structure of cross-market information flow: 
+
+Ei(t) = φ(Hi(t)) + ∑ 
+
+> j̸=i
+
+HWTE j→i(t) Ej (t) + g(Q(t)) , (1) or in vector form 
+
+E(t) = φ(H(t)) + A(t)E(t) + g(Q(t)) 1. (2) The local efficiency function φ(H) maps the Hurst exponent to a reduced-form proxy for in-formational efficiency; the Hurst-weighted transfer-entropy (HWTE) adjacency A(t) carries the directed information flow between markets, weighted by the long- memory regularity of the source; the term g(Q(t)) captures the contribution of network modularity to system-wide effi-ciency. 
+
+Contributions. The paper makes six contributions. First, it provides an empirically ob-servable parametrisation of the Grossman-Stiglitz interior. The framework does not resolve the Grossman-Stiglitz paradox; costly information acquisition still pins the equilibrium strictly inside (0 , 1). The NAMH instead provides a tractable parametrisation of where in that inte-rior any given asset-time pair sits, generalising Verrecchia [1982] by introducing cross-market spillover channels. Second, it offers a statistical companion to multi-period Kyle-type price discovery: HWTE is a conditional-mutual-information quantity that is consistent with, but does not derive from, a multi-asset structural strategic-trading model, and we position it as a statistical companion to the continuous-time generalisation of Kyle [1985] due to Back [1992], 3identifying the multi-asset structural derivation in the tradition of Caballé and Krishnan [1994] and Bernhardt and Taub [2008] as a natural direction for future work. Third, it assembles a literature-current empirical pipeline: Stage 1 uses Detrended Fluctuation Analysis [Peng et al., 1994] with a two-year window and per-window stationarity audit; Stage 2 uses the Kraskov-Stoegbauer-Grassberger nearest-neighbour estimator [Kraskov et al., 2004] extended to con-ditional mutual information by Frenzel and Pompe [2007], with embedding orders chosen by the Cao [1997] false-nearest-neighbour heuristic; Stage 3 applies iterative amplitude-adjusted Fourier transform surrogates [Schreiber and Schmitz, 2000] for both effective-TE bias correction [Marschinski and Kantz, 2002] and right-tailed null-distribution p-values; Stage 4 controls the false discovery rate over the N (N −1) directed pairs at α = 0 .05; Stage 5 constructs the HWTE adjacency; Stage 6 solves the NAMH fixed-point with explicit spectral-radius safety; and Stage 7 detects communities via the Leiden algorithm [Traag et al., 2019] with a γ-resolution ro-bustness sweep against the resolution limit of Fortunato and Barthélemy [2007]. Fourth, the entire pipeline is released as open-source software. 1 Fifth, it reports three substantive empirical findings: for a common-calendar daily panel of seventeen G20 equity indices and five commod-ity futures over 2001-01-09 to 2026-07-16, the eigenvector hub of the estimated cross-market information network is Japan rather than the United States; the spectral-radius elevation that characterises the Acemoglu et al. [2015] dense-network phase transition is absent from the Global Financial Crisis, the European Sovereign Debt Crisis, the COVID-19 and the Russia-Ukraine dislocations alike; and a leave-one-out decomposition of the spectral radius reveals that the crisis-window contributions are led by Australia, USA, Natural Gas, India, and Korea. Sixth, it connects the NAMH efficiency network to the variance-decomposition connectedness literature through a common clustered reading. We classify the effective panel into data-driven efficiency tiers, compute classic generalised and orthogonalised connectedness [Diebold and Yilmaz, 2012, 2014] on the same panel, and use the tiers as the block partition in the clustered network connectedness framework that Buchwalter, Diebold, and Yilmaz [2026] introduce with exoge-nous regional clusters. Section 2.6 supplies the algebra that the framework leaves implicit – a partition-of-unity identity that holds for every cluster-size configuration, a refinement mono-tonicity result, the general-C block-orthogonalised identification with its nesting and invariance properties, an NAMH-native counterpart in which the Leontief multiplier of the efficiency fixed point is apportioned across tiers, and the exactness of a blockwise permutation test, with proofs in Appendix A. Empirically (Section 6), the clustered index is bracketed by its two polar cases in every rolling window, rises in crises through its cross-cluster component, and correlates with NAMH modularity rather than with the NAMH spectral radius; the middle efficiency tier is the most idiosyncratic under both accountings; and a 6-partition horse race shows that geog-raphy and asset class organise connectedness decisively while statistical efficiency does so only marginally – a direct answer to the data-driven classification question that Buchwalter, Diebold, and Yilmaz [2026] leave open. 
+
+Roadmap. Section 2 develops the theoretical framework. Section 3 details the empirical pipeline. Section 4 describes the data. Section 5 reports the empirical findings. Section 7   
+
+> 1The pipeline is packaged as the R package namh , available at https://github.com/avishekb9/namh .
+
+4presents robustness analyses across the local- efficiency kernel, the HWTE sensitivity param-eter, the ω-kernel, the edge-gating rule, and alternative Hurst estimators. Section 6 classifies the panel into efficiency tiers, benchmarks the HWTE network against variance-decomposition connectedness, and reads both through the tier partition. Section 8 concludes. Appendix A collects proofs; Appendix B documents the replication materials and the numerical checks. 
+
+## 2 Theoretical framework 
+
+2.1 The local efficiency function 
+
+The Hurst exponent H ∈ (0 , 1) characterises the long-memory behaviour of a stationary incre-ment process. The benchmark H = 0 .5 corresponds to standard Brownian motion. Define the 
+
+local efficiency function 
+
+φ(H) = 1 − 2 |H − 0.5|. (3) 
+
+φ is symmetric about 0 .5, attains its maximum of 1 at H = 0 .5, and is Lipschitz with sharp constant 2. The shape encodes the AMH intuition that both persistence ( H > 0.5) and anti-persistence ( H < 0.5) are signatures of departure from the martingale benchmark. 
+
+Remark 1 (Statistical versus informational efficiency) . The mapping φ(Hi) 7 → EGS = τP /(τθ +
+
+τP ) is a reduced-form proxy, not a sufficient-statistic identity. A pure- noise process with no fundamental anchor and H ≈ 0.5 yields φ = 1 but EGS = 0 in the Grossman-Stiglitz sense: martingale predictability is necessary but not sufficient for informational efficiency. The identification φ ∝ EGS implicitly conditions on prices being noisy-rational-expectations prices in the sense of Hellwig [1980]. A formal derivation of φ as the equilibrium statistic of a CARA-Normal economy with long-memory fundamentals is an open direction not attempted here. 
+
+2.2 Hurst-weighted transfer entropy 
+
+The transfer entropy from source Y to target X is the conditional mutual information [Schreiber, 2000] TE Y →X = I(Xt+1 ; Y (l) 
+
+> t
+
+| X(k)
+
+> t
+> )
+
+, (4) where X(k) 
+
+> t
+
+and Y (l) 
+
+> t
+
+are k- and l-dimensional delay embeddings. TE is a non-negative, directionally-asymmetric measure that reduces to standard Granger causality in the Gaussian linear case [Barnett et al., 2009]. The Hurst-weighted transfer entropy weights the directed information flow by the long-memory regularity of the source: HWTE j→i(t) = ωji (Hj (t), H i(t); λ) TE j→i(t), (5) with the exponential kernel 
+
+ωexp  
+
+> ji
+
+(Hj , H i; λ) = exp (−| Hj − 0.5|) exp (−λ |Hj − Hi|). (6) The first factor down-weights sources whose own return process deviates sharply from the 5martingale benchmark, on the grounds that information emitted by a source with strong auto-correlation is at least partly mechanical autocorrelation; the second down-weights cross-market pairs with very different long-memory regimes. The parameter λ ≥ 0 controls the fractal-compatibility filter; sensitivity analysis is in Section 7. A Gaussian alternative 
+
+ωgauss  
+
+> ji
+
+= exp 
+
+> (
+
+− (Hj −0.5) 2
+
+> 2σ21
+> )
+
+exp 
+
+> (
+
+− (Hj −Hi)2
+
+> 2σ22
+> )
+
+(7) avoids the seam at Hj = 0 .5 inherited by the exponential kernel from the absolute-value mapping in φ.
+
+Position relative to Kyle-type price discovery. HWTE is a statistical conditional-MI quantity rather than a structural equilibrium parameter. It is consistent with the multi-period sequential-auction extension of Kyle [1985] and its continuous- time generalisation in Back [1992], in which the price-impact parameter becomes time-varying and the equilibrium price path converges to a martingale ( H → 0.5) as the trading horizon closes. The local efficiency 
+
+φ(Hi) is then a measure of departure from the Back-asymptotic regime. 
+
+2.3 The NAMH fixed-point equation 
+
+Stacking the scalar relationship (1) into vector form (2), the system is 
+
+E(t) = T (E; A(t), φ(t), Q (t)) := φ(H(t)) + A(t) E + g(Q(t)) 1, (8) so the equilibrium efficiency vector E∗(t) is a fixed point of the operator T .
+
+Theorem 1 (Existence, uniqueness, and Neumann representation) . Let A(t) ∈ RN ×N 
+
+> ≥0
+
+with spectral radius ρ(A(t)) < 1. Then there exists an induced norm ∥ · ∥ ε in which ∥A(t)∥ε < 1
+
+[Householder, 1958], and the operator T is a strict contraction in ∥ · ∥ ε. Hence (2) admits a unique fixed point E∗(t), given in closed form by the Neumann series 
+
+E∗(t) = ( I − A(t)) −1[φ(H(t)) + g(Q(t)) 1] =
+
+> ∞∑
+> k=0
+
+A(t)k[φ(H(t)) + g(Q(t)) 1]. (9) 
+
+The fixed-point iteration E(k+1) = T (E(k)) converges geometrically to E∗(t) from any initial point, with asymptotic rate ρ(A(t)) .Remark 2 (Spectral safety in practice) . The condition ρ(A(t)) < 1 is not automatic for an unnormalised HWTE matrix; its entries are conditional-mutual-information bit-rates with no 
+
+a priori economic normalisation. The empirical implementation either row-normalises A(t) – a Hawkins and Simon [1949]-compliant Leontief-type normalisation in the spirit of Acemoglu et al. [2012] – or rescales by (1 − ε)/ρ (A(t)), and reports the empirical ρ( ˆA(t)) per rolling window. 
+
+2.4 Leontief inverse and Katz-centrality connections 
+
+Provided A(t) has been normalised so that the Hawkins-Simon condition holds, the NAMH solution (9) is structurally analogous to the Leontief input-output multiplier x = ( I − W )−1d:6efficiency plays the role of gross output, the normalised HWTE matrix plays the role of the technical-coefficient matrix, and the autonomous component b(t) = φ(H(t)) + g(Q(t)) 1 plays the role of final demand. The same algebra shows E∗(t) is a heterogeneous Katz centrality [Katz, 1953], 
+
+cKatz = ( I − αA ⊤)−1 αβ A ⊤1, (10) where the exogenous status vector b(t) replaces the uniform β1 of the original definition. The decomposition E∗(t) = b(t) + A(t)b(t) + A(t)2b(t) + · · · reads as an order-by-order accounting of direct, one-step, two-step, . . . information spillovers. 
+
+2.5 Crisis-regime signature 
+
+The empirical literature on financial-network connectedness documents that the cross-market information-flow graph becomes denser and more centralised during systemic stress [Billio et al., 2012, Diebold and Yilmaz, 2014]. The NAMH crisis signature follows: as A(t) becomes denser, 
+
+ρ(A(t)) rises toward 1, the Neumann multiplier ( I −A(t)) −1 amplifies, and modularity Q(t) falls as inter-community edges strengthen relative to intra-community ones. The natural reference for this phase transition is Acemoglu et al. [2015], who characterise the trade-off precisely: dense networks diversify and absorb small shocks (the Allen and Gale, 2000 resilience result) but amplify large shocks through cascade dynamics. 
+
+2.6 Efficiency-clustered connectedness 
+
+The fixed point (9) apportions each market’s efficiency across the seeds of every other market through the Leontief multiplier M (t) = ( I −A(t)) −1. The variance-decomposition connectedness literature apportions each market’s forecast-error variance across the shocks of every other market through the moving-average representation of a VAR [Diebold and Yilmaz, 2012, 2014]. Both objects are row-stochastic share matrices , and both can be read through a partition of the markets into clusters. This subsection sets out the common algebra, the block-orthogonalised identification of Buchwalter, Diebold, and Yilmaz [2026] in which the clusters enter, and the NAMH-native counterpart in which the clusters are the efficiency tiers estimated in Section 6.1. The results are elementary but load-bearing: they fix exactly what is an identity, what is an inequality that holds for every data set, and what is left to the data. 
+
+Definition 1 (Share matrix; cluster shares) . A share matrix on N markets is Θ = [ θij ] ∈ RN ×N
+
+with θij ≥ 0 and ∑ 
+
+> j
+
+θij = 1 for every i. Let π : {1, . . . , N } → { 1, . . . , C } be a partition into clusters c of sizes Nc ≥ 1. For market i in cluster c = π(i) define the own, within-cluster and cross-cluster shares 
+
+θown  
+
+> i
+
+= θii , θwithin  
+
+> i
+
+= ∑ 
+
+> j̸=i, π (j)= c
+
+θij , θcross  
+
+> i←k
+
+= ∑
+
+> π(j)= k
+
+θij (k̸ = c), (11) 7and the cluster-level means Θown  
+
+> c
+
+= 1
+
+Nc
+
+∑
+
+> π(i)= c
+
+θii , Θcomove  
+
+> c
+
+= 1
+
+Nc
+
+∑
+
+> π(i)= c
+
+θwithin  
+
+> i
+
+, Θcontag  
+
+> c←k
+
+= 1
+
+Nc
+
+∑
+
+> π(i)= c
+
+θcross  
+
+> i←k
+
+, Θcontag  
+
+> c←•
+
+= ∑ 
+
+> k̸=c
+
+Θcontag  
+
+> c←k
+
+.
+
+(12) System-wide values are the unweighted means over clusters, Θ own = C−1 ∑ 
+
+> c
+
+Θown  
+
+> c
+
+, and likewise for Θ comove and Θ contag .
+
+Remark 3 (Relation to the source definition) . Buchwalter, Diebold, and Yilmaz [2026] define the contagion term with an additional 1 /N k inside the inner sum, Θ contag  
+
+> c←k
+
+= N −1
+
+> c
+
+∑ 
+
+> π(i)= c
+
+N −1
+
+> k
+
+∑ 
+
+> π(j)= k
+
+θij ,and state the identity Θ own + Θ comove + Θ contag = 1. With the inner 1 /N k the identity holds only when all clusters have the same size; with equal sizes the two definitions coincide up to the factor Nk. Definition 1 drops the inner average so that the identity holds for every partition, which is what Proposition 1 establishes and what the empirical tables below rely on. The con-tagion share is then the total share of i’s variance (or efficiency) sourced in cluster k, not the per-source-market average. 
+
+Proposition 1 (Partition of unity) . For every share matrix, every partition and every market 
+
+i,
+
+θown  
+
+> i
+
++ θwithin  
+
+> i
+
++ ∑ 
+
+> k̸=π(i)
+
+θcross  
+
+> i←k
+
+= 1 ,
+
+each term lying in [0 , 1] . Consequently Θown  
+
+> c
+
++ Θ comove  
+
+> c
+
++ Θ contag  
+
+> c←•
+
+= 1 for every cluster and 
+
+Θown + Θ comove + Θ contag = 1 .
+
+Proposition 2 (Refinement monotonicity) . Let π′ refine π (every π′-cluster is contained in a π-cluster). Then for a fixed share matrix and every market i, θwithin  
+
+> i
+
+(π′) ≤ θwithin  
+
+> i
+
+(π) and 
+
+∑ 
+
+> k
+
+θcross  
+
+> i←k
+
+(π′) ≥ ∑ 
+
+> k
+
+θcross  
+
+> i←k
+
+(π). In particular the trivial partition ( C = 1 ) has zero cross share and the discrete partition ( C = N ) has zero within share. 
+
+Proposition 2 is the accounting statement behind the “co-movement versus contagion” read-ing of the generalised and orthogonalised polar cases: for a fixed matrix, coarsening can only move mass from cross to within. It says nothing about how the matrix itself changes with the identification. That is the content of the next result. 
+
+Proposition 3 (Block-orthogonalised identification) . Let Σ ≻ 0 be the reduced-form residual covariance of a covariance-stationary VAR with moving-average matrices A0 = I, A 1, . . . , and let the markets be arranged in C ordered blocks. Define recursively B1 = ∅ and, for c ≥ 2,
+
+Bc = Σ c,<c Σ−1 
+
+> <c,<c
+
+where < c collects all earlier blocks. Then: (i) The matrix Q−1 
+
+> C
+
+that is unit lower block-triangular with block row c equal to (−Bc, I ) is the unique unit lower block-triangular matrix such that ΩC = Q−1 
+
+> C
+
+ΣQ−⊤  
+
+> C
+
+is block-diagonal; its diagonal blocks are the Schur complements Ωcc = Σ cc − BcΣ<c,c . For C = 3 this is equation (7) of Buchwalter, Diebold, and Yilmaz [2026]. (ii) (Nesting.) C = 1 gives Q1 = I, Ω1 = Σ and the generalised impulse responses of Pesaran and Shin [1998]; C = N gives QN Ω1/2 
+
+> N
+
+= M , the lower Cholesky factor of Σ, and the orthogonalised responses of Sims [1980]. 
+
+8(iii) (Within-block invariance.) Permuting markets within blocks permutes the rows and columns of the resulting share matrix ΘC (H) and changes nothing else; permuting blocks does change 
+
+ΘC (H) in general. The share matrix is 
+
+θCij (H) = ˜θCij (H)
+
+∑ 
+
+> j
+
+˜θCij (H) , ˜θCij (H) = ω−1
+
+> C,jj
+
+∑H−1
+
+> h=0
+
+(e⊤ 
+
+> i
+
+AhQC ΩC ej
+
+)2
+
+∑H−1 
+
+> h=0
+
+e⊤ 
+
+> i
+
+AhΣA⊤ 
+
+> h
+
+ei
+
+, (13) 
+
+and the total connectedness index is CC (H) = N −1 ∑ 
+
+> i̸=j
+
+θCij (H) × 100 .2
+
+Because the block ordering matters, we follow Buchwalter, Diebold, and Yilmaz [2026] and average Θ C (H) over all C! block orderings. The averaged matrix is again a share matrix, so Propositions 1 and 2 apply to it unchanged. 
+
+Remark 4 (What is not a theorem) . The empirical ordering Corth ≤ C C ≤ C gen that Buchwalter, Diebold, and Yilmaz [2026] report and that we reproduce in Section 6.3 is not implied by Proposition 2: the three indices are computed from three different share matrices. We therefore treat the bracketing as a testable regularity and report its bootstrap frequency (Table 4) rather than as a property of the construction. The NAMH counterpart replaces the variance decomposition by the Leontief multiplier of the efficiency fixed point. 
+
+Proposition 4 (Neumann tier decomposition of network-mediated efficiency) . Let A ≥ 0 with 
+
+ρ(A) < 1, b = φ(H) + g(Q)1 ≥ 0, M = ( I − A)−1 = ∑ 
+
+> k≥0
+
+Ak and E∗ = M b as in Theorem 1. Then M ≥ 0 entrywise, E∗ 
+
+> i
+
+≥ bi, and whenever E∗ 
+
+> i
+
+> 0 the normalised contributions sij =
+
+Mij bj /E ∗ 
+
+> i
+
+form a share matrix in the sense of Definition 1. Hence, for any tier partition π,(i) sown  
+
+> i
+
++ swithin  
+
+> i
+
++ ∑  
+
+> k̸=π(i)
+
+scross  
+
+> i←k
+
+= 1 : each market’s equilibrium efficiency splits exactly into the part generated by its own local seed, by same-tier seeds, and by each other tier’s seeds; (ii) (cross-tier comparative static) a non-negative seed shock db supported on a single tier k
+
+weakly raises E∗ 
+
+> i
+
+for every market i, in every tier, with dE ∗ 
+
+> i
+
+= ∑ 
+
+> π(j)= k
+
+Mij db j ;(iii) the tier multiplier matrix Ψck = N −1
+
+> c
+
+∑
+
+> π(i)= c
+
+∑ 
+
+> π(j)= k
+
+Mij satisfies Ψcc ≥ 1 and Ψck ≥ 0.Statements (i) to (iii) hold for every finite partial sum MK = ∑ 
+
+> k<K
+
+Ak; the passage to M uses the series representation of Theorem 1. 
+
+Proposition 4 is what allows the NAMH efficiency network and the variance-decomposition network to be read side by side through the same tier partition and the same own / within / cross accounting (Section 6.4). The last result concerns inference. 
+
+Proposition 5 (Exactness of the blockwise permutation test) . Fix the estimated ( ˆΦ, ˆΣ) and a statistic T (π) = Θ comove (π) − Θcontag (π) computed from the ordering-averaged clustered share matrix under partition π. Let G be the group of relabellings of the markets that preserve the   
+
+> 2The row normalisation makes θCij invariant to any row-constant rescaling of the denominator, so the choice between the forecast-error variance and its square, which differs across printings of this formula, is immaterial.
+
+9block sizes (N1, . . . , N C ), and let H0 be the randomisation hypothesis that the assignment of markets to blocks is exchangeable under G. Then the Monte-Carlo permutation p-value ˆp =(1 + # {g : T (gπ ) ≥ T (π)})/(B + 1) from B draws uniform on G satisfies Pr H0 (ˆ p ≤ α) ≤ α for every α ∈ (0 , 1) and every B [Lehmann and Romano, 2005, Theorem 15.2.1]; see Phipson and Smyth [2010] for the +1 correction. 
+
+The hypothesis in Proposition 5 is about the labels , conditional on the data, not about the data-generating process. It is the appropriate null for the question “does this partition organise connectedness more than an arbitrary partition of the same shape?”. Section 6.7 reports the finite-sample size and power of the test on a simulated blockwise VAR at the empirical design, since exactness under the randomisation null does not by itself speak to power against a covariance-block alternative. 
+
+## 3 Empirical methodology 
+
+3.1 Hurst exponent: Detrended Fluctuation Analysis 
+
+For each return series {rt}Tt=1 in a w = 252 observation rolling window, the cumulative profile 
+
+Y (t) = ∑
+
+> s≤t
+
+(rs − ¯r) is divided into Ns = ⌊T /s ⌋ non-overlapping segments of length s, and the polynomial trend of order ℓ = 1 (DFA-1) is subtracted from each segment. The mean-square fluctuation 
+
+F (s) =  
+
+> √√√√
+
+1
+
+NsNs∑
+
+> ν=1
+
+1
+
+s
+
+> s∑
+> i=1
+> (
+
+Yν (i) − ˆYν (i))2 (14) scales as F (s) ∝ sH for fractional Brownian motion, with the finite-sample correction F (s) = 
+
+Cs H (1 + O(s−1)) [Heneghan and McDarby, 2000]. We estimate H by ordinary least squares on log F (s) versus log s, with s ∈ [10 , 63] in each w = 252 window; the slope standard error is reported alongside. Per-window Said and Dickey [1984] ADF and Kwiatkowski et al. [1992] KPSS tests audit stationarity. As complementary estimators of the long-memory parameter we also compute the Geweke and Porter-Hudak [1983] GPH log- periodogram regression and the Robinson [1995] local-Whittle estimator on the full sample. 
+
+3.2 Transfer entropy: KSG conditional mutual information 
+
+We estimate TE j→i = I(X(i)
+
+> t+1
+
+; X(j),(l) 
+
+> t
+
+| X(i),(k) 
+
+> t
+
+) via the Kraskov et al. [2004] k-nearest- neigh-bour estimator generalised to conditional mutual information by Frenzel and Pompe [2007], ̂
+
+CMI( X; Y | Z) = ψ(k) − ⟨ ψ(nxz + 1) + ψ(nyz + 1) − ψ(nz + 1) ⟩, (15) where ψ is the digamma function, k = 4 is the nearest- neighbour parameter, and nxz , n yz , n z are the counts of points within the joint k-NN ball as measured in the marginal ( X, Z ), (Y, Z ), and Z
+
+subspaces. Embedding orders are selected from data via the Cao [1997] false-nearest-neighbour heuristic. 10 3.3 IAAFT surrogates and effective transfer entropy 
+
+For each ordered pair ( j, i ) we draw B = 999 iterative amplitude- adjusted Fourier transform surrogates of the source series [Schreiber and Schmitz, 2000], of which the first B = 200 give the headline estimates. The Marschinski-Kantz effective transfer entropy 
+
+> ˜
+
+TE j→i =̂ TE j→i − B−1
+
+> B∑
+> b=1 ̂
+
+TE j(b)→i (16) subtracts the surrogate-mean TE as a finite-sample bias correction. A right-tailed surrogate 
+
+p-value pji = (1 + # {̂ TE j(b)→i ≥̂ TE j→i})/(B + 1) quantifies the significance of each directed edge. 
+
+3.4 Edge gating 
+
+Edges are retained via the Benjamini and Hochberg [1995] false- discovery-rate procedure ap-plied to the N (N −1) off-diagonal surrogate p-values: edge j → i is included iff its BH q-value satisfies qji < α = 0 .05 and ˜TE j→i > 0. As complementary rules we also evaluate the relaxed BH gating at α = 0 .20, an uncorrected p < 0.05 rule, and a magnitude- top-30% rule that keeps the strongest 30% of positive effective-TE entries. 
+
+3.5 Network solve, communities, and centralities 
+
+With A(t) in hand, we solve (2) for E∗(t) via direct linear solve, rescaling A(t) by (1 −
+
+0.05) /ρ (A(t)) whenever the empirical spectral radius would otherwise violate the contraction condition. The Leiden algorithm [Traag et al., 2019] is run with 20 random restarts at each resolution γ ∈ { 0.5, 1.0, 1.5, 2.0}, and the best partition by modularity is recorded, together with the Adjusted Rand Index against the γ = 1 baseline as a resolution-stability diagnostic. The Fortunato and Barthélemy [2007] resolution limit is acknowledged explicitly: in a 22-node sparse-edge setting the γ sweep is the relevant safeguard. Centralities are computed in their canonical forms. Katz centrality uses (10) with α =0.85 /ρ (A(t)). Eigenvector centrality is restricted to the dominant strongly- connected com-ponent identified via Tarjan [1972]; outside that component the Perron vector is non-unique [Berman and Plemmons, 1994] and the eigenvector ranking is not well-defined. PageRank uses the standard α = 0 .85 damping. Weighted-directed betweenness uses the negative-log weight-to-distance transform. 
+
+## 4 Data 
+
+We assemble a daily-frequency panel of 22 assets covering 2001-01-09 to 2026-07-16. The seven-teen G20 equity indices are: S&P Merval (Argentina), FTSE 100 (UK), ASX 200 (Australia), Ibovespa (Brazil), S&P/TSX (Canada), Shanghai Composite (China), CAC 40 (France), DAX (Germany), Sensex (India), Jakarta Composite (Indonesia), FTSE MIB (Italy), Nikkei 225 (Japan), KOSPI (Korea), IPC (Mexico), Tadawul All Share (Saudi Arabia), S&P 500 (USA), and BIST 100 (Turkey). The five commodity futures are gold, silver, natural gas, crude oil, and 11 copper. Tadawul (Saudi Arabia) has partial coverage before its June 2013 change of weekend and enters a window only when its Hurst exponent is estimable, which excludes it from windows 6–11. The effective panel is N = 22 assets across T = 3 ,361 common trading dates. Log-returns ri,t = log Pi,t −log Pi,t −1 are computed from closing prices on a common calendar of trading dates, each return spanning the interval since the previous common date, so that no session is lost between two dates; zero-return days are dropped as exchange holidays. The empirical analysis is organised around 25 rolling windows ( w = 252, step = 126), each spanning about two calendar years, of which the 13 odd-numbered windows do not overlap. A window is a crisis window when it contains at least half of one of four crisis spans: the Global Financial Crisis (GFC, W8–W9), the European Sovereign Debt Crisis (ESDC, W10–W11), COVID-19 (W19–W20), and the Russia-Ukraine war and energy shock (W21–W22). 
+
+## 5 Results 
+
+5.1 Descriptive statistics and Hurst dynamics 
+
+Returns across the 3,361 trading dates are leptokurtic in every series, negatively skewed in 18 of 22, and Jarque-Bera-rejecting in every series. Per-window ADF tests reject the unit-root null at conventional levels in every window of the panel (544 of 544 market-window cells); KPSS tests fail to reject stationarity in 518 of 544. Figure 1 reports the rolling-window Hurst exponent across markets and windows. The cross-sectional mean of within-market mean ˆH is 0 .488 with a cross-market standard deviation of 0 .024; no market sustains ˆH ≥ 0.55 across the panel. The most persistent markets on average are Saudi Arabia ( ¯H = 0 .545), Turkey (0 .527), Brazil (0 .515), India (0 .512), and Argentina (0 .511); the most anti-persistent are Japan ( ¯H = 0 .445), France (0 .453), USA (0 .458), UK (0 .459), and Germany (0 .471). Single-window extremes span ˆH = 0 .239 (USA, 2013-12 to 2015-10) to ˆH = 0 .742 (Italy, 2009-02 to 2010-12). A cross-section of crisis-period ˆH deltas, defined as the mean ˆH during the eight crisis windows (GFC W8–W9, ESDC W10–W11, COVID W19–W20, Russia-Ukraine W21–W22) minus the mean elsewhere, divides cleanly into two groups. Equity moves toward persistence in crises (16 of the 17 equity indices) – Germany +0 .105, Italy +0 .104, USA +0 .092, UK +0 .090, Korea +0 .084, Japan +0 .079 – consistent with trending price dynamics under crisis-driven flight-to-safety flows. The precious and industrial metals, natural gas and China move toward anti-persistence – Gold −0.063, China −0.036, Natural Gas −0.029, Silver −0.021, Copper 
+
+−0.006 – consistent with mean-reverting volatility regimes documented by Lo and MacKinlay [1988]. The categorical claim that “crises produce universal anti-persistence” is not supported by this panel. 
+
+5.2 HWTE network topology 
+
+Figure 2 reports four network metrics across the 25 windows under the magnitude-30 gating rule. Network density is held near-constant at 0 .159 (range 0 .143-0 .186). The mean effective TE on retained edges peaks during the ESDC at 0 .061 nats in 2010-01 to 2011-12 (W10), 22% above the panel mean of 0 .050. The spectral radius ρ(A(t)) is not elevated in the crisis windows (W8 = 0 .115, W9 = 0 .116, W10 = 0 .132, W11 = 0 .080, W19 = 0 .089, W20 = 0 .099, W21 12 Japan France USA UK Germany Indonesia Silver Canada Australia Korea CrudeOil Gold Mexico Italy China Copper NaturalGas Argentina India Brazil Turkey SaudiArabia W1 2001 W2 2002 W3 2003 W4 2004 W5 2005 W6 2006 W7 2007 W8 2008 W9 2009 W10 2010 W11 2010 W12 2011 W13 2012 W14 2013 W15 2014 W16 2015 W17 2016 W18 2017 W19 2018 W20 2019 W21 2020 W22 2021 W23 2022 W24 2023 W25 2024 Window (number, start year) Market H^
+
+0.25 anti−pers. 0.40 0.50 random walk 0.60 0.75 persistent 22 markets x 25 windows, step 126 observations; palette centred on H = 0.5; grey = not estimable (fewer than 80% valid observations) 
+
+Rolling−window Hurst exponent (w = 252 observations, DFA−1) Figure 1: Rolling-window Hurst exponent ˆHi(t) for the 22-asset panel, with w = 252 obser-vations and DFA-order-1 detrending. The diverging blue-white-red colour scale is clipped to [0 .25 , 0.75] and centred on the random-walk benchmark H = 0 .5; blue indicates anti-persistence, red indicates persistence. Grey cells denote insufficient data. The panel-mean ¯H = 0 .488 with cross-market standard deviation 0 .024 is consistent with weak- form efficiency in the sense of Fama [1970]. 13 = 0 .104, W22 = 0 .111): its crisis mean of 0 .106 is indistinguishable from the calm mean of 0.108 (Wilcoxon p = 0 .838), and 2 of its three largest values fall in calm windows (W2 = 0 .142, W12 = 0 .138, W10 = 0 .132). The dense-network amplification phase transition of Acemoglu et al. [2015] is therefore not detected as a crisis signature in this panel. (c) Mean effective TE on retained edges (d) Leiden modularity Q (resolution 1) (a) Edge count (b) Spectral radius rho(A(t))                 
+
+> 2004 2007 2010 2013 2016 2019 2022 2025 2004 2007 2010 2013 2016 2019 2022 2025 0.08 0.10 0.12 0.14 0.20 0.24 0.28 60 70 80 0.045 0.050 0.055 0.060 Window midpoint calm window crisis window Windows at their midpoints; shaded: GFC, ESDC, COVID and Russia−Ukraine spans; triangles: crisis windows (W8, W9, W10, W11, W19, W20, W21, W22)
+> Network metrics across 25 rolling windows (magnitude−30 gate)
+
+Figure 2: Time series of HWTE network metrics under magnitude-30 gating across the 25 rolling windows. (a) Retained edge count. (b) Spectral radius ρ(A(t)) peaks at 0 .142 in W2, a calm window, against a panel mean of 0 .107. (c) Mean effective TE on retained edges, peaks at 0 .061 in W10 (ESDC), 22% above the panel mean of 0 .050. (d) Leiden modularity Q(γ=1), with panel minimum 0 .184 in W10 (ESDC). Crisis windows W8–W9 (GFC), W10–W11 (ESDC), W19–W20 (COVID), and W21–W22 (Russia-Ukraine) are shown with shaded vertical bands. Leiden modularity Q(γ = 1) achieves its panel minimum of 0 .184 in window W10 (2010-01 to 2011-12, ESDC) – well below the panel mean of 0 .254 and the calm-window maximum of 0 .308 (W23, 2022-08 to 2024-08). The expected “community structure collapses in crises” signature is therefore present in direction but weak in size: the crisis mean of 0 .239 lies below the calm mean of 0 .262 (∆ Q = −0.023, Wilcoxon p = 0 .190). The γ-resolution sweep across 
+
+γ ∈ { 0.5, 1.0, 1.5, 2.0} shows that the partition is resolution-sensitive: the Adjusted Rand Index against γ = 1 exceeds 0 .7 at γ = 1 .5 in 8 of 25 windows and at γ = 2 .0 in 0, and γ = 0 .5 merges the network into at most 2 communities. The number of communities at γ = 1 ranges from 3 to 6 across the panel (mean ≈ 4.0). 14 5.3 Centrality dynamics: a broadcaster, not an attractor 
+
+Figure 3 reports the U.S. rank across six centrality measures and 25 windows. The U.S. best eigenvector rank is 1 (W4, 2004-07 to 2006-05, raw value 1 .000); during the GFC peak (W9) the U.S. ranks 5 with eigenvector value 0 .632. The U.S. reaches rank 1 on eigenvector centrality only in W4 and on PageRank only in W22, and never on in-strength (best rank 2); it dominates out-strength (rank 1 in 6 of 25 windows: W8, W10, W11, W19, W21, W22, of which 6 are crisis windows) and ranks 2 on weighted-directed betweenness in W9, W22. 5 6 4 5 19 17 14 21 6 13 6 7 20 20 12 17 19 16 16 14 12 2 12 6 10 8 2 4 4 6 2 4 1 4 1 1 3 15 15 12 12 16 9 1 10 1 1 3 5 12 7 3 2 1 16 17 10 20 5 10 3 5 21 16 15 18 17 13 16 3 10 4 11 9 13 4 4 3 4 20 17 6 20 6 9 7 8 15 19 16 16 17 15 14 3 12 1 16 6 15 6 3 2 2 18 17 11 20 6 11 7 5 21 19 15 19 17 15 16 3 10 4 11 9 12 12 3 5 7 8 11 6 13 2 7 3 11 20 17 7 7 14 13 9 7 3 2 10 4 14 In−strength Out−strength Eigenvector PageRank Katz Betweenness W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 W17 W18 W19 W20 W21 W22 W23 W24 W25 Window Centrality measure  Rank (1 = top) 
+
+> 510 15 20 Lower rank (darker) = more central; red strip: crisis windows
+> U.S. centrality rank across six measures, 25 rolling windows
+
+Figure 3: U.S. rank across six centrality measures (rows) and 25 windows (columns) on the magnitude-30 KSG-TE network. Cell colour encodes rank (darker = more central). Rank-1 cells are labelled. The U.S. functions as a broadcaster of information in the network and a 
+
+cross- community bridge during the GFC-ESDC, but not as an information attractor in the in-prestige sense. Figure 4 identifies the eigenvector top-1 hub per window. Across the 25 windows, Japan occupies the top position in 11 windows (6 of the 13 non-overlapping windows), and no other market in more than 3: Japan (11), Korea (3), Germany (2), Australia (1), Brazil (1), China (1), India (1), Italy (1), Mexico (1), Silver (1), Turkey (1), and USA (1). The same Japan-dominated pattern appears under PageRank and Katz centrality: Japan tops Katz centrality in 13 windows and PageRank in 8, while the U.S. achieves Katz rank 3 or better in only 4 windows and Katz rank ≥ 17 in 7. The reading is that the U.S. functions as a broadcaster of information and a cross-community bridge during crises, while Japan – with its anti-correlation to risk-on flows, deep liquidity, and time-zone alignment with Asian opening sessions – attracts the greatest weight of converging information paths in the eigenvector sense. 
+
+5.4 Network-mediated efficiency 
+
+Figure 5 reports the efficiency-vector trajectories for eight representative markets. The panel-mean ¯E∗ averages 0 .963 in calm windows, with cross-window dispersion ranging from 0 .861 (W20, 2019-09 to 2021-08) to 1 .113 (W10, 2010-01 to 2011-12). Network feedback amplifies rather than depresses the local efficiency baseline: the Neumann series ( I − A)−1 = ∑
+
+k≥0 Ak
+
+15 Japan India Japan USA Australia Japan Japan Japan China Japan Korea Korea Germany Germany Japan Korea Japan Silver Turkey Japan Italy Japan Brazil Mexico Japan                                                 
+
+> 2001−09 2002−08 2003−07 2004−07 2005−06 2006−05 2007−04 2008−03 2009−02 2010−01 2010−12 2011−12 2012−12 2013−12 2014−12 2015−10 2016−10 2017−10 2018−09 2019−09 2020−09 2021−08 2022−08 2023−08 2024−08 W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 W17 W18 W19 W20 W21 W22 W23 W24 W25
+
+Window Eigenvector top−1 hub Australia Brazil China Germany India Italy Japan Korea Mexico Silver Turkey USA One bar per window (label: start month); red strip: crisis windows (W8, W9, W10, W11, W19, W20, W21, W22) 
+
+Eigenvector−centrality leader across 25 rolling windows Figure 4: Identity of the eigenvector-centrality top-1 market in each rolling window, under magnitude-30 KSG-TE gating with exponential ω-kernel. Japan occupies the top position in 11 of 25 windows and Korea in 3; no other market tops more than two. The U.S. occupies the top position in one window (W4). Robustness of this finding to the ω-kernel and to the edge-gating rule is reported in Section 7. contributes a strictly positive correction whenever any cross-market edge is retained. The panel-mean spectral radius of 0 .107 is well below the contraction boundary, and the spectral-rescaling safeguard is never triggered under the magnitude-30 configuration – the largest ob-served ρ(A(t)) = 0 .142 in W2 remains comfortably inside the Banach contraction ball. 0.5 1.0 1.5 2.0 2004 2007 2010 2013 2016 2019 2022 2025 Window midpoint E*(t) Market USA UK Germany Japan China Brazil Gold CrudeOil Magnitude−30 gate; windows at their midpoints; shaded: crisis spans 
+
+Network−mediated efficiency E*(t) for eight markets 
+
+Figure 5: Network-mediated efficiency E∗
+
+i (t) trajectories for eight representative markets (USA, UK, Germany, Japan, China, Brazil, Gold, Crude Oil) under magnitude-30 gating with linear-absolute φ-kernel. Crisis windows are shaded. 16 5.5 Neumann-series convergence and per-asset ρ-contribution 
+
+The fixed-point representation E∗(t) = ∑ 
+
+> k≥0
+
+A(t)k b(t) provides an order-by-order decompo-sition of efficiency into the direct local effect ( k = 0), one-step spillovers ( k = 1), two-step spillovers ( k = 2), and higher-order paths. Figure 6 reports the panel-median relative error 
+
+∥E(k) − E∗∥∞/∥E∗∥∞ across k. Convergence is geometric, as predicted by Theorem 1: the relative error falls from 0 .255 at k = 0 to 0 .027 at k = 1, 2 .8 × 10 −3 at k = 2, 2 .8 × 10 −4 at 
+
+k = 3, and 3 .9 × 10 −11 at k = 10. The k = 1 and k = 2 paths together account for 98.9% of the network-amplification term, so the dominant economic content of the NAMH spillover is two-step cross-market information diffusion. 1e−12  1e−08  1e−04  1e+00  Geometric convergence of the NAMH Neumann series      
+
+> Number of Neumann terms k Relative error of the k−term partial sum 0123510 median (25 windows) interquartile range range
+
+Figure 6: Geometric convergence of the NAMH Neumann series across the 25 rolling windows. Each filled circle is the median across windows of the relative ℓ∞ error of the partial-sum approximation E(k) = ∑kj=0 Aj b to the fixed-point solution. Thick bars give the 25th-75th-percentile range across windows; thin bars give the min-max range. The geometric decay rate is consistent with the panel-mean spectral radius ρ(A) = 0 .107. Convergence to four-digit accuracy is reached at k = 5 across every window in the panel. A complementary decomposition addresses which assets drive the spectral radius. We compute the leave-one-out spectral-radius drop ∆ iρ(t) = ρ(A(t)) − ρ(A−i(t)), where A−i de-notes the HWTE matrix with the row and column of asset i deleted, and report the panel mean of ∆ iρ separately for crisis and non-crisis windows. Figure 7 reports the result. Five markets exhibit crisis-elevated ρ-contribution (∆ ρ in non-crisis → crisis windows): Australia (0 .006 → 0.016), USA (0 .007 → 0.012), Natural Gas (0 .002 → 0.005), India (0 .007 → 0.010), and Korea (0 .006 → 0.008), with Australia the highest absolute contribution in crises. Because the spectral radius itself is not higher in crisis windows (Section 5.2), this is a recomposition of the core rather than an amplification: the crisis-window core is led by Australia, USA, Natural Gas, India, and Korea. Five markets exhibit the opposite pattern – their ρ-contribution falls in crisis windows: Brazil (0 .008 → 0.003), Saudi Arabia (0 .005 → 0.002), France (0 .011 → 0.007), Silver (0 .005 → 0.002), and Mexico (0 .008 → 0.006). The crisis recomposition crowds these contributions toward the periphery of the network. 17 0.005 0.010 0.015  
+
+> Per−asset contribution to network amplification: crisis vs non−crisis windows
+> Drop in ρ( A
+
+) when asset i is removed Brazil SaudiArabia France Silver Mexico Copper Germany CrudeOil Gold China UK Turkey Italy Japan Argentina Indonesia Canada Korea India NaturalGas USA Australia non−crisis windows crisis windows (W8, W9, W10, W11, W19, W20, W21, W22) Figure 7: Per-asset contribution to the spectral radius, decomposed by regime. For each asset 
+
+i the abscissa is the leave-one-out drop in ρ(A) when row i and column i are removed, averaged separately over non-crisis windows (blue circles) and crisis windows W8–W9, W10–W11, W19– W20, W21–W22 (red triangles). Grey segments connect the two regime means for each asset. Assets are sorted bottom-to-top by the crisis-minus-non-crisis difference. 
+
+## 6 Efficiency tiers, connectedness, and the clustered reading 
+
+Section 5 characterised network-mediated efficiency market by market and window by window. This section asks three further questions. Do markets group into distinct degrees of statistical efficiency? How does the HWTE information network compare with the variance-decomposition connectedness of Diebold and Yilmaz [2012, 2014] on the same panel, in the classic identifications and in the clustered identification of Buchwalter, Diebold, and Yilmaz [2026]? And, using the algebra of Section 2.6, is the connectedness network organised by efficiency at all? Every table and figure below regenerates from the replication materials described in Appendix B, which first reproduce the canonical network and fixed point of Section 5. 
+
+Remark 5 (Efficiency tiers are not Fama’s information taxonomy) . “Higher” and “lower” ef-ficiency tiers denote position on the adaptive-markets continuum of statistical (long-memory) efficiency: distance of H from 0 .5 and of E∗ from its own upper range. They are not the weak-, semi-strong- and strong-form classes of Fama [1970], which classify the information set priced into an asset rather than the persistence of its return process. We use the labels Tier I to Tier V to keep the two apart. 
+
+6.1 Data-driven efficiency tiers 
+
+For each market of the 22-asset panel (Saudi Arabia, absent from windows 6–11, enters with the windows in which its Hurst exponent is estimable; Section 6.8 examines the choice) we form the feature vector ( ¯Hi, sd( Hi), ¯E∗ 
+
+> i
+
+, sd( E∗ 
+
+> i
+
+)) across the 25 windows of Figures 1 and 5, and cluster 18 with three methods: a Gaussian mixture with model and K chosen by BIC over K ∈ { 2, . . . , 5}
+
+[Fraley and Raftery, 2002], Ward’s hierarchical method on standardised features [Ward, 1963], and K-means with 50 restarts. BIC selects K = 5; a market-by-market majority vote across the three methods populates all five candidate tiers, labelled by ascending mean | ¯Hi − 0.5|: Tier I (N = 4), Tier II ( N = 4), Tier III ( N = 6), Tier IV ( N = 7) and Tier V ( N = 1, Japan alone). Method agreement is imperfect and is reported rather than smoothed (Table 1): the Adjusted Rand Index [Hubert and Arabie, 1985] is 0.415 between the mixture and Ward, 0.415 between the mixture and K-means, and 1.000 between Ward and K-means. The majority-vote consensus, not any single method, is the headline partition. Table 1: Adjusted Rand Index across the three clustering methods. GMM Hierarchical K-means GMM 1.000 0.415 0.415 Hierarchical 0.415 1.000 1.000 
+
+K-means 0.415 1.000 1.000 Table 2 lists the tiers with each market’s rolling-window Hurst mean and dispersion, mean network-mediated efficiency, and a full-sample test of H0 : Hi = 0 .5 that locates the full-sample estimate in its fixed-length moving block bootstrap distribution under a short-memory null [Künsch, 1989] ( B = 999, block length 57) with Benjamini–Hochberg control across the 22 tests. 0 of 22 markets reject at q < 0.05, and 0 at the nominal p < 0.05. The null result and the tiering are not in tension: no single market’s static, full-sample exponent is distinguishable from 0.5, which is the motivation for the rolling, network-mediated construction of Section 2 in the first place. The tiers rank markets by their regime-local behaviour, not by a static deviation. 
+
+6.2 Variance-decomposition connectedness on the NAMH panel 
+
+Common trading dates one to several sessions apart make the daily returns an irregularly spaced series, unsuited to a joint VAR on 22 markets. We cumulate to weekly log returns – the convention of Buchwalter, Diebold, and Yilmaz [2026] – which leaves T = 1 ,224 complete weeks over 2001–2026 and leaves the daily Hurst/HWTE machinery of Sections 2–5 untouched. AIC selects a VAR(1); decompositions use the H = 10-week horizon with H = 12 as a sensitivity check. Table 3 reports the generalised decomposition [Koop, Pesaran, and Potter, 1996, Pesaran and Shin, 1998]. Total connectedness is 71.3 under the generalised identification and 43.7 under a single Cholesky ordering, the two polar cases of Proposition 3. The largest net transmitters are Canada, France, UK, USA, Germany; the largest net receivers are Saudi Arabia, China, Turkey, Crude Oil – a core-periphery pattern consistent with the broadcaster role of the USA in Section 5.3. 
+
+6.3 Clustered connectedness with efficiency-tier blocks 
+
+With the efficiency tiers as the block partition, the block-orthogonalised identification of Propo-sition 3, averaged over the 5! = 120 tier orderings, gives total connectedness 54.4 – between the generalised value 71.3 and the orthogonalised value 43.7, the bracketing that Buchwalter, 19 Table 2: Efficiency tiers (majority-vote consensus). ¯Hi, sd( Hi) and ¯E∗ 
+
+> i
+
+are across the 25 win-dows; ˆHfull  
+
+> i
+
+is the full-sample DFA-1 estimate, null centre the mean of its moving-block-bootstrap distribution under the short-memory null, p the two-sided bootstrap p-value for H0 : Hi = 0 .5, and q its Benjamini–Hochberg adjustment. 
+
+Market Tier ¯Hi sd( Hi) ¯E∗ 
+
+> i
+
+ˆHfull  
+
+> i
+
+null centre p BH q
+
+Mexico I 0.491 0.080 0.993 0.497 0.501 0.912 0.970 India I 0.512 0.078 1.005 0.522 0.512 0.723 0.970 Korea I 0.483 0.066 1.069 0.510 0.512 0.970 0.970 Australia I 0.482 0.090 1.024 0.502 0.483 0.530 0.970 Copper II 0.494 0.067 0.964 0.537 0.531 0.876 0.970 China II 0.493 0.055 1.013 0.589 0.542 0.151 0.970 Silver II 0.477 0.066 0.983 0.457 0.474 0.600 0.970 Turkey II 0.527 0.062 0.987 0.496 0.499 0.911 0.970 Natural Gas III 0.502 0.077 0.923 0.455 0.466 0.700 0.970 Gold III 0.490 0.082 0.960 0.447 0.462 0.588 0.970 Argentina III 0.511 0.084 0.931 0.501 0.499 0.933 0.970 Brazil III 0.515 0.078 0.956 0.500 0.499 0.947 0.970 Crude Oil III 0.483 0.078 0.934 0.470 0.493 0.586 0.970 Saudi Arabia III 0.545 0.088 0.932 0.567 0.537 0.410 0.970 Italy IV 0.492 0.114 0.884 0.496 0.483 0.659 0.970 Canada IV 0.478 0.095 0.935 0.498 0.491 0.832 0.970 Indonesia IV 0.476 0.091 0.958 0.534 0.543 0.807 0.970 Germany IV 0.471 0.101 0.914 0.509 0.482 0.402 0.970 UK IV 0.459 0.097 0.906 0.466 0.444 0.447 0.970 USA IV 0.458 0.099 0.923 0.497 0.476 0.539 0.970 France IV 0.453 0.086 0.955 0.489 0.464 0.419 0.970 Japan V 0.445 0.080 1.123 0.492 0.487 0.894 0.970 
+
+20 Table 3: Generalised connectedness, full sample (weekly, N = 22, VAR(1), H = 10). FROM: share of own forecast-error variance due to others; TO: share of others’ variance due to this market; NET = TO − FROM. Sorted by NET.                                                                      
+
+> Market FROM TO NET Canada 86.4 126.1 +39 .7France 87.2 122.7 +35 .5UK 86.5 116.7 +30 .2USA 86.1 115.5 +29 .4Germany 86.6 115.8 +29 .2Italy 85.8 108.4 +22 .6Australia 83.8 95.5 +11 .7Brazil 82.1 93.0 +10 .9Mexico 82.9 91.8 +8 .9Korea 81.7 83.3 +1 .5Japan 81.1 79.8 −1.2India 79.5 71.7 −7.8Silver 64.9 56.6 −8.3Natural Gas 12.8 4.1 −8.7Indonesia 76.1 62.7 −13 .5Copper 69.0 51.7 −17 .3Gold 51.0 31.8 −19 .3Argentina 69.7 44.1 −25 .6Crude Oil 48.6 22.1 −26 .4Turkey 68.4 39.4 −29 .0China 48.3 18.7 −29 .6Saudi Arabia 50.5 17.8 −32 .7
+
+Diebold, and Yilmaz [2026] report for their regional clusters. Table 4 attaches sampling uncer-tainty by a moving-block residual bootstrap of the VAR ( B = 500, block length four weeks, which preserves the conditional heteroskedasticity of weekly residuals): the three indices are separated by several bootstrap standard deviations and the ordering Corth ≤ C clust ≤ C gen holds in a fraction 1.000 of bootstrap draws at H = 10 (1.000 at H = 12). Consistent with Re-mark 4, this is an empirical regularity of the panel rather than a property of the construction. The horizon is immaterial: VAR(1) coefficients on weekly returns are small enough that the decompositions have converged well before ten weeks, and the H = 12 values coincide with the 
+
+H = 10 values to the reported precision. Table 4: Total connectedness under three identifications with moving-block residual-bootstrap intervals ( B = 500). 
+
+H Identification C boot. s.d. 90% CI 10 generalised ( C = 1) 71.3 2.15 [67.8, 74.9] 10 efficiency-tier clustered ( C = 5) 54.4 2.24 [51.7, 59.1] 10 orthogonalised ( C = N ) 43.7 2.11 [41.9, 48.7] 12 generalised ( C = 1) 71.3 2.15 [67.8, 74.9] 12 efficiency-tier clustered ( C = 5) 54.4 2.24 [51.7, 59.1] 12 orthogonalised ( C = N ) 43.7 2.11 [41.9, 48.7] Table 5 gives the own / co-movement / contagion decomposition of Definition 1 by tier, with bootstrap intervals; the identity of Proposition 1 holds to numerical precision in every row. 21 Tier III, of intermediate efficiency, carries the highest own share (0.667) and the lowest within-tier co-movement among the multi-market tiers (0.056); Tier IV, the large developed equity markets, carries the lowest own share (0.242) and the highest co-movement (0.395). Tier V, the least efficient, is Japan alone, so its within-tier co-movement is zero by construction; its own share (0.426) exceeds that of Tier I, the most efficient (0.361), in a fraction 1.000 of bootstrap draws. Read plainly: idiosyncrasy is not monotone in statistical efficiency, and the least efficient multi-market tier moves together with same-tier peers the most – the reverse of a naive prior that markets of similar efficiency should be the most “independent”. Figure 8 shows the block structure against the non-clustered decomposition. Identification also reshapes individual roles: Canada’s net position moves from +39 .7 under the generalised identification to +4 .2 under the tier-clustered one, the largest swing in the panel and an echo, from a different clustering criterion, of the identification-dependence of hub status that Buchwalter, Diebold, and Yilmaz [2026] emphasise for the USA. Table 5: Own / co-movement / contagion decomposition by efficiency tier (clustered identifica-tion, full sample) with 90% moving-block residual-bootstrap intervals. 
+
+Tier Nc Θown c [90% CI] Θcomove c [90% CI] Θcontag c←• [90% CI] I (most efficient) 4 0.361 [0.316, 0.399] 0.139 [0.126, 0.152] 0.500 [0.466, 0.541] II 4 0.616 [0.560, 0.643] 0.064 [0.056, 0.077] 0.320 [0.295, 0.372] III 6 0.667 [0.600, 0.695] 0.056 [0.050, 0.076] 0.277 [0.252, 0.328] IV 7 0.242 [0.212, 0.268] 0.395 [0.375, 0.410] 0.363 [0.331, 0.402] V (least efficient) 1 0.426 [0.373, 0.467] 0.000 [0.000, 0.000] 0.574 [0.533, 0.627] System 22 0.462 [0.415, 0.493] 0.131 [0.127, 0.137] 0.407 [0.377, 0.451] Generalised decomposition (no cluster restriction) 
+
+> Australia Korea India Mexico Turkey Silver China Copper SaudiArabia CrudeOil Brazil Argentina Gold NaturalGas France USA UK Germany Indonesia Canada Italy Japan Japan Italy Canada Indonesia Germany UK USA France NaturalGas Gold Argentina Brazil CrudeOil SaudiArabia Copper China Silver Turkey Mexico India Korea Australia
+
+Tier−clustered decomposition (red lines = tier boundaries) 
+
+> Australia Korea India Mexico Turkey Silver China Copper SaudiArabia CrudeOil Brazil Argentina Gold NaturalGas France USA UK Germany Indonesia Canada Italy Japan Japan Italy Canada Indonesia Germany UK USA France NaturalGas Gold Argentina Brazil CrudeOil SaudiArabia Copper China Silver Turkey Mexico India Korea Australia
+
+Figure 8: Pairwise connectedness θij (H), generalised (left) and efficiency-tier clustered (right), markets ordered by tier; lines mark tier boundaries. 22 6.4 The NAMH tier decomposition 
+
+Proposition 4 gives the efficiency fixed point the same accounting. For every window we recom-pute A(t) and E∗(t) from primitives (they match the values behind Figure 5 to 6 .7 × 10 −16 ) and split each market’s E∗ 
+
+> i
+
+into the share generated by its own seed φ(Hi), by same-tier seeds, and by other-tier seeds. Table 6 reports tier means by regime (crisis windows W8–W9, W10–W11, W19–W20 and W21–W22 as in Section 5.5) and Figure 9 the full window paths. Three features stand out. First, the own share lies between 0 .675 and 0 .934 in every tier and regime: network amplification adds 7–53% to local efficiency, the order of magnitude already implied by the spectral radius of Section 5.4. Second, the cross-section agrees with the variance decomposi-tion: Tier III has the highest own share and the smallest network component, so the markets of intermediate efficiency are the most idiosyncratic under both accountings, while Tier V, Japan, has the lowest own share. Third, the regime contrast is tier-specific. The other-tier share of Tier V rises from 0.191 in calm windows to 0.325 in crisis windows (Welch p = 0 .021), that of Tier I from 0.115 to 0.125 ( p = 0 .564), while Tiers II to IV are flat or fall slightly (Tier IV 0.072 to 0.065, p = 0 .299). With eight crisis windows these contrasts are indicative rather than decisive, and we report them as such. Table 7 gives the tier multiplier matrices Ψ of Proposi-tion 4(iii): the diagonal exceeds one in every cell, the off-diagonal multipliers into Tier I and Tier V rise in crises – most strongly from Tier IV into Tier V, from 0.136 to 0.343 – and those into the other tiers do not (Figure 10). Table 6: NAMH tier decomposition of E∗: tier means of the own, same-tier and other-tier shares and of the amplification ¯E∗/ ¯φ − 1, by regime; last column: crisis minus calm other-tier share with Welch p-value.                                                                        
+
+> Tier Regime Windows sown swithin scross ¯E∗/¯φ−1∆scross (p)Icalm 17 0.862 0.023 0.115 0.168 crisis 80.854 0.021 0.125 0.187 +0 .011 (0.564) II calm 17 0.916 0.014 0.070 0.097 crisis 80.921 0.011 0.068 0.091 −0.002 (0.818) III calm 17 0.925 0.021 0.054 0.086 crisis 80.934 0.017 0.049 0.074 −0.005 (0.535) IV calm 17 0.900 0.028 0.072 0.116 crisis 80.901 0.034 0.065 0.116 −0.008 (0.299) Vcalm 17 0.809 0.000 0.191 0.251 crisis 80.675 0.000 0.325 0.529 +0 .134 (0.021)
+
+Table 7: Tier multiplier matrices Ψ ck = N −1 
+
+> c
+> ∑
+> i∈c
+> ∑
+> j∈k
+
+Mij , averaged over calm windows (left block) and crisis windows (right block). Receiving tier c k =I k =II k =III k =IV k =V k =I k =II k =III k =IV k =V I 1.029 0.021 0.049 0.066 0.004 1.028 0.023 0.037 0.092 0.006 II 0.020 1.017 0.027 0.033 0.004 0.026 1.013 0.024 0.027 0.004 III 0.015 0.017 1.025 0.026 0.003 0.012 0.019 1.019 0.023 0.001 IV 0.021 0.019 0.030 1.033 0.007 0.030 0.014 0.025 1.041 0.003 V 0.043 0.021 0.033 0.136 1.002 0.081 0.046 0.078 0.343 1.001 23 0.5  0.6  0.7  0.8  0.9 own share of E* 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 Tier I Tier II Tier III Tier IV Tier V (a) own seed 0.00  0.02  0.04  0.06 within share of E* 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 (b) same−tier seeds 0.1  0.2  0.3  0.4  0.5 cross share of E* 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 (c) other−tier seeds NAMH window; shaded = crisis windows (W8, W9, W10, W11, W19, W20, W21, W22) Figure 9: NAMH tier decomposition across the 25 windows: tier means of the own (a), same-tier (b) and other-tier (c) shares of E∗
+
+i ; shaded windows are the crisis anchors. 
+
+6.5 Rolling dynamics and the crisis signature 
+
+Figure 11 tracks the three identifications on 104-week windows stepped quarterly (44 windows, VAR(1) throughout; Appendix B explains why the order is held fixed). The bracketing holds in 44 of 44 windows. Generalised connectedness ranges from 65.1 to 87.6 and the tier-clustered index from 58.2 to 79.9. Table 8 contrasts the 19 windows that overlap a crisis span by at least one quarter with the 25 that do not: every index is higher in crises ( Cclust +7 .7, Welch p < 0.001), the own share falls ( −0.078), and the increase comes through the cross-tier contagion share (0.470 to 0.548, p < 0.001) with within-tier co-movement unchanged (+0 .000). Consecutive rolling windows share three quarters of their weeks; on each of the 4 sets of non-overlapping windows the differences keep their sign, with Welch p between 0.013 and 0.128 for the clustered index. This is the crisis signature of Section 2 seen from the variance-decomposition side, and the two sides move together on modularity but not on the spectral radius: on the shared calendar, Spearman correlations with the NAMH spectral radius ρ(A(t)) are −0.243 for the generalised index, −0.252 for the clustered index and −0.308 for the contagion share (none significant), and with modularity Q(t) they are −0.498 and −0.460 across all windows and −0.648 and −0.687 on the non-overlapping ones ( p = 0 .020 and p = 0 .012). The HWTE network, estimated at daily frequency from conditional mutual information, and the weekly variance decomposition, 24 source tier k receiving tier c I II III IV VVIV III II I 1.029 0.021 0.049 0.066 0.004 0.020 1.017 0.027 0.033 0.004 0.015 0.017 1.025 0.026 0.003 0.021 0.019 0.030 1.033 0.007 0.043 0.021 0.033 0.136 1.002 (a) calm windows source tier k receiving tier c I II III IV VVIV III II I 1.028 0.023 0.037 0.092 0.006 0.026 1.013 0.024 0.027 0.004 0.012 0.019 1.019 0.023 0.001 0.030 0.014 0.025 1.041 0.003 0.081 0.046 0.078 0.343 1.001 (b) crisis windows Figure 10: Tier multiplier matrices Ψ in calm (a) and crisis (b) windows. estimated from a linear VAR, agree on when the system is least modular. Table 8: Rolling windows: crisis versus calm means, Welch and Wilcoxon p-values. 
+
+Measure calm crisis mean calm mean crisis ∆ Welch p Wilcoxon p non-overlapping: Wel 
+
+Cgen 25 19 71.7 78.7 +7 .1 < 0.001 < 0.001 [0.010, 0.104 
+
+Cclust 25 19 62.1 69.9 +7 .7 < 0.001 < 0.001 [0.013, 0.128 
+
+Corth 25 19 58.0 65.0 +7 .0 < 0.001 < 0.001 [0.036, 0.206 Θown 25 19 0.386 0.308 −0.078 < 0.001 < 0.001 [0.027, 0.130 Θcomove 25 19 0.144 0.144 +0 .000 0.883 0.924 [0.609, 0.933 
+
+Θcontag 25 19 0.470 0.548 +0 .078 < 0.001 < 0.001 [0.027, 0.139 Θcomove − Θcontag 25 19 -0.326 -0.404 −0.078 < 0.001 < 0.001 [0.030, 0.161 
+
+6.6 Which partition organises connectedness? 
+
+The clustered identification takes the partition as given. Buchwalter, Diebold, and Yilmaz [2026] assume regions and name data-driven classification as the open question. The blockwise permutation test of Proposition 5 lets us ask, for any candidate partition, whether it separates within-block co-movement from cross-block contagion more than a random partition of the same block sizes. We run 6 partitions of the same 22 markets through identical machinery ( B = 2000): the efficiency tiers; univariate terciles of | ¯Hi − 0.5|, to see whether the multivariate clustering adds anything; geography (Americas, Europe and Middle East, Asia-Pacific, commodities) and the same with Saudi Arabia in Asia-Pacific; asset class (equities versus commodities); and the Leiden communities of the time-averaged magnitude-30 HWTE network. Table 9 and Figure 12 give the result. Geography ( z = 7 .33, p < 0.001) and asset class ( z = 7 .46, p < 0.001) organise the connectedness network decisively; the Leiden communities of the HWTE network do so moderately ( p = 0 .026); the efficiency tiers do so only marginally ( z = 1 .90, p = 0 .047) and the Hurst terciles not at all ( p = 0 .302). The partitions are nearly independent of one another (Table 10: ARI between the tiers and geography is 0.119, between the tiers and the Leiden 25 2005 2010 2015 2020 2025 55  60  65  70  75  80  85 total connectedness (%) generalised (C = 1) efficiency−tier clustered (C = 5, ordering−averaged) orthogonalised (C = N, one ordering) (a) 104−week windows, step 26 weeks, VAR(1), H = 10 2005 2010 2015 2020 2025 0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7 share  Θown 
+
+Θcomove 
+
+Θcontag (b) own / co−movement / contagion under the efficiency−tier identification (window end date) Figure 11: Rolling connectedness (104-week windows, quarterly step): (a) the three identi-fications; (b) own, co-movement and contagion shares under the efficiency-tier identification. Shaded spans: GFC, European sovereign-debt crisis, COVID-19, Russia–Ukraine. 26 communities 0.067), so this is not a case of one partition proxying for another. Table 9: Partition horse race: total connectedness and decomposition under each partition’s clustered identification (ordering-averaged), observed gap Θ comove − Θcontag , permutation z-score and one-sided p-value ( B = 2000, block sizes fixed).                                                                       
+
+> Partition Csizes CΘown Θcomove Θcontag gap zperm.
+> Asset class 217/5 67.0 0.427 0.461 0.112 +0 .349 7.46 <0.00 Geography (regions and commodities) 45/6/6/5 58.7 0.418 0.227 0.356 −0.129 7.33 <0.00 Geography, Saudi Arabia in Asia-Pacific 45/5/7/5 58.7 0.409 0.232 0.359 −0.127 7.10 <0.00 Leiden, time-averaged HWTE 39/7/6 59.9 0.379 0.224 0.397 −0.173 2.26 0.02 Efficiency tiers (multivariate consensus) 54/4/6/7/1 54.4 0.462 0.131 0.407 −0.276 1.90 0.04
+> |¯H−0.5|terciles 37/8/7 59.6 0.406 0.184 0.410 −0.227 0.50 0.30
+
+Table 10: Adjusted Rand Index between the 6 partitions. Tiers H terc. Geog. Geog. (SA) Asset Leiden Efficiency tiers (multivariate consensus) 1.000 0.010 0.119 0.113 0.070 0.067 
+
+| ¯H − 0.5| terciles 0.010 1.000 0.153 0.079 0.028 0.105 Geography (regions and commodities) 0.119 0.153 1.000 0.861 0.277 0.229 Geography, Saudi Arabia in Asia-Pacific 0.113 0.079 0.861 1.000 0.283 0.178 Asset class 0.070 0.028 0.277 0.283 1.000 0.102 Leiden, time-averaged HWTE 0.067 0.105 0.229 0.178 0.102 1.000 Two complementary checks point the same way. Running Leiden within each of the 25 windows separately, as the canonical pipeline does (Section 3.5), the mean ARI between effi-ciency tier and that window’s communities is +0 .022 against a permutation null with standard deviation 0.014 ( p = 0 .066; Figure 13 shows the GFC window). And mean network-mediated efficiency does not predict net transmission under the generalised identification (Spearman 
+
+−0.265, p = 0 .233; Figure 14). The efficiency tiers are real, identical under two of the three clustering methods and interpretable, and they carry a clear cross-sectional signal in the own / co-movement decomposition; what they do not do is predict which markets share an information-flow community. Statistical efficiency and connectedness community are distinct organising principles of this panel. For the classification question of Buchwalter, Diebold, and Yilmaz [2026] the implication is direct: a data-driven partition should be chosen on the connectedness object itself (here, geography or asset class, or the network’s own communities), not on a market attribute such as efficiency. 
+
+6.7 Finite-sample behaviour of the permutation test 
+
+Proposition 5 gives exactness under the randomisation null; it says nothing about power against a covariance-block alternative, and the null it controls concerns the labels, not the data-generating process. We therefore simulate a VAR(1) at the empirical design ( N = 22, blocks of 4/4/6/7/1, T = 1 ,224, Φ = 0 .1 I) with residual correlation ρb = 0 .30 between blocks and ρb + δ
+
+within blocks, and apply the test with the true partition (400 replications, 299 permutations each; Table 11, Figure 15). At δ = 0 the rejection rate at the 5% level is 0.030 (Monte-Carlo standard error 0.009); power reaches 0.998 at δ = 0 .02, 1.000 at δ = 0 .05 and 1.000 at δ = 0 .10. 27 0 2 4 6 8 10 gap z−score against the permutation null |H − 0.5| terciles (C=3) Efficiency tiers (C=5) Leiden, time−averaged (C=3) Geography, Saudi in Asia (C=4) Geography (C=4) Asset class (C=2) p=0.302 p=0.047 p=0.026 p=0.0005 p=0.0005 p=0.0005 (a) does the partition organise connectedness? 45 50 55 60 65 70 clustered total connectedness (%) |H − 0.5| terciles (C=3) Efficiency tiers (C=5) Leiden, time−averaged (C=3) Geography, Saudi in Asia (C=4) Geography (C=4) Asset class (C=2) generalised orthogonalised (b) total connectedness by partition Figure 12: Partition horse race: (a) permutation z-scores of the blockwise gap; (b) total con-nectedness under each partition. HWTE network, magnitude−30 gate, window 8 (2008−03−04 to 2010−01−05) colour = efficiency tier, shape = Leiden community 
+
+> Argentina Australia Brazil Canada China France Germany India Indonesia Italy Japan Korea Mexico Turkey UK USA Gold Silver NaturalGas CrudeOil Copper
+
+Tier I Tier II Tier III Tier IV Tier V 
+
+Figure 13: HWTE network, magnitude-30 gate, window 8 (the first GFC window). Node colour: efficiency tier; node shape: that window’s Leiden community; node size: weighted degree. 28 0.90 0.95 1.00 1.05 1.10 −20  0 20  40 
+
+Network−mediated efficiency and net connectedness  
+
+> Mean network−mediated efficiency E*_i Net directional connectedness (TO − FROM) Argentina Australia Brazil Canada China France Germany India Indonesia Italy Japan Korea Mexico SaudiArabia Turkey UK USA Gold Silver NaturalGas CrudeOil Copper Tier I Tier II Tier III Tier IV Tier V Spearman rho = −0.265, p = 0.233
+
+Figure 14: Mean network-mediated efficiency ¯E∗
+
+i against generalised net connectedness, coloured by tier. The test is therefore able to detect block structure far weaker than the regional and asset-class structure it detects in the data, which sharpens the reading of the marginal efficiency-tier result in Table 9: it reflects a small effect, not a power failure. Table 11: Monte-Carlo size and power of the blockwise permutation test at the empirical design. 
+
+δ rejection rate, 5% (MC s.e.) rejection rate, 10% mean gap 0.00 0.030 (0.009) 0.085 -0.245 0.02 0.998 (0.002) 0.998 -0.228 0.05 1.000 (0.000) 1.000 -0.199 0.10 1.000 (0.000) 1.000 -0.139 
+
+6.8 Robustness and limitations of the clustered layer 
+
+Saudi Arabia and sample length. Saudi Arabia is in the connectedness panel over the full sample, although its exchange changed its weekend in June 2013 and its Hurst exponent is not estimable in windows 6–11. Generalised connectedness is 71.3 with and 72.1 without Saudi Arabia on the full sample, 74.6 and 76.2 before the change, and 69.9 and 69.3 after it (Table 12); net-connectedness rankings have Spearman correlation 0.996 between the panels with and without Saudi Arabia, and 0.910 between the samples before and after the change. Saudi Arabia is the largest net receiver when included (NET −32 .7). In the NAMH layer, dropping Saudi Arabia from every window moves the mean spectral radius from 0.107 to 0.104 and leaves the eigenvector hub unchanged in a fraction 0.920 of windows; setting its missing 29 0.00 0.02 0.04 0.06 0.08 0.10 0.0  0.2  0.4  0.6  0.8  1.0  
+
+> δ(within−block minus between−block residual correlation) rejection rate, nominal 5% N = 22, sizes 4/4/6/7/1, T = 1224, R = 400 replications, B = 299 permutations
+
+Figure 15: Rejection rate of the blockwise permutation test against the within-block correlation excess δ; bars are ±1.96 Monte-Carlo standard errors; dashed line at the nominal 5% level. Hurst exponent to 0 .5 instead gives 0.108 and 0.960. Table 12: Total connectedness with and without Saudi Arabia, by sample. Sample weeks p Cgen Cclust Corth Saudi NET Full sample, N = 22 1224 1 71.3 54.4 43.7 −32 .7Full sample, N = 21 (no Saudi Arabia) 1224 1 72.1 55.3 45.0 Before 29 June 2013, N = 22 592 1 74.6 58.6 48.4 −29 .0Before 29 June 2013, N = 21 592 1 76.2 59.5 49.8 From 29 June 2013, N = 22 632 1 69.9 53.6 43.8 −21 .1From 29 June 2013, N = 21 632 1 69.3 53.7 44.1 
+
+Frequency and window. The connectedness layer runs on weekly returns and 104-week windows because a 22-variable VAR is not estimable on the 252-observation windows of the HWTE layer; the two are compared on a shared calendar, not window for window. Per-window information criteria would choose three lags on 104 weeks (64 coefficients per equation) and inflate the level of every index; we hold the order at one and note the choice. 
+
+Method dependence of the tiers. The tiers depend on the clustering method (Table 1). The consensus partition is used precisely so that no single method is treated as authoritative, and the horse race shows that the univariate Hurst terciles, which depend on no clustering method, organise connectedness even less than the tiers. 
+
+What the tests do and do not establish. The permutation test is exact for the randomi-sation null and, by Section 6.7, powerful against covariance-block alternatives of modest size in a Gaussian VAR(1). It has not been studied under heavy tails, time-varying volatility or struc-30 tural breaks, and the null it controls is conditional on the estimated VAR. The crisis contrasts of the NAMH tier decomposition rest on eight crisis windows. 
+
+## 7 Robustness 
+
+Edge-gating sensitivity. Figure 16 reports the retained-edge counts under the four gating rules evaluated. The strict Benjamini-Hochberg adjustment at q < 0.05 retains zero edges in 25 of 25 windows with B = 200 surrogates and with B = 999; the relaxed q < 0.20 adjustment retains no edge with B = 200 and, with B = 999, a non-zero network in 7 windows (8, 9, 10, 18, 21, 23, 25), with 51 retained directed edges in total. The uncorrected p < 0.05 rule retains 18-51 edges per window. The magnitude top-30% rule retains 61-86 edges per window. The strict-FDR null result is a direct consequence of the discreteness of the IAAFT surrogate p-value: with 
+
+B = 200 shuffles the floor on the raw p is 1 /(B + 1) ≈ 5.0 × 10 −3, while the smallest BH critical value at family size m = N (N −1) = 462 is α/m ≈ 1.1 × 10 −4. The procedure can therefore reject only if at least m/ (( B + 1) α) pairs attain the floor together: 46 pairs at q = 0 .05 and 12 at q = 0 .20 with B = 200, against 10 and 3 with B = 999. The empty strict-FDR networks are thus largely a property of the surrogate count; we therefore adopt the magnitude-30 rule as the headline for direct comparability with the prior literature on threshold-based information-flow networks. 025 50 75 2004 2007 2010 2013 2016 2019 2022 2025 Window midpoint Edge count  Gate BH−FDR q = 0.05 BH−FDR q = 0.20 Raw p < 0.05 Magnitude top 30% BH q = 0.05 retains edges in 0 of 25 windows, BH q = 0.20 in 0; B = 200 surrogates per pair 
+
+> Retained edges per window under four gating rules
+
+Figure 16: Retained directed-edge counts per window under the four gating modes evaluated: strict Benjamini-Hochberg q < 0.05, relaxed BH q < 0.20, uncorrected p < 0.05, and magnitude top-30% of positive effective TE. The maximum number of possible directed edges on the 22-asset network is N (N − 1) = 462. 
+
+φ-kernel sensitivity. We refit the fixed-point solve with quadratic (1 −4( H −0.5) 2) and Gaus-sian (exp( −(H − 0.5) 2/(2 σ2)), σ = 0 .15) local-efficiency kernels on the magnitude-30 HWTE 31 matrices. The panel-mean ¯E∗ is 0 .968 under linear-absolute (the headline kernel), 0 .973 under Gaussian, and 1 .091 under quadratic. The kernel enters φ only, not A(t), so the network quan-tities – the absence of crisis elevation in the spectral radius, the modularity minimum in W10, the Japan-dominated eigenvector hub – are the same under all three kernels. 
+
+ω-kernel sensitivity. We re-fit the HWTE adjacency with the Gaussian ω-kernel (7), σ1 =
+
+σ2 = 0 .15, and recompute the eigenvector top-1 hub per window. Under the Gaussian kernel, Japan tops the eigenvector in 11 of 25 windows (versus 11 under the exponential kernel), and the two kernels name the same top-1 hub in 22 of 25 windows. The Japan-as-eigenvector-hub finding is therefore robust to the choice of ω-kernel. 
+
+Gating-mode sensitivity for hub identity. Under the uncorrected p < 0.05 gating rule the eigenvector hub identity disperses considerably: Japan tops only 4 of 25 windows, with the hubs scattered across Australia (5), Japan (4), Germany (2), Korea (2), USA (2), Canada (1), Copper (1), Crude Oil (1), France (1), India (1), Silver (1), and Turkey (1) (no eigenvector hub is defined in 3 windows). The Japan-as-hub finding is therefore conditional on the magnitude-30 gating rule. This conditional reading is appropriate: magnitude-30 retains a stable rich-structure network (61-86 edges per window) in which the Asian liquidity hub dominates; p < 0.05 retains a sparser ( ∼ 33-edge) network in which the hub identity is less stable. 
+
+λ leave-one-window-out cross-validation. For each λ ∈ { 1, 2, 5, 10 } we evaluate a leave-one-window-out mean-absolute-deviation score, defined as MAE( λ) = W −1 ∑ 
+
+> t
+
+| ¯E∗ 
+
+> t
+
+−med s̸=t ¯E∗ 
+
+> s
+
+|.The scores are MAE = 0 .0570, 0 .0577, 0 .0570, 0 .0524 for λ = 1 , 2, 5, 10 respectively. The CV surface is essentially flat (maximum-minimum spread is 0 .0053, or 9 .4% of the mean), with a mild preference for larger λ. The panel-mean spectral radius ρ(A) decreases monotonically in λ
+
+from 0 .136 at λ = 1 to 0 .084 at λ = 10, consistent with the multiplicative-filter interpretation. We retain λ = 5 for the headline. 
+
+Hurst-estimator triangulation. We compute three full- sample Hurst estimates per market: DFA-1 (the rolling-window mean used as the headline), Geweke and Porter-Hudak [1983] GPH, and the Sperio extension of GPH as a local-Whittle proxy. The Spearman rank correlation across the 22-market panel is ρS (DFA , GPH) = +0 .09, ρS (DFA , LW) = −0.31, and ρS (GPH , LW) = +0 .71. The mean absolute level disagreement is |DFA − GPH | = 0 .09, |DFA − LW | = 0 .07, 
+
+|GPH − LW | = 0 .05. GPH and local-Whittle agree closely with each other; DFA-1, which is a rolling-window mean of within-window scaling exponents rather than a single full-sample estimate, captures a different quantity. The implication is that the ˆH panel of Figure 1 should be read as a regime-local quantity rather than a full-sample long-memory parameter – the within-window scaling of integrated returns at scales s ∈ [10 , 63] trading days, which is precisely the quantity the framework requires. 
+
+One-year windows. We re-estimate the network layer and the rolling comparison on 25 non-overlapping windows of one calendar year each, with the same crisis rule; the ESDC span, longer than two years, then covers half of no window, and the crisis windows are W8, W19, 32 W22. The GFC year carries the largest spectral radius of the sample (0.211, against a median of 0.116), but the COVID-19 and Russia-Ukraine years do not, and the crisis mean (0.130) is not distinguishable from the calm mean (0.118; Wilcoxon p = 0 .770). The Spearman correlations of the three connectedness series with ρ(A(t)) lie between 0.179 and 0.223 ( p ≥ 0.282). The absence of a crisis signature in the spectral radius is therefore not a consequence of the two-year window. 
+
+## 8 Concluding remarks 
+
+The Network Adaptive Market Hypothesis provides a quantitatively tractable, empirically ob-servable parametrisation of the Grossman- Stiglitz interior that integrates long-memory econo-metrics, information theory, and network analysis into a single estimable system. The frame-work’s central object – the Hurst-Weighted Transfer Entropy adjacency A(t) – is a directionally-asymmetric, fractal-aware, surrogate-bias-corrected measure of cross-market information flow whose spectral and modular properties supply a falsifiable diagnostic for the network signature of systemic stress. Three substantive findings emerge from the empirical analysis. First, the eigenvector hub of the estimated information network on the G20-plus-commodities panel is Japan in 11 of 25 two-year windows, while the U.S. functions as a broadcaster (rank 1 on out-strength in 6 of 25 windows, all of them crisis windows) and a cross-community bridge in crises (rank 2 on weighted-directed betweenness in W9, W22). Second, the dense-network amplification phase transition of Acemoglu et al. [2015] is not detected as a crisis signature – the spectral radius is no higher in the GFC, ESDC, COVID-19 or Russia-Ukraine windows than in calm ones, and modularity is lower in crises only weakly – suggesting that the network-mediated amplification mechanism, if present, is not visible at the two-year resolution of the windows, nor at a one-year resolution outside the GFC. Third, the leave-one-out decomposition of the spectral radius shows that the crisis-window core is recomposed toward Australia, USA, Natural Gas, India, and Korea, while contributions from Brazil, Saudi Arabia, France, Silver, and Mexico fall during the same windows. A fourth finding comes from reading the framework through a partition of the panel into efficiency tiers and placing it beside the variance-decomposition connectedness apparatus. The two lenses agree on the dynamics: clustered connectedness sits between its generalised and orthogonalised polar cases in all 44 rolling windows, its cross-cluster share is higher in crisis windows, and both move inversely with NAMH modularity (Spearman −0.648 and −0.687 on the non-overlapping windows), although not with the NAMH spectral radius ( −0.252 and 
+
+−0.308). They also agree on the cross-section: the middle efficiency tier, Tier III, is the most idiosyncratic, carrying the highest own share under the clustered variance decomposition (0.667 against 0.361 for the most efficient tier) and the highest own share of its own equilibrium efficiency under the Neumann accounting of Proposition 4. What the tiers do only marginally is organise the connectedness network: the blockwise permutation test of Proposition 5 rejects a random partition of the same shape for the efficiency tiers only at the margin ( p = 0 .047), while it rejects decisively for geography ( p < 0.001) and asset class ( p < 0.001). Statistical 33 efficiency and information-flow community are distinct organising principles of the panel, which is itself informative for the data-driven classification problem that Buchwalter, Diebold, and Yilmaz [2026] pose. Three avenues for future work are immediate. First, a structural microfoundation of HWTE as the equilibrium statistic of a multi-asset strategic-trading model in the tradition of Ca-ballé and Krishnan [1994] and Bernhardt and Taub [2008] would convert the metaphor of cross- market price discovery into a derivation from primitives. Second, embedding the NAMH in a general-equilibrium framework with heterogeneous-agent New Keynesian dynamics or in an agent-based computational model with explicit replicator dynamics on a fundamentalist-chartist-noise-trader population would let the adjacency A(t) itself emerge endogenously rather than be estimated. Third, applying the pipeline to higher-frequency intraday data, to portfo-lios beyond the G20-plus-commodities universe, and to non-price information channels – news flow, central-bank communication, search-query intensities – would extend the diagnostic to new asset classes and information modalities. The full empirical pipeline – with the KSG / Frenzel-Pompe transfer- entropy estimator, IAAFT surrogates with Marschinski-Kantz effective TE, Benjamini-Hochberg edge gating, Lei-den community detection, canonical-form Katz on the dominant strongly-connected component, and spectral-radius-safe NAMH solve – is released as the open-source R package namh . The clustered-connectedness layer of Section 6 and every table and figure of that section regenerate from the self-contained replication materials described in Appendix B. 
+
+## A Proofs for Section 2.6 
+
+Throughout, [ N ] = {1, . . . , N }, π : [ N ] → [C] is a partition, and for i ∈ [N ] write Si = {j :
+
+π(j) = π(i)} for i’s cluster. 
+
+Proof of Proposition 1. Split ∑  
+
+> j∈[N]
+
+θij over Si and its complement, then split the sum over Si
+
+into j = i and j ∈ Si \ { i}:1 = ∑
+
+> j
+
+θij = θii + ∑
+
+> j∈Si\{ i}
+
+θij + ∑
+
+> j / ∈Si
+
+θij = θown  
+
+> i
+
++ θwithin  
+
+> i
+
++ ∑ 
+
+> k̸=π(i)
+
+θcross  
+
+> i←k
+
+,
+
+where the last equality regroups [ N ] \ Si by cluster. Each term is a sum of non-negative entries, hence in [0 , 1] by the identity. Averaging over i with π(i) = c and dividing by Nc gives the cluster identity; averaging over c gives the system identity. 
+
+Proof of Proposition 2. If π′ refines π then S′ 
+
+> i
+
+\ { i} ⊆ Si \ { i}, so θwithin  
+
+> i
+
+(π′) is a sub-sum of non-negative terms of θwithin  
+
+> i
+
+(π). The cross inequality follows from Proposition 1 because the own share does not depend on the partition. For C = 1 the complement of Si is empty; for 
+
+C = N , Si \ { i} is empty. 
+
+Proof of Proposition 3. (i) Existence. Let u = ( u1, . . . , uC ) be the reduced-form residual in block order and define ϵ1 = u1, ϵc = uc − Bcu<c for c ≥ 2, i.e. ϵ = Q−1 
+
+> C
+
+u with Q−1 
+
+> C
+
+unit lower block-triangular and block row c equal to ( −Bc, I ). Since Bc is the population regression coefficient of uc on u<c , Cov( ϵc, u<c ) = Σ c,<c − BcΣ<c,<c = 0. Every ϵl with l < c is a 34 linear function of u<c , so Cov( ϵc, ϵl) = 0 for l̸ = c and Ω C = Var( ϵ) is block-diagonal with Ωcc = Σ cc − BcΣ<c,c , the Schur complement of Σ <c,<c in the leading block of Σ through c.Unit block-triangularity makes Q−1 
+
+> C
+
+, hence QC , invertible. Uniqueness. Let P be unit lower block-triangular with P ΣP ⊤ block-diagonal, and let Pc = ( Pc,<c , I ) be its block row c. Block-diagonality means Pcu is uncorrelated with Plu for all l < c . The leading principal block of P
+
+through c − 1 is unit lower block-triangular, hence invertible, so span {Plu : l < c } = span {u<c }
+
+and Pcu = uc + Pc,<c u<c is uncorrelated with u<c . Thus Σ c,<c + Pc,<c Σ<c,<c = 0, and since Σ<c,<c ≻ 0, Pc,<c = −Bc. For C = 3 with B3 = (Σ 31 , Σ32 )( Σ11 Σ12  
+
+> Σ21 Σ22
+
+)−1 this is equation (7) of Buchwalter, Diebold, and Yilmaz [2026]; their Appendix A derives the same object by sequential projection. (ii) For C = 1 there are no earlier blocks, so Q−11 = I and Ω 1 = Σ; substituting into (13) gives the generalised decomposition σ−1
+
+> jj
+
+∑
+
+> h
+
+(e⊤ 
+
+> i
+
+AhΣej )2 of Pesaran and Shin [1998]. For 
+
+C = N every block is a singleton, Q−1 
+
+> N
+
+is unit lower triangular and Ω N = D is diagonal with positive entries, so Σ = QN DQ ⊤ 
+
+> N
+
+is the LDL ⊤ factorisation and M = QN D1/2 is the (unique) lower Cholesky factor. Then QN ΩN ej /√ωN,jj = QN De j /√dj = M e j and (13) reduces to 
+
+∑
+
+> h
+
+(e⊤ 
+
+> i
+
+AhM e j )2, the orthogonalised decomposition. (iii) Let Π be a permutation matrix that permutes markets within blocks only, and write ˜Σ = ΠΣΠ ⊤, ˜Ah = Π AhΠ⊤. Because Π maps each block onto itself, the block regression coefficients transform as ˜Bc = Π cBcΠ⊤
+
+> <c
+
+, so ˜Q−1 
+
+> C
+
+= Π Q−1 
+
+> C
+
+Π⊤ and ˜ΩC = ΠΩ C Π⊤. Substituting into (13) and using Π ⊤eΠ( j) = ej gives ˜θC 
+
+> Π( i)Π( j)
+
+= θCij before and after row normalisation. Apermutation that moves a market across blocks changes the conditioning set u<c of at least one block and hence Bc; Section 6.3 reports the resulting spread across the C! block orderings. 
+
+Proof of Proposition 4. By Theorem 1, ρ(A) < 1 gives M = ∑ 
+
+> k≥0
+
+Ak with the series absolutely convergent. Each Ak ≥ 0 entrywise because products and sums of non-negative matrices are non-negative, so M ≥ 0 and, for every K, MK = ∑ 
+
+> k<K
+
+Ak ≥ 0. Since A0 = I, ( MK b)i =
+
+bi + ∑K−1 
+
+> k=1
+
+(Akb)i ≥ bi for K ≥ 1; letting K → ∞ gives E∗ 
+
+> i
+
+≥ bi. If E∗ 
+
+> i
+
+> 0, the row 
+
+sij = Mij bj /E ∗ 
+
+> i
+
+is non-negative and sums to ∑ 
+
+> j
+
+Mij bj /E ∗ 
+
+> i
+
+= 1, so [ sij ] is a share matrix and (i) is Proposition 1 applied to it. For (ii), E∗ is linear in b with dE∗ = M d b; if db ≥ 0 is supported on tier k then dE ∗ 
+
+> i
+
+= ∑ 
+
+> π(j)= k
+
+Mij db j ≥ 0, and the same argument applies to each partial sum MK . For (iii), Ψ ck ≥ 0 from M ≥ 0, and Ψ cc ≥ N −1
+
+> c
+
+∑ 
+
+> π(i)= c
+
+Mii ≥ 1 because 
+
+Mii = 1 + ∑
+
+> k≥1
+
+(Ak)ii ≥ 1. 
+
+Proof of Proposition 5. Conditional on the data, T (π) is a deterministic function of the block assignment. Under the randomisation hypothesis the assignment π has the same distribution as gπ for every g ∈ G , so T (π) is a uniform draw from the orbit {T (gπ ) : g ∈ G} (counted with multiplicity). The Monte-Carlo p-value with B independent uniform draws from G and the +1 convention is then the p-value of a randomisation test in the sense of Lehmann and Romano [2005, Section 15.2], and Theorem 15.2.1 there gives Pr H0 (ˆ p ≤ α) ≤ α; the inclusion of the observed statistic in the reference set is what makes the bound hold for finite B [Phipson and Smyth, 2010]. Averaging over block orderings inside T does not affect the argument, since the average is itself a fixed function of the assignment. 35 B Replication and numerical checks 
+
+Materials. The results of Section 6 are computed from three inputs alone: the daily return panel of Section 4, the twenty-five-window estimation of the efficiency network reported in Section 5, and the diagnostic series that accompany it. The replication materials, which extend the namh package described in Section 4, reproduce every table, figure and reported quantity of that section from those inputs under a fixed random seed. 
+
+Reproduction of the estimated network. Two checks precede the new estimates. First, the effective transfer-entropy and p-value matrices are recomputed in every window from the raw transfer entropies and the stored surrogate draws, at both surrogate counts; all twenty-five windows agree exactly. Second, the adjacency A(t) = ω(H(t); λ = 5) ◦ TE eff (t) ◦ ⊮{gate } and the fixed point E∗(t) = ( I −A(t)) −1φ(t) are recomputed from primitives and compared with the estimated E∗(t) and ρ(A(t)); the largest absolute discrepancy across all windows and markets is 6 .7 × 10 −16 . The comparison is made against the magnitude-gated quantities, which are the ones reported in Section 5. 
+
+Numerical checks on the identification. The block-orthogonalised decomposition was checked on synthetic covariance matrices against the three-block closed form of Buchwalter, Diebold, and Yilmaz [2026, eq. 7], for block-diagonality of Ω C , for the row-sum identity of Definition 1, and for the two polar cases of Proposition 3(ii). All four hold as exact identities up to floating-point rounding. 
+
+Computational notes. Full-sample VAR order is chosen by AIC over p ≤ 3 on T = 1 ,224 weeks and selects p = 1. In the rolling analysis the order is held at p = 1: per-window AIC selects p = 3 in every one of the 44 104-week windows, which is 67 coefficients per equation on 104 observations; we do not report that series. Cluster-ordering averages enumerate all 
+
+C! orderings ( C ≤ 5 in every partition used). The Monte-Carlo study of Section 6.7 and the bootstrap of Table 4 draw their seeds per replication, so the results do not depend on how the computation is distributed. 
+
+## Acknowledgements 
+
+The authors thank the Google Cloud Education Programs for a research credits award under the Google Cloud Research Credits Programme (credit reference wilsonjessica-485604931), which funds the cloud infrastructure, AI services, and data-warehouse layer of the deployed platform. The computational infrastructure was procured under Institute Seed Grant SP128 (Innova-tive Approaches for Analyzing Financial Market Dynamics: Computational Financial Analysis with Wavelets, Networks, and Statistical Learning Powered by High-Performance Computing), funded by the Indian Institute of Technology Bhubaneswar (Sponsored Research and Industrial Consultancy, sanction dated 18 November 2023). 36 References 
+
+Acemoglu, D., Carvalho, V. M., Ozdaglar, A., & Tahbaz-Salehi, A. (2012). The network ori-gins of aggregate fluctuations. Econometrica , 80(5), 1977–2016. https://doi.org/10.3982/ ECTA9623 .Acemoglu, D., Ozdaglar, A., & Tahbaz-Salehi, A. (2015). Systemic risk and stability in financial networks. American Economic Review , 105(2), 564–608. https://doi.org/10.1257/aer. 20130456 .Allen, F., & Gale, D. (2000). Financial contagion. Journal of Political Economy , 108(1), 1–33. 
+
+https://doi.org/10.1086/262109 .Back, K. (1992). Insider trading in continuous time. Review of Financial Studies , 5(3), 387–409. 
+
+https://doi.org/10.1093/rfs/5.3.387 .Baillie, R. T. (1996). Long memory processes and fractional integration in econometrics. Journal of Econometrics , 73(1), 5–59. https://doi.org/10.1016/0304-4076(95)01732-1 .Barigozzi, M., & Hallin, M. (2016). Generalized dynamic factor models and volatilities: re-covering the market volatility shocks. Journal of Econometrics , 192(1), 295–313. https: //doi.org/10.1016/j.jeconom.2016.02.005 .Barnett, L., Barrett, A. B., & Seth, A. K. (2009). Granger causality and transfer entropy are equivalent for Gaussian variables. Physical Review Letters , 103(23), 238701. https://doi. org/10.1103/PhysRevLett.103.238701 .Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society B , 57(1), 289– 300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x .Berman, A., & Plemmons, R. J. (1994). Nonnegative Matrices in the Mathematical Sciences .Philadelphia: SIAM (Classics in Applied Mathematics 9). https://doi.org/10.1137/1. 9781611971262 .Bernhardt, D., & Taub, B. (2008). Cross-asset speculation in stock markets. Journal of Finance ,63(5), 2385–2427. https://doi.org/10.1111/j.1540-6261.2008.01400.x .Billio, M., Getmansky, M., Lo, A. W., & Pelizzon, L. (2012). Econometric measures of connect-edness and systemic risk in the finance and insurance sectors. Journal of Financial Economics ,104(3), 535–559. https://doi.org/10.1016/j.jfineco.2011.12.010 .Bonhomme, S., & Manresa, E. (2015). Grouped patterns of heterogeneity in panel data. Econo-metrica , 83(3), 1147–1184. Buchwalter, B., Diebold, F. X., & Yilmaz, K. (2026). Clustered network connectedness: A new measurement framework with application to global equity markets. Journal of Econometrics ,forthcoming. arXiv:2502.15458. 37 Caballé, J., & Krishnan, M. (1994). Imperfect competition in a multi-security market with risk neutrality. Econometrica , 62(3), 695–704. https://doi.org/10.2307/2951665 .Cao, L. (1997). Practical method for determining the minimum embedding dimension of a scalar time series. Physica D , 110(1-2), 43–50. https://doi.org/10.1016/S0167-2789(97) 00118-8 .Diebold, F. X., & Yilmaz, K. (2012). Better to give than to receive: Predictive directional measurement of volatility spillovers. International Journal of Forecasting , 28(1), 57–66. Diebold, F. X., & Yilmaz, K. (2014). On the network topology of variance decompositions: measuring the connectedness of financial firms. Journal of Econometrics , 182(1), 119–134. 
+
+https://doi.org/10.1016/j.jeconom.2014.04.012 .Fama, E. F. (1970). Efficient capital markets: a review of theory and empirical work. Journal of Finance , 25(2), 383–417. https://doi.org/10.2307/2325486 .Fama, E. F. (1991). Efficient capital markets: II. Journal of Finance , 46(5), 1575–1617. https: //doi.org/10.1111/j.1540-6261.1991.tb04636.x .Fortunato, S., & Barthélemy, M. (2007). Resolution limit in community detection. Proceed-ings of the National Academy of Sciences , 104(1), 36–41. https://doi.org/10.1073/pnas. 0605965104 .Fraley, C., & Raftery, A. E. (2002). Model-based clustering, discriminant analysis, and density estimation. Journal of the American Statistical Association , 97(458), 611–631. Frenzel, S., & Pompe, B. (2007). Partial mutual information for coupling analysis of mul-tivariate time series. Physical Review Letters , 99(20), 204101. https://doi.org/10.1103/ PhysRevLett.99.204101 .Geweke, J., & Porter-Hudak, S. (1983). The estimation and application of long memory time series models. Journal of Time Series Analysis , 4(4), 221–238. https://doi.org/10.1111/ j.1467-9892.1983.tb00371.x .Grossman, S. J., & Stiglitz, J. E. (1980). On the impossibility of informationally efficient mar-kets. American Economic Review , 70(3), 393–408. JSTOR stable URL: https://www.jstor. org/stable/1805228 .Gudmundsson, G. S., & Brownlees, C. (2021). Detecting groups in large vector autoregressions. 
+
+Journal of Econometrics , 225(1), 2–26. Hawkins, D., & Simon, H. A. (1949). Note: Some conditions of macroeconomic stability. Econo-metrica , 17(3/4), 245–248. https://doi.org/10.2307/1905526 .Hellwig, M. F. (1980). On the aggregation of information in competitive markets. Journal of Economic Theory , 22(3), 477–498. https://doi.org/10.1016/0022-0531(80)90056-3 .38 Heneghan, C., & McDarby, G. (2000). Establishing the relation between detrended fluctuation analysis and power spectral density analysis for stochastic processes. Physical Review E , 62(5), 6103–6110. https://doi.org/10.1103/PhysRevE.62.6103 .Householder, A. S. (1958). The approximate solution of matrix problems. Journal of the ACM ,5(4), 339–342. https://doi.org/10.1145/320941.320947 .Hubert, L., & Arabie, P. (1985). Comparing partitions. Journal of Classification , 2(1), 193–218. Hu, K., Ivanov, P. Ch., Chen, Z., Carpena, P., & Stanley, H. E. (2001). Effect of trends on detrended fluctuation analysis. Physical Review E , 64(1), 011114. https://doi.org/10. 1103/PhysRevE.64.011114 .Katz, L. (1953). A new status index derived from sociometric analysis. Psychometrika , 18(1), 39–43. https://doi.org/10.1007/BF02289026 .Koop, G., Pesaran, M. H., & Potter, S. M. (1996). Impulse response analysis in nonlinear multivariate models. Journal of Econometrics , 74(1), 119–147. Kraskov, A., Stoegbauer, H., & Grassberger, P. (2004). Estimating mutual information. Physical Review E , 69(6), 066138. https://doi.org/10.1103/PhysRevE.69.066138 .Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. 
+
+Annals of Statistics , 17(3), 1217–1241. Kwiatkowski, D., Phillips, P. C. B., Schmidt, P., & Shin, Y. (1992). Testing the null hypothesis of stationarity against the alternative of a unit root. Journal of Econometrics , 54(1–3), 159– 178. https://doi.org/10.1016/0304-4076(92)90104-Y .Kyle, A. S. (1985). Continuous auctions and insider trading. Econometrica , 53(6), 1315–1335. 
+
+https://doi.org/10.2307/1913210 .Lehmann, E. L., & Romano, J. P. (2005). Testing Statistical Hypotheses (3rd ed.). Springer. Lo, A. W. (1991). Long-term memory in stock market prices. Econometrica , 59(5), 1279–1313. 
+
+https://doi.org/10.2307/2938368 .Lo, A. W. (2004). The adaptive markets hypothesis: market efficiency from an evolutionary perspective. Journal of Portfolio Management , 30(5), 15–29. https://doi.org/10.3905/ jpm.2004.442611 .Lo, A. W. (2017). Adaptive Markets: Financial Evolution at the Speed of Thought . Princeton, NJ: Princeton University Press. Lo, A. W., & MacKinlay, A. C. (1988). Stock market prices do not follow random walks: evidence from a simple specification test. Review of Financial Studies , 1(1), 41–66. https: //doi.org/10.1093/rfs/1.1.41 .Mandelbrot, B. B., & Van Ness, J. W. (1968). Fractional Brownian motions, fractional noises and applications. SIAM Review , 10(4), 422–437. https://doi.org/10.1137/1010093 .39 Marschinski, R., & Kantz, H. (2002). Analysing the information flow between financial time series. European Physical Journal B, 30(2), 275–281. https://doi.org/10.1140/epjb/ e2002-00379-2 .Peng, C.-K., Buldyrev, S. V., Havlin, S., Simons, M., Stanley, H. E., & Goldberger, A. L. (1994). Mosaic organization of DNA nucleotides. Physical Review E , 49(2), 1685–1689. https: //doi.org/10.1103/PhysRevE.49.1685 .Pesaran, M. H., & Shin, Y. (1998). Generalized impulse response analysis in linear multivariate models. Economics Letters , 58(1), 17–29. Phipson, B., & Smyth, G. K. (2010). Permutation p-values should never be zero: Calculating exact p-values when permutations are randomly drawn. Statistical Applications in Genetics and Molecular Biology , 9(1), Article 39. Robinson, P. M. (1995). Gaussian semiparametric estimation of long range dependence. The Annals of Statistics , 23(5), 1630–1661. https://doi.org/10.1214/aos/1176324317 .Said, S. E., & Dickey, D. A. (1984). Testing for unit roots in autoregressive-moving average models of unknown order. Biometrika , 71(3), 599–607. https://doi.org/10.1093/biomet/ 71.3.599 .Schreiber, T. (2000). Measuring information transfer. Physical Review Letters , 85(2), 461–464. 
+
+https://doi.org/10.1103/PhysRevLett.85.461 .Schreiber, T., & Schmitz, A. (2000). Surrogate time series. Physica D , 142(3–4), 346–382. 
+
+https://doi.org/10.1016/S0167-2789(00)00043-9 .Sims, C. A. (1980). Macroeconomics and reality. Econometrica , 48(1), 1–48. Tarjan, R. E. (1972). Depth-first search and linear graph algorithms. SIAM Journal on Com-puting , 1(2), 146–160. https://doi.org/10.1137/0201010 .Traag, V. A., Waltman, L., & van Eck, N. J. (2019). From Louvain to Leiden: guarantee-ing well-connected communities. Scientific Reports , 9, 5233. https://doi.org/10.1038/ s41598-019-41695-z .Verrecchia, R. E. (1982). Information acquisition in a noisy rational expectations economy. 
+
+Econometrica , 50(6), 1415–1430. https://doi.org/10.2307/1912637 .Ward, J. H. (1963). Hierarchical grouping to optimize an objective function. Journal of the American Statistical Association , 58(301), 236–244. 40

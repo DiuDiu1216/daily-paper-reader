@@ -1,0 +1,794 @@
+Title: The Role of Insurance in Power-System Risk Management: A Critical Review
+
+URL Source: https://arxiv.org/pdf/2611.13909v1
+
+Published Time: Wed, 11 Nov 2026 02:43:59 GMT
+
+Number of Pages: 24
+
+Markdown Content:
+# The Role of Insurance in Power-System Risk Management: A Critical Review 
+
+## Jing Huang a, Jiale Guo a, Chenjia Gu a,∗, Chengcheng Shao b, Yue Xiang a,∗, Tao Qian c, Alexis Pengfei Zhao d, Xiuli Wang b, Junyong Liu a and Xifan Wang b
+
+> a
+
+College of Electrical Engineering, Sichuan University, Chengdu, Sichuan Province 610065, China 
+
+> b
+
+School of Electrical Engineering, Xi’an Jiaotong University, Xi’an, Shaanxi Province 710049, China 
+
+> c
+
+College of Electrical Engineering, and the Jiangsu Key Laboratory of Smart Grid Technology and Equipment, Southeast University, Nanjing, Jiangsu Province 210000, China 
+
+> d
+
+the Department of Energy Science and Engineering, Stanford Doerr School of Sustainability, Stanford University, Stanford, CA 94305, United States 
+
+A R T I C L E I N F O 
+
+Keywords :power-system insurance risk management actuarial loss assessment insurance pricing decision coupling 
+
+A B S T R A C T 
+
+Modern power systems are becoming more renewable-rich, digitalized, and interconnected, making risk propagation and economic consequences increasingly complex. Physical mitigation remains the primary means of risk control, but technical and economic limits leave residual risk. Insurance can complement these measures by transferring associated economic losses and influencing power-system decisions through risk-responsive terms. Despite growing interest, the literature remains fragmented across power-system engineering, actuarial science, and risk finance. This review develops an integrated physical–financial perspective for reviewing insurance in power systems. It examines how power-system risks generate residual economic losses and the conditions under which these losses can be insured and transferred. It then develops an actuarial framework for insured-loss assessment and pricing. Insurance-aware decision-making is synthesized through four coupling levels describing how financial protection interacts with power-system decisions. Further progress is constrained by weak physical–financial loss validation, incomplete representation of systemic and evolving portfolio risk, and limited empirical and actuarial grounding of insurance–decision feedback. Research priorities include stronger physical–financial data linkage, forward-looking portfolio assessment, multi-timescale decision feedback, and empirical validation. Addressing these priorities would help move power-system insurance from fragmented applications toward a more coherent approach to residual-risk management in future power systems. 
+
+## 1. Introduction 
+
+1.1. Motivation 
+
+Power systems are rapidly becoming renewable-rich, digitalized, and highly interconnected. This transition is reshaping both the sources of system risk and the mechanisms through which disturbances propagate. Decarbonization in-creases the penetration of weather-dependent resources and the associated exposure of both supply and demand to com-mon meteorological conditions [1–3], while digitalization strengthens the coupling between information integrity and physical operation [4, 5]. Growing infrastructure interdepen-dencies further create pathways for disturbances to propagate beyond conventional system boundaries [6, 7]. These changes are compounded by extreme weather and climate change, which can alter the frequency, spatial extent, and duration of system stress and introduce increasingly correlated and non-stationary risks [8–10]. As a result, disturbances that were once relatively localized or independently treated are increas-ingly capable of developing into wide-area, long-duration, and compound system disruptions. Power-system risk is therefore becoming more complex, more interconnected, and more difficult to anticipate and manage. 
+
+> ∗
+
+Corresponding author.  
+
+> gcj0629@scu.edu.cn
+
+(C. Gu); xiang@scu.edu.cn (Y. Xiang) 
+
+> ORCID
+
+(s): 0000-0002-9551-7250 (C. Gu); 0000-0001-8456-1195 (Y. Xiang) 
+
+Physical risk mitigation remains the foundation of power-system risk management. A broad range of planning and operational measures, such as equipment hardening, reserve allocation, and emergency restoration, have been developed to reduce the likelihood and consequences of adverse events [11, 12]. These measures are supported by a substantial body of reliability and resilience research on preventing failures, limiting system consequences, and facilitating re-covery [13, 14]. Nevertheless, the changing risk environment exposes three limitations that prevent physical measures from providing complete risk coverage. 
+
+i) Challenge of an expanding and evolving risk landscape. 
+
+The scope and characteristics of risks faced by power systems are changing substantially. Beyond conventional equipment contingencies, system operation is increasingly exposed to weather-dependent uncertainty, correlated external distur-bances, and interactions with other infrastructures [15, 16]. These risks are also becoming more interdependent, as multi-ple drivers can occur jointly or sequentially and interact with the prevailing system condition, producing consequences that cannot be adequately characterized by considering individual disturbances in isolation [17–20]. Climate change and ongoing system transformation further introduce non-stationarity, with both disruptive conditions and system vulnerability evolving over time [21, 22]. Such changes also make risk assessment increasingly dependent on the integra-tion of climate information with power-system modelling 
+
+First Author et al.: Preprint submitted to Elsevier Page 1 of 24 arXiv:2611.13909v1 [math.OC] 10 Nov 2026 Short Title of the Article 
+
+across different scales and uncertainty representations [23]. Consequently, physical risk-mitigation strategies designed around predefined scenarios and historical regularities may provide incomplete protection against an expanding and evolving risk landscape. 
+
+ii) Challenge of incomplete physical risk coverage. Phys-ical risk mitigation is inherently constrained by investment budgets, the response capability of flexible resources, and their availability under disruptive conditions. Expanding protection against increasingly severe or widespread distur-bances generally requires greater redundancy and additional flexibility, but such reinforcement is ultimately limited by economic considerations. Even when these resources have been deployed, their ability to sustain system operation remains finite, particularly under prolonged or compound disturbances. Existing studies have shown that coordinated use of local supply, network flexibility, and distributed or mo-bile resources can substantially reduce service interruptions following major events [24–29]. Their effectiveness, however, depends on whether sufficient flexibility remains available and whether the underlying network and supporting resources survive the disturbance. As failures become more widespread or correlated, these conditions become increasingly difficult to maintain. Physical measures can therefore reduce the likelihood and severity of losses, but cannot economically or technically eliminate residual tail risks that may exceed the financial tolerance of utilities, generators, or customers. 
+
+iii) Challenge of residual-loss allocation and risk-reduction incentives. Power-system risk is jointly shaped by multiple stakeholders, while the costs of risk reduction and the benefits of avoided losses are often distributed unevenly among them. An actor undertaking risk-reduction investment may therefore bear most of the associated cost but capture only part of the resulting system-wide benefit, weakening the incentive for otherwise valuable actions [30]. At the same time, residual losses must be allocated among stakeholders with different preferences, obligations, and capacities to absorb financial losses. Differences in reliability preferences can substantially affect how interruption losses and the value of risk reduction are perceived across stakeholders [31]. Related studies further show that the allocation and transfer of outage-related losses can influence both system-level and customer-level decisions [32, 33]. Without a mechanism that assigns a financial value to residual risk and transmits this value to the stakeholders whose decisions influence it, the economic consequences of risk remain only weakly connected to risk-reduction decisions. Insurance provides a financial complement to the limi-tations of physical risk mitigation. As the risk environment expands and evolves, insurance requires diverse physical con-sequences to be translated into stakeholder-specific monetary losses that can be defined within a contractual framework. When physical measures cannot eliminate severe residual losses, insurance and reinsurance provide additional risk-bearing capacity and spread losses beyond a single exposed party [34, 35]. Insurance can also improve risk-reduction incentives by linking premiums and other contract terms to the risk characteristics and mitigation actions of the insured. Evidence from disaster-insurance studies suggests that such incentives are more effective when mitigation can be observed and reflected in insurance terms [36–38]. In this way, insurance complements physical risk reduction by transferring residual losses and creating a financial link between risk and risk-reduction decisions. Fig. 1 further illustrates why these functions require a power-system-specific perspective. Similar physical asset damage can produce very different system consequences when the affected assets occupy different positions or func-tions within the network, while similar expected losses can im-ply markedly different risk-bearing and capital requirements because of differences in tail exposure. Moreover, insurance compensation does not itself reduce physical risk. Its broader risk-governance value emerges when risk-responsive contract terms create feedback to maintenance, hardening, and other mitigation decisions. Direct research on power-system insurance has addressed an increasingly broad range of risks and applications. Early studies concentrated on comparatively well-bounded oper-ating exposures. Yang et al. linked wind forecast imbalance to insurance settlement [39], while D’Achiardi et al. used reliability contracts to allocate delivery responsibility be-tween renewable and gas producers [40]. Subsequent work extended insurance to storage participation [41, 42], customer reliability differentiation [31], and cyber-physical security [43, 44]. Related cyber-insurance studies also emphasize the governance and information challenges that arise when premiums are expected to reward security effort [45, 46]. More recent studies address catastrophe loss and resilience planning [32, 47], peer-to-peer outage allocation [33], inte-grated power–gas risk sharing [48], and insurance-integrated operation under extreme weather [49]. The function of insurance has consequently expanded, yet existing studies remain fragmented across different risks, mechanisms, and applications. Existing reviews have established strong foundations for different parts of this problem, but they have largely devel-oped along distinct analytical lines. Power-system resilience reviews mainly examine the ability of the system to sustain service under disturbances and restore normal operation afterward [50–52]. More recent studies extend this discussion to microgrid applications and the broader development of resilience research [53, 54]. Climate and extreme-weather reviews instead focus on how changing environmental con-ditions affect power-system exposure and vulnerability, as well as the need for adaptation [55, 56]. Recent work further treats climate change as a long-term driver of system risk rather than merely a source of individual extreme events [57, 58]. Reviews of renewable uncertainty and risk-aware planning and operation address how uncertain generation and other sources of variability influence system performance and decision-making [59–61]. In parallel, disaster-insurance and catastrophe-risk finance reviews provide a mature body of knowledge on loss assessment, insurance design, and financial risk transfer [34, 62, 63]. Together, these research   
+
+> First Author et al.: Preprint submitted to Elsevier Page 2 of 24
+
+Short Title of the Article (a) Same physical damage, unequal system consequences 
+
+Non-critical feeder 
+
+(local distribution) 
+
+Critical feeder 
+
+(backbone connection) 
+
+Asset damage: transformer outage Asset damage: transformer outage 
+
+> Time after outage
+
+Same physical damage ≠ Same system loss 
+
+Localized impact 
+
+> (small area)
+
+System-wide impact 
+
+> (large area)
+
+Load interruption and restoration Load interruption and restoration 
+
+(b) Same expected loss, unequal capital need 
+
+Case A: Frequent-moderate (lighter tail) Case B: Rare-systemic (heavier tail) 
+
+> Losses occur more often,
+> but are moderate.
+> Losses occur rarely, but
+> can be extremely large.
+
+Same expected loss ≠ Same capital need 
+
+Same expected loss: 𝔼 (L) = 100 
+
+(c) Compensation is not mitigation 
+
+> Disturbance
+
+Physical loss 
+
+Pathway 1: Fixed insurance (compensation only) 
+
+> Insurance payout Reduced financial loss
+
+Risk transfer without explicit mitigation feedback 
+
+> Original loss Loss after payout
+> Risk-based insurance terms Hardening &
+> maintenance
+> Lower physical risk Lower premium
+
+Physical risk reduced (losses and premiums decline over time) 
+
+Pathway 2: Risk-responsive insurance with decision coupling 
+
+> Feedback
+
+Risk transfer ≠ Physical risk reduction                           
+
+> Year Loss
+> 12345678910
+> Loss Year
+> 12345678910
+> 100 200 300 400 500 600 0
+> 0.5
+> 1.0 1.5 2.0
+> Probability density (%)
+> 0
+> Loss
+> VaR 0.99 (𝐿 1)= 170 VaR 0.99 (𝐿 2)= 503 Same mean
+> 𝔼 (L)=100 Long right tail lighter tail heavier tail
+
+古-
+
+黄
+
+Different tail risk: VaR 0.99 (𝐿 1) < VaR 0.99 (𝐿 2)
+
+Different capital need: 𝐶 𝐿 1 < 𝐶 𝐿 2
+
+X
+
+X X
+
+> Interrupted load Interrupted load Time after outage
+
+Figure 1: Motivation for integrating insurance into power-system risk management. 
+
+Table 1 
+
+Positioning of this review relative to major streams of existing reviews. 
+
+Review stream Core question addressed Dominant perspective Risk and consequences Risk transfer Actuarial assessment Decision coupling 
+
+Power-system resilience reviews [50–54] How can power systems withstand, respond to, and recover from disruptive events? System-performance oriented: focuses on resilience assessment and system response Climate and extreme-weather reviews [55–58] How do weather hazards and climate change alter power-system exposure, vulnerability, and the need for adaptation? Hazard- and climate-oriented: focuses on external drivers, evolving exposure, and adaptation Renewable uncertainty and risk-aware planning/operation reviews [59–61] How do uncertain generation and other sources of variability influence system performance and decision-making? Decision-oriented: focuses on uncertainty representation and risk-aware decision-making Disaster insurance and catastrophe-risk finance reviews [34, 62, 63] How should uncertain losses be assessed, transferred, pooled, and supported by financial capacity? Financial-risk oriented: focuses on loss assessment, insurance design, and financial risk transfer 
+
+This review How can power-system risk be translated into insurable loss, actuarially assessed, transferred, and coupled with power-system decisions? Integrated physical–financial risk-management perspective 
+
+Note: Symbols indicate analytical scope. = systematic coverage; = substantial coverage; = limited coverage; = little or no explicit coverage. 
+
+streams cover many of the physical and financial elements relevant to power-system insurance, but they remain largely separated in perspective and methodology. To address this gap, this review develops an integrated physical–financial risk-management perspective. It focuses on how power-system risks can be translated into insurable losses, actuarially assessed, transferred through insurance mechanisms, and incorporated into power-system decision-making. Table 1 positions this review against the major streams of existing reviews. 
+
+1.2. Review structure and contributions 
+
+This review makes four main contributions. First, it explains the role of insurance in power-system risk man-agement from the perspective of residual risk, clarifying why physical mitigation alone cannot provide complete protec-tion. Second, it develops an integrated physical–financial framework that connects power-system risk with insurability, loss assessment, risk transfer, and insurance pricing. Third, it examines how insurance interacts with power-system decisions through a four-level coupling framework, moving beyond its conventional role as a post-loss compensation mechanism. Finally, it identifies the main limitations of 
+
+First Author et al.: Preprint submitted to Elsevier Page 3 of 24 Short Title of the Article 
+
+Table 2 
+
+Guiding questions and analytical structure of this review.   
+
+> Guiding question How this review addresses it Corresponding section Q1. How does physical power-system risk become an insurable economic loss, and how can that loss be transferred?
+> The review characterizes major risk domains, examines residual loss after physical mitigation, evaluates insurability, and distinguishes the structural dimensions of insurance-enabled risk transfer. Section 2: risk, insurability, and transfer structure
+> Q2. How can insured power-system losses be assessed and translated into insurance prices?
+> The review compares experience-based, system-model-based, and hybrid loss assessment, and examines pure-premium pricing, risk loading, credibility adjustment, and endogenous premium determination. Section 3: actuarial assessment and pricing
+> Q3. How does insurance interact with power-system decisions?
+> The review develops four levels of insurance–power-system decision coupling and examines their implications for planning, operation, and market- and user-side risk allocation. Section 4: decision coupling and applications
+
+current research and the methodological advances needed for insurance to become more effectively integrated into power-system risk management. The review is organized around three guiding questions: how power-system risk becomes an insurable loss and is transferred, how insured losses are assessed and priced, and how insurance interacts with power-system decisions. Table 2 summarizes these questions and their corresponding analytical scope. Fig. 2 presents the overall analytical flow of the review, from physical risk and residual loss to actuarial assessment, risk transfer, and decision feedback. Sections 2–4 develop these three core stages. Section 5 discusses the principal limitations of current research, and Section 6 summarizes the main conclusions and future research directions. 
+
+## 2. Power-system risk and insurance-enabled management 
+
+Insurance enters power-system risk management primar-ily through the residual risks that remain after physical mitigation. Whether these risks can be effectively transferred depends on how they arise, how their consequences prop-agate through the power system, and whether the resulting losses satisfy the conditions for insurance. This section first characterizes the major risk sources and the limits of physical mitigation, and then examines the insurability of economic losses arising from residual risk, the role of insurance, and the principal structures through which these risks can be transferred. 
+
+2.1. Risk formation in future power systems 
+
+Power-system risk is characterized by the likelihood of adverse system or service outcomes under uncertainty and the severity of the resulting consequences. Its significance depends not only on whether a disturbance occurs, but also on how the power system responds once it occurs. The same initiating event may therefore lead to very different consequences depending on the prevailing system condition and its ability to contain the disturbance and maintain elec-tricity supply [64, 65]. This distinction between an initiating disturbance and its system-level consequence is also reflected in established resilience assessment frameworks [13, 66]. For analytical purposes, this review groups power-system risks into four domains based on their primary sources and propagation mechanisms. Table 3 summarizes how each domain develops from initiating conditions to system- and service-level consequences. 
+
+2.1.1. Endogenous technical and reliability risks 
+
+Endogenous technical and reliability risks originate from failures within the power system, ranging from equipment outages to failures of protection or control functions. Conven-tional adequacy and security assessments mainly represent such risks through component availability and predefined contingencies [67]. This approach is well suited to routine failures, but becomes less complete when the same outage can produce very different consequences under different system conditions. More recent studies therefore place greater emphasis on how the operating state and subsequent system response shape the consequences of component failures [68, 69]. The focus is consequently shifting from isolated contingencies toward correlated and cascading failures. Once an initial failure alters the operating condition of the network, it may increase the likelihood or severity of sub-sequent outages. Clarfeld et al. show that correlation among initiating outages can materially change cascading-blackout risk even when the network structure itself is unchanged [19]. Similar effects arise in distribution systems, where the consequences of local failures depend strongly on network configuration and the ability to restore service [70, 71]. Under stressed conditions, common-cause or cascading outages can further reduce the set of feasible operating responses [72]. Endogenous technical risk therefore depends increasingly on the interaction between component failures and the system state in which they occur. 
+
+2.1.2. Resource uncertainty and operational risks 
+
+Resource uncertainty arises from weather-driven vari-ability in supply and demand and becomes operationally significant when the resulting imbalance exceeds available balancing capability. Short-term forecast errors affect reserve requirements and dispatch decisions [1, 73, 74], whereas persistent low-output periods create longer-duration scarcity exposure that may exceed the capability of storage, demand response, or network support [75, 76]. Recent studies further show that renewable droughts can be compound and climate conditioned, making resource adequacy increasingly depen-dent on the duration and persistence of adverse conditions [77, 78]. The key risk therefore lies in the mismatch between uncertain source–load conditions and the flexibility that can be delivered when and where it is required. This mismatch is intensified by temporal persistence and spatial correlation. Prolonged renewable shortfalls increase the duration for which flexibility must be sustained [75, 76]. 
+
+First Author et al.: Preprint submitted to Elsevier Page 4 of 24 Short Title of the Article 
+
+Figure 2: Conceptual framework and review structure for insurance-enabled risk management in power systems. 
+
+Table 3 
+
+Formation of major risks in future power systems.    
+
+> Risk domain Uncertain initiating condition Physical formation mechanism Adverse system or service outcome
+> Endogenous technical and reliability risks Asset deterioration, equipment failure, protection action, or control malfunction Failure interaction and cascading propagation shaped by operating state, topology, and corrective control Instability, adequacy degradation, or local-to-wide-area interruption of electricity supply Resource uncertainty and operational risks Renewable variability, resource unavailability, demand uncertainty, or forecast deviation Resource–demand imbalance interacts with available flexibility and network transfer capability Curtailment, scarcity, balancing shortfall, or involuntary load loss External hazard and climate risks Extreme weather, environmental hazards, and changing climatic conditions Hazard, exposure, and vulnerability interact to produce common-cause failures and correlated disruption Severe or prolonged supply interruptions, correlated outages, and delayed recovery Cyber-physical and interdependency risks Cyber compromise, communication failure, or disruption of dependent infrastructures Dependency-mediated propagation removes or constrains observability, control, supply, or restoration capability Cross-domain propagation, cascading degradation, or prolonged service interruption
+
+Spatial diversification can smooth aggregate renewable out-put, but its benefit weakens when neighbouring regions are exposed to the same persistent weather regimes [79]. Com-pound weather conditions can further create simultaneous supply and demand stress. Recent “power drought” studies explicitly represent such source–load coupling [80]. Sundar et al. similarly show that large-scale weather patterns can jointly increase demand and suppress renewable supply, creating periods of concentrated operational risk [20]. Resource uncertainty therefore becomes most consequential when persistent and correlated source–load deviations coincide with insufficient or inaccessible flexibility. 
+
+2.1.3. External hazard and climate risks 
+
+External hazard and climate risks arise from the in-teraction of hazard, exposure, and vulnerability, as illus-trated in Fig. 3. Hazard describes the potentially damag-ing environmental condition, exposure identifies the assets, resources, and demand subject to that condition, and vul-nerability determines how severely the exposed system is affected [81]. In power systems, these three elements are not independent: the same weather event can produce very different consequences depending on where critical assets are located, how system loading and resource availability evolve, and how strongly exposed components respond to the disturbance. Climate change further makes this risk structure increasingly non-stationary by altering both the characteristics of hazardous conditions and the physical 
+
+First Author et al.: Preprint submitted to Elsevier Page 5 of 24 Short Title of the Article 
+
+system exposed to them [3]. Changes in temperature and water availability can affect conventional generation capabil-ity [82, 83], while climate-sensitive demand and renewable resources reshape the timing and magnitude of system stress [15, 84]. Rising temperatures can simultaneously reduce transmission capability and increase peak demand [85, 86], while asset vulnerability can evolve as aging and degradation interact with extreme-weather exposure [87]. Historical event frequencies and fragility relationships may therefore become progressively less representative of future risk, motivating climate-resilience studies that explicitly consider evolving hazard baselines and system vulnerability over long planning horizons [57, 88]. A second defining feature is the dependence introduced by common environmental conditions. The same weather system can affect multiple parts of the power system simultaneously, creating correlated consequences that are not well represented by independent contingencies. Turner et al. show that joint climate effects on electricity demand and hydropower can produce shortfalls that are missed when the two pathways are assessed separately [21]. Fragility-based weather models likewise show how a common hazard field can generate spatially correlated component failures [8, 89]. Stürmer et al. further demonstrate that the system consequence of storm damage depends strongly on where failures occur and how they propagate through the network [90]. This broader dependence across hazards and locations is also emphasized in compound-event research [18, 91, 92]. External hazard and climate risk is therefore shaped by event severity and by the interaction between a common hazard and the exposed system.  
+
+> Figure 3: Conceptual representation of risk as the interaction among hazard, exposure, and vulnerability.
+
+2.1.4. Cyber-physical and interdependency risks 
+
+Cyber-physical and interdependency risks arise because power-system operation increasingly depends on digital systems and other infrastructures [93]. Their defining feature is dependency-mediated propagation: a disruption originating outside the electrical network can remove functions required for normal operation or recovery, thereby translating an external failure into a power-system consequence. Studies of coupled electricity–gas systems show that such dependencies can materially change feasible operating conditions during disruptions [6], while broader interdependent-infrastructure models demonstrate that cross-system propagation can also alter restoration priorities and outcomes [7, 94]. The resulting risk therefore depends not only on the reliability of individ-ual systems, but also on the dependencies through which disturbances are transmitted to the power system. Cyber risk represents a particularly direct form of this propagation because disruptions in the information layer can alter physical system behaviour. Manipulated measurements can compromise state estimation [95, 96], while attacks on control functions may propagate through closed-loop interactions and affect physical operation [97, 98]. As digital technologies become more deeply integrated into power-system operation, these cyber–physical pathways create increasingly important sources of common vulnerability [99, 100]. The central concern is therefore not simply whether a cyber or external-infrastructure disruption occurs, but how far its effects can propagate through the coupled system. Although individual attack paths and specific infrastructure dependencies have been studied extensively, the interaction of multiple dependencies remains less systematically under-stood. Across the four domains, power-system risks follow a common progression from an initiating disturbance or uncer-tainty to system response, service disruption, and ultimately economic consequence. This shared structure provides a consistent basis for comparing otherwise heterogeneous risks. The mechanisms governing this progression, however, differ across domains and lead to distinct loss patterns. These differences need to be reflected in how the resulting risks are characterized and managed. 
+
+2.2. Applicability and functions of insurance 
+
+2.2.1. Limits of physical risk mitigation 
+
+Physical risk mitigation remains the primary means of reducing the likelihood and consequences of power-system disruptions. It encompasses preventive measures such as reinforcement and topology design [101, 102], as well as corrective and recovery measures including network reconfiguration and restoration [28, 103]. These measures can substantially reduce physical risk, but the protection they provide is bounded by technical, resource, and economic constraints. 
+
+1) Technical and resource limits. Physical mitigation is bounded by system capability and by the resources that remain available during a disruption. Measures designed for a given range of system stress can lose effectiveness once that range is exceeded. Existing studies show that islanding and local supply can preserve service after major disturbances, but only when sufficient resources remain available within the affected area [24, 25, 104]. Restoration measures face a similar constraint because their effectiveness depends on the post-event availability and accessibility of recovery resources [105, 106]. Physical mitigation can therefore reduce risk within a feasible protection range, but cannot provide complete coverage against all possible system conditions.   
+
+> First Author et al.: Preprint submitted to Elsevier Page 6 of 24 Short Title of the Article
+
+2) Economic limits. Even when additional protection is technically feasible, extending physical mitigation toward more extreme or less probable events may not be econom-ically justified. Risk-informed planning therefore requires balancing the reduction in expected disruption against the additional investment needed to achieve it. Existing studies show that the preferred level and composition of protection depend strongly on investment cost, available budget, and the value assigned to risk reduction [107, 108]. Cost–benefit analysis further shows that additional protection is justified only when its incremental benefit outweighs the associated cost [109]. As physical protection is extended toward increas-ingly remote loss scenarios, this condition becomes harder to satisfy. Complete elimination of loss is therefore neither a realistic nor an economically efficient objective. The risk remaining after technically feasible and econom-ically justified mitigation constitutes residual risk. Although physical measures can reduce system exposure and conse-quences, they cannot eliminate the possibility of economic loss. Insurance provides a means of transferring part of the economic losses arising from this residual risk to external risk-bearing capacity. Disaster-risk research has long rec-ognized financial protection as an important complement to physical prevention and recovery measures [34, 35], and emerging power-system studies have begun to examine the joint allocation of resources between physical mitigation and financial risk transfer [32]. Insurance therefore provides an additional layer of financial protection against losses that cannot be fully prevented through physical mitigation. 
+
+2.2.2. Insurability attributes of power-system risks 
+
+Classical insurance theory evaluates insurability through conditions concerning the randomness, definition, estimation, diversification, and economic transfer of losses [110, 111]. Subsequent studies have extended this discussion to emerging risks such as climate and cyber risk, where strong dependence, limited data, and changing risk conditions pose additional challenges to underwriting [112, 113]. For power-system applications, this review consolidates these considerations into six attributes: fortuity, identifiability, measurability, predictability, diversifiability, and economic insurability. Together, they provide a common basis for assessing whether power-system consequences can be converted into insurable losses and transferred through insurance. 
+
+1) Fortuity. Insurance requires the occurrence and mag-nitude of a covered loss to retain a meaningful degree of randomness and to remain outside the deliberate control of the insured [110, 111, 113]. Many power-system distur-bances satisfy this condition at their origin, including forced equipment outages, weather-driven failures, and unexpected resource or demand deviations. The distinction becomes less straightforward because system operators actively modify the consequences of these disturbances through preventive and corrective actions. For example, deliberate de-energization may create an interruption while reducing exposure to a larger wildfire loss [114, 115]. Fortuity in power systems concerns the uncertainty of the initiating disturbance and the distinction between covered losses and intentional response actions. 
+
+2) Identifiability and verifiability. An insurable event must be clearly defined so that its occurrence and resulting loss can be identified and independently verified. Power systems provide extensive operational measurements that can support this requirement. Smart-meter and network data, for example, can help detect and locate line outages [116]. Verification becomes more difficult when losses emerge through cascading processes or interactions across coupled systems, because the observed consequence may not be attributable to a single initiating event. Similar challenges arise in cyber risk, where an incident may be observable even when the underlying cause or pathway remains uncertain [117, 118]. Insurability therefore requires a clear event boundary that links the verified disturbance to the system and service losses covered by the contract. 
+
+3) Measurability and valuation. Once a loss event has been identified, its consequence must be quantified and as-signed an economic value. Power-system models can readily measure physical and service outcomes, but translating these outcomes into monetary loss is less straightforward. The economic value of the same service interruption can differ substantially across affected users and operating conditions. Ovaere et al. show that more detailed value of lost load (VoLL) estimates can materially alter reliability decisions [119], while Gorman emphasizes that VoLL should be matched to the specific decision context and affected customer group [120]. Insurance valuation therefore requires a clear definition of the loss being covered and the party to whom that loss is attributed. The same physical event may generate different economic claims depending on the contractual and market context. 
+
+4) Predictability. Insurance pricing requires loss fre-quency and severity to be estimated with sufficient reliability. Historical data can provide a reasonable basis for routine failures, but are often sparse for rare or emerging risks. Catastrophe modelling therefore uses physically plausible simulations to supplement limited observations [121], while cyber-insurance research highlights the continued scarcity and inconsistency of usable claims data [122]. Predictability is further challenged when the underlying risk environment changes over time. Growing weather dependence, shifts in resource adequacy, and evolving exposure to extreme events can make historical loss experience less representative of future conditions [1, 20, 55]. The key requirement is therefore that future loss distributions can be estimated and updated with sufficient confidence over the period for which insurance coverage is provided. 
+
+5) Diversifiability. Risk pooling depends on whether losses across the insured portfolio can be sufficiently diversi-fied. This condition is challenging in power systems because common disturbances and network interactions can create strong dependence among otherwise separate risks. Corre-lated initiating failures, for example, can materially increase blackout probability and severity [19], while catastrophe-insurance research similarly shows that dependence can   
+
+> First Author et al.: Preprint submitted to Elsevier Page 7 of 24
+
+Short Title of the Article 
+
+Table 4 
+
+Classical insurability criteria and their implications for power-system risks. 
+
+Insurability criterion Power-system implication Key constraints Constraint intensity across risk domains D1 D2 D3 D4 
+
+Fortuity Uncertain and non-deliberate loss Preventive actions; operator intervention L M L MIdentifiability and verifiability Event detection and consequence reconstruction Cascading sequences; topology/control changes; cross-infrastructure propagation M M M H
+
+Measurability and valuation Translation of physical and service consequences into economic loss Multiple loss channels; stakeholder heterogeneity; double counting M H H H
+
+Predictability Estimation of loss frequency and severity Sparse extremes; system evolution; non-stationarity; evolving threats M H H H
+
+Diversifiability Pooling without excessive simultaneous loss Common-cause failures; spatial correlation; cascading; shared vulnerabilities 
+
+H M H H
+
+Economic insurability Transfer at an economically viable price Tail severity; accumulation; model uncertainty; capital requirement M M H H
+
+Note: D1 denotes endogenous technical and reliability risks, D2 denotes resource uncertainty and operational risks, D3 denotes external hazard and climate risks, and D4 denotes cyber-physical and interdependency risks. H, M, and L indicate high, moderate, and low levels of constraint, respectively. 
+
+substantially reduce the diversification available to insurers [123]. Cyber insurance provides a related example, where common vulnerabilities and contagion can transform individ-ually manageable risks into systematic or systemic exposure [124]. Portfolio-level insurability therefore depends on both the expected loss and the degree of loss dependence within the insured pool. 
+
+6) Economic insurability. Meeting the preceding condi-tions does not necessarily make a risk economically insurable. The premium must cover expected claims and the additional cost of uncertainty and capital, while remaining acceptable to the insured [110–112]. This creates an economic boundary between risks that can be quantified and those that can be transferred at a sustainable price. Existing power-system studies illustrate this transition by translating reliability or outage consequences into monetary losses and incorporating them into premium and risk-pooling calculations [125, 126]. Evidence from disaster insurance further shows that the cost of transferring risk rises as coverage extends toward more severe loss layers [127]. Practical coverage may therefore remain limited when tail losses are large, dependence is strong, or uncertainty is high. Table 4 summarizes how these six attributes apply across the four power-system risk domains. Their importance varies with the underlying risk and the way losses are formed, observed, and transferred. Insurability can therefore be understood as a property of the resulting loss and its transfer arrangement. 
+
+2.2.3. Functions of insurance in power-system risk management 
+
+Once residual power-system losses satisfy the relevant conditions for insurance, insurance can complement phys-ical risk mitigation through several financial functions. As summarized in Fig. 4, these functions are grouped into four categories: loss absorption, recovery liquidity, risk pooling, and risk signalling. 
+
+1) Loss absorption. Loss absorption refers to the use of insurance capital to compensate part of the economic loss that remains after physical mitigation and system response. The covered loss depends on the protected interest and Recovery liquidity  
+
+> Provide post-event liquidity
+> Support emergency procurement Finance repair and restoration Support temporary supply
+> Risk signalling
+> Make residual risk economically visible Differentiate premiums and contract terms
+> Reward observable risk
+> reduction Influence planning and operating incentives
+> Loss absorption
+> Compensation for insured losses Reduction of retained losses Transfer of residual losses Protection subject to coverage terms
+> Risk pooling Insurance-enabled
+> power-system
+> risk management
+> 古黄
+> Pool covered losses across
+> participants
+> Diversify risks across locations and time Expand aggregate risk-bearing capacity Limited by correlated or simultaneous losses
+
+Figure 4: Functions of insurance in power-system risk gover-nance. 
+
+may differ across stakeholders. Unlike physical measures that reduce the underlying system consequence, insurance reduces the portion of economic loss ultimately retained by the affected party. Existing catastrophe and power-system planning studies show that such coverage can substantially reduce retained losses, particularly under severe events [32, 47]. The extent of this protection depends on the design of the insurance contract and the share of loss retained by the insured. 
+
+2) Recovery liquidity. Insurance can provide post-event liquidity that supports repair and restoration when financing is itself a constraint. Its value is therefore greatest when recovery resources are physically available but cannot be mobilized quickly because of limited funding. Disaster-risk studies recognize this financing role as an important comple-ment to physical prevention [34]. Power-system restoration studies likewise show that recovery depends on the timely mobilization and coordination of available resources [128, 129]. Insurance can accelerate this process when financial capacity is binding, but has limited effect when recovery is constrained primarily by physical availability. Existing catastrophe-insurance models have begun to link insurance settlement with restoration expenditure [47], although the effect of financing on actual recovery trajectories remains only partially represented. 
+
+First Author et al.: Preprint submitted to Elsevier Page 8 of 24 Short Title of the Article 
+
+3) Risk pooling. Risk pooling spreads covered losses across a broader risk-bearing base rather than leaving the full consequence with a single exposed party. Existing studies have explored this principle through mutual, peer-to-peer, and cooperative insurance arrangements in energy and infrastructure settings [33, 48, 126]. The benefit of pooling, however, depends on the extent to which losses can be diversified across participants. Strong dependence among insured risks can produce simultaneous claims and reduce the effectiveness of diversification. Therefore, risk pooling can reduce individual exposure and improve collective loss sharing, but its effectiveness depends on the extent to which losses remain diversifiable across participants. 
+
+4) Risk signalling. Insurance can also influence power-system decisions by making the cost of residual risk visible to the insured. When risk-reduction actions lead to a credible decrease in expected insured loss, this change can be reflected in contract terms and thereby alter the economic incentive for mitigation. Evidence from natural-hazard insurance shows that risk-based pricing and premium discounts can encourage protective investment when mitigation is observable and recognized by the insurer [37, 38]. Similar opportunities exist in power systems because maintenance condition and other operational information can provide observable signals of risk-reduction effort [130–132]. Effective signalling therefore requires a credible and verifiable link between the action taken and the resulting change in insured loss. 
+
+2.3. Structural dimensions of power-system insurance 
+
+The effectiveness of insurance depends on both insura-bility and contract structure. For power-system applications, this review characterizes insurance arrangements along four dimensions, which provide a common basis for comparing different insurance designs. Fig. 5 illustrates how representa-tive arrangements combine choices across these dimensions to form different pathways of risk transfer.  
+
+> Figure 5: Four structural dimensions and representative config-uration pathways of power-system insurance.
+
+2.3.1. Insured interest and coverage boundary 
+
+The insured interest and coverage boundary determine whose economic loss is protected and which losses fall within the contract. This distinction is important in power systems because the same physical disturbance can create different economic consequences for different stakeholders. Existing studies reflect this diversity by covering producer-side losses in renewable-energy applications [39, 133], utility losses associated with major disruptions [32, 47], and customer interruption losses under differentiated reliability preferences [30, 31, 33]. The broader VoLL literature likewise shows that the economic consequence of an interruption depends strongly on the affected customer and the context in which the loss is valued [120]. A common physical event therefore does not correspond to a single economic loss. Insurance contracts must consequently define the pro-tected interest and the portion of loss transferred to the insurer. This boundary also distinguishes insurance from mechanisms that reward physical availability or delivery performance. Reliability contracts impose obligations during stressed system conditions [40], while capacity mechanisms and reliability options provide compensation according to predefined market rules [134, 135]. Insurance instead trans-fers a specified economic loss associated with impairment of the insured interest. An important unresolved issue is how to treat economically linked or overlapping claims when the same disturbance creates losses for multiple stakeholders. 
+
+2.3.2. Payout mechanism 
+
+The payout mechanism determines how compensation is calculated once the insured interest has been defined. Three representative structures are considered here: indemnity-based, parametric or index-based, and hybrid. Their main difference lies in how closely the payout follows the realized economic loss. 
+
+1) Indemnity-based payout. Indemnity insurance bases compensation on the verified loss incurred by the insured party. It therefore provides a direct link between payout and realized economic consequence, provided that the covered loss can be reliably assessed. Existing power-system studies derive insured losses from simulated asset damage and service interruption [47], or from the economic exposure created by renewable forecast errors and imbalance settlement [39]. The main challenge is that power-system losses are often shaped by the system state in which the disturbance occurs, making event attribution and counterfactual loss assessment difficult. Greater correspondence with realized loss may therefore require more detailed modelling and claims verification. 
+
+2) Parametric or index-based payout. Parametric insur-ance determines compensation from a pre-specified observ-able index rather than from complete ex-post loss assess-ment. Renewable-energy applications have used weather and production indices to represent generation-related exposure [133, 136, 137]. Because the trigger and payout rule are defined in advance, settlement can be relatively transparent and rapid. The main limitation is basis risk, which arises when   
+
+> First Author et al.: Preprint submitted to Elsevier Page 9 of 24 Short Title of the Article
+
+the index-based payout does not match the actual economic loss [138, 139]. This mismatch can be particularly important in power systems because the same external condition may lead to very different losses under different system states. More granular data and improved index design can reduce basis risk [140]. Recent utility applications further show that composite indices combining hydrological, demand-related, and market signals can better track the underlying financial exposure than separate single-index products [141], although some mismatch generally remains. 
+
+3) Hybrid payout. Hybrid arrangements combine loss-based and index-based information so that rapid observable triggers can be used without relying entirely on a proxy for final loss. Existing studies have proposed blended structures that switch or combine indemnity and index components according to the quality of the available loss signal [142, 143]. Such designs remain relatively limited in power-system applications, but are potentially useful where an event can be detected quickly while its final economic consequence requires more detailed assessment. The appropriate payout mechanism therefore depends on the relationship between observable information and the insured loss. Indemnity-based arrangements emphasize correspondence with realized loss, parametric or index-based arrangements emphasize speed and verifiability, while hybrid structures seek a practical compromise between the two. For power-system insurance, the central issue is whether the selected payout rule provides a sufficiently reliable representation of the economic loss that the contract is intended to transfer. 
+
+2.3.3. Risk-bearing architecture 
+
+Risk-bearing architecture determines where transferred losses ultimately reside and how much financial capacity is available to absorb them. Three representative layers are considered: 
+
+1) Retention and primary insurance. At the most basic level, the insured retains part of the loss and transfers the covered portion to a primary insurer. Most existing power-system studies adopt this bilateral structure because it is sufficient for analysing coverage demand and insurance– decision interactions. The insurer’s own capacity is usually treated as given, however, so the ability to absorb large or correlated claims is rarely examined explicitly. 
+
+2) Collective risk pooling. Collective arrangements spread losses across a broader group of participants. Existing studies have explored mutual, coalitional, and peer-to-peer structures for sharing heterogeneous power-system risks [33, 44, 48]. Their effectiveness depends on the extent to which losses can be diversified across the pool. When participants are exposed to common drivers, aggregate claims may become highly correlated and substantially reduce the benefit of pooling. Catastrophe-insurance research therefore emphasizes the joint role of diversification and available capital in determining risk-bearing capacity [144]. 
+
+3) External tail-risk capital. Losses that exceed the capacity of the primary insurer or pool can be transferred further to external sources of capital. Reinsurance and catas-trophe bonds are widely used to provide additional capacity for severe loss layers [145–147], while broader disaster-finance frameworks combine insurance with other financing instruments to support extreme losses [148]. Catastrophe-market studies likewise show that the amount of risk that can ultimately be transferred depends on the available capital base and the dependence of aggregate claims [144]. These external layers remain underdeveloped in power-system insurance models. Recent work has begun to explicitly introduce reinsurance into transmission-system catastrophe-risk man-agement, linking heavy-tailed loss assessment with insurer retention and solvency considerations [149]. Nevertheless, most existing studies still focus more on allocating losses than on testing whether sufficient risk-bearing capacity remains available under severe correlated events. 
+
+2.3.4. Decision coupling 
+
+Decision coupling describes the extent to which insurance terms respond to decisions that change power-system risk. In weakly coupled arrangements, insurance remains largely external to power-system decision-making. Decisions may affect the realized loss, but the contract itself does not adjust in response. Stronger coupling emerges when observable risk-reduction actions are reflected in insurance conditions, creating a financial incentive for mitigation. Existing studies have begun to incorporate such risk-responsive mechanisms by linking cyber-defense or reliability investment to insurance terms [30, 43]. Evidence from disaster insurance similarly shows that mitigation incentives become stronger when risk-reducing actions can be observed and rewarded through the contract [37, 38]. At a higher level of coupling, insurance terms may be up-dated according to modeled residual risk or determined jointly with power-system decisions [32, 150]. The key distinction is therefore whether insurance merely transfers realized loss or also responds to actions that reshape future risk. This feedback creates the basis for insurance to influence power-system planning and operation, as examined systematically in Section 4. 
+
+## 3. Actuarial assessment and pricing 
+
+Once the transferred risk has been defined, actuarial analysis focuses on two related tasks: estimating the insured-loss distribution and translating that distribution into an insurance price. Fig. 6 summarizes this assessment and pricing process. 
+
+3.1. Actuarial approaches to insured-loss assessment 
+
+Let 𝐿 denote the gross monetary loss associated with the insured interest before contractual terms are applied. The loss distribution and its key summary quantities are represented as 
+
+𝐹 𝐿 (𝑙 ) = Pr( 𝐿 ≤ 𝑙 ), 𝜇 𝐿 = 𝔼 [𝐿 ], 𝐹 𝐿 (𝑙 ) = Pr( 𝐿 > 𝑙 ),
+
+(1)    
+
+> First Author et al.: Preprint submitted to Elsevier Page 10 of 24 Short Title of the Article
+> Figure 6: Actuarial assessment and pricing framework for power-system insurance.
+
+where 𝑙 is a loss threshold, 𝐹 𝐿 (𝑙 ) is the cumulative distri-bution function, 𝜇 𝐿 is the expected loss, and 𝐹 𝐿 (𝑙 ) is the exceedance probability. The mean characterizes the expected loss level, while the tail of the distribution and dependence across exposures are important for risk loading and capital requirements. The following approaches differ primarily in the infor-mation used to estimate 𝐿 , ranging from observed loss experience to power-system simulation and combinations of the two. 
+
+3.1.1. Experience-based actuarial models 
+
+Experience-based models infer insured-loss behaviour from observed claims and exposure data. Their main strength is that the modelled response is already expressed in the mon-etary quantity relevant to insurance. Their reliability depends on whether historical claims are sufficiently representative of the exposure being priced. Two forms are particularly relevant. 
+
+1) Frequency–severity models. Claim frequency describes how often covered losses occur, while severity describes the monetary loss conditional on occurrence. Together, they determine aggregate loss behaviour [124]. Frequency should be interpreted relative to exposure, since identical claim counts can imply different levels of risk when the underlying exposure differs. The distinction between frequency and severity is also useful because risk-reduction measures may affect them differently. Preventive actions may primarily reduce the occurrence of loss, whereas operational flexibility and recovery capability may have a stronger influence on loss severity. Historical claims can capture these relationships when sufficiently comparable observations are available, but provide weaker evidence for infrequent or structurally changing risks. 
+
+2) Risk-factor-based models. Observed loss distributions can also be conditioned on measurable characteristics of the insured risk, 
+
+𝐹 𝐿 ∣𝑋 (𝑙 ∣ 𝑥 ), (2) where 𝑋 denotes observable risk factors, such as weather, asset, and operating characteristics. Generalized linear and hierarchical models provide established structures for relating   
+
+> First Author et al.: Preprint submitted to Elsevier Page 11 of 24 Short Title of the Article
+
+such information to claim frequency or severity [151], while quantile-based methods can capture heterogeneous effects across the loss distribution [152]. These models support a priori risk differentiation by using observable characteristics to distinguish expected loss before individual claim experience is incorporated. Credi-bility adjustment, discussed later, instead updates the rate a posteriori as new experience accumulates. In power-system applications, many predictive models first estimate physical or operational outcomes, which must then be linked to the economic exposure of the insured party. Renewable-insurance studies provide examples of this mapping from resource conditions to project-level financial loss [133, 136], while index-based products additionally require the relationship between the observable trigger and realized loss to be calibrated [140]. 
+
+3.1.2. System-model-based loss assessment 
+
+System-model-based assessment constructs insured-loss realizations through power-system simulation rather than relying primarily on historical claims. For simulation sample 
+
+𝑘 ,
+
+𝐿 (𝑘 ) = 𝐿 
+
+(𝜔 (𝑘 ), 𝑥, 𝑢 ) , 𝑘 = 1 , … , 𝑁, (3) where 𝜔 (𝑘 ) denotes the uncertain state, (𝑥, 𝑢 ) represents plan-ning and operational decisions, and 𝐿 maps the resulting system consequence to the protected economic loss. Repeated simulation then produces an empirical representation of the insured-loss distribution. The assessment therefore follows a power-system-specific path from uncertain conditions, through system response, to stakeholder-specific economic loss. The actuarial value of this approach lies in preserving the mechanisms that shape the resulting loss distribution. Correlated initiating outages can materially change cascading-blackout risk [19], while large-scale weather conditions can simultaneously affect electricity demand and renewable avail-ability [20]. Network response further determines how these disturbances translate into service disruption [24, 29, 104]. The resulting insured loss therefore depends strongly on the system state in which the disturbance occurs and on the response available at that time. The resulting scenario–loss samples can be summarized through actuarial quantities such as average annual loss and exceedance-probability curves. Average annual loss represents the long-run expected burden, while exceedance-probability curves characterize the upper tail of the loss distribution. Occurrence exceedance probability describes severe individual events, whereas aggregate exceedance probability reflects the accumulation of losses over a specified period. These quantities connect power-system simulation with insurance pricing, reinsurance, and capital assessment [121, 153]. Existing applications illustrate this framework across different types of power-system risk. Renewable-energy insurance uses simulated operating and market outcomes to derive producer-specific losses [39], while catastrophe-oriented studies propagate external hazards through system response and recovery before translating the resulting conse-quences into insured loss [47]. The defining feature of system-model-based assessment is the explicit representation of the mechanisms through which uncertain conditions become economic losses. This approach is particularly useful when observed claims are limited, when historical experience is becoming less repre-sentative, or when power-system decisions materially change the loss distribution. Its reliability, however, depends on the credibility of the modelling chain used to generate those losses. Uncertainty in risk representation, system response, recovery, economic valuation, and contract definition can all propagate into the final loss distribution. Model detail is therefore most valuable when it improves the representation of the loss characteristics that matter for pricing and risk-bearing decisions. 
+
+3.1.3. Hybrid model–data loss assessment 
+
+Hybrid assessment combines system-model-generated losses with empirical evidence. This approach is particularly relevant to power systems because physical observations may be relatively abundant even when consistently defined insurance claims remain limited. Observed data can therefore be used to calibrate, correct, or update the loss distribution generated by the system model. Let 𝜃 denote uncertain model parameters and  the available observations. One representative form of parameter-updated hybrid assessment is the Bayesian posterior predic-tive distribution 
+
+𝐹 hyb  
+
+> 𝐿
+
+(𝑙 ∣ ) = ∫ 𝐹 𝐿 (𝑙 ∣ 𝜃 ) 𝑝 (𝜃 ∣ ) d 𝜃, (4) where 𝐹 𝐿 (𝑙 ∣ 𝜃 ) is the conditional loss distribution for a given parameter realization, 𝑝 (𝜃 ∣ ) is the posterior distribution of the model parameters given the observations, and 𝐹 hyb  
+
+> 𝐿
+
+(𝑙 ∣ )
+
+is the resulting posterior predictive loss distribution. When parameter uncertainty alone cannot account for the observed loss behaviour, model discrepancy may be represented ex-plicitly [154]. This review organizes hybrid model–data assessment into three complementary strategies: parameter calibration, model-discrepancy correction, and distributional fusion. Ta-ble 5 summarizes how each strategy combines simulation and observed evidence in constructing the insured-loss distribution. Parameter calibration updates uncertain model param-eters before loss scenarios are generated, while discrep-ancy correction addresses systematic differences between simulated and observed outcomes. Distributional fusion further combines empirical information from more frequently observed losses with simulation-based evidence for sparsely observed tail events. Existing power-system studies already provide relevant methodological foundations, including index recalibration [140], data-informed estimation of weather-related failure risk [49], claims-informed calibration of load-curtailment penalties [155], and catastrophe simulation [47].   
+
+> First Author et al.: Preprint submitted to Elsevier Page 12 of 24
+
+Short Title of the Article 
+
+Table 5 
+
+Model–data integration strategies and their actuarial roles in power-system insured-loss assessment.   
+
+> Hybrid strategy Model–data interface Actuarial role Main limitation
+> Parameter calibration Parameters governing physical or economic loss formation Updates uncertain model parameters before constructing 𝐹 𝐿
+> Structural model error remains Model-discrepancy correction Difference between simulated and observed outcomes Corrects systematic bias in model-generated losses Parameter– discrepancy confounding Distributional fusion Observed losses and simulated rare-event losses Anchors frequent losses to observations while supplementing the sparsely observed tail with simulations Consistency and weighting of heterogeneous evidence
+
+These developments provide useful foundations for a more integrated hybrid assessment of insured-loss distributions. The three actuarial approaches serve different evidential settings. Experience-based assessment is most effective when comparable claims are sufficiently informative, whereas system-model-based assessment becomes more important when rare or changing risks are poorly represented in histor-ical records. Hybrid approaches connect these two sources of information by using observations to constrain and update model-generated losses. The appropriate approach therefore depends on the evidence available and on the part of the loss distribution that must be represented with confidence. 
+
+3.2. Insurance pricing 
+
+Pricing translates the assessed loss distribution into a monetary charge for risk transfer. This requires assigning a monetary value to uncertain insured payouts. Classical actuarial theory provides a range of valuation principles that account for expected loss and the additional financial implications of uncertainty and tail exposure [156, 157]. These principles provide the theoretical basis for linking the insured-loss distribution to the premium and the associated risk-bearing requirement. This review organizes insurance pricing into four con-nected components. The first three concern the actuarial construction and updating of insurance rates. Pure-premium pricing establishes the expected-payout baseline, risk-loaded pricing incorporates the additional cost of bearing uncertain and concentrated losses, and credibility adjustment updates the rate as relevant insured experience accumulates. En-dogenous premium determination then extends this actuarial foundation by allowing insurance terms to respond to power-system decisions and participant behaviour, thereby providing a bridge from actuarial pricing to the decision-coupling mechanisms examined in Section 4. 
+
+3.2.1. Pure-premium pricing 
+
+Let 𝑍 denote a contract-relevant observable trigger and 
+
+𝐼 (𝐿, 𝑍 ; 𝑐 ) the payout under contract configuration 𝑐 . The pure premium is 
+
+𝜋 0(𝑐 ) = 𝔼 [𝐼 (𝐿, 𝑍 ; 𝑐 )] . (5) The pure premium represents the expected contractual payout under the specified coverage structure. Its value therefore depends on how the contract maps the underlying loss and any observable trigger into compensation. Under a frequency– severity formulation, the same principle can be expressed through expected claim frequency and conditional severity relative to the relevant exposure. Different contracts written on the same underlying phys-ical risk can therefore produce different pure premiums. Contract terms determine the portion of economic loss transferred to the insurer and, for parametric products, the relationship between the observable trigger and realized loss. Power-system studies derive the underlying exposure from renewable and market uncertainty [39, 133, 136] as well as from catastrophe and restoration modelling [47]. Parametric pricing additionally requires the trigger–loss relationship to be represented with sufficient accuracy to evaluate basis risk. 
+
+3.2.2. Risk-loaded pricing 
+
+Pure premium captures expected contractual payout, while a sustainable insurance rate must also reflect the financial burden arising from loss uncertainty, dependence, and adverse tail outcomes. For an insured portfolio, let 𝑆 
+
+denote the aggregate contractual payout 
+
+𝑆 =
+
+> 𝑛
+
+∑
+
+> 𝑗 =1
+
+𝐼 (𝐿 𝑗 , 𝑍 𝑗 ; 𝑐 𝑗 ), (6) where each term represents the payout associated with insured exposure 𝑗 . The required risk-bearing capacity is shaped by the tail behaviour of 𝑆 and the dependence among its constituent losses. Therefore, portfolios with similar expected payouts can imply very different capital requirements when losses are strongly correlated. Actuarial theory provides several approaches for assign-ing monetary value to this distributional risk. Representative formulations are summarized in Table 6. They differ in how additional weight is assigned to uncertainty or severe loss out-comes [156–158]. These approaches provide different ways of valuing risk beyond expected payout. Utility-based and Esscher-type principles adjust the monetary value assigned to uncertain or severe losses, while distortion-based methods alter the weighting of the loss distribution. Tail measures such as value-at-risk (VaR), conditional VaR (CVaR), and tail VaR (TVaR) characterize severe portfolio losses that are particularly relevant to capital requirements. Risk loading is therefore inherently portfolio dependent. The capital requirement associated with an individual policy depends on how its losses interact with the insurer’s existing portfolio. Tail-risk measures can quantify severe portfolio losses [158], while actuarial pricing further translates the resulting risk-bearing requirement into a charge for the transferred risk [159]. Reinsurance and model uncertainty may further affect this cost [34, 145]. This issue is particularly relevant to power systems, where common disturbances and network-mediated propagation can create strong dependence across insured losses. Similar expected payouts may therefore correspond to very different 
+
+First Author et al.: Preprint submitted to Elsevier Page 13 of 24 Short Title of the Article 
+
+Table 6 
+
+Representative actuarial risk-valuation approaches relevant to insurance pricing.                                      
+
+> Approach Representative formulation Main pricing implication
+> Utility-based 𝔼 [𝑢 (𝑊 +𝜋 −𝑆 )] =𝑢 (𝑊 )Reflects risk aversion in the valuation of uncertain losses. Esscher-type 𝜋 𝜃 =𝔼 [𝑆𝑒 𝜃𝑆 ]
+> 𝔼 [𝑒 𝜃𝑆 ]Places greater weight on large-loss realizations. Distortion-based
+> 𝜋 𝑔 =∫
+> ∞0
+> 𝑔 [Pr( 𝑆 > 𝑠 )] d 𝑠 Reweights loss probabilities to reflect distributional risk. Tail-risk measures
+> TVaR 𝛼 (𝑆 )=11 − 𝛼 ∫
+> 1
+> 𝛼
+> VaR 𝑞 (𝑆 ) d 𝑞 Quantifies severe portfolio losses relevant to capital requirements and risk loading.
+> Note: 𝑢 (⋅)denotes the utility function, 𝑊 initial wealth, 𝜋 the premium, 𝜃 the Esscher parameter, 𝑔 (⋅)a distortion function, and 𝛼 the confidence level.
+
+capital requirements, while diversification across weakly dependent exposures can reduce aggregate risk. Existing power-system insurance studies have only par-tially incorporated this portfolio perspective. Premiums are often represented through loading factors, solvency constraints, or predefined risk–premium relationships, with limited connection to the capital implied by correlated loss distributions. A more complete pricing framework would link system-model-generated losses to portfolio dependence, capital requirements, and the resulting cost of risk transfer. 
+
+3.2.3. Credibility-adjusted pricing 
+
+Credibility adjustment provides a formal mechanism for incorporating emerging insured experience into an existing rate, ̂𝜋 𝑡 +1 = 𝑤 𝑡 ̂𝜋 exp ,𝑡 + (1 − 𝑤 𝑡 )̂𝜋 base ,𝑡 , 0 ≤ 𝑤 𝑡 ≤ 1, (7) where ̂ 𝜋 exp ,𝑡 denotes the premium estimate derived from emerging insured experience, ̂𝜋 base ,𝑡 denotes the baseline rate based on the broader risk class or prior actuarial assessment, and 𝑤 𝑡 is the associated credibility weight. The weight generally increases as sufficiently comparable experience accumulates [160]. Hierarchical generalized linear models provide related structures for combining collective experi-ence with individual risk characteristics [151]. Credibility adjustment therefore updates an existing rate using newly observed insured experience. Its application to power systems depends critically on the comparability of that experience. Changes in observed claims may reflect changes in the underlying insured risk, but can also arise from shifts in external conditions or system exposure. This distinction becomes more important under non-stationary risk, where historical experience may become less representative of future conditions. Credibility updating should therefore account for changes in both the insured exposure and the environment in which losses are observed. Power-system studies have begun to incorporate related ideas through updated failure assessment and risk-responsive premium setting [32, 43, 49, 150]. A fuller credibility-based framework would combine emerging claims with updated information on the underlying risk environment so that rate adjustment remains consistent with the evolving insured exposure. 
+
+3.2.4. Endogenous premium determination 
+
+Endogenous premium determination extends actuarial pricing into a broader decision framework by allowing insurance prices or coverage terms to vary with power-system decisions. In power-system applications, this allows insurance terms to adjust with risk-reduction actions, resource decisions, and participation behaviour [32, 43, 48, 126, 161]. Huang et al. further develop an insurer-optimization framework in which premiums and coverage are jointly determined with end-user participation and the coordination of flexible resources, including vehicle-to-grid resources, to manage compensation exposure [162]. The resulting premium reflects the interactions repre-sented in the underlying model. Its actuarial interpretation, however, still depends on the insured-loss distribution and the associated risk-bearing requirements used to support the optimized or negotiated terms. Accordingly, endogenous premium determination is most meaningful when these terms are anchored to the expected payout and risk loading established through actuarial assessment. This feature is particularly relevant to power systems because insurance terms can influence decisions that subse-quently reshape the insured-loss distribution. Endogenous pricing therefore creates a feedback between actuarial as-sessment and power-system decision-making: assessed loss affects the premium and coverage terms, while the resulting decisions alter future risk and can in turn motivate subsequent rate adjustment. 
+
+## 4. Insurance-aware power-system decision-making 
+
+Insurance becomes decision-relevant when power-system actions affect financial exposure or when insurance terms respond to changes in system risk. This section first introduces four levels of insurance–power-system decision coupling and then examines their implications across major decision contexts. 
+
+4.1. Levels of insurance–power-system decision coupling 
+
+Insurance can be incorporated into power-system decision models with different levels of decision coupling. The four coupling levels introduced here characterize the extent to which insurance terms and power-system decisions interact within the decision-making process. Building on the notation introduced above, let 𝑥 denote the power-system decision and 𝑐 the insurance contract con-figuration. Since 𝑥 can affect the underlying loss distribution, the resulting system risk may influence both the insurance premium and the loss retained by the system operator. A general insurance-aware decision problem can be formulated 
+
+First Author et al.: Preprint submitted to Elsevier Page 14 of 24 Short Title of the Article (a) L0: Ex-post risk transfer (b) L1: Fixed-contract coupling 
+
+(c) L2: Risk-responsive coupling (d) L3: Joint physical-contract design               
+
+> 𝑥 /𝑐 : Optimization variable
+> Loss and risk information Insurance information Joint decision information
+> Power system decision 𝑥
+> Insurance contract 𝑐
+> Insurance changes the decision; insurance terms remain fixed
+> Risk-reducing decisions can change insurance prices Power system decisions and insurance contracts are co-designed
+> Compensation without decision feedback
+> Loss/payout
+> assessment
+> Power system decision 𝑥
+> Insurance contract 𝑐
+> Fixed contract terms and premium Risk-responsive premium Loss
+> exposure
+> Risk change Risk change Power system decision 𝑥
+> Insurance contract 𝑐
+> Loss change Contract rule Risk change Power system
+> decision 𝑥
+> Insurance
+> contract 𝑐
+> Joint optimization of xand c
+> Loss/payout assessment
+> Loss/payout assessment
+> Rule change
+
+𝐿(𝑥) − 𝐼(𝐿(𝑥), 𝑍; 𝑐) Retained loss:   
+
+> Loss/payout assessment
+> 𝐋𝟎 → 𝐋𝟏 → 𝐋𝟐 → 𝐋𝟑 :Increasing decision coupling
+> 𝑥 /𝑐 : Prespecified parameter
+
+min  
+
+> 𝑥
+
+𝐶(𝑥) + 𝜋 + 𝜌[𝐿(𝑥) − 𝐼(𝐿 𝑥 , 𝑍; 𝑐)] min  
+
+> 𝑥
+
+𝐶(𝑥) + 𝜋(𝑐; 𝐹 𝐿,𝑍∣𝑥 ) + 𝜌[𝐿(𝑥) − 𝐼(𝐿(𝑥), 𝑍; 𝑐)] min  
+
+> 𝑥,𝑐
+
+𝐶(𝑥) + 𝜋(𝑐; 𝐹 𝐿,𝑍∣𝑥 ) + 𝜌[𝐿(𝑥) − 𝐼(𝐿(𝑥), 𝑍; 𝑐)] 
+
+gu 
+
+> Contract rule
+
+Figure 7: Four levels of insurance–power-system decision coupling, from ex-post risk transfer to joint physical–contract design. 
+
+as 
+
+min  
+
+> 𝑥,𝑐
+
+𝐶 (𝑥 ) + 𝜋 (𝑐 ; 𝐹 𝐿,𝑍 |𝑥 
+
+) + 𝜌 [𝐿 (𝑥 ) − 𝐼 (𝐿 (𝑥 ), 𝑍 ; 𝑐 )] ,
+
+s.t. 𝑥 ∈ security , 𝑐 ∈ contract .
+
+(8) Here, 𝐶 (𝑥 ) denotes the power-system decision cost, 𝜌 (⋅)
+
+evaluates the retained loss, and security and contract rep-resent the physical and contractual feasible sets, respectively. The formulation allows the premium to depend on both the contract terms and the loss distribution induced by the power-system decision. Four levels of insurance–power-system decision coupling are distinguished in Fig. 7. 
+
+L0: Ex-post risk transfer. The power-system decision is fixed before insurance is evaluated. Realized loss and any relevant trigger are then mapped through the contract to determine the payout. Insurance therefore acts only after the decision has been made, with no feedback to planning or operation. 
+
+L1: Fixed-contract coupling. A predetermined contract ̄𝑐 is incorporated into the power-system decision, 
+
+min  
+
+> 𝑥
+
+𝐶 (𝑥 ) + ̄𝜋 + 𝜌 [𝐿 (𝑥 ) − 𝐼 (𝐿 (𝑥 ), 𝑍 ;̄𝑐 )] . (9) The power-system decision responds to the protection pro-vided by insurance, while the premium and contract terms remain fixed. Insurance can therefore affect investment or operation without responding to the resulting change in risk. 
+
+L2: Risk-responsive coupling. At this level, changes in the power-system decision affect the insured-risk assessment and feed back into insurance terms. A premium-responsive formulation can be written as 
+
+min  
+
+> 𝑥
+
+𝐶 (𝑥 )+ 𝜋 (̄𝑐 ; 𝐹 𝐿,𝑍 ∣𝑥 
+
+)+𝜌 [𝐿 (𝑥 ) − 𝐼 (𝐿 (𝑥 ), 𝑍 ;̄𝑐 )] . (10) The response may involve the premium or other contract conditions. L2 therefore creates a two-way feedback between power-system decisions and financial terms, with the strength of this incentive depending on how credibly changes in risk are reflected in the contract. 
+
+L3: Joint physical–contract design. At the highest level of coupling, both the power-system decision 𝑥 and contract configuration 𝑐 are determined jointly according to Eq. (8). This allows physical risk reduction and financial transfer to be coordinated within the same decision problem. Recent insurer-oriented models extend this idea by jointly determining insurance provision and the coordination of flexible resources [162]. Building on this framework, Fig. 8 summarizes how insurance is incorporated into major power-system decision contexts, from risk and loss assessment to risk-sensitive decision guidance. 
+
+4.2. Insurance in power-system planning 
+
+Planning decisions shape the long-term distribution of residual loss by changing system exposure and the capacity available to absorb future disturbances. Insurance extends this planning problem by complementing physical risk reduction with financial risk transfer. Their interaction is inherently bidirectional: physical investment can reduce future insured losses and improve insurance conditions, while insurance changes the economic value assigned to additional risk reduction. Existing studies have begun to embed this interaction directly into planning models. Joint formulations have coor-dinated physical investment with catastrophe or resilience insurance [32, 150], while reliability-oriented mechanisms 
+
+First Author et al.: Preprint submitted to Elsevier Page 15 of 24 Short Title of the Article 4.2 Planning Decision inputs Decision guidance Insurance integration mechanisms         
+
+> Risk and loss information
+> • System states and risk
+> scenarios • Loss distributions and tail risk • Decision-dependent risk information
+> Insurance terms and pricing
+> • Premium and payout rule • Deductible, limit and trigger
+> • Fixed or risk-responsive
+> terms
+> Decision conditions
+> • Investment or operating cost • Risk preferences and budget • Security and
+> participation constraints
+> • Insurer capacity
+> Risk-aware planning and investment
+> • Balance mitigation and risk transfer • Target hardening and
+> flexibility investment
+> • Align investment with retained risk
+> Insurance-aware operational risk control
+> • Balance operating cost
+> and retained risk • Coordinate flexibility and response • Avoid overly conservative operation
+> Multi-actor risk sharing
+> and participation
+> • Match coverage to loss preferences • Allocate residual loss across participants • Shape procurement and participation incentives
+> Planning alternatives
+> Hardening / Storage capacity
+> Planning-dependent loss Lifecycle cost–risk evaluation
+> Outage and restoration response Different plans, different losses
+> Premium and payout
+> Adjust investment choice
+> Investment cost Insurance premium Long-term retained risk
+> ++
+> C(x)+ π + ρ [L − I ]
+> Feasible operating actions Operational loss assessment Operational cost–risk balancing
+> Dispatch / Reserves / Switching Imbalance / Interruption / Recovery Adjust operating choice
+> Stakeholder-specific losses Insurance arrangements Participation and allocation
+
+4.3 Operation 4.4 Market and user-side risk allocation 
+
+> Producers / Customers
+> Coverage preferences and participation
+> Coverage choice / Risk allocation Flexible-resource participation Participation and insurer-capacity constraints Differentiated coverage Differentiated protection Risk pooling Operating cost Insurance-adjusted risk
+> +
+> Coverage and payout
+> Insurance contract
+> Premium ·Deductible ·Limit
+> Current insurance coverage
+> Premium ·Deductible ·Limit
+> Power Time
+> Loss EP
+
+古
+
+Figure 8: Insurance integration mechanisms in power-system decision-making. 
+
+have linked heterogeneous outage exposure to reserve pro-curement and distributed resilience investment [30, 31]. Similar ideas have been extended to cyber-defense allocation [43], insurance-budget-supported planning [163], and insurer-aware infrastructure investment with endogenous pricing and cost allocation [164]. These studies collectively show that planning decisions can reshape insured loss, while insurance terms can in turn alter the value and financing of risk-reduction investment. A key limitation is the imbalance between physical and financial modelling detail. Power-system planning models increasingly represent network reinforcement, hardening, and flexible resources under uncertain hazards with substantial system detail [101, 107, 165–168], while climate-adaptive planning further accounts for long-term changes in resource conditions and climate exposure [169]. In contrast, insurance components are typically represented at a much simpler level. The next step is therefore to connect decision-dependent loss distributions with actuarially credible pricing and risk-bearing conditions within the same planning framework. 
+
+4.3. Insurance in operational risk control 
+
+Operational decisions reshape residual loss over short time scales while most infrastructure remains fixed. Insurance changes the economic consequences associated with these decisions and can therefore alter the relative value of feasible operating strategies. Existing studies have begun to incorporate insurance into operational coordination. For routine uncertainty, insurance has been combined with storage and other flexible resources to manage renewable imbalance exposure and influence scheduling decisions [39, 41, 42]. Related formulations use insurance contracts to allocate operational responsibilities among independently controlled resources and to influence their participation or dispatch decisions [170, 171]. These studies show how financial protection can be linked directly to short-term resource operation. Insurance has also been considered under severe dis-turbances. Recent studies combine risk-informed dispatch with insurance purchasing under weather-related threats [49], while insurer-oriented models use insurance financing to coordinate external flexibility during disruptions [162]. Catastrophe-risk models further connect operational and restoration decisions with losses transferred through in-surance [47]. Together, these studies show how operating decisions reshape insured loss and how insurance terms affect the choice among feasible responses. A remaining challenge is the mismatch between opera-tional and insurance time scales. Power-system conditions can change rapidly, whereas underwriting and premium 
+
+First Author et al.: Preprint submitted to Elsevier Page 16 of 24 Short Title of the Article 
+
+adjustment usually occur over much longer intervals. Opera-tional coupling is therefore most naturally built around pre-established coverage and service arrangements, with realized operating experience feeding into subsequent risk assessment and contract updates. 
+
+4.4. Market and user-side risk allocation 
+
+Planning and operation primarily shape the physical consequences that remain after mitigation, whereas market and user arrangements influence how the resulting economic losses are allocated among different parties. Insurance be-comes relevant when this allocation changes participation decisions, procurement choices, or the provision of reliability services. For renewable producers, insurance provides financial protection against production and market uncertainty. Weather- and index-based products provide protection against resource variability [133, 137], while more decision-oriented formulations link insurance with market participation and procurement choices [161, 172]. Peer-to-peer arrangements further allow residual basis risk to be redistributed across geographically diverse producers [140]. These studies show how insurance can move from passive revenue protection toward influencing renewable-market decisions. Insurance can also affect the participation of flexible resources. Storage-based contracts have been used to support renewable commitments by reserving flexibility against shortfalls [41], while dispatch insurance links compensation with the operating obligations of distributed resources partici-pating in electricity markets [170]. In such settings, insurance changes the value of providing flexibility and can therefore influence resource availability and market behaviour. On the user side, insurance provides a means of differ-entiating protection according to heterogeneous interruption exposure and reliability preferences. Existing studies link reliability insurance with reserve procurement and differ-entiated reliability provision [31, 173], while peer-to-peer schemes redistribute outage losses among participating users [33]. Broader arrangements extend this logic across coupled infrastructures [48] and among end users, insurers, and external flexibility providers [162]. These studies show how stakeholder-specific loss exposure can be translated into financial incentives for reliability support. Table 7 compares representative applications according to their decision focus, transferred exposure, and form of insurance–decision interaction. Across these applications, insurance–decision coupling ranges from externally specified insurance at L1, through risk-responsive interaction at L2, to joint physical–contract design at L3. The appropriate level of coupling depends on the decision context and time scale. Planning can support deeper physical–financial integration, whereas operational and market applications often rely on pre-established contracts with later adjustment. As coupling deepens, credible feedback among power-system decisions, insured losses, and financial terms becomes increasingly important. Existing studies generally model the power-system side in greater detail than the financial side, highlighting insurer feasibility and empirical validation as key areas for further development. At the same time, closer integration makes it necessary to distinguish insurance clearly from related financial and electricity-market mechanisms. Table 8 summarizes these boundaries. The key dis-tinction is that insurance transfers a defined insured loss. In contrast, weather derivatives settle against observable weather or production indices [176, 177], power-purchase agreements mainly stabilize revenue exposure, and capacity mechanisms or reliability options reward availability or scarcity performance [134, 135]. This distinction becomes particularly important when several mechanisms respond to the same scarcity or outage event, as their payment rules and contractual responsibilities should remain clearly defined to avoid overlapping compensation or distorted incentives. Hybrid designs may combine several mechanisms, but the insured interest and payment rules should remain clear. For user-side applications, customer differentiation should also operate within a minimum reliability standard, with insurance addressing residual economic loss rather than substituting for basic network adequacy. 
+
+## 5. Research gaps 
+
+Existing studies have established important foundations for transferring residual power-system risk and incorporating insurance into power-system decisions. However, several limitations still restrict the credibility and applicability of current approaches. 
+
+5.1. Limited validation of physical-to-insured-loss translation 
+
+Actuarial assessment requires a credible mapping from a power-system disturbance to the monetary loss covered by insurance. The information needed for this mapping is typically dispersed across physical, operational, market, and insurance records, which are rarely aligned at the level re-quired for event-based validation. This fragmentation makes it difficult to identify where uncertainty enters the physical-to-financial loss chain. Power-system studies increasingly use detailed operating data for outage reconstruction and restoration analysis [178, 179], but comparable event-level information on insured loss is much less available. As a result, experience-based and system-model-based assessments are seldom evaluated against the same observed loss outcomes. The accuracy of the resulting insured-loss distributions therefore remains difficult to verify, which weakens the actuarial basis for pricing and contract design. 
+
+5.2. Incomplete representation of systemic and non-stationary insurance risk 
+
+Power-system losses are increasingly shaped by de-pendence across exposures and by changes in the under-lying risk environment. Climate evolution and long-term system transformation can change future loss conditions [8, 10, 180], while common disturbances and network in-teractions can generate strongly correlated outcomes [7, 19].   
+
+> First Author et al.: Preprint submitted to Elsevier Page 17 of 24
+
+Short Title of the Article 
+
+Table 7 
+
+Critical synthesis of representative insurance-aware power-system decision models. 
+
+Decision domain Decision focus Transferred exposure Insurance–decision feedback Representative studies Level Main unresolved boundary Planning Resilience assets and preventive measures Catastrophe-induced asset and interruption loss Hardening, storage, maintenance, and insurance are jointly selected according to their effects on residual loss. [32, 150, 164] L3 Premium functions and insurance capacity are generally prescribed rather than derived from portfolio risk. Distributed resilience investment Locational and stakeholder-specific outage loss Insurance payments or risk-responsive terms convert avoided interruption loss into incentives for local resilience investment. [30] L2–L3 The mapping from local reliability improvement to premiums, participation, and affordability remains stylized. Insurance-funded and cyber-defense resource allocation Extreme-weather and cyber-induced service loss Premium-based budgets or cyber-risk charges influence the allocation of generation, storage, reserves, and defense resources. [43, 163] L2–L3 Insurer funding authority, solvency constraints, and accumulation across correlated exposures remain external. 
+
+Operation Renewable-imbalance management Forecast-error and imbalance-settlement costs Storage absorbs routine deviations, while insurance transfers larger residual losses or supports shared-storage deviation services. [39, 42] L1–L2 Coverage and deductibles respond only weakly to the risk reduction achieved through repeated operation. Dispatch compliance and flexible-resource operation Non-delivery, dispatch-conflict, and cyber-related operating loss Insurance contracts affect storage reservation, distributed-resource compliance, and charging or discharging decisions. [41, 170, 171] L1–L2 Network constraints and operational behaviour are represented more explicitly than underwriting and claim verification. Extreme-event dispatch and restoration Weather-induced load loss and emergency-service cost Updated failure risk, insurance purchasing, restoration actions, and insurer-funded emergency resources are coordinated before or during disruption. [47, 49, 162] L2–L3 Short-term insurance adjustment is rarely supported by actual underwriting time scales or event-level claims evidence. 
+
+Market / user side 
+
+Renewable production and market participation Weather-dependent revenue, production shortfall, and imbalance loss Index or deviation coverage stabilizes revenue and can influence insurance purchase, procurement, and market participation. [133, 137, 140, 161, 172] L1–L2 Basis risk, spatial dependence, and the response of market behaviour to premiums remain incompletely validated. Reliability differentiation and local risk pooling Consumer-specific interruption loss Reliability preferences are translated into differentiated protection, reserve procurement, household insurance choice, or peer-to-peer pooling. [31, 33, 173] L2 Participation, affordability, adverse selection, and the boundary with regulated reliability obligations require stronger treatment. Insurance pricing and multi-party risk allocation Infrastructure interruption, revenue loss, and cyber-related loss Premiums interact with service prices, while cooperative contracts allocate losses and insurance costs among systems, utilities, or infrastructure operators. [44, 48, 174, 175] L2–L3 Pricing feedback and cooperative allocation require stronger treatment of insurer capital, correlated claims, and enforceable settlement rules. 
+
+Table 8 
+
+Boundary between insurance and related financial and electricity-market mechanisms. 
+
+Mechanism Transferred object Settlement basis Power-system role Distinction from insurance 
+
+Weather derivative or futures contract Tradable weather, price, or production index Market-index payoff Cash-flow hedging Does not require a claimant-specific insured loss Power-purchase agreement Energy delivery and price exposure Contracted output and price Revenue stabilization Primarily reallocates commercial price or volume exposure Capacity mechanism Qualified resource availability Availability and scarcity rules Adequacy procurement Pays for capability rather than compensating a claimant’s loss Reliability option Scarcity-price and performance exposure Strike-price and performance obligation Scarcity-risk control Creates a standardized market obligation rather than individualized loss transfer Insurance Defined claimant loss or insured index Verified loss or agreed trigger Residual financial-risk transfer Requires a defined coverage relationship and risk-bearing capacity 
+
+First Author et al.: Preprint submitted to Elsevier Page 18 of 24 Short Title of the Article 
+
+Modern power-system models increasingly represent these effects, including compound supply–demand stress [20, 21] and network propagation under severe storms [90]. The actuarial challenge is to preserve these dependencies as physical consequences are translated into insured losses and aggregated across a portfolio. Correlated system impacts can become simultaneous claims and materially change diversification, capital requirements, and the cost of risk transfer. Existing studies often represent either the physical dependence structure or the financial tail exposure in detail, with a weaker connection between the two. Non-stationarity adds a further difficulty because loss distributions can change with system and environmental conditions. If these effects are not carried consistently into portfolio assessment, pricing and capital requirements may not reflect the actual level and concentration of future risk. 
+
+5.3. Limited endogeneity of insurance in power-system decisions 
+
+Power-system models increasingly account for decisions that alter residual loss, while insurance terms are often introduced through fixed contracts or prescribed pricing rules. More endogenous formulations have begun to connect insurance with resilience investment, maintenance, cyber defense, reliability decisions, and cooperative risk allocation [30, 32, 43, 48, 150, 162]. These studies establish the basic feedback between risk-reduction decisions and financial transfer. The remaining gap lies in the financial side of this interaction. Insurance terms are frequently modeled in less detail than the physical decision process, particularly in pricing, underwriting response, and risk-bearing capacity. As a result, the insurance conditions used in optimization may not be fully supported by the underlying insured-loss distribution or by the insurer’s ability to absorb transferred risk. Time-scale consistency is another limitation. Long-term planning, contract renewal, and short-term operation evolve on different horizons, but these feedbacks are often treated within a single decision stage or under fixed insurance assumptions. This can overstate how quickly insurance terms respond to operating conditions and weaken the practical interpretation of insurance–power-system coupling. 
+
+## 6. Conclusions and future perspectives 
+
+This review has examined insurance as a financial comple-ment to physical risk management in power systems, covering insured-risk definition and transfer, actuarial loss assessment and pricing, and insurance–power-system decision coupling. Existing studies show that insurance can not only compensate realized losses but also influence planning, operation, and other risk-reduction decisions through financial incentives. Building on the gaps discussed above, future research should focus on developing more credible, forward-looking, and practical insurance frameworks for power systems. The following subsections outline four key directions. 
+
+6.1. Physical–financial data linkage and loss-model validation 
+
+A priority is to establish event-level evidence that links power-system consequences with the economic losses ul-timately recognized by insurance. At present, operational and restoration records are rarely aligned with stakeholder exposure and claims information, which limits direct valida-tion of the physical-to-financial loss chain. Future research should therefore develop data structures that connect these observations across the same events while respecting the proprietary nature of utility and insurance data. Such linkage would allow uncertainty to be traced through the loss-assessment process and would provide a common basis for validating different actuarial approaches. Existing outage and restoration analytics offer a strong physical foundation [178, 179]. Combining them with observed financial outcomes would support more rigorous comparison of experience-based, system-model-based, and hybrid loss models. 
+
+6.2. Systemic and non-stationary portfolio risk 
+
+Future actuarial analysis should represent how power-system dependence propagates into insurance portfolios. Common disturbances can generate correlated losses across many insured exposures, reducing diversification and increas-ing the capital required to support transferred risk. Portfo-lio assessment should therefore preserve this dependence from the physical model through insured-loss aggregation and pricing. The underlying loss distribution should also evolve with changing system and environmental conditions [8, 10, 180]. Forward-looking physical scenarios can be combined with distributionally robust methods [181, 182], while catastrophe-risk finance provides useful experience in structuring risk-bearing capacity for severe losses [34, 145]. These developments could support more credible assessment of future portfolio tails and the financial capacity needed to absorb them. 
+
+6.3. Multi-timescale insurance–power-system decision coupling 
+
+Future decision models should strengthen the feedback between changes in insured risk and the insurance terms applied to that risk. Risk-responsive pricing and coverage should be supported by observable changes in loss exposure and by a credible representation of underwriting and risk-bearing capacity. The timing of this feedback is equally important. Long-term planning can interact directly with contract design and underwriting, while short-term operation usually takes place under previously established coverage. Operational experience can then inform later reassessment and renewal. Sequential or periodically updated formulations are therefore a promising direction for representing insurance– power-system interaction across different decision horizons. 
+
+6.4. Pilot implementation and empirical evaluation 
+
+Further progress requires applications in which both physical outcomes and insurance performance can be ob-served. Early pilot studies are likely to be most informative   
+
+> First Author et al.: Preprint submitted to Elsevier Page 19 of 24
+
+Short Title of the Article 
+
+where the insured interest and settlement boundary are clearly defined, making it possible to compare insurance terms with realized risk and subsequent decision responses. Repeated observations across events and renewal cycles would provide evidence on whether insurance remains financially sustain-able and whether the resulting incentives persist over time. Such empirical evaluation is essential for identifying which insurance mechanisms can move from conceptual models toward practical power-system applications. 
+
+## Declaration of competing interest 
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this manuscript. 
+
+## Acknowledgements 
+
+This work was supported in part by the National Natural Science Foundation of China under Grant 52607198, in part by the China Postdoctoral Science Foundation under Grant 2025M770483, and in part by the Sichuan Natural Science Foundation Project under Grant 2026NSFSCZY0091. 
+
+## References 
+
+[1] I. Staffell and S. Pfenninger. The increasing impact of weather on electricity supply and demand. Energy , 145:65–78, 2018. [2] S. Kozarcanin, H. Liu, and G. B. Andresen. 21st century climate change impacts on key properties of a large-scale renewable-based electricity system. Joule , 3(4):992–1005, 2019. [3] C. Gu, J. Ruan, X. Yang, J. Huang, Y. Qiu, J. Wang, et al. Advancing climate-adaptive operation and planning for renewable-rich energy systems. Renewable and Sustainable Energy Reviews , 242:117336, 2026. [4] A. Ashok, M. Govindarasu, and J. Wang. Cyber-physical attack-resilient wide-area monitoring, protection, and control for the power grid. Proceedings of the IEEE , 105(7):1389–1407, 2017. [5] G. Liang, J. Zhao, F. Luo, S. R. Weller, and Z. Y. Dong. A review of false data injection attacks against modern power systems. IEEE Transactions on Smart Grid , 8(4):1630–1638, 2017. [6] C. Shao, M. Shahidehpour, X. Wang, X. Wang, and B. Wang. Integrated planning of electricity and natural gas transportation systems for enhancing the power grid resilience. IEEE Transactions on Power Systems , 32(6):4418–4429, 2017. [7] Y.-P. Fang and E. Zio. An adaptive robust framework for the optimization of the resilience of interdependent infrastructures under natural hazards. European Journal of Operational Research ,276(3):1119–1136, 2019. [8] M. Panteli, C. Pickering, S. Wilkinson, R. Dawson, and P. Mancarella. Power system resilience to extreme weather: fragility modeling, probabilistic impact assessment, and adaptation measures. IEEE Transactions on Power Systems , 32(5):3747–3757, 2017. [9] A. T. D. Perera, V. M. Nik, D. Chen, J. L. Scartezzini, and T. Hong. Quantifying the impacts of climate change and extreme climate events on energy systems. Nature Energy , 5:150–159, 2020. [10] M. T. Craig, S. Cohen, J. Macknick, C. Draxl, O. J. Guerra, M. Sengupta, et al. A review of the potential impacts of climate change on bulk power system planning and operations in the United States. Renewable and Sustainable Energy Reviews , 98:255–267, 2018. [11] F. H. Jufri, V. Widiputra, and J. Jung. State-of-the-art review on power grid resilience to extreme weather events: definitions, frameworks, quantitative assessment methodologies, and enhancement strategies. 
+
+Applied Energy , 239:1049–1065, 2019. [12] A. Umunnakwe, H. Huang, K. Oikonomou, and K. R. Davis. Quantitative analysis of power systems resilience: standardization, categorizations, and challenges. Renewable and Sustainable Energy Reviews , 149:111252, 2021. [13] A. Gholami, T. Shekari, M. H. Amirioun, F. Aminifar, M. H. Amini, and A. Sargolzaei. Toward a consensus on the definition and taxonomy of power system resilience. IEEE Access , 6:32035–32053, 2018. [14] M. Panteli, P. Mancarella, D. N. Trakas, E. Kyriakides, and N. D. Hatziargyriou. Metrics and quantification of operational and infras-tructure resilience in power systems. IEEE Transactions on Power Systems , 32(6):4732–4742, 2017. [15] D. E. H. J. Gernaat, H. S. de Boer, V. Daioglou, S. G. Yalew, C. Müller, and D. P. van Vuuren. Climate change impacts on renewable energy supply. Nature Climate Change , 11:119–125, 2021. [16] P. Ravestein, G. van der Schrier, R. Haarsma, R. Scheele, and M. van den Broek. Vulnerability of European intermittent renewable energy supply to climate change and climate variability. Renewable and Sustainable Energy Reviews , 97:497–508, 2018. [17] J. Zscheischler, S. Westra, B. J. J. M. van den Hurk, S. I. Seneviratne, P. J. Ward, A. Pitman, et al. Future climate risk from compound events. Nature Climate Change , 8:469–477, 2018. [18] J. Zscheischler, O. Martius, S. Westra, E. Bevacqua, C. Raymond, R. M. Horton, et al. A typology of compound weather and climate events. Nature Reviews Earth & Environment , 1:333–347, 2020. [19] L. A. Clarfeld, P. D. H. Hines, E. M. Hernandez, and M. J. Eppstein. Risk of cascading blackouts given correlated component outages. 
+
+IEEE Transactions on Network Science and Engineering , 7(3):1133– 1144, 2020. [20] S. Sundar, M. T. Craig, A. E. Payne, D. J. Brayshaw, and F. Lehner. Meteorological drivers of resource adequacy failures in current and high renewable western U.S. power systems. Nature Communications ,14:6379, 2023. [21] S. W. D. Turner, N. Voisin, J. Fazio, D. Hua, and M. Jourabchi. Compound climate events transform electrical power shortfall risk in the Pacific Northwest. Nature Communications , 10:8, 2019. [22] K. Solaun and E. Cerdá. Climate change impacts on renewable energy generation. A review of quantitative projections. Renewable and Sustainable Energy Reviews , 116:109415, 2019. [23] J. Ruan, Z. Xu, and H. Su. Towards interdisciplinary integration of electrical engineering and earth science. Nature Reviews Electrical Engineering , 1:278–279, 2024. [24] M. Panteli, D. N. Trakas, P. Mancarella, and N. D. Hatziargyriou. Boosting the power grid resilience to extreme weather events using defensive islanding. IEEE Transactions on Smart Grid , 7(6):2913– 2922, 2016. [25] H. Farzin, M. Fotuhi-Firuzabad, and M. Moeini-Aghtaie. Enhancing power system resilience through hierarchical outage management in multi-microgrids. IEEE Transactions on Smart Grid , 7(6):2869–2879, 2016. [26] A. Hussain, V.-H. Bui, and H.-M. Kim. Microgrids as a resilience resource and strategies used by microgrids for enhancing resilience. 
+
+Applied Energy , 240:56–72, 2019. [27] E. Galvan, P. Mandal, and Y. Sang. Networked microgrids with roof-top solar PV and battery energy storage to improve distribution grids resilience to natural disasters. International Journal of Electrical Power & Energy Systems , 123:106239, 2020. [28] J. Xu, T. Zhang, Y. Du, W. Zhang, T. Yang, and J. Qiu. Islanding and dynamic reconfiguration for resilience enhancement of active distribution systems. Electric Power Systems Research , 189:106749, 2020. [29] S. Lei, J. Wang, C. Chen, and Y. Hou. Mobile emergency generator pre-positioning and real-time allocation for resilient response to natural disasters. IEEE Transactions on Smart Grid , 9(3):2030–2041, 2018. [30] F. Billimoria, F. Fele, I. Savelli, T. Morstyn, and M. McCulloch. An insurance paradigm for improving power system resilience via distributed investment. IEEE Transactions on Energy Markets, Policy 
+
+First Author et al.: Preprint submitted to Elsevier Page 20 of 24 Short Title of the Article 
+
+and Regulation , 1(4):499–511, 2023. [31] F. Billimoria, F. Fele, I. Savelli, T. Morstyn, and M. McCulloch. An insurance mechanism for electricity reliability differentiation under deep decarbonization. Applied Energy , 321:119356, 2022. [32] Q. Hu, G. Li, S. Sun, and Z. Bie. Incorporating catastrophe insurance in power distribution systems investment and planning for resilience enhancement. International Journal of Electrical Power & Energy Systems , 155:109438, 2024. [33] H. Wang, J. Yang, G. Li, F. Wu, Y. Lin, F. Liao, et al. Outage risk management for residential users considering distribution network reliability assessment: A P2P outage insurance approach. Electric Power Systems Research , 245:111590, 2025. [34] C. Kousky. The role of natural disaster insurance in recovery and risk reduction. Annual Review of Resource Economics , 11:399–418, 2019. [35] S. Surminski, L. M. Bouwer, and J. Linnerooth-Bayer. How insurance can support climate resilience. Nature Climate Change , 6:333–334, 2016. [36] P. Hudson, W. J. W. Botzen, J. Czajkowski, and H. Kreibich. Moral hazard in natural disaster insurance markets: empirical evidence from Germany and the United States. Land Economics , 93(2):179–208, 2017. [37] P. Hudson, W. J. W. Botzen, L. Feyen, and J. C. J. H. Aerts. Incen-tivising flood risk adaptation through risk based insurance premiums: trade-offs between affordability and risk reduction. Ecological Economics , 125:1–13, 2016. [38] J. M. Mol, W. J. W. Botzen, and J. E. Blasch. Risk reduction in com-pulsory disaster insurance: experimental evidence on moral hazard and financial incentives. Journal of Behavioral and Experimental Economics , 84:101500, 2020. [39] H. Yang, J. Qiu, K. Meng, J. H. Zhao, Z. Y. Dong, and M. Lai. Insurance strategy for mitigating power system operational risk introduced by wind power forecasting uncertainty. Renewable Energy ,89:606–615, 2016. [40] D. D’Achiardi, N. Aguiar, S. Baros, V. Gupta, and A. M. Annaswamy. Reliability contracts between renewable and natural gas power producers. IEEE Transactions on Control of Network Systems ,6(3):1075–1085, 2019. [41] N. Aguiar and V. Gupta. An insurance contract design to boost storage participation in the electricity market. IEEE Transactions on Sustainable Energy , 12(1):543–552, 2021. [42] X. Xu, G. Li, H. Yang, D. Liu, J. Wang, Z. Zhang, et al. Pricing method of shared energy storage bias insurance service based on large number theorem. Journal of Energy Storage , 69:107726, 2023. [43] P. Lau, W. Wei, L. Wang, Z. Liu, and C.-W. Ten. A cybersecurity insurance model for power system reliability considering optimal defense resource allocation. IEEE Transactions on Smart Grid ,11(5):4403–4414, 2020. [44] P. Lau, L. Wang, Z. Liu, W. Wei, and C.-W. Ten. A coalitional cyber-insurance design considering power system reliability and cyber vulnerability. IEEE Transactions on Power Systems , 36(6):5512– 5524, 2021. [45] D. W. Woods and T. Moore. Does insurance have a future in governing cybersecurity? IEEE Security & Privacy , 18(1):21–27, 2020. [46] A. Marotta, F. Martinelli, S. Nanni, A. Orlando, and A. Yautsiukhin. Cyber-insurance survey. Computer Science Review , 24:35–61, 2017. [47] S. Sun, G. Li, Y. Bian, Z. Bie, and Q. Hu. Catastrophe risk management for electric power distribution systems: an insurance approach. CSEE Journal of Power and Energy Systems , 9(1):393–410, 2023. [48] H. Xie, X. Sun, W. Fu, C. Chen, and Z. Bie. Risk management for integrated power and natural gas systems against extreme weather: a coalitional insurance contract approach. Energy , 263:125750, 2023. [49] X. Wang, Y. Li, Z. Ullah, F. Wen, and S. Wang. Data driven resilience oriented hierarchical dispatch and insurance strategy for power systems under extreme weather events. Sustainable Energy, Grids and Networks , 47:102382, 2026. [50] C. Wang, P. Ju, F. Wu, X. Pan, and Z. Wang. A systematic review on power system resilience from the perspective of generation, network, and load. Renewable and Sustainable Energy Reviews , 167:112567, 2022. [51] A. Younesi, H. Shayeghi, Z. Wang, P. Siano, A. Mehrizi-Sani, and A. Safari. Trends in modern power systems resilience: state-of-the-art review. Renewable and Sustainable Energy Reviews , 162:112397, 2022. [52] Q. Shi, W. Liu, B. Zeng, H. Hui, and F. Li. Enhancing distribution system resilience against extreme weather events: concept review, algorithm summary, and future vision. International Journal of Electrical Power & Energy Systems , 138:107860, 2022. [53] T. E. K. Zidane, Z. A. Muis, W. S. Ho, Y. Zahraoui, A. S. Aziz, C.-L. Su, et al. Power systems and microgrids resilience enhancement strategies: a review. Renewable and Sustainable Energy Reviews ,207:114953, 2025. [54] B. V. Venkatasubramanian and M. Panteli. Power system resilience during 2001–2022: a bibliometric and correlation analysis. Renew-able and Sustainable Energy Reviews , 188:113862, 2023. [55] M. Panteli and P. Mancarella. Influence of extreme weather and climate change on the resilience of power systems: impacts and possible mitigation strategies. Electric Power Systems Research ,127:259–270, 2015. [56] J. Cronin, G. Anandarajah, and O. Dessens. Climate change impacts on the energy system: a review of trends and gaps. Climatic Change ,151(2):79–93, 2018. [57] J. Ruan, Y. Li, C. Gu, Y. Jia, J. Wang, Z. Hu, et al. Long-horizon resilience of power systems under climate change. Nature Reviews Electrical Engineering , 3:651–662, 2026. [58] D. A. Bromberger, V. J. Garcia, S. D. Rodrigues, and L. S. Neves. A taxonomy for extreme weather events and their impacts on power systems: a comprehensive review of classification, effects, and mitigation strategies. Renewable and Sustainable Energy Reviews ,227:116498, 2026. [59] T. Ghanbarzadeh, D. Habibi, and A. Aziz. Addressing reliability challenges in generation capacity planning under high penetration of renewable energy resources and storage solutions: a review. 
+
+Renewable and Sustainable Energy Reviews , 212:115461, 2025. [60] M. Haugen, H. Farahmand, S. Jaehnert, and S.-E. Fleten. Represen-tation of uncertainty in market models for operational planning and forecasting in renewable power systems: a review. Energy Systems ,2023. [61] Z. Wang, S. Bu, J. Wen, and C. Huang. A comprehensive review on uncertainty modeling methods in modern power systems. Interna-tional Journal of Electrical Power & Energy Systems , 166:110534, 2025. [62] M. W. Ingels, W. J. W. Botzen, J. C. J. H. Aerts, J. Brusselaers, and M. Tesselaar. The state of the art and future of climate risk insurance modeling. Annals of the New York Academy of Sciences ,1541(1):100–114, 2024. [63] Y. Zhao, J.-P. Lee, and M.-T. Yu. Catastrophe risk, reinsurance and securitized risk-transfer solutions: a review. China Finance Review International , 11(4):449–473, 2021. [64] M. Panteli, D. N. Trakas, P. Mancarella, and N. D. Hatziargyriou. Power systems resilience assessment: hardening and smart opera-tional enhancement strategies. Proceedings of the IEEE , 105(7):1202– 1213, 2017. [65] Z. Bie, Y. Lin, G. Li, and F. Li. Battling the extreme: a study on the power system resilience. Proceedings of the IEEE , 105(7):1253–1266, 2017. [66] H. Sabouhi, A. Doroudi, M. Fotuhi-Firuzabad, and M. Bashiri. Electrical power system resilience assessment: a comprehensive approach. IEEE Systems Journal , 14(2):2643–2652, 2020. [67] A. M. Stanković, K. L. Tomsovic, F. De Caro, M. Braun, J. H. Chow, N. Čukalevski, et al. Methods for analysis and quantification of power system resilience. IEEE Transactions on Power Systems , 38(5):4774– 4787, 2023. 
+
+First Author et al.: Preprint submitted to Elsevier Page 21 of 24 Short Title of the Article 
+
+[68] S. Poudel, A. Dubey, and A. Bose. Risk-based probabilistic quantification of power distribution system operational resilience. 
+
+IEEE Systems Journal , 14(3):3506–3517, 2020. [69] A. Kwasinski. Quantitative model and metrics of electrical grids’ resilience evaluated at a power distribution level. Energies , 9(2):93, 2016. [70] D. K. Mishra, M. J. Ghadi, A. Azizivahed, L. Li, and J. Zhang. A review on resilience studies in active distribution systems. Renewable and Sustainable Energy Reviews , 135:110201, 2021. [71] S. Paul, A. Poudyal, S. Poudel, A. Dubey, and Z. Wang. Resilience assessment and planning in power distribution systems: past and future considerations. Renewable and Sustainable Energy Reviews ,189:113991, 2024. [72] Y. Wang, L. Huang, M. Shahidehpour, L. L. Lai, and Y. Zhou. Impact of cascading and common-cause outages on resilience-constrained optimal economic operation of power systems. IEEE Transactions on Smart Grid , 11(1):590–601, 2020. [73] M. Vrakopoulou, K. Margellos, J. Lygeros, and G. Andersson. A probabilistic framework for reserve scheduling and N-1 security assessment of systems with high wind power penetration. IEEE Transactions on Power Systems , 28(4):3885–3896, 2013. [74] C. Duan, L. Jiang, W. Fang, J. Liu, and S. Liu. Data-driven distribu-tionally robust energy-reserve-storage dispatch. IEEE Transactions on Industrial Informatics , 14(7):2826–2836, 2018. [75] D. Raynaud, B. Hingray, B. François, and J. D. Creutin. Energy droughts from variable renewable energy sources in European climates. Renewable Energy , 125:578–589, 2018. [76] L. van der Most, K. van der Wiel, R. M. J. Benders, P. W. Gerbens-Leenes, and R. Bintanja. Temporally compounding energy droughts in European electricity systems with hydropower. Nature Energy ,9:1474–1484, 2024. [77] C. Bracken, N. Voisin, K. Mongird, C. D. Burleyson, and K. Oikonomou. Intensifying renewable energy droughts in the western U.S. amid evolving infrastructure and climate. Earth’s Future ,13(6):e2024EF005313, 2025. [78] C. Bracken, N. Voisin, Y. Son, S. Feng, O. Anderson, X. Chen, et al. Seasonal compound renewable energy droughts in the United States. 
+
+Environmental Research: Energy , 2(2):025005, 2025. [79] C. M. Grams, R. Beerli, S. Pfenninger, I. Staffell, and H. Wernli. Balancing Europe’s wind-power output through spatial deployment informed by weather regimes. Nature Climate Change , 7:557–562, 2017. [80] X. Bian, X. Wang, B. Zhou, J. Zhang, T. Wang, and S. Lin. Spatial-temporal analysis of ‘power drought’ under compound dry-hot events for renewable power systems. IET Renewable Power Generation ,19(1):e70120, 2025. [81] D. Chen, M. Rojas, B. H. Samset, K. Cobb, A. Diongue Niang, P. Edwards, et al. Framing, context, and methods. In Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change , pages 147–286. Cambridge University Press, 2021. [82] A. Miara, J. E. Macknick, C. J. Vörösmarty, V. C. Tidwell, R. New-mark, and B. Fekete. Climate and water resource change impacts and adaptation potential for US power supply. Nature Climate Change ,7:793–798, 2017. [83] I. Tobin, W. Greuell, S. Jerez, F. Ludwig, R. Vautard, M. T. H. van Vliet, et al. Vulnerabilities and resilience of European power generation to 1.5°C, 2°C and 3°C warming. Environmental Research Letters , 13(4):044024, 2018. [84] D. Burillo, M. V. Chester, B. Ruddell, and N. Johnson. Electricity demand planning forecasts should consider climate non-stationarity to maintain reserve margins during heat waves. Applied Energy ,206:267–277, 2017. [85] M. Bartos, M. Chester, N. Johnson, B. Gorman, D. Eisenberg, I. Linkov, et al. Impacts of rising air temperatures on electric transmission ampacity and peak electricity load in the United States. 
+
+Environmental Research Letters , 11(11):114008, 2016. [86] B. J. van Ruijven, E. De Cian, and I. Sue Wing. Amplification of future energy demand growth due to climate change. Nature Communications , 10:2762, 2019. [87] F. Dehghani, M. Mohammadi, and M. Karimi. Age-dependent resilience assessment and quantification of distribution systems under extreme weather events. International Journal of Electrical Power & Energy Systems , 150:109089, 2023. [88] L. Xu, K. Feng, N. Lin, A. T. D. Perera, H. V. Poor, L. Xie, et al. Resilience of renewable power systems under climate risks. Nature Reviews Electrical Engineering , 1:53–66, 2024. [89] H. Hou, Z. Zhang, R. Wei, Y. Huang, Y. Liang, and X. Li. Review of failure risk and outage prediction in power system under wind hazards. Electric Power Systems Research , 210:108098, 2022. [90] J. Stürmer, A. Plietzsch, T. Vogt, F. Hellmann, J. Kurths, C. Otto, et al. Increasing the resilience of the Texas power grid against extreme storms by hardening critical lines. Nature Energy , 9:526–535, 2024. [91] C. Raymond, R. M. Horton, J. Zscheischler, O. Martius, A. AghaK-ouchak, J. Balch, et al. Understanding and managing connected extreme events. Nature Climate Change , 10:611–621, 2020. [92] M. S. Rahman, T. Wahl, M. Nagaraj, and A. R. Enríquez. Character-istics of power outages from compound weather extremes in Florida. 
+
+Environmental Research: Climate , 4(3):035008, 2025. [93] M. Liu, F. Teng, Z. Zhang, P. Ge, M. Sun, R. Deng, et al. Enhancing cyber-resiliency of DER-based smart grid: A survey. IEEE Transac-tions on Smart Grid , 15(5):4998–5030, 2024. [94] E. Zio. Challenges in the vulnerability and risk analysis of critical infrastructures. Reliability Engineering & System Safety , 152:137– 150, 2016. [95] X. Liu and Z. Li. False data attacks against AC state estimation with incomplete network information. IEEE Transactions on Smart Grid ,8(5):2239–2248, 2017. [96] R. Deng, G. Xiao, R. Lu, H. Liang, and A. V. Vasilakos. False data injection on state estimation in power systems–Attacks, impacts, and defense: A survey. IEEE Transactions on Industrial Informatics ,13(2):411–423, 2017. [97] S. Sridhar and M. Govindarasu. Model-based attack detection and mitigation for automatic generation control. IEEE Transactions on Smart Grid , 5(2):580–591, 2014. [98] R. Tan, H. H. Nguyen, E. Y. S. Foo, X. Dong, D. K. Y. Yau, Z. Kalbarczyk, et al. Optimal false data injection attack against automatic generation control in power grids. In 2016 ACM/IEEE 7th International Conference on Cyber-Physical Systems (ICCPS) , pages 1–10, 2016. [99] M. Ghiasi, T. Niknam, Z. Wang, M. Mehrandezh, M. Dehghani, and N. Ghadimi. A comprehensive review of cyber-attacks and defense mechanisms for improving security in smart grid energy systems: Past, present and future. Electric Power Systems Research , 215:108975, 2023. [100] Y. Li and J. Yan. Cybersecurity of smart inverters in the smart grid: A survey. IEEE Transactions on Power Electronics , 38(2):2364–2383, 2023. [101] W. Yuan, J. Wang, F. Qiu, C. Chen, C. Kang, and B. Zeng. Robust optimization-based resilient distribution network planning against natural disasters. IEEE Transactions on Smart Grid , 7(6):2817–2826, 2016. [102] S. Ma, S. Li, Z. Wang, and F. Qiu. Resilience-oriented design of distribution systems. IEEE Transactions on Power Systems ,34(4):2880–2891, 2019. [103] M. Zare-Bahramabadi, A. Abbaspour, M. Fotuhi-Firuzabad, and M. Moeini-Aghtaie. Resilience-based framework for switch place-ment problem in power distribution systems. IET Generation, Transmission & Distribution , 12(5):1223–1230, 2018. [104] C. Chen, J. Wang, F. Qiu, and D. Zhao. Resilient distribution system by microgrids formation after natural disasters. IEEE Transactions on Smart Grid , 7(2):958–966, 2016. [105] Y. Wang, Y. Xu, J. He, C.-C. Liu, K. P. Schneider, M. Hong, et al. Coordinating multiple sources for service restoration to enhance resilience of distribution systems. IEEE Transactions on Smart Grid ,
+
+First Author et al.: Preprint submitted to Elsevier Page 22 of 24 Short Title of the Article 
+
+10(5):5781–5793, 2019. [106] H. Wu, Y. Xie, Y. Xu, Q. Wu, C. Yu, and J. Sun. Resilient scheduling of MESSs and RCs for distribution system restoration considering the forced cut-off of wind power. Energy , 244:123081, 2022. [107] P. Ghosh and M. De. A stochastic investment decision making method for distribution system resilience enhancement considering automation, hardening and distributed energy resources. Reliability Engineering & System Safety , 237:109395, 2023. [108] A. Poudyal, S. Lamichhane, J. C. do Prado, and A. Dubey. Resilience-driven planning of electric power systems against extreme weather events. IET Generation, Transmission & Distribution , 20(1):e70330, 2026. [109] E. Ciapessoni, D. Cirio, and A. Pitto. A cost–benefit analysis frame-work for power system resilience enhancement based on optimization via simulation considering climate changes and cascading outages. 
+
+Energies , 16(13):5160, 2023. [110] B. Berliner. Limits of Insurability of Risks . Prentice-Hall, Englewood Cliffs, NJ, 1982. [111] B. Berliner. Large risks and limits of insurability. The Geneva Papers on Risk and Insurance , 10(37):313–329, 1985. [112] A. Charpentier. Insurability of climate risks. The Geneva Papers on Risk and Insurance - Issues and Practice , 33(1):91–109, 2008. [113] C. Biener, M. Eling, and J. H. Wirfs. Insurability of cyber risk: An empirical analysis. The Geneva Papers on Risk and Insurance - Issues and Practice , 40(1):131–158, 2015. [114] D. A. Zuniga Vazquez, F. Qiu, N. Fan, and K. Sharp. Wildfire mitigation plans in power systems: A literature review. IEEE Transactions on Power Systems , 37(5):3540–3551, 2022. [115] T. Khalili, M. Davoudi, and A. Bidram. Minimizing the reliability trade-off in wildfires risk mitigation. Applied Energy , 371:123623, 2024. [116] Y. Liao, Y. Weng, C.-W. Tan, and R. Rajagopal. Quick line outage identification in urban distribution grids via smart meters. CSEE Journal of Power and Energy Systems , 8(4):1074–1086, 2022. [117] F. Cremer, B. Sheehan, M. Fortmann, A. N. Kia, M. Mullins, F. Murphy, et al. Cyber risk and cybersecurity: a systematic review of data availability. The Geneva Papers on Risk and Insurance - Issues and Practice , 47(3):698–736, 2022. [118] R. He, Z. Jin, and J. S.-H. Li. Modeling and management of cyber risk: a cross-disciplinary review. Annals of Actuarial Science , 18(2):270– 309, 2024. [119] M. Ovaere, E. Heylen, S. Proost, G. Deconinck, and D. Van Hertem. How detailed value of lost load data impact power system reliability decisions. Energy Policy , 132:1064–1075, 2019. [120] W. Gorman. The quest to quantify the value of lost load: a critical review of the economics of power outages. The Electricity Journal ,35(8):107187, 2022. [121] H. Steptoe, C. Souch, and J. Slingo. Advances in numerical weather prediction, data science, and open-source software herald a paradigm shift in catastrophe risk modeling and insurance underwriting. Risk Management and Insurance Review , 25(1):69–81, 2022. [122] M. Eling and K. Jung. Heterogeneity in cyber loss severity and its impact on cyber risk measurement. Risk Management , 24(4):273–297, 2022. [123] Y.-C. Wu. Equilibrium in natural catastrophe insurance market under disaster-resistant technologies, financial innovations and government interventions. Insurance: Mathematics and Economics , 95:116–128, 2020. [124] K. Awiszus, T. Knispel, I. Penner, G. Svindland, A. Voß, and S. Weber. Modeling and pricing cyber insurance. European Actuarial Journal ,13(1):1–53, 2023. [125] Z. Yang, Y. Liu, M. Campbell, C.-W. Ten, Y. Rho, L. Wang, et al. Premium calculation for insurance businesses based on cyber risks in IP-based power substations. IEEE Access , 8:78890–78900, 2020. [126] P. Lau, L. Wang, W. Wei, Z. Liu, and C.-W. Ten. A novel mutual insurance model for hedging against cyber risks in power systems deploying smart technologies. IEEE Transactions on Power Systems ,38(1):630–642, 2023. [127] A. Cebotari and K. Youssef. Natural disaster insurance for sovereigns: issues, challenges and optimality. IMF Working Paper 2020/003, International Monetary Fund, 2020. [128] Y.-P. Fang and G. Sansavini. Optimum post-disruption restoration under uncertainty for enhancing critical infrastructure resilience. 
+
+Reliability Engineering & System Safety , 185:1–11, 2019. [129] S. Espinoza, M. Panteli, P. Mancarella, and H. Rudnick. Multi-phase assessment and adaptation of power systems resilience to natural hazards. Electric Power Systems Research , 136:352–361, 2016. [130] D. Piasson, A. A. P. Bíscaro, F. B. Leão, and J. R. S. Mantovani. A new approach for reliability-centered maintenance programs in electric power distribution systems based on a multiobjective genetic algorithm. Electric Power Systems Research , 137:41–50, 2016. [131] P. Afzali, F. Keynia, and M. Rashidinejad. A new model for reliability-centered maintenance prioritisation of distribution feeders. Energy ,171:701–709, 2019. [132] B. Jaramillo-Leon and J. B. Leite. Multi-objective optimization for preventive tree trimming scheduling in overhead electric power distribution networks. Journal of Control, Automation and Electrical Systems , 33:550–560, 2022. [133] S.-C. Liao, S.-C. Chang, and T.-C. Cheng. Index-based renewable energy insurance for Taiwan solar photovoltaic power plants. Risk Management and Insurance Review , 25(2):145–172, 2022. [134] A. Bublitz, D. Keles, F. Zimmermann, C. Fraunholz, and W. Fichtner. A survey on electricity market design: insights from theory and real-world implementations of capacity remuneration mechanisms. Energy Economics , 80:1059–1078, 2019. [135] P. Mastropietro, P. Rodilla, M. Rivier, and C. Batlle. Reliability options: Regulatory recommendations for the next generation of capacity remuneration mechanisms. Energy Policy , 185:113959, 2024. [136] S. Mosquera-López and J. M. Uribe. Pricing the risk due to weather conditions in small variable renewable energy projects. Applied Energy , 322:119476, 2022. [137] X. Han, G. Zhang, Y. Xie, J. Yin, H. Zhou, Y. Yang, et al. Weather index insurance for wind energy. Global Energy Interconnection ,2(6):541–548, 2019. [138] K. Y. Clement, W. J. W. Botzen, R. Brouwer, and J. C. J. H. Aerts. A global review of the impact of basis risk on the functioning of and demand for index insurance. International Journal of Disaster Risk Reduction , 28:845–853, 2018. [139] C. Kousky, H. Wiley, and L. Shabman. Can parametric microinsur-ance improve the financial resilience of low-income households in the United States? A proof-of-concept examination. Economics of Disasters and Climate Change , 5:301–327, 2021. [140] F. Niakh, A. Bassière, M. Denuit, and C. Y. Robert. Peer-to-peer basis risk management for renewable production parametric insurance. 
+
+Annals of Operations Research , 2025. [141] Y. Amonkar, C. Pahel-Short, A. Zeighami, Y. Su, J. D. Kern, and G. W. Characklis. A composite index-based insurance instrument for managing the financial risk of variable hydrometeorology for electric utilities. Environmental Research: Energy , 2(3):035006, 2025. [142] J. Zhang. Blended insurance scheme: A synergistic conventional-index insurance mixture. Insurance: Mathematics and Economics ,119:93–105, 2024. [143] O. Lopez and D. Nkameni. Index insurance under demand and solvency constraints. European Actuarial Journal , 16:297–328, 2026. [144] G. Dionne and D. Desjardins. A re-examination of the US insurance market’s capacity to pay catastrophe losses. Risk Management and Insurance Review , 25(4):515–549, 2022. [145] A. Braun. Pricing in the primary market for cat bonds: New empirical evidence. Journal of Risk and Insurance , 83(4):811–847, 2016. [146] D. Lakdawalla and G. Zanjani. Catastrophe bonds, reinsurance, and the optimal collateralization of risk transfer. Journal of Risk and Insurance , 79(2):449–476, 2012. [147] S. Nematshahi, B. Sohrabi, A. Arabnya, A. Khodaei, and E. Belval. A catastrophe bond design for the financial resilience of electric utilities against wildfires. IEEE Transactions on Energy Markets, Policy and 
+
+First Author et al.: Preprint submitted to Elsevier Page 23 of 24 Short Title of the Article 
+
+Regulation , 3(1):133–143, 2025. [148] D. J. Clarke, O. Mahul, R. Poulter, and T.-L. Teh. Evaluating sovereign disaster risk finance strategies: A framework. The Geneva Papers on Risk and Insurance - Issues and Practice , 42:565–584, 2017. [149] Y. Zhao, Y. Ding, X. Sun, W. Shi, Z. Hu, Z. Xu, et al. A multi-stakeholder actuarial risk management framework for transmission systems against extreme weather events. IEEE Transactions on Energy Markets, Policy and Regulation , 4(1):78–92, 2026. [150] Y. C. Tsao and V. V. Thanh. Integrated voltage control and maintenance insurance planning for distribution networks considering uncertainties. Electric Power Systems Research , 201:107501, 2021. [151] J. A. Nelder and R. J. Verrall. Credibility theory and generalized linear models. ASTIN Bulletin: The Journal of the IAA , 27(1):71–82, 1997. [152] M. Eling, K. Jung, and J. Shim. Unraveling heterogeneity in cyber risks using quantile regressions. Insurance: Mathematics and Economics , 104:222–242, 2022. [153] P. Grossi and H. Kunreuther, editors. Catastrophe Modeling: A New Approach to Managing Risk . Springer New York, NY, 2005. [154] M. C. Kennedy and A. O’Hagan. Bayesian calibration of computer models. Journal of the Royal Statistical Society: Series B (Statistical Methodology) , 63(3):425–464, 2001. [155] J. Liu, J. Gao, Q. Meng, H. Tao, and H. Wu. Proactive defense of multi-energy microgrids under compound meteorological hazards: An insurance-actuarial-data-driven GLUEVaR framework. Applied Energy , 422:128285, 2026. [156] M. J. Goovaerts, R. Kaas, J. Dhaene, and Q. Tang. A unified approach to generate risk measures. ASTIN Bulletin: The Journal of the IAA ,33(2):173–191, 2003. [157] S. S. Wang. A class of distortion operators for pricing financial and insurance risks. Journal of Risk and Insurance , 67(1):15–36, 2000. [158] R. T. Rockafellar and S. Uryasev. Optimization of conditional value-at-risk. Journal of Risk , 2(3):21–41, 2000. [159] A. Tsanakas and E. Desli. Measurement and pricing of risk in insurance markets. Risk Analysis , 25(6):1653–1668, 2005. [160] H. Bühlmann. Experience rating and credibility. ASTIN Bulletin: The Journal of the IAA , 4(3):199–207, 1967. [161] B. Xin, Y. Hao, W. Peng, H. Tan, M. Sun, and E. D. R. Santibanez Gon-zalez. Can index-based weather insurance enhance the sustainability of renewable electricity systems? A game-theoretic analysis. Relia-bility Engineering & System Safety , 272(Part 2):112577, 2026. [162] J. Huang, K. Liao, C. Gu, J. Yang, Y. Xiang, C. Shao, et al. Enhancing power distribution system resilience through insurance mechanisms: An insurer optimization approach with V2G aggregator participation. 
+
+IEEE Transactions on Smart Grid , 17(6):6147–6161, 2026. [163] M. Xu, G. Li, Y. Bian, M. Li, J. Chen, T. Zhao, et al. Resilience enhancement strategy for distribution system considering insurance investment budgets. IET Generation, Transmission & Distribution ,20(1):e70368, 2026. [164] B. Huang, Y. Huang, Q. Hu, G. Li, and Z. Bie. Resilience-oriented planning and cost allocation of energy storage integrated with soft open point based on resilience insurance. In 2025 IEEE Power & Energy Society General Meeting (PESGM) , pages 1–5, 2025. [165] T. Lagos, R. Moreno, A. N. Espinosa, M. Panteli, R. Sacaan, F. Ordonez, et al. Identifying optimal portfolios of resilient network investments against natural hazards, with applications to earthquakes. 
+
+IEEE Transactions on Power Systems , 35(2):1411–1421, 2020. [166] M. Nazemi, M. Moeini-Aghtaie, M. Fotuhi-Firuzabad, and P. De-hghanian. Energy storage planning for enhanced resilience of power distribution networks against earthquakes. IEEE Transactions on Sustainable Energy , 11(2):795–806, 2020. [167] H. Hou, J. Tang, Z. Zhang, Z. Wang, R. Wei, L. Wang, et al. Resilience enhancement of distribution network under typhoon disaster based on two-stage stochastic programming. Applied Energy , 338:120892, 2023. [168] H. Yang, H. Yang, N. Rhodes, L. Roald, and L. Ntaimo. Multistage stochastic program for mitigating power system risks under wildfire disruptions. Electric Power Systems Research , 234:110773, 2024. [169] C. Gu, J. Ruan, Y. Qiu, T. Zang, S. Chen, Z. Xu, et al. Toward climate-adaptive low-carbon power system planning: A multistage stochastic framework considering climate uncertainties. IEEE Transactions on Industrial Informatics , 22(5):3938–3949, 2026. [170] Y. Liu, L. Wu, and M. Shahidehpour. Dispatch insurance for ISO-market participating DERs in distribution systems. IEEE Transactions on Power Systems , 37(4):3165–3168, 2022. [171] D. T. Hoang, P. Wang, D. Niyato, and E. Hossain. Charging and discharging of plug-in electric vehicles (PEVs) in vehicle-to-grid (V2G) systems: A cyber insurance-based model. IEEE Access , 5:732– 754, 2017. [172] Q. Jia, S. Chen, Y. Li, and Z. Yan. Deviation insurance for risk-averse wind power producers in the Nordic power market. International Journal of Electrical Power & Energy Systems , 134:107431, 2022. [173] R. Fuentes and A. Sengupta. Using insurance to manage reliability in the distributed electricity sector: Insights from an agent-based model. 
+
+Energy Policy , 139:111251, 2020. [174] S. Acharya, R. Mieth, C. Konstantinou, R. Karri, and Y. Dvorkin. Cyber insurance against cyberattacks on electric vehicle charging stations. IEEE Transactions on Smart Grid , 13(2):1529–1541, 2022. [175] Y. Zhao, Z. Hu, Y. Ding, W. Shi, A. Zhang, X. Li, et al. A coalitional insurance framework for risk management of interconnected trans-mission systems against extreme weather events. IEEE Transactions on Industrial Informatics , 22(8):7254–7265, 2026. [176] T. Kanamura, L. Homann, and M. Prokopczuk. Pricing analysis of wind power derivatives for renewable energy risk management. 
+
+Applied Energy , 304:117827, 2021. [177] G. Gersema and D. Wozabal. An equilibrium pricing model for wind power futures. Energy Economics , 65:64–74, 2017. [178] D. Wang, Y. Yuan, R. Cheng, and Z. Wang. Data-driven outage restoration time prediction via transfer learning with cluster ensem-bles. IEEE Transactions on Power Systems , 39(1):83–96, 2024. [179] C. Ji, Y. Wei, and H. V. Poor. Resilience of energy infrastructure and services: Modeling, data analytics, and metrics. Proceedings of the IEEE , 105(7):1354–1366, 2017. [180] M. T. H. van Vliet, D. Wiberg, S. Leduc, and K. Riahi. Power-generation system vulnerability and adaptation to changes in climate and water resources. Nature Climate Change , 6:375–380, 2016. [181] P. Mohajerin Esfahani and D. Kuhn. Data-driven distributionally robust optimization using the Wasserstein metric: Performance guarantees and tractable reformulations. Mathematical Programming ,171:115–166, 2018. [182] B. K. Poolla, A. R. Hota, S. Bolognani, D. S. Callaway, and A. Cherukuri. Wasserstein distributionally robust look-ahead eco-nomic dispatch. IEEE Transactions on Power Systems , 36(3):2010– 2022, 2021. 
+
+First Author et al.: Preprint submitted to Elsevier Page 24 of 24

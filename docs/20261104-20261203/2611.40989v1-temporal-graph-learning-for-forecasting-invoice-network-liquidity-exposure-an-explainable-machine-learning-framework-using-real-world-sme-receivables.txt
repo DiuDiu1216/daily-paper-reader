@@ -1,0 +1,620 @@
+Title: Temporal Graph Learning for Forecasting Invoice-Network Liquidity Exposure: An Explainable Machine Learning Framework Using Real-World SME Receivables
+
+URL Source: https://arxiv.org/pdf/2611.40989v1
+
+Published Time: Tue, 01 Dec 2026 05:51:54 GMT
+
+Number of Pages: 32
+
+Markdown Content:
+# Temporal Graph Learning for Forecasting Invoice-Network Liquidity Exposure: An Explainable Machine Learning Framework Using Real-World SME Receivables 
+
+Sai Srikanth Madugula ∗1 , Peplluis Esteva de la Rosa †2 , and Daya Shankar ‡3 1School of Technology, Woxsen University, Hyderabad, Telangana 502345, India 
+
+> 2
+
+Universitat de Girona, 17004 Girona, Spain 
+
+> 3
+
+School of Sciences, Woxsen University, Hyderabad, Telangana 502345, India 
+
+Abstract 
+
+Building on prior structural analysis of temporal trade-credit networks (Madugula et al., 2026), this study tests whether cutoff-specific relational features and temporal graph embed-dings improve out-of-sample forecasts of recorded invoice issuance and contractual maturity exposure. Throughout this manuscript, “liquidity exposure” refers strictly to recorded con-tractual face-value and maturity schedules rather than observed cash receipts, unpaid bal-ances, default probability, or realized liquidity shortfall. The audited master ledger contains 749,952 analytical invoices issued during 2012–2023 across 75,343 distinct firms totaling EUR 99.705 billion in face value, excluding 1,240 terminal 2024 bridge records (Esteva de la Rosa, 2026). Monthly forecast origins yield 621,585 active-firm observations over 131 origins. We benchmark zero, naive, historical-rate, linear, ridge, random forest, histogram gradient boosting, XGBoost, and LightGBM tabular models against directed graph features, prior-complete-year static embeddings, and past-only orthogonally aligned rolling node2vec 
+
+representations under identical XGBoost settings. Five held-out calendar years (2019–2023) are evaluated via horizon-purged expanding training and separate pre-test residual calibra-tion. Because full-panel fitting exceeded available memory, each learned training fold uses at most 5,000 uniformly sampled eligible firm-origin rows while retaining all 606,641 held-out test rows. For the prespecified primary target—newly issued debtor-side face value due within 30 days—pooled log(1 + y) mean absolute error (log-MAE) is 1.767 for rolling XG-Boost versus 1.606 for tabular XGBoost. The equal-date temporal-minus-tabular contrast is 0.056 log units (95% circular six-month block confidence interval [ −0.014 , 0.132]; Holm-adjusted p = 0 .262), establishing no gain over tabular histories. Adding rolling embeddings to directed graph features significantly degrades primary accuracy (difference 0.018; 95% CI [0 .004 , 0.030]; Holm-adjusted p = 0 .027), while the rolling-versus-static comparison is inconclusive ( p = 0 .616). Moreover, the zero baseline achieves the lowest pooled log-MAE 
+
+> ∗
+
+Corresponding Author. Email: saisrikanth.madugula_phd.2023@woxsen.edu.in |ORCID: 0000-0001-6479-8443 
+
+> †
+
+Email: joseplluis.delarosa@udg.edu | ORCID: 0000-0003-1412-4170 
+
+> ‡
+
+Email: daya.shankar@woxsen.edu.in 
+
+1arXiv:2611.40989v1 [cs.LG] 30 Nov 2026 (1.391), and rolling-model R2 is 0.0034. Held-out TreeSHAP audits across 2,500 observations attribute 67.24% of raw log(1 + y) output magnitude to own histories and booked maturi-ties, 23.51% to directed graph features, and 9.24% to aligned rolling embeddings. These results establish a transparent, leakage-audited negative benchmark for contractual invoice forecasting under resource-bounded temporal graph representations.  
+
+> Keywords: Temporal graph learning; Invoice forecasting; Contractual maturity; Trade credit networks; Explainable machine learning; Purged temporal validation.
+
+## 1 Introduction 
+
+Financial forecasting changes substantive meaning when the empirical observations are contrac-tual invoices rather than realized payment streams. An invoice face value and contractual due date record a bilateral commercial claim; they do not establish whether that claim remained unpaid, was settled early, was renegotiated, or ultimately entered default. This distinction anchors the present study because the analyzed ledger provides directed debtor–creditor links, exact integer euro-cent amounts, and literal calendar issue and due dates, without settlement timestamps or default flags (Esteva de la Rosa, 2026). Consequently, our scientific inquiry asks whether past relational structure and temporal graph embeddings improve out-of-sample fore-casts of subsequently recorded invoice issuance and contractual maturity exposure, rather than estimating borrower probability of default or realized cash flows. Trade credit links liquidity conditions across counterparties in interfirm production and sup-ply chains. Seminal corporate-finance research links reliance on supplier finance to constrained institutional credit and documents how unconstrained firms intermediate liquidity along credit chains (Petersen and Rajan, 1997; Kiyotaki and Moore, 1997; Boissay and Gropp, 2013). Em-pirical evidence further shows that supplier bargaining power shapes both the volume and contractual terms of trade credit when payment histories and product-market covariates are observed (Fabbri and Klapper, 2016). At the macroeconomic level, asymmetric production and trade-credit networks transmit firm-level shocks into aggregate fluctuations (Acemoglu et al., 2012; Carvalho, 2014). While our eight-field invoice ledger cannot identify structural financing constraints or bargaining mechanisms, these economic asymmetries explain why debtor-side (outgoing) and creditor-side (incoming) histories should never be collapsed into an undirected firm aggregate. Earlier relational studies demonstrate that network features can improve financially labeled default predictions when external credit outcomes are available. Berloco et al. (2021) combined firm covariates with a bank-observed transaction and delayed-payment network to forecast in-tegrated corporate default over a three-month horizon, reporting improved recall relative to non-network baselines. However, observed bank-payment networks contain settlement behavior absent from pure invoice ledgers, so classification gains from default studies cannot be trans-ferred without empirical verification to regression forecasts of new contractual issuance. In prior companion research (Madugula et al., 2026), we audited the same 2012–2023 SME receivables ledger, analyzed temporal network topology and maturity concentration, and intro-duced the Maturity-Aware Network Exposure (MANE) indicator for systemic liquidity exposure. That study focused on structural characterization, maturity concentration, and contemporane-2Invoice Ledger  
+
+> No payment or default labels
+> Cutoff-Safe Histories
+> Debtor and creditor roles
+> Tabular Baselines
+> Zero, naive, OLS/Ridge, RF, HGB, XGB, LGBM
+> Graph & Embeddings
+> Directed graph features & past-aligned node2vec
+> Purged Test Years
+> Expanding refits (2019 2023)
+> Audit Outputs
+> Block contrasts & SHAP diagnostics
+
+Figure 1: End-to-end empirical benchmarking and validation framework. Solid arrows denote compu-tational processing stages rather than causal economic mechanisms. 
+
+ous network associations rather than leakage-purged multi-learner predictive benchmarking. The present study extends Madugula et al. (2026) into an explicit predictive setting: it sep-arates cutoff-known booked maturities from genuinely future 30-, 60-, and 90-day issuance targets, reuses the audited cent-preserving graph engine and MANE construction strictly as cutoff-safe candidate predictors, benchmarks fourteen model and feature-block configurations under horizon-purged expanding validation, quantifies empirical prediction-interval coverage, and audits held-out TreeSHAP attribution stability. Crucially, network complexity is tested rather than presupposed; Figure 1 outlines the end-to-end benchmarking protocol, explicitly accommodating null or adverse incremental graph effects. 
+
+## 2 Research Background and Literature Review 
+
+2.1 Relational Finance and Closest Forecasting Studies 
+
+Financial graph learning maps commercial interactions onto edges while attaching prediction targets to nodes, edges, or paths (Rajput and Singh, 2022). Despite shared graph formalism, task labels differ fundamentally across financial applications. Temporal guarantee-loan studies forecast binary delinquency cascades (Cheng et al., 2020), causal-anonymous-walk frameworks benchmark transaction-based credit scoring (Makarov et al., 2022), and time-variant contrastive architectures model neighbor propagation for corporate credit risk and financial distress (Wang et al., 2025). Our forecasting horizons instead target continuous future invoice counts, issued face values, and newly issued within-horizon contractual maturities. Among receivables-specific forecasting studies, Kureljusic and Metz (2023) analyzed over one million invoices from a single DAX-40 enterprise during 2017–2019 to forecast customer payment dates on a daily rolling basis, highlighting the strong competitiveness of naive baselines against machine learning and deep learning models. Unlike that single-enterprise cash-collection setting, our active-firm panel spans 75,343 pseudonymous participants across a multi-firm network and lacks observed payment dates. Explainable credit-scoring literature further clarifies target boundaries. de Lange et al. (2022) and Melsom et al. (2022) combined LightGBM with Shapley attributions to predict default on unsecured bank loans, while Bussmann et al. (2020) grouped SME credit borrowers via similarity in Shapley explanations. These applications establish practical precedent for post-hoc tree explanations in finance, yet contractual invoice forecasts are neither credit scores nor 3fairness-audited underwriting tools, particularly because no protected borrower attributes exist in the ledger. 
+
+2.2 Information Retained and Discarded by Graph Representations 
+
+Structural indicators capture distinct network properties. Classical graph theory separates de-gree, closeness, and betweenness (Freeman, 1978), while exchange-network theory demonstrates that centrality does not automatically equal bargaining power (Bonacich, 1987). Weighted-network generalizations balance tie counts against transaction volumes (Opsahl et al., 2010), whereas PageRank originated in hypertext ranking rather than financial loss modeling (Brin and Page, 1998). Directed clustering distinguishes cycle and transitive triangle orientations (Fagiolo, 2007), and weighted reciprocity requires preserving monetary magnitudes rather than binary reverse-link indicators (Squartini et al., 2013). Dynamic-network surveys emphasize that aggregating temporal edges alters reachability and temporal motifs (Holme and Saramäki, 2012), while walk-based dynamic centrality explicitly discounts edge age and separates temporal ordering from static topology (Arrigo et al., 2022; Colman and Charlton, 2016). Representation learning maps graph neighborhoods into continuous vector spaces. Early transductive random-walk methods such as DeepWalk (Perozzi et al., 2014) and biased-walk 
+
+node2vec (Grover and Leskovec, 2016) preserve local and structural proximity, while neu-ral message-passing architectures including Graph Convolutional Networks (Kipf and Welling, 2017), GraphSAGE (Hamilton et al., 2017), and Graph Attention Networks (Veličković et al., 2018) aggregate node features inductively. Dynamic graph surveys (Kazemi et al., 2020) catego-rize extensions ranging from aligned snapshot embeddings (Singer et al., 2019) and self-attentive DySAT (Sankar et al., 2018) to continuous-time memory architectures such as Temporal Graph Networks (Rossi et al., 2020). Related temporal paradigms include multivariate time-series graph learning (Wu et al., 2020) and logical-rule temporal knowledge-graph forecasting (Liu et al., 2022). Crucially, empirical benchmarks warn against assuming graph superiority. The Temporal Graph Benchmark (Huang et al., 2023) reports substantial cross-dataset variance and demon-strates that simple node-property baselines frequently rival complex temporal graph architec-tures on dynamic node-property tasks. Our benchmark implements compact, cutoff-safe rolling 
+
+node2vec embeddings aligned across consecutive origins via orthogonal Procrustes rotation (Schönemann, 1966) and fed into a fixed gradient-boosted learner. This design intentionally isolates whether lightweight aligned embeddings add value over explicit directed graph features; it is not an event-memory neural TGN, and our undirected projection deliberately discards edge direction in the embedding block—a trade-off probed directly through directional feature ablations. 
+
+2.3 Forecasting, Validation, and Explanation as Distinct Problems 
+
+Comparative tabular machine-learning studies establish that gradient-boosted decision trees remain highly competitive with deep neural networks on heterogeneous tabular data, with no universally dominant model family (Shwartz-Ziv and Armon, 2022; Grinsztajn et al., 2022; 4Gorishniy et al., 2021). On heavy-tailed, zero-inflated responses, error-metric selection is con-sequential: consistent scoring functions link loss choice directly to target functionals (Gneiting, 2011), while per-row percentage errors become degenerate at zero (Hyndman and Koehler, 2006). Furthermore, inverting log-transformed mean predictions without retransformation bias correc-tion (Duan, 1983) does not yield an unbiased conditional mean on the original monetary scale, explaining why log-scale and raw-EUR rankings can diverge. Under nonstationarity, standard random cross-validation leaks temporal structure and in-flates apparent accuracy. Out-of-sample rolling-origin designs (Tashman, 2000), blocked evalu-ation (Bergmeir and Benítez, 2012), and repeated prequential testing (Cerqueira et al., 2020) provide more reliable performance estimates, directly addressing leakage pitfalls cataloged in scientific machine learning (Kapoor and Narayanan, 2023). Similarly, uncertainty quantification via conformal prediction (Vovk et al., 2005; Lei et al., 2018; Romano et al., 2019) guarantees finite-sample marginal coverage under exchangeability, whereas nonexchangeable time series motivate weighted, ensemble, adaptive, or relational conformal extensions (Barber et al., 2023; Xu and Xie, 2023; Gibbs and Candès, 2021; Zhang and Zhou, 2025; Cini et al., 2025). Because our benchmark applies fixed pre-test split-residual quantiles without online adaptation, we treat interval coverage strictly as an empirical diagnostic. Finally, post-hoc explainability must not be conflated with causal identification or accuracy attribution. Rooted in cooperative game theory (Shapley, 1953), SHAP and TreeSHAP provide consistent local additive attributions for tree ensembles (Lundberg and Lee, 2017; Lundberg et al., 2020) within broader responsible-AI taxonomies (Barredo Arrieta et al., 2020). Yet feature correlation alters interventional versus conditional attributions (Aas et al., 2021), axiomatic Shapley properties do not automatically satisfy human causal intuition (Kumar et al., 2020), post-hoc explanations cannot substitute for inherently interpretable high-stakes systems (Rudin, 2019), and recent credit-scoring decomposition research proves that features driving individual predictions need not coincide with features driving aggregate predictive accuracy (Hué et al., 2026). 
+
+## 3 Research Contribution and Prespecified Hypotheses 
+
+This study contributes an audited, leakage-safe forecasting benchmark for contractual trade-credit ledgers that: (i) separates cutoff-known booked maturities from genuinely future 30-, 60-, and 90-day issuance targets; (ii) evaluates incremental relational and temporal-embedding value under an identical XGBoost learner against strong zero, naive, linear, and tree baselines; and (iii) jointly reports multi-scale error metrics, calendar stability, empirical 90% prediction-interval coverage, and held-out TreeSHAP attribution stability. Rather than claiming universal originality or guaranteed graph gains, we frame four explicit research hypotheses: • Hypothesis H1 (Full rolling graph vs. tabular baseline): Appending directed graph features and past-only aligned rolling node2vec embeddings improves primary forecasting accuracy relative to non-graph tabular XGBoost. • Hypothesis H2 (Incremental rolling embeddings vs. directed graph features): Adding 5aligned rolling node2vec embeddings improves primary forecasting accuracy beyond tabular histories plus explicit directed graph features. • Hypothesis H3 (Rolling vs. prior-year static embeddings): Rolling monthly aligned em-beddings outperform previous-complete-year static embeddings when tabular histories, directed graph features, and learner hyperparameters are held constant. • Hypothesis H4 (Explanatory family differentiation): Own-firm invoice histories/booked maturities, directed graph features, and aligned rolling embeddings exhibit systematically different global TreeSHAP attribution shares and cross-year rank stability in the primary forecasting model. The prespecified primary endpoint is debtor-side newly issued face value whose contrac-tual due dates fall within the next 30 calendar days. Inferential testing for H1–H3 evaluates equal-date mean absolute error on log(1 + EUR), where negative temporal-minus-comparator differences favor the rolling temporal representation. Hypotheses H1–H3 constitute a three-test family controlled via Holm’s sequentially rejective procedure (Holm, 1979). H4 is evaluated descriptively via global feature-family shares and cross-year rank correlations rather than as a causal significance test. Count, face-value, creditor-side, 60/90-day, and network-total tasks serve as supplementary descriptive benchmarks. 
+
+## 4 Dataset Provenance, Integrity Audit, and Variable Defini-tions 
+
+4.1 Source Identity and Analytical Population 
+
+The analyzed master ledger ( pseudonymized_atomic_invoice_records_2012_2024-02-0 8.csv ) is sourced from the Mendeley Data repository associated with our prior trade-credit network investigation (Esteva de la Rosa, 2026; Madugula et al., 2026) (CC BY 4.0; companion curation repository at https://github.com/peplluis7/onemillioninvoices ). It comprises eight fields per invoice: unique invoice pseudonym, debtor pseudonym, creditor pseudonym, integer face value in euro cents, literal ISO issue date, literal ISO contractual due date, issue cohort year, and analysis role. Cryptographic verification confirms the exact master-file digest: SHA-256 = e139b8dc75b7334d243874b6ebdaf1798c9969038b193f7eb4cd0e873bcc1a88 .
+
+Annual split files distributed alongside the master serve strictly for reconciliation and are never concatenated as additional observations. Full-ledger programmatic auditing retains exactly 749,952 analytical invoices issued during 2012–2023 totaling 9,970,501,556,950 euro cents (EUR 99.705 billion) across 75,343 distinct analytical firms (union of debtors and creditors). The audit isolates and excludes 1,240 termi-nal 2024 bridge records totaling 63,011,692,269 cents and nine bridge-only firms (ensuring the full-stream union of 75,352 firms is never conflated with the analytical population). Table 1 summarizes provenance, scope, and unobserved economic outcomes. 6Table 1: Data provenance, cohort partitioning, and verification boundaries for the audited master invoice ledger.                   
+
+> Audit Component Identity and Coverage Treatment and Verification
+> Analytical master file pseudonymized_atomic_invoice_records_2012_2024-02-08.csv SHA-256 audited; loaded once; zero row deduplication override Repository reference Mendeley Data Version 1 (Esteva de la Rosa, 2026) DOI 10.17632/28rbmvwsm9.1 ; aligns with Madugula et al. (2026) Main analytical cohort Recorded 2012–2023 issue cohorts 749,952 rows; 75,343 union firms; EUR 99.705 billion exact cents Terminal follow-up Recorded 2024 terminal_bridge_only role 1,240 rows (9 bridge-only firms) excluded from features and targets Annual CSV splits 2012–2024 annual release files Reconciled against master totals only; never appended Unobserved outcomes Payments, default, recoveries, cash receipts, firm size Never inferred, imputed, or simulated Master CSV
+> 751,192 rows (SHA-256 audited)
+> Validate Fields
+> Exact integer cents & schema checks
+> Main Cohorts
+> 749,952 invoices (2012 2023)
+> Exclude Bridge
+> 1,240 records in 2024
+> Preserve Records
+> Literal dates & distinct IDs
+> Monthly Cutoffs
+> Active 90-day firms (621,585 rows)
+> Future Labels
+> 30/60/90-day targets; mask incomplete
+
+Figure 2: Executed master-data validation, cohort filtering, and temporal cutoff pipeline across the 751,192 raw rows and 749,952 analytical invoices. 
+
+Repository documentation notes heterogeneous multi-source curation and a separately cu-rated 2021 corpus without a public entity crosswalk (Madugula et al., 2026; Esteva de la Rosa, 2026). Pseudonyms are therefore processed literally; apparent firm exit or re-entry across calen-dar years may combine true economic dynamics with curation shifts. Because firm headcount and revenue are unobserved, “SME” reflects the institutional receivables setting rather than a row-level verified size classification. 
+
+4.2 Validation Checks, Literal Dates, and Monetary Precision 
+
+Programmatic schema validation verified zero missing required fields, zero duplicate invoice iden-tifiers, zero nonpositive amounts, zero self-invoiced debtor–creditor pairs, zero negative contrac-tual terms ( ui < s i), and zero issue-year cohort mismatches across all 749,952 analytical records. Records sharing economic attributes under distinct invoice pseudonyms are preserved verbatim. Consistent with Madugula et al. (2026), contractual face values exhibit extreme right-skewness: mean EUR 132,948.53, median EUR 1,272.35, 99th percentile EUR 1,239,060.41, maximum EUR 1,921,029,610.00, Gini coefficient 0.9742, with the top 1% of invoices representing 81.41% of total face value. Contractual terms have median 10 days and 90th percentile 60 days, while 13 records exceed 3,650 days (maximum recorded due date 5656-03-08). Rather than applying ad-hoc date repairs, literal ISO dates are converted to integer calendar days to avoid 64-bit nanosecond timestamp overflow. Integer cents remain authoritative for source storage and exact ledger totals. Because the retained nonnegative cent mass (9 .97 × 10 12 ) lies strictly below 2 53 ≈ 9.01 × 10 15 , unweighted nonnegative bincount aggregations in double precision are exact prior to integer conversion on this ledger (a dataset-specific property rather than a general guarantee). Subsequent division by 100, exponential kernels, graph normalization, tree regression, and TreeSHAP computations proceed in standard IEEE-754 floating-point arithmetic. Figure 2 documents the executed ingestion, filtering, and cutoff-labeling pipeline. 75 Prediction-Target Construction 
+
+Let each invoice i carry debtor di, creditor ci, integer euro-cent face value ai > 0, integer issue day si, and integer due day ui ≥ si. For a monthly forecast origin (cutoff) t and forecast horizon 
+
+h ∈ { 30 , 60 , 90 } calendar days, define the set of newly issued invoices strictly after the cutoff and within the horizon, together with its subset maturing within the same horizon: 
+
+N (t, h ) = { i : t < s i ≤ t + h }, (1) 
+
+M (t, h ) = { i ∈ N (t, h ) : ui ≤ t + h }. (2) Because schema validation enforces ui ≥ si, every invoice i ∈ M (t, h ) satisfies t < s i ≤ ui ≤ t+h.For directional role r ∈ { out , in }, let Iout  
+
+> i
+
+(v) = I(di = v) and Iin  
+
+> i
+
+(v) = I(ci = v). The three firm-level prediction target families are defined as: 
+
+Y count ,r v,t,h = ∑ 
+
+> i∈N(t,h )
+
+Iri (v), Y amount ,r v,t,h = ∑ 
+
+> i∈N(t,h )
+
+ai
+
+100 Iri (v), (3) 
+
+Y mature ,r v,t,h = ∑ 
+
+> i∈M(t,h )
+
+ai
+
+100 Iri (v). (4) Crucially, already-issued claims that mature during ( t, t + h] are known at cutoff t and therefore belong exclusively to the predictor set rather than the uncertain target: 
+
+Brv,t,h = ∑ 
+
+> i:si≤tt<u i≤t+h
+
+ai
+
+100 Iri (v). (5) Separating Brv,t,h from Y mature ,r v,t,h prevents target leakage from pre-existing contractual schedules while allowing every tabular baseline full access to booked maturities. At the aggregate network level, future issuance counts and face values count each newly issued invoice exactly once across the entire ledger, including invoices from future-entering firms. Network maturity-weighted exposure applies a 30-day exponential proximity kernel: 
+
+Y weighted  
+
+> t,h
+
+= ∑ 
+
+> i∈M(t,h )
+
+ai
+
+100 exp 
+
+(
+
+− ui − t
+
+30 
+
+)
+
+. (6) This EUR-scaled proximity kernel is a defined temporal-concentration metric rather than a credit-loss discount factor. Summing firm-level debtor and creditor exposures would double-count bilateral claims and is never used as a network denominator. Forecast origins run monthly from 31 January 2013 through 30 November 2023 (131 origins). A target label at ( t, h ) is defined only if t + h ≤ 2023-12-31; incomplete terminal horizons are masked as missing ( NaN ) rather than coded as zero. The firm-level forecasting population at origin t comprises all firms with at least one recorded invoice in either role during the trailing 90 calendar days ( t − 90 , t ]. Because this active-set rule depends solely on past issues, it introduces zero future-selection leakage and yields exactly 621,585 firm-origin observations across 75,266 distinct active firms. Table 2 summarizes all observed and derived target families. 8Table 2: Observed master-ledger fields and derived firm-level and network-level prediction target fami-lies. 
+
+Variable Family Source Fields Analytical Grain Unit Missingness Rule 
+
+Observed invoice fields All 8 master columns Literal recorded invoice Cents, dates, IDs Zero missingness allowed Future issuance count Issue date, role IDs Firm–role–horizon ( t < s i ≤ t + h) Count Empty complete = 0; incomplete = NaN Future issued face value Above + amount Firm–role–horizon ( t < s i ≤ t + h) EUR Empty complete = 0; incomplete = NaN New maturity exposure Above + due date Firm–role–horizon ( i ∈ M (t, h )) EUR Empty complete = 0; incomplete = NaN Booked maturities (predictor) Amount, dates, role IDs Firm–role–horizon ( si ≤ t < u i ≤ t + h) EUR Empty booked schedule = 0 Network weighted exposure Amount, issue & due dates System origin–horizon (counted once) EUR-scaled Incomplete horizon = NaN External / simulated covariates None None fitted Not applicable Not applicable Past Records Only 
+
+> Issue date at or before cutoff
+> Own History & Booked
+> 30/90/365d histories & booked maturities
+> Directed 90-Day Graph
+> Debtor-to-creditor exact cent weights
+> Centrality & Concentration
+> PageRank, HHI, entropy, directional neighbors, MANE
+> Weighted node2vec
+> 8-dim walks with past-only alignment
+> Train-Only Transforms
+> log1p magnitudes, training medians & scaling
+
+Figure 3: Cutoff-safe feature architecture combining own-firm histories and booked maturities, directed 90-day graph features, past-aligned node2vec embeddings, and training-only preprocessing. 
+
+## 6 Feature Engineering 
+
+All predictors at cutoff t restrict invoice inputs strictly to si ≤ t. Features are organized into three nested blocks so incremental representational value can be isolated cleanly under a fixed learner (Figure 3). 
+
+6.1 Tabular Own-Firm Block 
+
+For each active firm v and role r ∈ { out , in }, own histories aggregate 30-, 90-, and 365-day trailing issued counts, issued face values, and recently issued invoices whose due dates also fell within the corresponding trailing window ( hist_mature ). The block further includes cutoff-known booked maturities Brv,t,h for h ∈ { 30 , 60 , 90 }, firm age in days since first observed invoice (age_days ), cyclical calendar-month encodings (sin and cos), mean remaining maturity across open claims, and direct proximity seeds: 
+
+qrv,t = ∑
+
+i: t−90 <s i≤tui≥t
+
+ai
+
+100 Iri (v) exp 
+
+(
+
+− ui − t
+
+30 
+
+)
+
+. (7) Thus, non-graph tabular baselines already receive rich directional histories and booked maturity schedules; relational blocks must add predictive signal beyond these controls. 
+
+6.2 Directed 90-Day Graph Block 
+
+At each monthly origin t, we construct the weighted directed graph Gt = ( Vt, E t, W t) from all invoices issued during ( t − 90 , t ], with debtor-to-creditor edge weights equal to exact aggre-gated euro cents. From Gt we compute directional degrees, weighted PageRank, counterparty Herfindahl–Hirschman concentration (HHI) and Shannon entropy, 7-day-bin future maturity 9HHI, joint counterparty–maturity HHI, and role balance 2 min( sout  
+
+> v
+
+, s in  
+
+> v
+
+)/(sout  
+
+> v
+
++ sin  
+
+> v
+
+). Empty role-specific maturity schedules yield missing HHI or mean remaining days rather than artificial zeros. First-order neighbor predictors multiply the row-normalized adjacency matrix Cout  
+
+> t
+
+and its transposed creditor-side analogue Cin  
+
+> t
+
+by historical activity and proximity seeds. Reusing the audited recursion from Madugula et al. (2026) purely as a candidate predictor, directional temporal exposure evolves via 
+
+zrt = (1 − αt) qrt + αt Crt zrt−∆t, αt = 0 .5 exp 
+
+> (
+
+− ∆t
+
+90 
+
+> )
+
+, (8) with combined indicator MANE t = 12 (zout  
+
+> t
+
++ zin  
+
+> t
+
+). 
+
+6.3 Preprocessing and System-Level Blocks 
+
+Nonnegative magnitudes (histories, booked schedules, neighbor aggregates, age, remaining ma-turity, seeds, MANE, and degrees) undergo log(1 + x) transformation, while PageRank, HHI, entropy, role balance, cyclical terms, and signed embeddings remain on their natural scales. Undefined values are imputed using training-fold medians only (all-missing training columns default to zero). For aggregate network-level forecasting, the tabular block includes lagged sys-tem counts, face values, kernel exposures, cyclical calendar features, and global seed; the system graph block adds active node/edge counts, density, weighted reciprocity, binary edge Jaccard persistence, directional mean maturity HHI, dual-role share, and mean outgoing degree. 
+
+## 7 Temporal Graph Representation Methodology 
+
+To test whether low-dimensional latent graph coordinates improve forecasting beyond explicit directed topological features, we generate monthly rolling node2vec embeddings (Grover and Leskovec, 2016) from the symmetrized undirected weighted projection Ut = Wt + W ⊤ 
+
+> t
+
+, where reciprocal bilateral volumes sum and edge direction is discarded exclusively within the embed-ding block. Weighted biased random walks use return parameter p = 1, in-out parameter q = 2, 2 walks per active node, walk length 12, embedding dimension d = 8, skip-gram context window 4, 5 negative samples, and 5 training epochs. Exact biased transition probabilities are sampled via cached cumulative-weight proposals and rejection sampling to prevent quadratic hub scans. Skip-gram training executes deterministically with a single worker, fixed seed 1729, and stable token hashing. Because skip-gram coordinate frames are rotationally invariant across snapshots, raw em-beddings at origin t (Et ∈ R|Vt|× 8) are ℓ2-normalized per node and orthogonally aligned to the immediately preceding monthly frame Et−1 whenever at least eight shared active firms exist (St = Vt ∩Vt−1, |St| ≥ 8). Following Schönemann (1966) and Singer et al. (2019), the orthogonal rotation matrix R∗ 
+
+> t
+
+∈ O(8) minimizes Frobenius discrepancy strictly over past-known shared nodes: 
+
+R∗ 
+
+> t
+
+= arg min 
+
+> R⊤R=I8
+
+∥Et,S t R − Et−1,S t ∥2 
+
+> F
+
+. (9) Alignment uses only current and prior snapshots and never accesses future graphs or labels. As 10 90-Day Issued Graph 
+
+> Weighted directed debtor-creditor edges
+> Directed Graph Features
+> Both edge directions, neighbor seeds & MANE
+> Undirected Projection
+> U = W + W^T; weighted node2vec
+> Past-Only Alignment
+> Orthogonal Procrustes on shared prior nodes
+> Fixed XGBoost Learner
+> Identical config across tabular & graph ablations
+> Forecast Targets
+> Count, amount & new maturity (30/60/90d)
+
+Figure 4: Implemented temporal graph machine-learning architecture combining directed graph fea-tures, undirected weighted node2vec , past-only orthogonal Procrustes alignment, and a fixed XGBoost learner. 
+
+Table 3: Executed learner and feature-block configurations fixed prior to held-out evaluation. 
+
+Model Family Fixed Executed Configuration 
+
+Zero / naive / historical rate Constant 0; trailing 30-day rate scaled by h/ 30; trailing 365-day rate scaled by h/ 365 OLS / Ridge Training-only StandardScaler ; ordinary least squares / Ridge ( α = 10) Random Forest 60 trees; max depth 10; min leaf 10; feature fraction 0.8; subsample 0.7 Histogram Gradient Boosting 120 iterations; 15 leaves; max depth 5; learning rate 0.05; L2 = 1; no early stopping XGBoost (tabular & graph variants) 160 trees; max depth 3; learning rate 0.05; min child weight 10; L2 = 1; hist solver LightGBM 160 trees; max depth 4; 15 leaves; learning rate 0.05; min child samples 20; L2 = 1 Graph / static / rolling / ablations Identical XGBoost hyperparameters; only declared feature block varies Determinism & resource cap Seed 1729; up to 4 fit threads; 1 walk worker; max 5,000 sampled training rows/fold a static-representation comparator for H3, we construct embeddings from the previous complete calendar year (causally aligned across prior years); active firms absent from the previous calen-dar year receive zero coordinates accompanied by an explicit availability flag, whereas rolling embedding availability equals 1 for all active firms. As illustrated in Figure 4, the graph-feature comparator pairs tabular histories with explicit directed graph features; the static and rolling comparators append their respective 8-dimensional embeddings to that exact block under identical XGBoost settings. Partial directional ablations (no_debtor and no_creditor ) drop graph columns carrying outgoing or incoming directional suffixes while retaining own-firm histories, shared-role features, and undirected embeddings. No-tably, this pipeline contains no neural event-memory TGN, learned end-to-end message passing, smart-contract layer, or decentralized training component. 
+
+## 8 Machine Learning Models and Experimental Design 
+
+8.1 Learners and Fixed Hyperparameter Configurations 
+
+We evaluate three analytical baselines alongside six supervised tabular learners and five rela-tional/ablation XGBoost variants without accuracy-driven hyperparameter tuning (Table 3). Baselines comprise constant zero, the trailing 30-day activity rate scaled by h/ 30, and the trail-ing 365-day historical rate scaled by h/ 365. Linear models comprise ordinary least squares (OLS) and ridge regression ( α = 10) (Hoerl and Kennard, 1970) on standardized inputs (Lasso (Tibshirani, 1996) is not fitted). Nonlinear tree ensembles comprise Random Forests (Breiman, 2001), Histogram Gradient Boosting (Friedman, 2001), XGBoost (Chen and Guestrin, 2016), and LightGBM (Ke et al., 2017). 11 Expanding Training  
+
+> Resource cap: 5,000 rows/fold
+> Horizon Purge
+> Train label ends < cal. start
+> Pre-Test Calibration
+> 6-month block; complete labels
+> Held-Out Years
+> Annual refits (2019 23)
+> monthly origins
+> Multi-Scale Metrics
+> Log/raw MAE, WAPE, R^2, 90% coverage
+> Block Inference
+> 6-month date blocks & Holm adjustment
+
+Figure 5: Purged expanding-window training, six-month pre-test residual calibration, and annual held-out rolling-origin evaluation across 2019–2023. 
+
+All supervised learners optimize squared error on z = log(1 + Y ), yielding raw predictions ˆz that are clipped at zero and inverted via ˆY = exp(max(0 , ˆz)) − 1. Because exp( E[log(1 + 
+
+Y ) | X]) − 1 is neither an unbiased conditional EUR mean without smearing retransformation (Duan, 1983) nor optimized for raw-EUR loss, both log-scale and raw-EUR metrics are reported transparently. 
+
+8.2 Purged Expanding-Window Validation 
+
+Evaluation spans five held-out calendar years (2019–2023), covering 59 complete monthly origins (January 2019 through November 2023 for 30-day targets) and 606,641 held-out firm-origin rows. For each test year Ytest , a six-month pre-test calibration block begins on 1 July of 
+
+Ytest − 1. Strict horizon purges enforce that every training observation’s target window ends strictly before calibration starts ( ttrain + h < t cal ,start ) and every calibration observation’s target window ends strictly before 1 January of Ytest (tcal + h < t test ,start ). Calibration observations are never folded back into model fitting. Models refit annually on expanding historical windows while cutoff-known graphs and predictors update monthly throughout each test year (Figure 5). An initial unconstrained full-panel fit exhausted available system memory during late-year graph training; those incomplete runs were discarded. In the completed benchmark (820 total model fits in 438.14 s after 229.40 s panel construction), each eligible learned training fold is capped at 5,000 firm-origin rows sampled uniformly without replacement using seed 1729+ Ytest ,while all complete calibration and test observations are retained intact. All comparators share identical training subsets, calibration rows, and test rows. Automated unit tests ( run_self test.py ) verify prefix feature invariance against truncated ledgers, exact booked-versus-new separation, future-node exclusion, horizon masking, and zero identifier leakage. 
+
+8.3 Metrics, Prediction Intervals, and Block Inference 
+
+Performance is assessed across complementary scales: mean absolute log error (log-MAE = 
+
+n−1 ∑ | log(1 + Yi) − log(1 + ˆYi)|), raw-unit MAE and RMSE, weighted absolute percentage error (WAPE = ∑ |Yi − ˆYi|/ ∑ Yi), and out-of-sample R2 = 1 − SSE /SST. Ordinary per-row MAPE is omitted due to pervasive zero targets (Hyndman and Koehler, 2006). Nominal 90% prediction intervals derive from the finite-sample-adjusted 90th percentile q0.90 
+
+of absolute log-scale residuals on the pre-test calibration block, mapped back to [exp(max(0 , ˆz −
+
+q0.90 )) − 1, exp(max(0 , ˆz) + q0.90 ) − 1]. Consistent with conformal prediction theory (Vovk et al., 2005; Lei et al., 2018; Barber et al., 2023), nonexchangeability and temporal shift preclude distribution-free coverage guarantees; coverage is reported strictly as empirical containment. 12 Primary XGBoost 
+
+> Outgoing 30-day new-maturity model
+> Training Background
+> 100 sampled rows; no test leakage
+> Held-Out TreeSHAP
+> Up to 500 rows/year (2,500 total)
+> Additivity Check
+> Raw log1p scale (max err 6.32e-6)
+> Global & Stability
+> Family shares, bins & rank stability
+> Audit Scope
+> Non-causal diagnostic; not lending approval
+
+Figure 6: Executed held-out TreeSHAP audit workflow explaining raw log(1 + EUR) model outputs without test-set background leakage. 
+
+Primary hypothesis tests (H1–H3) compute equal-date mean log-MAE differences across the 59 held-out monthly origins, avoiding domination by cohorts with unusually large active-firm counts (such as 2020). Uncertainty intervals and two-sided centered p-values use 999 circular block bootstrap draws with 6-month blocks (Künsch, 1989). Unlike the stationary bootstrap (Politis and Romano, 1994), block lengths are fixed; unlike asymptotic serial-correlation tests (Diebold and Mariano, 1995) or multiway panel clustering (Cameron et al., 2011), inference stays strictly tied to the executed date-block resampling distribution, supplemented by 3-month, 12-month, and raw-EUR sensitivity analyses. Family-wise error across H1–H3 is controlled via Holm adjustment (Holm, 1979). 
+
+## 9 Explainability Audit Protocol 
+
+Post-hoc explainability audits exclusively the primary rolling XGBoost model (outgoing 30-day new-maturity exposure) using interventional TreeSHAP (Lundberg and Lee, 2017; Lundberg et al., 2020). For each held-out year (2019–2023), TreeSHAP evaluates up to 500 randomly sampled held-out test rows (2,500 total) against 100 randomly sampled rows drawn strictly from that fold’s permitted training window (Figure 6). Attributions are computed on the unclipped raw log(1 + EUR) tree output prior to inverse transformation, ensuring local additivity can be verified numerically (maximum absolute additivity residual 6 .32 ×10 −6 log units across all 2,500 rows). Global importance aggregates mean absolute TreeSHAP values, feature-family shares sum mean absolute attributions across own-history/booked, directed-graph, and aligned-embedding predictors, and temporal stability measures pairwise Spearman rank correlations across held-out years. In line with recent critiques (Aas et al., 2021; Kumar et al., 2020; Hué et al., 2026), TreeSHAP serves strictly as a model-behavior diagnostic rather than causal identification or lending-decision justification. 
+
+## 10 Empirical Results and Model Comparisons 
+
+10.1 Target Distributions and Temporal Network Shifts 
+
+Across the 621,585 firm-origin panel observations (131 monthly origins, 75,266 distinct active firms), contractual activity is strongly zero-inflated and heavy-tailed (Figure 7). The primary outgoing 30-day new-maturity target equals zero in 79.28% of complete firm-origin rows, with mean EUR 53,723.79, median EUR 0.00, 99th percentile EUR 123,864.08, and maximum 13 0 2 4 6log1p(count) 050000 100000 150000 200000 250000 300000 350000 400000 Firm-origin rows         
+
+> Future issued count
+> 0510 15 20 log1p(EUR) 050000 100000 150000 200000 250000 300000 350000 400000 Firm-origin rows
+> Future issued face value
+> 0510 15 20 log1p(EUR) 0100000 200000 300000 400000 500000 Firm-origin rows
+> New-issued within-horizon maturity
+
+Figure 7: Distributions of 30-day debtor-side targets across complete firm-origin observations using 0.25-wide log(1 + x) bins: future issued count, issued face value, and newly issued within-horizon maturity. 010000 20000 30000 40000 Firms Active 90-day firms 0.0 0.2 0.4 0.6 0.8 Index Binary edge Jaccard Weighted reciprocity 2014 2016 2018 2020 2022 2024 Monthly forecast origin 024EUR billions Future 30-day issued face value 
+
+Figure 8: Monthly evolution of active 90-day firms, binary edge Jaccard persistence, weighted reci-procity, and aggregate future 30-day issued face value across forecast origins (2013–2023). 
+
+EUR 1,399,852,194.90. The incoming (creditor-side) 30-day maturity target is even sparser, equaling zero in 97.17% of complete rows. Network scale and structural continuity shift markedly across the decade (Figure 8). During the 2019–2023 held-out period, annual firm-origin counts swing from 56,872 (2019) to 398,598 (2020), 98,537 (2021), 27,236 (2022), and 25,398 (2023). Concurrently, annual primary zero-target shares range from 74.58% (2019) to 90.96% (2021), dual-role shares rise from 4.37% (2020) to 50.93% (2022), and prior-year static embedding availability spans 13.36% (2019) to 83.96% (2021). Consequently, static-versus-rolling comparisons inherently reflect missing-node coverage and curation regime shifts alongside algorithmic recency. 14 Table 4: Pooled held-out performance (2019–2023; 606,641 firm-origin rows across 59 monthly dates) for primary outgoing 30-day new-maturity exposure. Coverage denotes empirical containment of nominal 90% split-residual intervals. 
+
+Model Log-MAE MAE (EUR) RMSE (EUR) WAPE (%) R2 Coverage (%) 
+
+Zero baseline 1.391 53,800 4.24 × 10 6 100.0 −0.000161 91.1 30-day naive rate 1.571 59,600 4.01 × 10 6 110.8 0.106000 86.2 365-day historical rate 3.791 109,000 4.79 × 10 6 203.0 −0.277000 87.7 OLS (tabular) 1.708 53,600 4.24 × 10 6 99.8 0.000676 90.7 Ridge (tabular) 1.708 53,600 4.24 × 10 6 99.8 0.000621 90.7 Random Forest (tabular) 1.599 53,500 4.24 × 10 6 99.6 0.000334 90.2 Histogram Boosting (tabular) 1.603 53,600 4.24 × 10 6 99.6 0.000964 90.6 XGBoost (tabular) 1.606 53,800 4.24 × 10 6 100.0 0.001450 91.1 LightGBM (tabular) 1.600 53,700 4.24 × 10 6 100.0 0.001180 90.6 XGBoost + directed graph 1.749 53,800 4.24 × 10 6 100.0 0.001700 91.5 XGBoost + static embeddings 1.821 53,700 4.23 × 10 6 99.9 0.003040 91.8 XGBoost + rolling embeddings 1.767 53,800 4.23 × 10 6 100.0 0.003370 91.7 XGBoost (no-debtor ablation) 1.588 53,900 4.23 × 10 6 100.2 0.006850 91.1 XGBoost (no-creditor ablation) 1.615 53,600 4.22 × 10 6 99.8 0.008790 90.6 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 Mean absolute log1p error Zero tab Naive tab XGBoost no debtor RandomForest tab LightGBM tab GradientBoosting tab XGBoost tab XGBoost no creditor OLS tab Ridge tab XGBoost graph XGBoost temporal XGBoost static HistoricalMean tab 0.0 0.5 1.0 1.5 2.0 WAPE (ratio) Zero tab Naive tab XGBoost no debtor RandomForest tab LightGBM tab GradientBoosting tab XGBoost tab XGBoost no creditor OLS tab Ridge tab XGBoost graph XGBoost temporal XGBoost static HistoricalMean tab 
+
+Figure 9: Primary outgoing 30-day maturity forecast accuracy on two scales: pooled log(1 + EUR) MAE (left) and WAPE ratio (right), ordered by log-MAE. 
+
+10.2 Primary Model Benchmark 
+
+Table 4 reports pooled performance across all 606,641 complete held-out firm-origin observations (59 monthly dates) for the primary outgoing 30-day new-maturity task, and Figure 9 contrasts pooled log-MAE against WAPE. The empirical pattern is unambiguous. Under pooled log-MAE, the constant zero baseline achieves the lowest error (1.391) because 79.28% of panel outcomes (and up to 90.96% in 2021) are exactly zero, penalizing learned squared-error models that predict small positive conditional log expectations. Among learned models, tabular tree ensembles cluster tightly between 1.599 (Random Forest) and 1.606 (XGBoost tabular), whereas adding directed graph features raises pooled log-MAE to 1.749, appending rolling embeddings raises it further to 1.767 (exact raw MAE EUR 53,773.64; RMSE EUR 4,233,246.95; WAPE 100.04%; R2 = 0 .00337), and appending static embeddings yields 1.821. On the raw EUR scale, all learned models cluster near 100% WAPE and near-zero R2 due to extreme tail invoices, while the 30-day naive 15 0 5 10 15 Actual log1p(EUR) 0246810 12 14 16 Predicted log1p(EUR)    
+
+> XGBoost tab
+> 0510 15 Actual log1p(EUR) 0.0 2.5 5.0 7.5 10.0 12.5 15.0 17.5 Predicted log1p(EUR)
+> XGBoost temporal
+> 46810 12 log1p(rows in bin)
+> 46810 log1p(rows in bin)
+
+Figure 10: Binned actual-versus-predicted density for primary outgoing 30-day maturity exposure comparing tabular XGBoost (left) and rolling XGBoost (right) in 0.5-wide log(1 + EUR) bins (bins with 
+
+< 10 rows suppressed for privacy; dashed line indicates equality). 
+
+Table 5: Prespecified equal-date primary log-MAE contrasts (rolling XGBoost minus comparator) across 59 monthly origins using 999 circular six-month block bootstrap draws and Holm adjustment. 
+
+Hypothesis Comparator Mean Difference 95% Block CI Raw p Holm p
+
+H1 XGBoost tabular +0 .05599 [−0.01438 , +0 .13236] 0.131 0.262 H2 XGBoost + directed graph +0 .01823 [+0 .00358 , +0 .03031] 0.009 0.027 
+
+H3 XGBoost + static embeddings −0.00699 [−0.03725 , +0 .01969] 0.616 0.616 rate achieves the highest raw R2 (0.106) at the cost of elevated WAPE (110.8%). Figure 10 illustrates strong central compression and substantial dispersion relative to the equality line for both tabular and rolling XGBoost. 
+
+10.3 Prespecified Hypothesis Contrasts (H1–H3) 
+
+Table 5 presents the equal-date circular six-month block bootstrap tests controlling the primary three-test family via Holm’s procedure. None of H1–H3 supports an advantage for rolling temporal embeddings. For H1, the equal-date temporal-minus-tabular contrast is +0 .05599 log units (95% CI [ −0.01438 , 0.13236]; Holm-adjusted p = 0 .262), leaving the contrast statistically inconclusive with a point estimate favoring tabular XGBoost. For H2, appending rolling embeddings to the directed graph-feature model produces a statistically significant degradation of +0 .01823 log units (95% CI [0 .00358 , 0.03031]; Holm-adjusted p = 0 .027). For H3, rolling embeddings do not differ detectably from prior-year static embeddings ( −0.00699; 95% CI [ −0.03725 , 0.01969]; Holm-adjusted p = 0 .616). 
+
+10.4 Supplementary Firm-Level and Network-Level Benchmarks 
+
+Tables 6 and 7 summarize the lowest-error tested configurations across all twelve firm-level tasks (spanning count, face value, and new maturity across debtor/creditor roles and 30/60/90-day horizons) and all nine aggregate network-level tasks. Across supplementary firm tasks, simple 30-day naive rates, tabular Random Forests, tabular XGBoost, and zero baselines consistently achieve the lowest errors; neither directed graph features nor rolling embeddings win any sup-16 Table 6: Descriptive lowest-error configurations among executed firm-level tasks (2019–2023). Counts are in invoice units; amount and maturity targets are in EUR. 
+
+Target Role Days Lowest Log-MAE Model Log-MAE Lowest Raw-MAE Model Raw MAE 
+
+amount in 30 30-day naive rate 0.627 Random Forest 109,000 amount out 30 Random Forest 2.243 Random Forest 110,000 amount out 60 30-day naive rate 2.368 365-day historical rate 208,000 amount out 90 30-day naive rate 2.521 365-day historical rate 309,000 count in 30 30-day naive rate 0.074 30-day naive rate 0.581 count out 30 Random Forest 0.300 OLS 0.793 count out 60 XGBoost tabular 0.406 XGBoost tabular 1.440 count out 90 XGBoost tabular 0.492 XGBoost tabular 2.060 mature in 30 30-day naive rate 0.275 Histogram Boosting 54,000 mature out 30 Zero baseline 1.391 Random Forest 53,500 mature out 60 30-day naive rate 2.273 30-day naive rate 136,000 mature out 90 XGBoost tabular 2.677 30-day naive rate 254,000 
+
+Table 7: Descriptive lowest-error configurations among executed aggregate network-level forecasting tasks (2019–2023). Each invoice enters network totals once.                                                                         
+
+> Network Target Days Lowest Log-MAE Model Log-MAE Lowest Raw-MAE Model Raw MAE Dates
+> amount 30 30-day naive rate 0.519 Ridge 6.49 ×10 859 amount 60 30-day naive rate 0.490 30-day naive rate 1.18 ×10 958 amount 90 30-day naive rate 0.517 30-day naive rate 1.78 ×10 957 count 30 30-day naive rate 0.264 30-day naive rate 2,560 59 count 60 30-day naive rate 0.251 30-day naive rate 5,670 58 count 90 30-day naive rate 0.276 30-day naive rate 9,630 57 weighted 30 30-day naive rate 0.608 Ridge 1.96 ×10 859 weighted 60 30-day naive rate 0.559 365-day historical rate 3.38 ×10 858 weighted 90 365-day historical rate 0.580 365-day historical rate 3.47 ×10 857
+
+plementary task on either scale. At the aggregate monthly network level (57–59 test origins), 30-day naive rates, 365-day historical rates, and Ridge regression dominate across issuance count, face value, and maturity-weighted exposure. 
+
+## 11 Explainability Results and Attribution Stability 
+
+Across 2,500 held-out observations (500 per year across 2019–2023), interventional TreeSHAP verifies local additivity with maximum residual 6 .32 × 10 −6 raw log-output units. Addressing H4, global absolute-attribution shares separate sharply across feature families: own histories and booked maturities account for 67.24% of total absolute attribution, directed graph and neighbor features contribute 23.51%, and aligned rolling embeddings account for 9.24%. As shown in Figure 11, the top five individual predictors are hist_mature_out_30 , neighbor_out _q_in_eur , hist_count_out_90 , hist_mature_out_90 , and hist_count_out_365 , followed by hist_mature_out_365 , mane_temporal_eur , and q_out_eur .Figure 12 plots binned held-out TreeSHAP dependence profiles for the top two features (hist_mature_out_30 and neighbor_out_q_in_eur ). While trailing 30-day outgoing maturity exhibits a clear monotonic positive relationship with raw log-scale model predictions across all five years, the neighbor proximity feature displays visibly greater cross-year dispersion. Across the full feature vector, pairwise year-to-year Spearman rank correlations of mean absolute TreeSHAP range from 0.486 (2020 vs. 2023) to 0.651 (2019 vs. 2020), indicating moderate rank 17 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 Mean absolute TreeSHAP: log1p model output temp_emb_2 age_days pagerank_out hist_mature_in_30 temp_emb_1 hist_amount_out_90 hist_amount_out_365 q_out_eur mane_temporal_eur hist_mature_out_365 hist_count_out_365 hist_mature_out_90 hist_count_out_90 neighbor_out_q_in_eur hist_mature_out_30 Feature 
+
+Primary outgoing 30-day maturity model Figure 11: Global TreeSHAP feature importance (mean absolute attribution on raw log(1 + EUR) output) for the primary outgoing 30-day maturity rolling XGBoost model. 0 2 4 6 8 10 12 hist_mature_out_30 (model-input scale) 0123Mean SHAP: log1p output        
+
+> Binned held-out attributions
+> 0.0 2.5 5.0 7.5 10.0 12.5 15.0 17.5 neighbor_out_q_in_eur (model-input scale) 0.5
+> 0.0 0.5 1.0 1.5 Mean SHAP: log1p output
+> Binned held-out attributions
+
+Figure 12: Binned held-out TreeSHAP dependence profiles (10 bins per year) for the two highest-attribution predictors: hist_mature_out_30 (left) and neighbor_out_q_in_eur (right). 
+
+persistence alongside non-trivial year-to-year redistribution (Figure 13; complete annual family shares and rank-correlation matrices appear in Appendix E). Crucially, the fact that directed graph features and embeddings receive 32.75% combined prediction attribution while failing to improve out-of-sample log-MAE illustrates the distinction between prediction attribution and accuracy contribution emphasized by Hué et al. (2026). 18 2019 2020 2021 2022 2023 Held-out year hist_mature_out_30 neighbor_out_q_in_eur hist_count_out_90 hist_mature_out_90 hist_count_out_365 hist_mature_out_365 mane_temporal_eur q_out_eur hist_amount_out_365 hist_amount_out_90 temp_emb_1 hist_mature_in_30 Feature 
+
+> 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 Mean absolute SHAP: log1p output
+
+Figure 13: Cross-year TreeSHAP attribution stability across 2019–2023 for the twelve highest-importance predictors on a common color scale. 
+
+## 12 Robustness, Temporal Generalization, and Computational Cost 
+
+Figure 14 tracks annual held-out log-MAE and nominal 90% interval coverage across 2019–2023. Rolling XGBoost empirical annual coverage ranges from 85.57% to 92.93% (pooled 91.70%), reflecting unadapted pre-test calibration intervals facing shifting yearly zero shares and tail magnitudes. Figure 15 disaggregates equal-date annual H1–H3 contrasts alongside annual zero-target shares and prior-year embedding availability. While H1 favors tabular XGBoost in 2019– 2022 (peaking at +0 .235 in 2020) and turns negative only in 2023 ( −0.077), H2 remains positive (favoring directed graph features over rolling embeddings) in every single held-out year (+0 .004 to +0 .038). Block-length and metric-scale sensitivity checks confirm robustness of the null/negative find-ing (Appendix E, Table 10). Across 3-, 6-, and 12-month circular blocks, H1 remains incon-clusive (unadjusted p ∈ [0 .094 , 0.183]), H2 remains significantly adverse for rolling embeddings (p ∈ [0 .005 , 0.014]), and H3 remains indistinguishable from zero ( p ∈ [0 .506 , 0.704]). On the raw-EUR MAE scale with 6-month blocks, the equal-date H1 contrast is EUR +8 .87 (95% CI [EUR − 1,335 .43 , EUR 1 ,542 .24], p = 0 .995), confirming zero economically meaningful gain. Partial directional ablations and runtime costs appear in Figure 16. Removing outgoing-suffix graph columns ( no_debtor ) lowers pooled log-MAE from 1.767 to 1.588 (below tabular XGBoost at 1.606), whereas removing incoming-suffix graph columns ( no_creditor ) yields 1.615; because own histories, shared-role features, and undirected embeddings remain present, these results indicate sensitivity to noisy high-dimensional directional graph covariates under 19 2019 2020 2021 2022 2023 Held-out year 0.8 1.0 1.2 1.4 1.6 1.8 Mean absolute log1p error     
+
+> Zero tab Naive tab XGBoost tab XGBoost graph XGBoost static XGBoost temporal
+> 2019 2020 2021 2022 2023 Held-out year 0.82 0.84 0.86 0.88 0.90 0.92 0.94 Empirical interval coverage
+> Nominal 90%
+
+Figure 14: Held-out annual primary log-MAE (left) and empirical containment of nominal 90% split-residual intervals (right) across 2019–2023. 2019 2020 2021 2022 2023 Held-out year 0.10     
+
+> 0.05
+> 0.00 0.05 0.10 0.15 0.20 0.25 Temporal minus comparator: date log-MAE  H1 tab; H2 graph; H3 static
+> H1 H2 H3
+> 2019 2020 2021 2022 2023 Held-out year 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 Firm-origin proportion
+> Outgoing maturity zero share Prior-year embedding availability
+
+Figure 15: Annual equal-date log-MAE contrasts for H1–H3 (left; negative favors rolling) alongside annual outgoing maturity zero share and prior-year static embedding availability (right). 
+
+the 5,000-row training cap rather than total irrelevance of bilateral roles. Summed primary-fold preprocessing, fitting, and prediction time rises from 1.99 s (tabular XGBoost) to 3.03 s (directed graph), 3.28 s (static), and 3.46 s (rolling), excluding upstream graph construction and random-walk embedding overhead. 
+
+## 13 Discussion 
+
+The empirical evidence rejects the assumption that appending temporal graph embeddings automatically improves firm-level contractual invoice forecasting. Across 606,641 held-out firm-origin observations, rolling node2vec XGBoost records higher pooled log-MAE (1.767) than tabular XGBoost (1.606), fails to establish an equal-date gain under H1 (Holm p = 0 .262), per-forms significantly worse than explicit directed graph features under H2 (Holm p = 0 .027), and shows no detectable advantage over prior-year static embeddings under H3 (Holm p = 0 .616). Equally striking, the constant zero baseline attains the lowest pooled log-MAE (1.391), under-scoring why zero-heavy financial regression benchmarks must retain trivial baselines to prevent 20 0.00 0.25 0.50 0.75 1.00 1.25 1.50 1.75 Pooled firm-origin log-MAE XGBoost tab XGBoost graph XGBoost static XGBoost temporal XGBoost no debtor XGBoost no creditor        
+
+> Partial feature ablations
+> 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 Seconds, summed over primary folds XGBoost graph XGBoost static XGBoost tab XGBoost temporal
+> Fit / preprocessing / prediction only
+
+Figure 16: Partial directional feature ablations (left) and cumulative primary-fold preprocessing, fitting, and prediction runtimes across XGBoost feature blocks (right). 
+
+overclaiming modest improvements over weak comparators (Huang et al., 2023; Kureljusic and Metz, 2023). Target framing explains much of this behavior. Separating cutoff-known booked maturities 
+
+Brv,t,h from newly issued within-horizon maturities Y mature ,r v,t,h removes predictable deterministic backlog from the target and exposes the genuine sparsity of short-horizon new issuance (79.28% zeros overall; 97.17% on the creditor side). Under squared-error training on log(1 + Y ) with a 5,000-row per-fold fitting cap, adding noisy undirected embedding coordinates increases vari-ance and shifts predictions slightly above zero on inactive firm-origins, inflating log-MAE while delivering negligible raw-EUR variance explanation ( R2 = 0 .0034). Relative to our companion study (Madugula et al., 2026), this manuscript shifts cleanly from retrospective structural analysis and contemporaneous concentration modeling to explicit cutoff-safe future labeling, multi-learner out-of-sample benchmarking, and explanation stability auditing. Reusing the cent-preserving graph engine and MANE indicator as candidate predictors demonstrates that structurally informative systemic exposure indicators do not automatically translate into superior firm-level short-horizon predictive accuracy. Likewise, contrasting our ledger with externally labeled banking studies (Berloco et al., 2021; Cheng et al., 2020) clarifies why observed payment and default data remain indispensable when moving from contractual issuance monitoring to credit-loss or liquidity-contagion forecasting. 
+
+## 14 Theoretical and Practical Implications 
+
+Methodologically, this benchmark formalizes a clean separation among three distinct contractual quantities: cutoff-known booked maturities, future newly issued face value, and future newly issued within-horizon maturity. Evaluating representation increments against information-rich tabular histories (including booked schedules) and zero/naive baselines enforces empirical dis-cipline across both log-transformed and raw monetary scales. Furthermore, pairing TreeSHAP audits with formal hypothesis contrasts demonstrates empirically that non-trivial SHAP attri-bution shares (32.75% combined for graph and embedding predictors) can coexist with zero or negative out-of-sample accuracy gains (Hué et al., 2026). Practically, in authorized working-capital monitoring or supply-chain finance workflows, con-21 tractual forecasts should be used solely as triage signals—highlighting portfolios, calendar dates, or counterparties with anticipated issuance bursts or wide residual intervals for human verifi-cation. Any actual credit underwriting or invoice-financing decision requires externally veri-fied outstanding balances, legal enforceability, anti-double-financing checks, and counterparty creditworthiness. From a systems-engineering perspective, the accuracy–complexity trade-off strongly favors lean tabular baselines or explicit low-dimensional directed summaries over rolling random-walk embedding pipelines whose construction, alignment, and opacity overheads yield no measured forecasting gain. 
+
+## 15 Limitations 
+
+Several material boundaries govern interpretation of these findings: 1. Resource-bounded training cap: Although the entire 749,952-invoice ledger is audited and all 606,641 held-out test rows are evaluated intact, each learned training fold is uniformly capped at 5,000 firm-origin rows for memory feasibility. This cap may under-sample rare extreme exposures; conclusions therefore apply to this resource-bounded specification rather than unconstrained full-panel optimization or exhaustive hyperparameter tuning. 2. Non-neural temporal representation: Rolling embeddings use undirected weighted 
+
+node2vec with past-only orthogonal Procrustes alignment rather than end-to-end continuous-time neural architectures (such as TGN or DySAT). Undirected projection discards edge orientation inside the 8-dimensional embedding block. 3. Ledger provenance and unobserved outcomes: Payments, defaults, recoveries, firm sizes, industry codes, and operational record-publication timestamps are unobserved. The sepa-rately curated 2021 corpus lacks a cross-year entity crosswalk, and 13 extreme literal due dates remain unaltered in the analytical panel. 4. Statistical and explanation scope: Fixed split-residual intervals yield empirical coverage only without distribution-free nonstationary guarantees. TreeSHAP evaluates a single primary learner across 2,500 sampled held-out rows and does not identify causal effects or span network-total models. 
+
+## 16 Conclusion 
+
+Within a strictly leakage-audited, horizon-purged, resource-bounded forecasting benchmark spanning 749,952 real-world B2B invoices (2012–2023) and 606,641 held-out firm-origin obser-vations (2019–2023), temporal graph embeddings do not improve forecasts of newly issued 30-day debtor-side contractual maturity exposure. Hypothesis H1 finds no statistically detectable improvement over tabular XGBoost (Holm-adjusted p = 0 .262), H2 shows a statistically signif-icant degradation when adding rolling embeddings to directed graph features (Holm-adjusted 
+
+p = 0 .027), and H3 detects no difference between rolling and prior-year static embeddings (Holm-adjusted p = 0 .616). Across both firm-level and aggregate network tasks, simple zero, 22 naive-rate, and tabular tree or linear models consistently match or outperform more complex graph-embedding pipelines. Held-out TreeSHAP confirms that own-firm histories and booked maturities drive 67.24% of raw log-output attribution. Rather than proving that temporal graphs can never aid receivables forecasting, this study establishes a transparent, reproducible negative baseline demonstrating that representation complexity must earn its place against cutoff-safe tabular and trivial benchmarks. 
+
+## Data Availability, Ethics, and Declarations 
+
+Data and Code Availability. The empirical analysis uses the pseudonymized atomic invoice ledger archived on Mendeley Data under a CC BY 4.0 license (Esteva de la Rosa, 2026) (DOI: 
+
+10.17632/28rbmvwsm9.1 ; SHA-256 master digest e139b8dc75b7334d243874b6ebdaf1798c 9969038b193f7eb4cd0e873bcc1a88 ), with companion curation utilities at https://github .com/peplluis7/onemillioninvoices and prior structural analysis reported in Madugula et al. (2026). All executed Python scripts ( invoice_graph_core.py , run_forecasting_ benchmark.py , run_selftest.py , run_diagnostics.py , build_reporting_tables.py ,
+
+replot_empirical_figures.py , render_conceptual_diagrams.py ), pinned dependency specifications, six Mermaid diagram specifications, raster copies of all 16 figures, and 25 privacy-safe aggregate CSV/JSON outputs are bundled in the arXiv ancillary directory ( anc/ ). Raw invoices, firm-origin panels, individual forecasts, and individual SHAP vectors are excluded to preserve transaction-level confidentiality. 
+
+Ethics and Privacy Statement. All ledger records were pseudonymized prior to public re-lease; no re-identification attempt was performed, no human-subjects intervention occurred, and all released visual and tabular outputs are aggregated or bin-censored (minimum 10 observations per bin). 
+
+Declaration of Generative AI and AI-Assisted Technologies in the Writing and Analytical Process. In accordance with publisher fair-use and research-integrity policies, generative AI assistance was used under author supervision for Python code scaffolding, La-TeX formatting, manuscript copy-editing, and bibliographic verification checks. All empirical computations, automated leakage/metric tests, scientific interpretations, and final text were independently audited and verified by the authors, who take full responsibility for the integrity and accuracy of the published work. 
+
+CRediT Author Contributions. Sai Srikanth Madugula: Conceptualization, Methodology, Software, Validation, Formal analysis, Visualization, Writing – original draft, Writing – review & editing. Peplluis Esteva de la Rosa: Conceptualization, Data curation, Methodology, Su-pervision, Writing – review & editing. Daya Shankar: Methodology, Validation, Supervision, Writing – review & editing. 
+
+Funding. This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. 
+
+Declaration of Competing Interest. The authors declare that they have no known compet-ing financial interests or personal relationships that could have appeared to influence the work 23 Table 8: Observed eight-column schema of the audited master invoice ledger (original_data_dictionary.csv ).                                                    
+
+> Field Type Unit Definition Preservation Missingness Rule
+> invoice_code String Pseudonym Unique recorded invoice ID Source preserved Validation halts if missing
+> debtor_code String Pseudonym Recorded owing firm ID Source preserved Validation halts if missing
+> creditor_code String Pseudonym Recorded claiming firm ID Source preserved Validation halts if missing
+> amount_cents Integer EUR cents Literal recorded face value Source preserved Positive integer required
+> issue_date ISO string Calendar date Literal recorded issue date Source preserved Valid ISO date required
+> due_date ISO string Calendar date Literal contractual due date Source preserved Valid date with ui≥si
+> issue_cohort Integer Year Recorded issue calendar year Source preserved Must match issue_date analysis_role String Category issue_cohort or terminal_bridge_only Source preserved Strict role partitioning
+
+Table 9: Annual observation composition, sparsity, exposure scale, and static-embedding availability across held-out test years ( year_shift.csv ).                                           
+
+> Year Firm-Origins Dates Zero Share (%) Mean Out 30d (EUR) P99 Out 30d (EUR) Dual-Role (%) Static Avail. (%)
+> 2019 56,872 12 74.58 11,755.92 103,308.32 6.33 13.36 2020 398,598 12 75.75 9,674.51 30,594.58 4.37 47.73 2021 98,537 12 90.96 58,086.50 256,275.16 15.40 83.96 2022 27,236 12 86.17 624,704.81 2,880,719.13 50.93 82.71 2023 25,398 11 87.22 210,416.44 1,600,818.26 47.08 66.01
+
+reported in this paper. 
+
+## A Original Data Dictionary and Variable Operationalization 
+
+Table 8 records the exact eight-column schema of the master ledger. Complete per-variable operationalization across all firm-panel and network-panel predictors, targets, transformations, and missingness rules is archived in anc/tables/variable_operationalisation.csv .
+
+## B Target Filters, Cutoff Conventions, and Observation Shifts 
+
+All monthly origins span 31 January 2013 through 30 November 2023 (131 origins). Active-firm eligibility at origin t requires at least one issued invoice in either role during ( t − 90 , t ]. Incomplete terminal horizons ( t + h > 2023-12-31) are masked as NaN . Table 9 documents the pronounced annual compositional and sparsity shifts across the five held-out evaluation years. 
+
+## C Feature Blocks, Preprocessing, and Resource Boundaries 
+
+Exact feature memberships for the tabular, directed-graph, static-embedding, rolling-embedding, partial-ablation, and system-level blocks are archived in a n c / t a b l e s / f e a t u re_sets.json . All scaling, median imputation, and training-row sampling (cap 5,000 rows per eligible fold, seed 1729 + Ytest ) fit strictly inside each fold’s purged training set; full calibration and test panels are evaluated without subsampling. 
+
+## D Leakage Audits and Verification Suite 
+
+Automated unit and empirical boundary tests executed in a n c / r u n _ s e l f t e s t . p y and 
+
+anc/run_diagnostics.py passed all 12 verification checks ( selftest.json ) and all 14 independent primary metric recomputations ( verification.json ): synthetic target-boundary 24 Table 10: Block-length (3, 6, 12 months) and metric-scale (log(1+EUR) vs. raw EUR MAE) sensitivity for equal-date primary contrasts across 59 held-out origins ( block_scale_sensitivity.csv ). 
+
+Contrast Scale Block (mo.) Difference 95% CI Low 95% CI High Raw p
+
+H1 (Rolling − Tabular) log-MAE 3 +0 .05599 −0.00602 +0 .12720 0.094 H1 (Rolling − Tabular) log-MAE 6 +0 .05599 −0.01438 +0 .13236 0.131 H1 (Rolling − Tabular) log-MAE 12 +0 .05599 −0.02504 +0 .14469 0.183 H2 (Rolling − Graph) log-MAE 3 +0 .01823 +0 .00394 +0 .02979 0.005 H2 (Rolling − Graph) log-MAE 6 +0 .01823 +0 .00358 +0 .03031 0.009 H2 (Rolling − Graph) log-MAE 12 +0 .01823 +0 .00302 +0 .03004 0.014 H3 (Rolling − Static) log-MAE 3 −0.00699 −0.02984 +0 .01353 0.506 H3 (Rolling − Static) log-MAE 6 −0.00699 −0.03725 +0 .01969 0.616 H3 (Rolling − Static) log-MAE 12 −0.00699 −0.04293 +0 .02511 0.704 Supp. (Graph − Tabular) log-MAE 6 +0 .03776 −0.03861 +0 .12298 0.367 H1 (Rolling − Tabular) Raw EUR MAE 6 +8 .87 −1,335 .43 +1 ,542 .24 0.995 H2 (Rolling − Graph) Raw EUR MAE 6 −378 .91 −1,403 .17 +684 .23 0.475 H3 (Rolling − Static) Raw EUR MAE 6 +207 .03 −700 .46 +1 ,057 .90 0.644 Supp. (Graph − Tabular) Raw EUR MAE 6 +387 .78 −912 .12 +1 ,474 .24 0.490 
+
+Table 11: Annual mean absolute TreeSHAP attributions summed by feature family on raw log(1+EUR) model outputs ( shap_family.csv ).                                          
+
+> Year Own History / Booked Directed Graph / Neighbor Aligned Rolling Embeddings Max Additivity Error
+> 2019 1.4247 0.2371 0.1724 5.93 ×10 −6
+> 2020 1.4912 0.7420 0.1465 2.03 ×10 −6
+> 2021 1.9749 0.5352 0.3342 3.91 ×10 −6
+> 2022 2.4007 0.9987 0.4315 6.32 ×10 −6
+> 2023 2.5761 0.9374 0.2716 5.79 ×10 −6
+> Pooled Share 67.24% 23.51% 9.24% ≤6.32 ×10 −6
+
+Table 12: Pairwise cross-year Spearman rank correlations of mean absolute TreeSHAP feature impor-tance across held-out years ( shap_rank_stability.csv ). 
+
+Year 2019 2020 2021 2022 2023 
+
+2019 1.000 0.651 0.583 0.646 0.639 2020 0.651 1.000 0.616 0.650 0.486 2021 0.583 0.616 1.000 0.566 0.553 2022 0.646 0.650 0.566 1.000 0.613 2023 0.639 0.486 0.553 0.613 1.000 separation, booked-versus-new maturity isolation, future-node exclusion, prefix feature invari-ance on truncated ledgers, exact integer-cent aggregation, purged 30/60/90-day split boundaries (leakage_folds.csv ), signed embedding scaling, deterministic walk reproduction, empirical horizon masking, feature–label column disjointness, nonnegative firm ages, and finite aligned embedding coordinates. 
+
+## E Supplementary Sensitivity, SHAP Family, and Stability Ta-bles 
+
+Tables 10, 11, and 12 report complete block-length and raw-EUR sensitivity contrasts, annual TreeSHAP feature-family magnitudes, and cross-year Spearman rank stability correlations. 25 Table 13: Executable replication modules and conceptual diagram assets bundled in the ancillary archive ( anc/ ).          
+
+> Ancillary File Executed Functional Role
+> invoice_graph_core.py Cent-preserving directed graph engine and schema validator adapted from Madugula et al. (2026)
+> run_forecasting_benchmark.py Panel construction, targets, rolling/static node2vec , learner training, intervals, contrasts
+> run_selftest.py 12 synthetic and empirical cutoff, purge, booked-separation, and cent-integrity tests
+> run_diagnostics.py Independent primary metric recomputation, annual shift diagnostics, block sensitivity
+> build_reporting_tables.py Privacy-safe aggregate CSV export, operationalization ledger, binned figure inputs
+> replot_empirical_figures.py Standalone regeneration of empirical vector figures (Figures 7–16) from aggregate CSVs
+> render_conceptual_diagrams.py Mermaid CLI renderer for the six workflow diagrams ( diagrams/fig01..fig06*.mmd )
+
+## F Executable Software Pipeline and Reproducibility Protocol 
+
+Table 13 indexes the complete executable Python modules and conceptual diagram sources archived inside anc/ . Full reproduction commands, exact package versions (Python 3.13, nump y2.3.5 , pandas2.2.3 , scipy1.17.1 , networkx3.7 , scikit-learn1.6.1 , gensim4.4.0 ,
+
+xgboost-cpu3.4.1 , lightgbm4.7.0 , shap0.54.1 ), and environment manifests are documented in anc/README_REPLICATION.txt , anc/requirements.txt , and anc/environment.json .
+
+## References 
+
+Kjersti Aas, Martin Jullum, and Anders Løland. Explaining individual predictions when features are dependent: More accurate approximations to Shapley values. Artificial Intelligence , 298: 103502, 2021. doi: 10.1016/j.artint.2021.103502 .Daron Acemoglu, Vasco M. Carvalho, Asuman Ozdaglar, and Alireza Tahbaz-Salehi. The net-work origins of aggregate fluctuations. Econometrica , 80(5):1977–2016, 2012. doi: 10.3982/ ECTA9623 .Francesca Arrigo, Desmond J. Higham, Vanni Noferini, and Ryan Wood. Dynamic Katz and related network measures. Linear Algebra and its Applications , 2022. doi: 10.1016/j.laa. 2022.08.022 .Rina Foygel Barber, Emmanuel J. Candès, Aaditya Ramdas, and Ryan J. Tibshirani. Conformal prediction beyond exchangeability. The Annals of Statistics , 51(2):816–845, 2023. doi: 10.1 214/23-aos2276 .Alejandro Barredo Arrieta, Natalia Díaz-Rodríguez, Javier Del Ser, Adrien Bennetot, Siham Tabik, Alberto Barbado, Salvador Garcia, Sergio Gil-Lopez, Daniel Molina, Richard Ben-jamins, Raja Chatila, and Francisco Herrera. Explainable artificial intelligence (XAI): Con-cepts, taxonomies, opportunities and challenges toward responsible AI. Information Fusion ,58:82–115, 2020. doi: 10.1016/j.inffus.2019.12.012 .Christoph Bergmeir and José M. Benítez. On the use of cross-validation for time series predictor evaluation. Information Sciences , 191:192–213, 2012. Claudia Berloco, Gianmarco De Francisci Morales, Daniele Frassineti, Greta Greco, Hashani Kumarasinghe, Marco Lamieri, Emanuele Massaro, Arianna Miola, and Shuyi Yang. Predict-26 ing corporate credit risk: Network contagion via trade credit. PLOS ONE , 16(4):e0250115, 2021. doi: 10.1371/journal.pone.0250115 .Frédéric Boissay and Reint Gropp. Payment defaults and interfirm liquidity provision. Review of Finance , 17(6):1853–1894, 2013. doi: 10.1093/rof/rfs045 .Phillip Bonacich. Power and centrality: A family of measures. American Journal of Sociology ,92(5):1170–1182, 1987. doi: 10.1086/228631 .Leo Breiman. Random forests. Machine Learning , 45(1):5–32, 2001. doi: 10.1023/a:10109334 04324 .Sergey Brin and Lawrence M. Page. The anatomy of a large-scale hypertextual web search engine. Computer Networks and ISDN Systems , 30(1–7):107–117, 1998. doi: 10.1016/s016 9-7552(98)00110-x .Niklas Bussmann, Paolo Giudici, Dimitri Marinelli, and Jochen Papenbrock. Explainable ma-chine learning in credit risk management. Computational Economics , 2020. doi: 10.1007/s1 0614-020-10042-0 .A. Colin Cameron, Jonah B. Gelbach, and Douglas L. Miller. Robust inference with multiway clustering. Journal of Business & Economic Statistics , 29(2):238–249, 2011. doi: 10.1198/ jbes.2010.07136 .Vasco M. Carvalho. From micro to macro via production networks. Journal of Economic Perspectives , 28(4):23–48, 2014. doi: 10.1257/jep.28.4.23 .Vítor Cerqueira, Luís Torgo, and Igor Mozetič. Evaluating time series forecasting models: An empirical study on performance estimation methods. Machine Learning , 109:1997–2028, 2020. doi: 10.1007/s10994-020-05910-7 .Tianqi Chen and Carlos Guestrin. XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining ,2016. doi: 10.1145/2939672.2939785 .Dawei Cheng, Zhibin Niu, and Liqing Zhang. Delinquent events prediction in temporal networked-guarantee loans. IEEE Transactions on Neural Networks and Learning Systems ,2020. doi: 10.1109/tnnls.2020.3027346 .Andrea Cini, Alexander Jenkins, Danilo P. Mandic, Cesare Alippi, and Filippo Maria Bianchi. Relational conformal prediction for correlated time series, 2025. arXiv preprint arXiv:2502.09443. Ewan R. Colman and Nathaniel Charlton. Separating temporal and topological effects in walk-based network centrality. Physical Review E , 94(1):012313, 2016. doi: 10.1103/physreve.9 4.012313 .27 Petter Eilif de Lange, Borger Melsom, Christian Bakke Vennerød, and Sjur Westgaard. Ex-plainable AI for credit assessment in banks. Journal of Risk and Financial Management , 15 (12):556, 2022. doi: 10.3390/jrfm15120556 .Francis X. Diebold and Roberto S. Mariano. Comparing predictive accuracy. Journal of Business & Economic Statistics , 13(3):253–263, 1995. doi: 10.1080/07350015.1995.10524599 .Naihua Duan. Smearing estimate: A nonparametric retransformation method. Journal of the American Statistical Association , 78(383):605–610, 1983. Peplluis Esteva de la Rosa. Atomic common-day invoice clearing: Pseudonymized invoice records and reproducibility data, 2012–2023 (version 1), 2026. URL https://doi.org/10.17632/2 8rbmvwsm9.1 .Daniela Fabbri and Leora Klapper. Bargaining power and trade credit. Journal of Corporate Finance , 41:66–80, 2016. doi: 10.1016/j.jcorpfin.2016.07.001 .Giorgio Fagiolo. Clustering in complex directed networks. Physical Review E , 76(2):026107, 2007. doi: 10.1103/physreve.76.026107 .Linton C. Freeman. Centrality in social networks: Conceptual clarification. Social Networks , 1 (3):215–239, 1978. doi: 10.1016/0378-8733(78)90021-7 .Jerome H. Friedman. Greedy function approximation: A gradient boosting machine. The Annals of Statistics , 29(5):1189–1232, 2001. doi: 10.1214/aos/1013203451 .Isaac Gibbs and Emmanuel J. Candès. Adaptive conformal inference under distribution shift, 2021. arXiv preprint arXiv:2106.00170. Tilmann Gneiting. Making and evaluating point forecasts. Journal of the American Statistical Association , 106(494):746–762, 2011. Yury Gorishniy, Ivan Rubachev, Valentin Khrulkov, and Artem Babenko. Revisiting deep learning models for tabular data, 2021. arXiv preprint arXiv:2106.11959. Léo Grinsztajn, Edouard Oyallon, and Gaël Varoquaux. Why do tree-based models still outper-form deep learning on typical tabular data? In Advances in Neural Information Processing Systems , volume 35, 2022. doi: 10.52202/068431-0037 .Aditya Grover and Jure Leskovec. node2vec: Scalable feature learning for networks. In Pro-ceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , 2016. doi: 10.1145/2939672.2939754 .William L. Hamilton, Rex Ying, and Jure Leskovec. Inductive representation learning on large graphs, 2017. arXiv preprint arXiv:1706.02216. Arthur E. Hoerl and Robert W. Kennard. Ridge regression: Biased estimation for nonorthogonal problems. Technometrics , 12(1):55–67, 1970. doi: 10.1080/00401706.1970.10488634 .28 Sture Holm. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics , 6(2):65–70, 1979. doi: 10.2307/4615733 .Petter Holme and Jari Saramäki. Temporal networks. Physics Reports , 519(3):97–125, 2012. doi: 10.1016/j.physrep.2012.03.001 .Shenyang Huang, Farimah Poursafaei, Jacob Danovitch, Matthias Fey, Weihua Hu, Emanuele Rossi, Jure Leskovec, Michael M. Bronstein, Guillaume Rabusseau, and Reihaneh Rabbany. Temporal graph benchmark for machine learning on temporal graphs, 2023. arXiv preprint arXiv:2307.01026. Sullivan Hué, Christophe Hurlin, Christophe Pérignon, and Sébastien Saurin. Measuring the driving forces of predictive performance: Application to credit scoring. Management Science ,2026. doi: 10.1287/mnsc.2023.02025 .Rob J. Hyndman and Anne B. Koehler. Another look at measures of forecast accuracy. Inter-national Journal of Forecasting , 22(4):679–688, 2006. doi: 10.1016/j.ijforecast.2006.03 .001 .Sayash Kapoor and Arvind Narayanan. Leakage and the reproducibility crisis in machine-learning-based science. Patterns , 4(9):100804, 2023. doi: 10.1016/j.patter.2023.100804 .Seyed Mehran Kazemi, Rishab Goel, Kshitij Jain, Ivan Kobyzev, Akshay Sethi, Peter Forsyth, and Pascal Poupart. Representation learning for dynamic graphs: A survey. Journal of Machine Learning Research , 21(70):1–73, 2020. Guolin Ke, Qi Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye, and Tie-Yan Liu. LightGBM: A highly efficient gradient boosting decision tree. In Advances in Neural Information Processing Systems , volume 30, pages 3146–3154, 2017. Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks, 2017. Published at ICLR 2017; arXiv:1609.02907. Nobuhiro Kiyotaki and John Moore. Credit chains. Working paper, University of Minnesota and London School of Economics, 1997. I. Elizabeth Kumar, Suresh Venkatasubramanian, Carlos Scheidegger, and Sorelle A. Friedler. Problems with Shapley-value-based explanations as feature importance measures, 2020. arXiv preprint arXiv:2002.11097. Hans R. Künsch. The jackknife and the bootstrap for general stationary observations. The Annals of Statistics , 17(3):1217–1241, 1989. doi: 10.1214/aos/1176347265 .Marko Kureljusic and Jonas Metz. The applicability of machine learning algorithms in accounts receivables management. Journal of Applied Accounting Research , 24(4):769–786, 2023. doi: 10 .1108/JAAR-05-2022-0116 .29 Jing Lei, Max G’Sell, Alessandro Rinaldo, Ryan J. Tibshirani, and Larry Wasserman. Distribution-free predictive inference for regression. Journal of the American Statistical As-sociation , 113(523):1094–1111, 2018. doi: 10.1080/01621459.2017.1307116 .Yushan Liu, Yunpu Ma, Marcel Hildebrandt, Mitchell Joblin, and Volker Tresp. TLogic: Tempo-ral logical rules for explainable link forecasting on temporal knowledge graphs. In Proceedings of the AAAI Conference on Artificial Intelligence , volume 36, 2022. doi: 10.1609/aaai.v36 i4.20330 .Scott M. Lundberg and Su-In Lee. A unified approach to interpreting model predictions, 2017. arXiv preprint arXiv:1705.07874. Scott M. Lundberg, Gabriel Erion, Hugh Chen, Alex DeGrave, Jordan M. Prutkin, Bala Nair, Ronit Katz, Jonathan Himmelfarb, Nisha Bansal, and Su-In Lee. From local explanations to global understanding with explainable AI for trees. Nature Machine Intelligence , 2:56–67, 2020. doi: 10.1038/s42256-019-0138-9 .Sai Srikanth Madugula, Peplluis Esteva de la Rosa, and Daya Shankar. Beyond invoice volumes: Temporal network structure, maturity concentration, and systemic liquidity exposure in SME trade-credit networks, 2026. arXiv preprint arXiv:2611.28876. Ilya Makarov, Andrey Savchenko, Arseny Korovko, Leonid Sherstyuk, Nikita Severin, Dmitrii Kiselev, Aleksandr Mikheev, and Dmitrii Babaev. Temporal network embedding framework with causal anonymous walks representations. PeerJ Computer Science , 8:e858, 2022. doi: 10 .7717/peerj-cs.858 .Borger Melsom, Christian Bakke Vennerød, Petter Eilif de Lange, Lars Ole Hjelkrem, and Sjur Westgaard. Explainable artificial intelligence for credit scoring in banking. Journal of Risk ,2022. doi: 10.21314/jor.2022.046 .Tore Opsahl, Filip Agneessens, and John Skvoretz. Node centrality in weighted networks: Generalizing degree and shortest paths. Social Networks , 32(3):245–251, 2010. doi: 10.1016/ j.socnet.2010.03.006 .Bryan Perozzi, Rami Al-Rfou, and Steven Skiena. DeepWalk: Online learning of social repre-sentations. In Proceedings of the 20th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , 2014. doi: 10.1145/2623330.2623732 .Mitchell A. Petersen and Raghuram G. Rajan. Trade credit: Theories and evidence. Review of Financial Studies , 10(3):661–691, 1997. doi: 10.1093/rfs/10.3.661 .Dimitris N. Politis and Joseph P. Romano. The stationary bootstrap. Journal of the American Statistical Association , 89(428):1303–1313, 1994. doi: 10.1080/01621459.1994.10476870 .Nitendra Rajput and Karamjit Singh. Temporal graph learning for financial world: Algorithms, scalability, explainability & fairness. In Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining , 2022. doi: 10.1145/3534678.3542619 .30 Yaniv Romano, Evan Patterson, and Emmanuel J. Candès. Conformalized quantile regression. In Advances in Neural Information Processing Systems , volume 32, 2019. Emanuele Rossi, Ben Chamberlain, Fabrizio Frasca, Davide Eynard, Federico Monti, and Michael M. Bronstein. Temporal graph networks for deep learning on dynamic graphs, 2020. arXiv preprint arXiv:2006.10637. Cynthia Rudin. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence , 1:206–215, 2019. doi: 10 .1038/s42256-019-0048-x .Aravind Sankar, Yanhong Wu, Liang Gou, Wei Zhang, and Hao Yang. Dynamic graph repre-sentation learning via self-attention networks, 2018. arXiv preprint arXiv:1812.09430. Peter H. Schönemann. A generalized solution of the orthogonal procrustes problem. Psychome-trika , 31(1):1–10, 1966. doi: 10.1007/bf02289451 .Lloyd S. Shapley. A value for n-person games. In Harold W. Kuhn and Albert W. Tucker, editors, 
+
+Contributions to the Theory of Games, Volume II , pages 307–317. Princeton University Press, Princeton, NJ, 1953. Ravid Shwartz-Ziv and Amitai Armon. Tabular data: Deep learning is not all you need. Infor-mation Fusion , 81:84–90, 2022. doi: 10.1016/j.inffus.2021.11.011 .Uriel Singer, Ido Guy, and Kira Radinsky. Node embedding over temporal graphs. In Proceedings of the Twenty-Eighth International Joint Conference on Artificial Intelligence (IJCAI-19) ,2019. doi: 10.24963/ijcai.2019/640 .Tiziano Squartini, Francesco Picciolo, Franco Ruzzenenti, and Diego Garlaschelli. Reciprocity of weighted networks. Scientific Reports , 3:2729, 2013. doi: 10.1038/srep02729 .Leonard J. Tashman. Out-of-sample tests of forecasting accuracy: An analysis and review. 
+
+International Journal of Forecasting , 16(4):437–450, 2000. Robert Tibshirani. Regression shrinkage and selection via the lasso. Journal of the Royal Statistical Society: Series B (Methodological) , 58(1):267–288, 1996. doi: 10.1111/j.2517-6 161.1996.tb02080.x .Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio. Graph attention networks, 2018. Published at ICLR 2018; arXiv:1710.10903. Vladimir Vovk, Alexander Gammerman, and Glenn Shafer. Algorithmic Learning in a Random World . Springer, 2005. doi: 10.1007/b106715 .Jianfei Wang, Lina Zhou, Cuiqing Jiang, and Zhao Wang. Modeling and interpreting the propagation influence of neighbor information in time-variant networks with exemplification by financial risk prediction. Journal of Management Information Systems , 2025. doi: 10.108 0/07421222.2025.2452016 .31 Zonghan Wu, Shirui Pan, Guodong Long, Jing Jiang, Xiaojun Chang, and Chengqi Zhang. Connecting the dots: Multivariate time series forecasting with graph neural networks. In 
+
+Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining , 2020. doi: 10.1145/3394486.3403118 .Chen Xu and Yao Xie. Conformal prediction for time series. IEEE Transactions on Pattern Analysis and Machine Intelligence , 2023. doi: 10.1109/tpami.2023.3272339 .Ruiyao Zhang and Ping Zhou. Uncertainty quantification based on conformal prediction for industrial time series with distribution shift. IEEE Transactions on Industrial Informatics ,2025. doi: 10.1109/tii.2025.3529920 .32

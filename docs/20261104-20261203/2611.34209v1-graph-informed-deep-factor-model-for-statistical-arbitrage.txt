@@ -1,0 +1,475 @@
+Title: Graph-Informed Deep Factor Model for Statistical Arbitrage
+
+URL Source: https://arxiv.org/pdf/2611.34209v1
+
+Published Time: Thu, 26 Nov 2026 02:50:26 GMT
+
+Number of Pages: 22
+
+Markdown Content:
+# Graph-Informed Deep Factor Model for Statistical Arbitrage 
+
+# Evelyn Zhu 1, Mucheng Zhu 1, Brendan Martin 1, Mihai Cucuringu 1,2,31Department of Mathematics, University of California, Los Angeles (UCLA) 
+
+> 2
+
+Department of Statistics, University of Oxford 
+
+> 3
+
+Oxford-Man Institute of Quantitative Finance, University of Oxford 
+
+Abstract 
+
+Statistical arbitrage exploits temporary mispricings between similar assets in the cross-section of daily equity returns. We propose a nonlinear single-factor model, called a Graph-Informed Deep Factor (GIDF) model, whose per-stock loadings have cross-sectional dependence conditional on a latent network. The network captures cross-sectional return dependencies that remain after remov-ing the dominant eigenmodes of the return correlation matrix, thereby providing a complementary representation of inter-asset relationships beyond the leading sources of systematic variation. It is reconstructed from data using a novel method that we call the Factor-Adjusted Dynamic EWMA (FADE). A signed-edge graph attention mechanism then combines the reconstructed network with exogenous firm characteristics and macroeconomic variables. This graph-informed specification is designed to produce residuals that more effectively separate idiosyncratic mean-reverting dy-namics from cross-sectional co-movements, yielding economically useful signals for daily statistical arbitrage. In a comprehensive empirical study on daily U.S. equities from 2015 to 2024, GIDF outperforms classical factor models and state-of-the-art deep learning methods, achieving an out-of-sample Sharpe ratio of 1 .78 under the canonical Avellaneda–Lee rule. 
+
+Keywords: Graph attention networks, statistical arbitrage, asset pricing, factor models 
+
+# 1 Introduction 
+
+Statistical arbitrage exploits temporary mispricings in the cross-section of stock returns by trading a stock against a mimicking portfolio constructed to have the same systematic risk exposure. The temporary mispricings are computed from the residual return series after systematic sources of market return variation have been removed. When the residual deviates from its mean, the ar-bitrageur trades against the deviation and profits if the residual subsequently mean-reverts Avel-laneda and Lee [2010]. Our motivation is therefore to construct residuals that carry strong tradable idiosyncratic dynamics. To do this, we model the common market structures via a factor model 
+
+Ri,t = wi,t ft + εi,t in which the loadings wi,t are nonlinear functions of a latent network, firm characteristics, and macroeconomic variables. Crucially, the network component induces cross-sectional dependence among factor loadings. Our hypothesis is that conditioning the loadings on 1arXiv:2611.34209v1 [q-fin.ST] 25 Nov 2026 Figure 1: The Graph-Informed Deep Factor (GIDF) pipeline. Inputs from the CRSP point-in-time universe (2000–2024) feed the FADE graph construction, producing the signed sparse adjacency At in Eq. (2). An edge-conditioned graph attention layer (Eqs. (5)–(6)) consumes the standardized signed edge weights ˜At,ij together with firm characteristics concatenated to the LSTM-encoded macroeconomic state, producing factor loadings wi,t , which define the one-factor process Mt = 1 + P 
+
+> i∈U t
+
+wi,t Ri,t used as the training target (Section 3.4). the local dependency structure of each asset leads to a more economically meaningful decomposi-tion of returns and, consequently, to residuals with stronger exploitable temporal dynamics than those obtained from characteristic-only factor models. Classical approaches decompose the statistical arbitrage pipeline into two independent steps: identifying a factor model, then designing a trading rule for its residuals. Contributions to this pipeline have come from two largely separate strands of the literature, operating primarily at monthly and daily frequencies. The first, on deep-learning asset pricing Gu et al. [2021], Chen et al. [2024], Gu et al. [2020], relaxes the linearity of classical factor models Fama and French [2015] but is estimated at monthly frequency and models each stock’s factor loadings as a function only of its own characteristics in isolation, a convention introduced by Instrumented PCA Kelly et al. [2019]. The second strand Guijarro-Ordonez et al. [2025], which focuses on statistical arbitrage at daily frequency, retains classical PCA or Fama–French factors for the residual-construction step, placing its deep-learning contribution on the trading side rather than on the factor model. The current state of the art, Attention Factors for Statistical Arbitrage Epstein et al. [2025], partially bridges this frequency gap by training a conditional latent factor model on daily data. However, its factor construction takes only firm characteristics as input to its attention mechanism, with factor load-ings derived from characteristic-driven portfolio weights. Returns enter the model in two places: as training targets and as inputs to a downstream trading policy over the resulting residuals, never as inputs to the factor-loading map itself. Our approach differs in the input to the attention layer: GIDF conditions the loadings on a signed graph derived from cross-sectional residual return corre-lations after factor stripping. As such, each stock’s loading is a function of the residual-correlation neighborhood it sits in rather than of its own characteristics alone. The distinction is therefore not the use of attention or cross-sectional information per se, but the explicit conditioning of the attention mechanism on an estimated factor-adjusted return-dependency graph. This introduces a data-driven structural prior that complements characteristic-based cross-sectional interactions. Two questions remain open at the intersection of these literatures. First, the role of cross-sectional dependency structure in determining factor loadings has received limited attention in the daily setting. Recent work in monthly asset pricing Son and Lee [2022] incorporates a Pearson 2correlation graph into loading estimation and shows that graph-based conditioning can improve the factor tangency portfolio. We address this question by developing a graph construction procedure specifically designed to improve residual quality in the daily statistical-arbitrage setting. Second, deep factor models for daily statistical arbitrage remain underexplored: monthly deep factors are not calibrated to daily mean-reversion, and daily approaches typically couple factor and trading policy in a joint objective, rendering residual quality inseparable from execution choices. 
+
+Main Contribution. This paper introduces a Factor-Adjusted Dynamic EWMA (FADE) graph construction method and incorporates it into a novel nonlinear single-factor model for daily sta-tistical arbitrage. FADE constructs a daily signed dependency graph from returns after removing pervasive market factors, thereby isolating the idiosyncratic cross-sectional co-movement that re-mains. We incorporate this graph into the factor model through a masked signed-edge graph attention mechanism, which conditions the factor loadings on the residual dependency structure. The resulting Graph-Informed Deep Factor (GIDF) model is trained as a residual-construction step, independent of the downstream trading rule, under an unconditional no-arbitrage moment condition Hansen and Jagannathan [1991]. The training objective combines an unconditional asset-pricing moment condition, a return-reconstruction term, and a graph-based attention regularizer. Although the objective does not explicitly optimize residual mean-reversion or trading profitability, it is designed to produce economically meaningful return decompositions. Whether the resulting residuals exhibit exploitable mean-reverting dynamics is assessed independently through out-of-sample statistical and trading experiments. As illustrated in Figure 1, a fixed Avellaneda–Lee s-score trading rule Avellaneda and Lee [2010] applied identically to GIDF and every benchmark con-verts these residuals into positions. Holding the downstream trading rule fixed provides a controlled comparison of the economic usefulness of the residuals produced by the different factor models, although differences in residual scale, trading frequency, portfolio exposures, and turnover may also contribute to the observed performance differences. Under this framework, graph-informed resid-uals outperform both classical factor models and characteristic-only deep-learning benchmarks, suggesting that cross-sectional dependency structure provides a distinct source of pricing informa-tion beyond firm characteristics alone. 
+
+# 2 Related Work 
+
+# 2.1 Statistical arbitrage 
+
+This paper builds on the statistical arbitrage literature, organized around three problems: factor decomposition, residual signal extraction, and portfolio allocation. Classical parametric meth-ods focus on pairwise or small-portfolio strategies based on distance, cointegration, or copula techniques. Methods that exploit large panels of stock returns include the PCA factor model of Avellaneda and Lee Avellaneda and Lee [2010], which trades mean-reverting residuals through an s-score rule that has become the reference for factor-residual statistical arbitrage. More re-cent deep-learning approaches retain classical factors for the residual step and innovate on the 3trading side. Guijarro-Ordonez, Pelger, and Zanotti Guijarro-Ordonez et al. [2025] extract gen-eral time-series patterns from PCA residuals using a deep sequence model at daily frequency. Most closely related in application, Epstein, Wang, Choi, and Pelger Epstein et al. [2025] extend this framework by jointly optimizing an attention-based conditional latent factor model with a sequence-model trading policy for the objective of net-of-cost Sharpe, which conflates factor qual-ity with policy quality. Our approach isolates the factor decomposition itself, allowing residual quality to be evaluated independently of downstream trading decisions. 
+
+# 2.2 Conditional factor models 
+
+The workhorse models in equity asset pricing are the linear factor models exemplified by Fama and French Fama and French [2015] and Carhart Carhart [1997]. The theoretical foundation for factor-based return decompositions comes from arbitrage pricing theory Ross [1976], and the stochastic discount factor framework of Hansen and Jagannathan Hansen and Jagannathan [1991] justifies treating residuals as economically meaningful; a broader treatment appears in Cochrane Cochrane [2005]. Instrumented principal component analysis Kelly et al. [2019] extends the linear tradition by letting latent factor loadings depend linearly on observable firm characteristics. Recent deep-learning approaches generalize this mapping to nonlinear functions. Gu, Kelly, and Xiu benchmark a broad class of machine-learning methods for return prediction Gu et al. [2020] and propose a conditional autoencoder whose latent factor loadings are learned as nonlinear functions of firm characteristics Gu et al. [2021]. Chen, Pelger, and Zhu Chen et al. [2024] formulate factor estimation as a stochastic discount factor (SDF) problem trained under an adversarial no-arbitrage moment condition, thereby learning a nonlinear mapping from firm characteristics to the SDF. Across these approaches, each stock’s factor loading is a function only of its own characteristics. The panel is treated as an independent collection of assets, and cross-sectional dependencies between assets enter only through the systematic factor component. Our approach instead conditions the loading function on the entire cross-sectional configuration of the other assets through attention over a data-driven dependency graph, allowing the factor structure to reflect inter-asset relationships in addition to firm-specific characteristics. 
+
+# 2.3 Graph–based methods in finance 
+
+Graph neural networks provide a natural framework for encoding cross-asset dependencies. Build-ing on the graph convolutional network of Kipf and Welling Kipf and Welling [2017], a range of studies have applied graph neural networks to financial return prediction. Chen et al. Chen et al. [2018] use corporation-relationship graphs, Sawhney et al. Sawhney et al. [2020] apply hypergraph convolutions over multi-relational networks, and Matsunaga et al. Matsunaga et al. [2019] develop a rolling-window graph learning framework. Within this return-prediction thread, signed graph attention over raw correlation networks has been applied to next-period return forecasting Uddin et al. [2023], a task distinct from ours. In parallel, a separate thread applies graph-based methods specifically to statistical arbitrage at the trading or clustering layer, using signed-graph clustering machinery developed by Cucuringu et al. Cucuringu et al. [2019]. Jin, Cucuringu, and Cartea Jin 4et al. [2023] cluster the residual-correlation matrix into arbitrage portfolios, Bennett, Cucuringu, and Reinert Bennett et al. [2022] incorporate lead-lag structure into network clustering for multi-variate time series, and Korniejczuk and ´Slepaczuk Korniejczuk and ´Slepaczuk [2024] extend this direction to multi-pair strategies. In both threads, the graph is used for downstream trading, clustering, or prediction. In contrast, our approach incorporates graph structure directly into the factor-model loadings, using a signed graph derived from residual correlations after factor stripping to condition each stock’s factor loading on the residual dependency structure. 
+
+# 3 Methodology 
+
+# 3.1 Problem setup 
+
+We consider a universe of N assets with daily returns Rt ∈ RN , dx-dimensional time-varying firm characteristics xi,t ∈ Rdx , and a dm-dimensional macroeconomic state mt ∈ Rdm over trading days 
+
+t = 1 , . . . , T . The point-in-time tradable universe on day t is Ut ⊆ { 1, . . . , N }.A statistical arbitrage strategy trades the residuals of a systematic-plus-idiosyncratic decom-position Ri,t = χi,t + εi,t , where χi,t = wi,t ft is the systematic component. The Avellaneda–Lee trading rule is applied independently to each residual series ( εi,t )t∈[T ], so strategy performance depends on how strongly each εi,t mean-reverts. A K = 1 factor model will not, in general, deliver a diagonal residual covariance. Rather than targeting cross-sectional independence, we aim for stronger univariate mean-reversion than a characteristic-only factor model produces. Conditioning the factor-loading function on a signed dependency graph allows the direction of the estimated systematic component to adapt to the prevailing cross-sectional configuration of the market. However, conditional on the information available at a given time, the resulting systematic return component remains rank-one. Consequently, the graph does not generally eliminate mul-tiple independent sources of local co-movement. Our empirical hypothesis is that it nevertheless improves the choice of the factor direction and the economic usefulness of the resulting residuals. 
+
+# 3.2 FADE graph construction 
+
+For each trading day, we construct a signed sparse dependency graph from a rolling 252-day window of daily returns. 
+
+EWMA Spearman correlation. We compute an EWMA-weighted Spearman rank correlation matrix ˆCt ∈ RN ×N with halflife 60 trading days, so that recent observations dominate the estimate and the graph adapts to regime changes Pafka and Kondor [2003], Foster and Nelson [1996]. For reproducibility, we distinguish between the rank transformation and the subsequent exponential weighting. Let Wt = {t − L, . . . , t − 1} denote the historical estimation window, with L = 252, and define normalized exponential weights by 
+
+ωt,s = 2−(t−1−s)/h 
+
+P 
+
+> u∈W t
+
+2−(t−1−u)/h , s ∈ W t,
+
+5where h = 60 denotes the half-life in trading days. We compute the exponentially weighted correlation of the rank-transformed return series. Concretely, we compute ordinary within-window ranks on the raw return panel, with ties broken by averaging. The exponential weights ωt,s are then applied as a per-row scaling √ωt,s of the rank matrix, and Ledoit–Wolf shrinkage is subsequently fit on this weighted rank matrix. The construction is therefore equivalent to an exponentially weighted Pearson correlation of ordinary within-window ranks. Missing observations within the 252-day window are imputed by the within-window column mean after requiring each stock to have at least 50% of its entries present; stocks below this threshold are excluded from the day-t active universe, and days with fewer than 50 active stocks fall back to the identity Laplacian. Exponential weighting reduces the effective sample size relative to the nominal estimation-window length. For normalized exponential weights ωt,s , the effective sample size is 
+
+Teff = 1
+
+Pt−1 
+
+> s=t−L
+
+ω2
+
+> t,s
+
+.
+
+For our estimation window of L = 252 trading days and a half-life of 60 trading days, the effective sample size is approximately 155 observations. Consequently, the graph estimator operates in a particularly high-dimensional regime, further motivating regularization of the estimated depen-dency matrix. We use Spearman rank correlation because daily returns are heavy-tailed and rank correlation is robust to extreme values without requiring winsorization at the correlation step. Because the number of assets exceeds the effective number of historical observations, the empir-ical dependency matrix is potentially singular and its eigenstructure may be poorly estimated. We therefore regularize the rank-based dependency estimator using covariance shrinkage followed by rescaling to unit diagonal. We use the standard sklearn.covariance.LedoitWolf implementa-tion Ledoit and Wolf [2004], whose shrinkage target is a diagonal matrix with equal entries equal to the trace mean of the sample covariance and whose intensity is the Ledoit–Wolf 2004 closed-form oracle for linear shrinkage toward that target. We apply this estimator as a regularization heuristic on the exponentially weighted rank-transformed data; we do not re-derive its oracle intensity for the weighted-rank setting. The resulting shrunk covariance is rescaled to unit diagonal to recover a full-rank correlation matrix. In the high-dimensional regime N ≳ T , the raw sample correlation matrix is rank-deficient; we therefore apply Ledoit–Wolf shrinkage Ledoit and Wolf [2004] followed by rescaling to obtain a full-rank correlation matrix. 
+
+Factor stripping. We eigendecompose ˆCt into eigenvalues λ1 ≥ · · · ≥ λN with eigenvectors 
+
+v1, . . . , v N . The number of dominant factors to remove is determined using the Ahn–Horenstein eigenvalue-ratio test Ahn and Horenstein [2013], floored at Kmin = 5. The lower bound Kmin = 5 is introduced to prevent the eigenvalue-ratio criterion from retaining an excessively small number of dominant components, particularly when the leading market eigenvalue is well separated from the remaining spectrum. This choice is intended to remove a broader set of pervasive statistical modes before constructing the residual dependency graph. ˆΘt = ˆCt −
+
+> Kt
+
+X
+
+> k=1
+
+λkvkv⊤ 
+
+> k
+
+, Kt = max  KER  
+
+> t
+
+, K min 
+
+. (1) 6The residual matrix ˆΘt summarizes cross-sectional dependencies not explained by the top-Kt eigen-modes. The removed eigenmodes need not correspond one-to-one to economically interpretable risk factors. Accordingly, factor adjustment in FADE refers to the removal of dominant statistical modes rather than complete neutrality with respect to a prespecified economic factor model. Al-though the original matrix is a correlation matrix, the factor-adjusted matrix ˆΘt does not generally have unit diagonal. Its off-diagonal entries therefore represent unnormalized residual dependencies in rank space, reflecting both the strength of residual correlations and heterogeneity in residual variances. By retaining these unnormalized entries in the graph construction, FADE preserves in-formation about the magnitude of residual variation remaining after the removal of the dominant eigenmodes. 
+
+Top-Knn sparsification. We retain the top Knn = 20 nearest-neighbor entries per row of ˆΘt by absolute magnitude and preserve their signs, obtaining a row-sparse matrix ˜Θt that is generically asymmetric. Symmetrizing gives the signed sparse adjacency 
+
+At = 12
+
+  ˜Θt + ˜Θ⊤
+
+> t
+
+. (2) This symmetrization corresponds to a union nearest-neighbor graph with stronger weights assigned to mutually selected neighbors. In particular, an edge selected in only one direction receives half the weight of an edge selected in both directions, holding its original dependence magnitude fixed. The resulting graph is symmetric but need not have constant node degree. Preserving edge signs distinguishes positive from negative contemporaneous residual associations. These associations describe the direction of historical co-movement and do not, by themselves, imply convergence, divergence, cointegration, or predictive lead–lag relationships. The downstream attention layer uses both the graph support and the signed edge weights. 
+
+# 3.3 Graph-informed deep factor model 
+
+GIDF passes firm characteristics through an edge-conditioned graph attention layer over the FADE-selected edges, augmented with the encoded macroeconomic state, and outputs a per-stock factor loading wi,t .
+
+Macro encoder. A single-layer LSTM compresses the dm = 178-dimensional macro state mt
+
+into a dmacro = 4-dimensional hidden state ˜ mt, letting factor loadings adapt to slow-moving macroe-conomic regimes. For each active stock i ∈ U t we form the input embedding by concatenating firm characteristics with the shared macro state, zi,t = [ xi,t ∥ ˜mt] ∈ RFin with Fin = dx + dmacro = 32. 
+
+Edge-conditioned graph attention (E-GAT) A single E-GAT layer with H = 2 heads and dimension dh = 16 maps Zt = [ zi,t ]i∈U t to a graph-aggregated representation. For each head 
+
+h ∈ { 1, . . . , H } the layer has independent query, key, and value projections and an attention vector, 
+
+W hq , W hk , W hv ∈ Rdh×Fin , ah = [ ahL ∥ ahR] ∈ R2dh , (3) 7where ahL, a hR ∈ Rdh are the left (query-side) and right (key-side) halves of the additive attention vector ah. For each active stock we form per-head queries, keys, and value vectors 
+
+qhi,t = W hq zi,t , khj,t = W hk zj,t , V hj,t = W hv zj,t . (4) The pre-softmax score for edge ( i, j ) combines an additive graph attention network (GAT) style content term with a per-edge FADE bias. 
+
+ehij,t = LeakyReLU  (ahL)⊤qhi,t + ( ahR)⊤khj,t 
+
+ + λh ϕ( ˜At,ij ) ˜At,ij , (5) where the LeakyReLU uses negative slope 0 .2. The learnable per-head scalar λh ∈ R biases the FADE edge signal and is warm-started at 1 .0 so the edge term carries weight from the first training step. The signed edge weight ˜At,ij = At,ij /σ At
+
+is standardized by the per-day scale σAt
+
+σAt =
+
+
+
+|Et|−1 X
+
+> (i,j )∈Et
+
+A2
+
+> t,ij
+
+1/2
+
+, Et = {(i, j ) : At,ij ̸ = 0 }, (6) so that λh ˜A has magnitude comparable to the content-based score in the softmax competition, and ϕ : R → R is a per-edge multiplier learned by a multilayer perceptron (MLP) that is shared across heads. The final layer of ϕ is initialized with zero weights and unit bias so that ϕ ≡ 1 at initialization and the layer reduces to a standard GAT with a signed edge bias. Through training, 
+
+ϕ learns a nonlinear transformation of the FADE edge weights, allowing the model to modify their influence on the attention distribution according to the training objective. Unless positivity or monotonicity constraints are imposed on ϕ and λh, the learned transformation need not preserve the sign or ordering of the original edge weights. Attention is softmax-normalized over the FADE-selected neighborhood Nt(i) = {j : At,ij ̸ =0} ∪ { i}, with the self-loop retained for numerical stability, and per-head outputs are concatenated and linearly projected back to dimension Fout = 32: 
+
+αhij,t = exp( ehij,t )
+
+P 
+
+> ℓ∈N t(i)
+
+exp( ehiℓ,t ) , ghi,t = X
+
+> j∈N t(i)
+
+αhij,t V hj,t , (7) 
+
+gi,t = Wo
+
+g1 
+
+> i,t
+
+∥ g2
+
+> i,t
+
+, Wo ∈ RFout ×Hd h . (8) Although the FADE graph contains signed edges, the softmax normalization ensures that the atten-tion coefficients αhij,t are nonnegative. The edge signs therefore influence the attention scores and the relative importance assigned to neighboring nodes, rather than directly determining the sign of their contributions to the aggregated representation. In this sense, the architecture implements sign-conditioned attention rather than explicitly signed message passing. 
+
+Dense head. We concatenate the input embedding with the graph-aggregated representation, 
+
+ui,t = [ zi,t ∥ gi,t ] ∈ RFin +Fout , and pass it through two ReLU-activated fully-connected layers of width 64 with dropout 0 .7, followed by a linear projection to the scalar weight wi,t . The implied 8daily one-factor process is Mt = 1 + P 
+
+> i∈U t
+
+wi,t Ri,t . The vector wt parameterizes the portfolio component of the stochastic discount factor. In the residual-construction step, we additionally use the same vector to define the direction of the rank-one return projection. This constitutes a modeling restriction: in a general factor model, stochastic discount factor portfolio weights and return-factor loadings are distinct objects and need not coincide. 
+
+# 3.4 Loss function and training 
+
+We train GIDF using a daily-frequency approximation to the unconditional no-arbitrage moment condition of Hansen and Jagannathan Hansen and Jagannathan [1991], given by E[Ri,t Mt] = 0 per stock. The one-factor process Mt = 1 + P 
+
+> i∈U t
+
+wi,t Ri,t defined in Section 3.3 follows the Chen et al. Chen et al. [2024] parameterization of the pricing kernel. We train the loadings under the Hansen–Jagannathan moment condition Hansen and Jagannathan [1991], Cochrane [2005], which selects the loading map whose implied one-factor projection minimizes empirical pricing errors on the training panel. The resulting per-stock residuals feed the Avellaneda–Lee trading rule in Section 4.2. The exact no-arbitrage moment condition is defined in terms of excess returns, 
+
+E
+
+h
+
+(Ri,t − Rft )Mt
+
+i
+
+= 0 ,
+
+where Ri,t denotes the raw asset return and Rft the daily risk-free return. At daily frequency, we adopt the approximation Rft ≈ 0 and accordingly use the moment condition E[Ri,t Mt] = 0 throughout. While the daily risk-free return is small relative to typical daily return fluctuations, the resulting approximation error in the pricing moments, E[Rft Mt], need not be negligible relative to expected daily returns, particularly during periods of elevated interest rates. Denote by ¯ μi the empirical mean of Ri,t Mt over the days on which stock i is active. The no-arbitrage loss is 
+
+Lnoarb = 252 · 1
+
+N
+
+> N
+
+X
+
+> i=1
+
+¯μ2 
+
+> i
+
+, ¯μi = 1
+
+Ti
+
+X  
+
+> t:i∈U t
+
+Ri,t Mt, (9) where Ti is the number of active days for stock i. Returns are winsorized at the 0 .1% and 99 .9% quantiles to prevent a small number of extreme daily returns from dominating the empirical mean and destabilizing the gradient. This objective encourages the loadings to satisfy the no-arbitrage pricing condition but leaves residual variance unconstrained: a factor model can satisfy the no-arbitrage condition while pro-ducing residuals whose variance is close to the raw return variance, which is the failure mode that hurts downstream mean-reversion trading. We augment the objective with a residual reconstruc-tion loss. Writing ⟨·⟩ ti = |U t|−1 P 
+
+> i∈U t
+
+(·) for the cross-sectional average on day t,
+
+Lres = T −1 PTt=1 ⟨ε2
+
+> i,t
+
+⟩ti
+
+T −1 PTt=1 ⟨R2
+
+> i,t
+
+⟩ti
+
+, εi,t = Ri,t − ft wi,t , ft =
+
+P 
+
+> i∈U t
+
+Ri,t wi,t 
+
+P 
+
+> i∈U t
+
+w2 
+
+> i,t
+
++ δ , (10) where ft is the implied one-factor return and εi,t is the residual for stock i on day t. Each day is weighted equally (via the inner cross-sectional average), preventing days with more active stocks 9from receiving greater weight solely because of universe size. The ratio measures the fraction of the uncentered return second moment left unexplained by the implied one-factor reconstruction. For nonnegative numerical regularization δ, the reconstruction loss is bounded in [0 , 1], provided that its denominator is positive. In the absence of numerical regularization, the reconstruction is invariant to any nonzero scalar rescaling of the loading vector wt. The reconstruction objective therefore identifies the direction, but not the scale, of the loading vector. In contrast, the no-arbitrage objective is generally sensitive to the scale of wt, so the two objectives play complementary roles in the estimation of the factor model. The total training loss is 
+
+L = Lnoarb + λres Lres + λatt Latt , (11) with λres = λatt = 0 .3. The attention-supervision term Latt = H−1 PHh=1 (T |U t|)−1 P 
+
+> t,i
+
+KL  pi,t ∥ αhi, ·,t 
+
+
+
+pulls each stock’s per-head attention distribution αhi, ·,t = ( αhij,t )j∈N t(i) toward the FADE prior 
+
+pi,t = softmax( | ˜At,ij |)j∈N t(i), biasing attention toward neighbors with stronger standardized edge weight; the pricing objective stays primary and the other two act as regularizers. Neither the pricing moment restrictions nor the reconstruction term explicitly impose stationar-ity, negative serial dependence, or mean-reversion on the residual process. The attention regularizer likewise constrains the use of graph information rather than residual temporal dynamics. Conse-quently, stronger residual mean-reversion is an empirical hypothesis which we test out of sample, rather than a mathematical property guaranteed by the training objective. 
+
+Training. We optimize with Adam at learning rate 10 −4 and weight decay 10 −5, with dropout 0.7 in the dense head. We train for 960 epochs with the full loss. Hyperparameters were selected on the first window’s validation split and held fixed across all five windows, so the reported out-of-sample (OOS) Sharpe is not tuned per window. The full five-window training schedule takes approximately 5 hours on a single NVIDIA RTX 5080 GPU. 
+
+# 4 Empirical Analysis 
+
+# 4.1 Data 
+
+We use daily equity return data from the Center for Research in Security Prices (CRSP), covering January 2000 through December 2024 for a total of 6,289 trading days. 
+
+Universe. Our universe consists of the historical S&P 500 constituents drawn from the CRSP historical index membership table. Each PERMNO (CRSP permanent stock identifier) enters the universe on its S&P 500 entry date and exits on its removal or delisting date, so membership is strictly point-in-time, ensuring that no forward-looking information leaks into eligibility. Delisted stocks remain in the universe up to and including their final tradable day, with the day’s ordinary return Rraw  
+
+> i,t
+
+compounded with the CRSP delisting return δi,t via the standard convention Ri,t =(1+ Rraw  
+
+> i,t
+
+)(1+ δi,t )−1, yielding the delisting-adjusted return Ri,t used throughout the model. Over 10 2000–2024 the universe contains 1,069 unique PERMNOs, with a median of 500 tradable names per trading day. 
+
+Characteristics. For each stock and each trading day we compute a 28-dimensional character-istic vector xi,t listed in Table 1. All rolling features on day t use returns and prices observed on day t − 1 or earlier. Each characteristic is rank-standardized: on each day t, each stock’s characteristic value is replaced by its cross-sectional rank across the active universe Ut, and this rank is then mapped to [−1, +1] via 2 rank /(|U t| + 1) − 1, which controls for outliers and puts all features on a common scale. 
+
+Macroeconomic state. We complement the firm-level characteristics with a 178-dimensional macroeconomic state vector mt from the Federal Reserve Economic Data monthly (FRED-MD) database, covering industrial production, employment, credit, and market-based indicators. 
+
+Returns (7) 
+
+Rk , k ∈ { 1, 5, 21 , 63 , 126 } k-day cumulative return mom 12 ,1 12-month minus 1-month momentum Jegadeesh and Titman [1993] rev 21 ,5 5-day short-term reversal Lo and MacKinlay [1990] 
+
+Volatility (6) 
+
+vol 20 , vol 60 Rolling return volatility skew 60 , kurt 60 Rolling skewness, kurtosis idio vol 60 Idiosyncratic vol vs. market max dd 60 Maximum drawdown 
+
+Liquidity (5) 
+
+log(shvol) , log(dvol) Log share and dollar volume turnover 20 Rolling turnover Amihud 20 Amihud illiquidity measure zero freq 20 Frequency of zero-return days 
+
+Microstructure (2) 
+
+opcl Intraday open-to-close return overnight Overnight return 
+
+Size and price (4) 
+
+log(mcap) Log market capitalization log(price) Log share price 
+
+d52w-hi , d 52w-lo Distance to 52-week high, low 
+
+Market beta (3) 
+
+β60 , β 252 Rolling market beta 
+
+ρ60 60-day correlation with market 
+
+Cross-section (1) 
+
+rank Same-day return rank in universe 
+
+Table 1: Firm characteristics grouped by category. 
+
+# 4.2 Evaluation setup 
+
+We use the same asset universe, rolling-window schedule, checkpoint-selection rule, and trading strategy for all models. The five expanding windows W1–W5 cover 2015–2024. In each window, the model is trained on all data available up to the year before validation, validated on the following year, and evaluated on the subsequent two-year out-of-sample test period. We select the checkpoint with the lowest validation loss and apply it unchanged to the corresponding test set. 11 Factor model Sharpe Sortino MaxDD Calmar AnnRet AnnVol Avellaneda–Lee PCA ( K = 40) Avellaneda and Lee [2010] 0.550 0.552 −24 .8% 0.378 9.4% 17 .1% Factor analysis ( K = 20) Bartholomew et al. [2011] 0.524 0.519 −26 .3% 0.342 9.0% 17 .1% Adversarial SDF network ( K = 1) Chen et al. [2024] 0.789 0.790 −20 .1% 0.615 12 .3% 15 .6% Fama–French six-factor Fama and French [2015], Carhart [1997] 0.930 0.940 −16 .9% 0.524 8.9% 9.5% Conditional autoencoder (CAE, K = 5) Gu et al. [2021] 1.032 1.125 −16 .4% 0.773 12 .7% 12 .3% GIDF (identity) 1.593 1.735 −7.0% 1.913 13 .4% 8.4%        
+
+> GIDF ( K= 1 )1.781 1.999 −7.8%2.008 15 .6%8.7%
+
+Table 2: Out-of-sample residual-arbitrage performance for GIDF and its baselines under the canonical Avellaneda–Lee rule Avellaneda and Lee [2010] obtained by stitching together the five expanding-window out-of-sample test periods on the CRSP point-in-time active universe ( ∼1069 stocks, 2015–2024). K denotes the number of latent factors each model outputs. All metrics an-nualized, gross of transaction costs. For each model, residuals are converted into positions using a standardized-residual reversal strategy inspired by Avellaneda and Lee. The signal is constructed by normalizing the most recently available residual return by its rolling 60-day standard deviation. Positions are opened and closed using entry and exit thresholds with hysteresis. The same signal construction and threshold rule are applied to all factor models. The trading timeline follows the canonical Avellaneda–Lee convention. At the close of each trading day t, the s-score si,t is formed from the residual history {εi,s }s≤t through close t. Positions are entered at close t based on si,t , and the resulting P&L is realized over the close-t-to-close-t+1 return. There is no additional trading-day delay between signal formation and position entry: in practice this corresponds to execution in the closing auction, or equivalently near-close around 15:50 ET. The GIDF loading map itself depends on firm characteristics xi,t −1 observed at the prior close and the contemporaneous macroeconomic state mt, so no forward-looking firm-specific information enters the systematic component. Portfolio returns from the five test periods are concatenated chronologically into a single out-of-sample daily portfolio-return series {Rp 
+
+> t
+
+}Tt=1 , with sample mean ¯Rp, standard deviation σ, down-side deviation σ− =
+
+q
+
+T −1
+
+> −
+
+P  
+
+> t:Rp
+> t<0
+
+(Rp 
+
+> t
+
+)2 where T− = |{ t : Rp 
+
+> t
+
+< 0}| , and cumulative wealth 
+
+Ct = Q
+
+> s≤t
+
+(1 + Rp 
+
+> s
+
+). We report annualized Sharpe √252 ¯Rp/σ , Sortino √252 ¯Rp/σ −, return 252 ¯Rp, volatility √252 σ, maximum drawdown MaxDD = min t(Ct/ max s≤t Cs − 1), and Calmar 252 ¯Rp/|MaxDD |.
+
+# 4.3 Results 
+
+Headline results. Table 2 reports the main out-of-sample results. GIDF at K = 1 attains an annualized Sharpe ratio of 1 .781, exceeding every baseline in the table. We compare against five baselines: Avellaneda–Lee PCA at K = 40 Avellaneda and Lee [2010], factor analysis at 
+
+K = 20 Bartholomew et al. [2011], the adversarial SDF network Chen et al. [2024], the Fama– French six-factor portfolio Fama and French [2015], Carhart [1997], and the conditional autoencoder at K = 5 Gu et al. [2021]. Their Sharpe ratios span 0 .52 to 1 .03, so GIDF’s lead over the best is 0 .749. The two deep conditional benchmarks were built for monthly data and are retrained here at daily frequency, so their absolute levels should be read with that in mind. The comparison still holds every input fixed: 12 the same universe, features, windows, and trading rule. The performance improvement relative to the external benchmarks reflects the combined effects of differences in model architecture, training objective, macroeconomic conditioning, and graph information. The incremental contribution of FADE and its associated attention supervision is assessed separately through the identity-graph ablation, which provides a more closely matched comparison. GIDF’s edge is as much about risk as return. GIDF achieves a higher annualized return than the external benchmarks while maintaining lower annualized volatility and smaller maximum drawdown. Its volatility reduction is particularly pronounced relative to the PCA, factor-analysis, and adversarial SDF benchmarks. The risk-adjusted metrics follow: Sortino 1 .999 nearly doubles the best baseline’s 1 .125 (CAE), and Calmar 2 .008 is more than 2.5 times the best baseline’s. No baseline matches GIDF across all three principal risk-adjusted metrics. 
+
+Role of graph information. A controlled ablation isolates the contribution of graph infor-mation specifically. GIDF (identity) replaces the FADE adjacency with the identity matrix, so the graph-attention layer sees only self-loops. Every other element (LSTM macro encoder, edge-conditioned attention skeleton, dense head, no-arbitrage plus residual plus attention-supervision training loss, Avellaneda–Lee trading rule) is held fixed. The identity ablation is therefore the correct control for the FADE graph itself. The Sharpe difference between the identity and FADE variants measures the incremental benefit of incorporating cross-stock graph information and its associated attention supervision within an otherwise matched modeling framework. Even without any graph information, GIDF (identity) attains Sharpe 1 .593 and Sortino 1 .735, already exceeding every classical and deep baseline in Table 2. This shows the GIDF archi-tecture is itself a strong characteristic-only deep factor model. The LSTM macro encoder, the edge-conditioned attention skeleton (which remains active on self-loops), and the HJ-plus-residual training objective together produce competitive residuals before any cross-stock structure is intro-duced. The FADE graph then maximizes the benefit of this architecture by giving the attention layer the exact cross-sectional residual-dependency signal it was designed to exploit. The specific contribution of the FADE graph is isolated by the GIDF versus GIDF (identity) comparison. Adding the FADE graph lifts Sharpe from 1 .593 to 1 .781 (∆ = +0 .188), Sortino from 1 .735 to 1 .999, and Calmar from 1 .913 to 2 .008. Table 4 shows via HAC delta-method and studentized block-bootstrap tests that this lift is statistically distinct from zero at p < 0.05 at three of five canonical entry thresholds and at p < 0.10 at all five, so the FADE contribution is both economically meaningful and statistically robust across the trading-rule grid. Two aspects of the FADE construction help explain this lift. First, because FADE strips the market factors before building edges, its edges encode idiosyncratic co-movement rather than shared market exposure: when sizing a stock’s contribution to Mt, the loading can pool information across the stock’s residual neighbors instead of treating each residual in isolation. Second, FADE keeps edge signs, so the loading separates neighbors that co-move (convergent) from those that move oppositely (divergent), a distinction a sign-blind graph collapses into one blurred relationship. Both effects act at the loading step, shaping the residuals subsequently traded by the univariate Avellaneda–Lee 13 Dimension Variant Sharpe ∆Sharpe Sortino MaxDD Calmar Headline Knn =20, Kmin =5, h=60 1.781 — 1.999 −7.8% 2.008                             
+
+> Top-Knn Knn =10 1.713 −0.068 1.897 −7.0% 2.100 Factor floor Kmin =8 1.729 −0.052 1.878 −8.6% 1.814
+> Kmin =15 1.686 −0.095 1.815 −8.6% 1.709 EWMA halflife h=30 days 1.784 +0 .003 1.984 −7.3% 2.096
+> h=120 days 1.607 −0.174 1.727 −9.1% 1.538
+
+Table 3: Hyperparameter sensitivity of FADE. Each row varies one construction parameter from the headline configuration ( Knn = 20, Kmin = 5, h = 60 days) with all other elements of GIDF (model architecture, training schedule, Avellaneda–Lee trading rule, universe) held fixed, and ∆Sharpe is measured relative to the headline. The Knn = 30 variant exceeded the GPU memory budget at the fourth training window and is omitted. rule. 
+
+Hyperparameter sensitivity. We vary each of FADE’s construction parameters one at a time around its headline value, holding every other element of GIDF (model architecture, trading rule, universe, training schedule) fixed. Table 3 reports stitched out-of-sample performance for each variant. All five evaluated variants fall within −0.174 Sharpe of the headline. Two interpretable patterns emerge. First, longer EWMA halflife monotonically degrades performance (1 .784 →
+
+1.781 → 1.607 at h ∈ { 30 , 60 , 120 } days), consistent with FADE’s role in tracking regime shifts rather than long-run co-movement. Second, over-stripping the factor structure ( Kmin = 15) costs 
+
+−0.095 Sharpe relative to the headline Kmin = 5. The Knn = 10 variant retains most of the lift at half the edge density ( −0.068). 
+
+Figure 2: Cumulative return in basis points across the stitched out-of-sample horizon (2015–2024). GIDF separates from the classical baselines after 2019 and continues to widen the gap through the 2020 COVID episode, the 2022 rate-hike cycle, and the 2023 banking-stress episode. 14 Cumulative return performance. Figure 2 shows the out-of-sample cumulative raw return of each residual portfolio. Through the first few years the methods track closely and GIDF is not yet clearly ahead. The early similarity in performance may reflect differences in the prevailing market environment or the amount of historical data available for training the neural network. Since FADE uses a fixed-length rolling estimation window, however, the nominal sample size of its daily dependency estimator does not increase with the expanding model-training history. The sharp break comes with the March 2020 COVID dislocation: GIDF ends the crash period positive while every classical baseline loses, and its lead continues to widen through the post-COVID recovery. The 2022 monetary-tightening cycle and the March 2023 regional-bank failures temporarily reverse this direction: classical residuals gain some ground on GIDF during both episodes, but the earlier lead is large enough that GIDF’s cumulative curve stays above every classical baseline throughout, and the gap re-widens through the post-2023 recovery. The most striking pattern in the plot is not the widening during shocks but the persistence between them. Even in the calm periods separating each stress episode, the classical baselines never meaningfully close the gap on GIDF: no classical curve crosses GIDF’s after the COVID break (the closest approach, AL-PCA in April 2020, remains roughly 0 .35 below GIDF on a 1-normalized wealth curve), and at the end of the out-of-sample window GIDF’s cumulative return is +356% against a best-classical +132%. Once established, the cumulative performance advantage persists through the end of the evaluation period, spanning episodes of pandemic-related dislocation, monetary tightening, and sector-specific credit stress, as well as the intervening periods. Although the magnitude of relative outperformance varies across these episodes, the cumulative lead is maintained. These results are consistent with graph-conditioned loadings providing incremental information for statistical arbitrage over the full evaluation period. However, persistence of the cumulative advantage does not necessarily imply uniform outperformance across individual market regimes.                                     
+
+> Entry GIDF GIDF (identity) ∆Sharpe HAC-δ p boot p
+> |s|= 1 .00 1.921 1.715 +0 .206 0.013 ∗∗ 0.017 ∗∗
+> |s|= 1 .25 1.781 1.593 +0 .188 0.040 ∗∗ 0.034 ∗∗
+> |s|= 1 .50 1.479 1.314 +0 .165 0.077 ∗0.069 ∗
+> |s|= 1 .75 1.336 1.157 +0 .179 0.064 ∗0.057 ∗
+> |s|= 2 .00 1.023 0.759 +0 .264 0.005 ∗∗∗ 0.004 ∗∗∗
+
+Table 4: Sharpe-difference tests of GIDF vs GIDF (identity). Heteroscedasticity- and autocorrelation-consistent (HAC) delta-method Ledoit and Wolf [2008] and studentized circular block bootstrap ( B = 2000) p-values. ∗p < 0.10, ∗∗ p < 0.05, ∗∗∗ p < 0.01. 
+
+Robustness across trading-rule variations. To confirm that GIDF’s edge is not tied to a specific entry threshold, we repeat the ablation of Table 2 at all five canonical entry thresholds spanning |s| = 1 .00 to 2 .00. Table 4 reports the stitched out-of-sample Sharpe ratios for GIDF and its identity ablation, along with delta-method and bootstrap p-values for the Sharpe-difference test. The Sharpe gap is positive at every threshold, ranging from +0 .165 to +0 .264. It reaches 
+
+p < 0.05 at three of five thresholds and p < 0.10 at all five. Delta-method and bootstrap p-values agree to within ±0.01 at every threshold, so the significance conclusion is not an artifact of the inference procedure. The gap is largest at the tightest threshold ( |s| = 2 .00, ∆ = +0 .264, 15 p = 0 .005), where only the strongest residual dislocations trigger trades. It remains significant at looser thresholds where a larger fraction of the residual distribution is traded. GIDF therefore consistently outperforms GIDF (identity) across the full canonical range of trading-rule cutoffs. 
+
+Figure 3: Quantile-portfolio Sharpe and per-day profit (PPD, bp) for five signals at 
+
+q=100% , 50% , 25%. GIDF FADE leads on Sharpe at every bucket; PPD increases as the portfo-lio becomes more concentrated, indicating that the highest-confidence signals generate the largest profits per position. 
+
+Robustness to the execution rule. The previous subsection varied the entry threshold within the Avellaneda–Lee rule. Here, we evaluate GIDF under an alternative execution framework. We feed the same GIDF s-scores to AlphaMark Li et al. [2025], an independent benchmark that keeps the signal but replaces the trading rule: it forms unit-bet long–short portfolios by ranking stocks on s-score magnitude and trading the top q% each day. Since the Avellaneda–Lee book expands when many stocks dislocate and empties when few do, whereas AlphaMark holds fixed breadth every day, agreement across the two rules isolates signal quality from allocation. Figure 3 reports metrics for five signals at q = 100%, 50%, 25%. These analyses compare GIDF with the three classical baselines and the identity ablation; its advantage over the deep conditional models is already established in Table 2 under the headline rule. At q = 100%, GIDF attains Sharpe 1 .78, essentially matching the Avellaneda–Lee headline of 1 .781, suggesting that the performance is driven primarily by the residual signal rather than the execution rule. GIDF beats every classical baseline in every quantile bucket (Sharpe 1 .78–1 .82 versus 0 .62–0 .78), and per-day profit (PPD) rises as the portfolio concentrates on higher-magnitude signals, indicating that stronger GIDF signals are associated with higher per-position profitability.                       
+
+> Benchmark α(%/mo) t(α)R2(%) FN-SR CAPM 1.862 3.84 0.23 1.253 FF3 1.851 3.80 0.50 1.248 FF5 Fama and French [2015] 1.801 3.72 0.76 1.216 FF6 Fama and French [2015], Carhart [1997] 1.800 3.71 0.77 1.215
+
+Table 5: Time-series regression of GIDF’s D10 −D1 daily long–short return on classical factor benchmarks (OOS 2015–2024). α and Newey–West t-statistic are in monthly percent. R2 is the benchmark’s variance share and FN-SR the annualized residual Sharpe. 16 Long-short alpha. We further evaluate GIDF’s per-stock predicted return as a standalone cross-sectional signal. Each day we sort the tradable universe into deciles by GIDF’s predicted return and form a decile long–short portfolio that goes long the top decile and short the bottom. This construction sits in the broader arbitrage-portfolio tradition Kim et al. [2021]. The portfolio delivers an annualized out-of-sample return of 22 .9% at a Sharpe of 1 .28. Table 5 regresses this daily return on four factor-benchmark specifications of increasing richness: the CAPM, the Fama–French three-factor model (FF3), the Fama–French five-factor model (FF5), and the Fama–French six-factor model (FF6). The intercept, measured in monthly percent, remains near 1 .80% per month across all four specifications, with Newey–West t-statistics from 3 .71 (FF6) to 3 .84 (CAPM) — all above the 
+
+t > 3 threshold advocated by Harvey, Liu, and Zhu Harvey et al. [2016] for asset-pricing factors. The benchmark R2 stays below 1% in every specification, and the factor-neutral Sharpe, which is the annualized Sharpe of the residual after regressing out benchmark exposure, declines only marginally from 1 .28 to 1 .22. The low regression R2 indicates that the selected classical factors explain little of the realized time-series variation in the decile portfolio returns over the evaluation period. Together with the positive estimated intercept, this provides evidence of incremental performance relative to these particular linear factor benchmarks. It does not exclude exposure to omitted, nonlinear, conditional, or time-varying sources of systematic risk. 
+
+Figure 4: Spearman correlation of daily long–short PnL across the five signals, at q=100% and 
+
+q=25%. 
+
+Correlation with classical residual signals. Figure 4 reports the Spearman correlation of daily long–short PnL across the five signals, for the full ( q=100%) and concentrated ( q=25%) portfolios. GIDF’s daily PnL correlates moderately with all three classical baselines and most strongly with the Fama–French residual (0 .68 at q=100%, 0 .64 at q=25%). As the portfolio concentrates on its strongest signals, correlation with the PCA and factor-analysis PnL falls sharply (0 .53 to 0 .36) while correlation with Fama–French remains comparatively stable. GIDF’s highest-conviction trades therefore co-move with the economic Fama–French factors on the same days but 17 drift away from the statistical PCA and factor-analysis baselines. Daily PnL co-movement is not linear spanning. Table 5 tests the stronger question directly: regressing GIDF’s decile long–short return on the Fama–French six-factor model yields R2 < 1%. GIDF’s cross-sectional return spread is therefore largely unspanned by Fama–French factor exposures, even though the trading books co-move day-to-day. GIDF trades within the same residual-arbitrage universe as the classical benchmarks while carrying pricing information not well captured by their linear factor structures.                      
+
+> Factor model Plain A&L + SPONGE cluster-σ∆AL-PCA ( K= 40) 0.550 0.574 +0 .024 FA ( K= 20) 0.524 0.641 +0 .116 FF6 0.930 0.962 +0 .033 GIDF (identity) 1.593 1.783 +0 .190
+> GIDF ( K= 1 )1.781 1.875 +0 .094
+
+Table 6: SPONGE Cucuringu et al. [2019] clusters from FADE compute per-cluster residual σ
+
+inside the Avellaneda–Lee rule. Sharpe rises for every method versus strict own-stock σ.The full GIDF model and its identity-graph variant exhibit a daily PnL correlation of approx-imately 0 .96 under both portfolio concentration levels. This indicates that the two specifications share a substantial common return component, with FADE primarily improving the performance of an existing signal rather than necessarily generating an independent source of trading returns. 
+
+Cluster-conditional σ normalization SPONGE Cucuringu et al. [2019] is a spectral cluster-ing von Luxburg [2007] method for signed graphs. Given a signed adjacency A, SPONGE separates it into a positive part A+ = max( A, 0) and a negative part A− = − min( A, 0) and forms their nor-malized Laplacian L+ and L−. It solves the generalized eigen-problem ( L+ + τ I ) v = λ (L− + τ I ) v
+
+with a small regularization τ > 0. The leading eigenvectors are k-means clustered into K groups so that positively-linked stocks fall inside the same cluster and negatively-linked stocks fall in dif-ferent clusters. We feed SPONGE with the FADE graph. We average the per-day FADE signed normalized Laplacian ˆLt over the training window into a single static Laplacian ¯L = T −1train 
+
+P 
+
+> t
+
+ˆLt
+
+and recover the corresponding signed adjacency A = I − ¯L. SPONGE runs on A with K = 10 clusters and τ = 0 .1. The partition is balanced (largest cluster 24% of stocks) and is fixed for the out-of-sample period. Each stock’s Avellaneda–Lee s-score is normalized by its cluster’s residual standard deviation instead of its own-stock σ. Table 6 shows that this cluster-σ augmentation lifts the Sharpe of every returns-based factor model in the table. GIDF (FADE) reaches Sharpe 1.875, a further +0 .094 above the strict-AL headline of 1 .781. The same factor-stripping mecha-nism that gives FADE its balanced signed edges also yields informative SPONGE clusters. These results suggest that graph-based clustering provides a useful cross-sectional structure for residual normalization and signal allocation. The performance improvement may reflect more stable volatil-ity estimates, improved comparability of signals across related assets, or more effective position selection, rather than a change in the underlying residual mean-reversion dynamics. 18 Model Turnover Gross 1 bp 2 bp 5 bp AL-PCA ( K = 40) 180% 0.550 0.285 0.020 −0.776 FA ( K = 20) 181% 0.524 0.259 −0.006 −0.801 FF6 155% 0.930 0.521 0.112 −1.115 GIDF (identity) 152% 1.593 1.141 0.687 −0.679       
+
+> GIDF ( K= 1 )154% 1.781 1.341 0.900 -0.426
+
+Table 7: Transaction-cost sensitivity. Turnover is the average daily fraction of positions traded; net Sharpe is shown for 1, 2, and 5 bps per unit traded. GIDF has the highest net Sharpe at every cost level. 
+
+Sensitivity to transaction costs. Table 2 reports gross performance. Table 7 recomputes the net Sharpe under costs of 1, 2, and 5 basis points per unit traded Novy-Marx and Velikov [2016]. Daily turnover is similar across methods (152–181%), and GIDF is among the lowest (154%), below the PCA and factor-analysis baselines, so its large gross margin does not come from faster trading. Both GIDF variants are thus structurally cost-efficient before any bps are netted out. GIDF has the highest net Sharpe at every cost level. It remains clearly profitable through 2 bps (Sharpe 1 .34 at 1 bp and 0 .90 at 2 bp), where the best classical baseline, Fama–French, is already near zero (0 .52 and 0 .11). For large-cap U.S. equities, institutional execution costs are often estimated in the low-single-digit basis-point range, so the positive Sharpe at 2 bps indicates that the result survives economically meaningful trading frictions. At 5 bps all five strategies are unprofitable, but GIDF degrades the least ( −0.43, versus −0.68 to −1.12). GIDF’s lead over every baseline therefore persists once trading frictions are included, not only in the gross figures. 
+
+# 5 Conclusion 
+
+The results indicate that the cross-sectional dependency structure between stocks, when isolated from systematic factor exposure and modeled with signed edges, contains economically meaningful information about daily residual mean-reversion. Controlled ablations show that introducing the FADE graph improves GIDF relative to its identity-graph variant, while the full GIDF model also outperforms classical and deep conditional factor benchmarks, with the advantage persisting across both calm and stressed regimes. When deployed as a cross-sectional long–short signal, GIDF de-livers positive estimated alpha relative to the selected classical linear factor benchmarks. These findings provide evidence that graph-conditioned return decompositions contain economically use-ful information complementary to conventional factor specifications, although further analysis is required to establish their incremental contribution relative to broader risk models and existing statistical-arbitrage signals. These findings suggest that incorporating cross-sectional dependency structure into the factor-loading stage provides information complementary to firm characteristics alone, rather than simply improving the downstream execution policy. The framework admits two natural extensions. First, GIDF uses a single-factor architecture at 
+
+K = 1. Extending it to multiple factors decomposes systematic co-movement across K dimensions instead of compressing it into one. Each factor could learn its own graph-conditioned loading pat-19 tern and potentially capture a distinct source of cross-sectional dependency. A further extension is to distinguish factor-mimicking portfolio weights from return-factor loadings, allowing the pric-ing and reconstruction components to operate through related but non-identical representations. The framework also admits alternative graph constructions based on economically specified factor residuals, directed lead–lag relationships, order-flow dependencies, and multiple observation fre-quencies. Such extensions could help distinguish persistent economic relationships from transient cross-sectional trading pressure. Second, we decoupled residual construction from execution to isolate the graph’s loading-stage contribution, not because of any framework limitation. A richer execution scheme, such as a graph-attention trading policy on the same FADE Laplacian or end-to-end optimization of net-of-cost performance, can be applied layer on without altering the residual model. 
+
+# References 
+
+Seung C. Ahn and Alex R. Horenstein. Eigenvalue ratio test for the number of factors. Economet-rica , 81(3):1203–1227, 2013. Marco Avellaneda and Jeong-Hyun Lee. Statistical arbitrage in the US equities market. Quanti-tative Finance , 10(7):761–782, 2010. David J. Bartholomew, Martin Knott, and Irini Moustaki. Latent Variable Models and Factor Analysis: A Unified Approach . Wiley, 3rd edition, 2011. Stefanos Bennett, Mihai Cucuringu, and Gesine Reinert. Lead–lag detection and network clustering for multivariate time series with an application to the us equity market. Machine Learning , 111 (12):4497–4538, 2022. Mark M. Carhart. On persistence in mutual fund performance. Journal of Finance , 52(1):57–82, 1997. Luyang Chen, Markus Pelger, and Jason Zhu. Deep learning in asset pricing. Management Science ,70(2):714–750, 2024. Yingmei Chen, Zhongyu Wei, and Xuanjing Huang. Incorporating corporation relationship via graph convolutional neural networks for stock price prediction. In Proc. of the 27th ACM Intl. Conf. on Information and Knowledge Management , CIKM ’18, pages 1655–1658, New York, NY, USA, 2018. John H. Cochrane. Asset Pricing . Princeton University Press, Princeton, NJ, revised edition, 2005. ISBN 9780691121376. Mihai Cucuringu, Peter Davies, Aldo Glielmo, and Hemant Tyagi. SPONGE: A generalized eigen-problem for clustering signed networks. In Proceedings of the Twenty-Second International Con-ference on Artificial Intelligence and Statistics , volume 89 of Proceedings of Machine Learning Research , pages 1088–1098. PMLR, 2019. 20 Elliot L. Epstein, Rose Wang, Jaewon Choi, and Markus Pelger. Attention factors for statistical arbitrage, 2025. Eugene F. Fama and Kenneth R. French. A five-factor asset pricing model. Journal of Financial Economics , 116(1):1–22, 2015. Dean P. Foster and Daniel B. Nelson. Continuous record asymptotics for rolling sample variance estimators. Econometrica , 64(1):139–174, 1996. Shihao Gu, Bryan Kelly, and Dacheng Xiu. Empirical asset pricing via machine learning. Review of Financial Studies , 33(5):2223–2273, 2020. Shihao Gu, Bryan Kelly, and Dacheng Xiu. Autoencoder asset pricing models. Journal of Econo-metrics , 222(1):429–450, 2021. Jorge Guijarro-Ordonez, Markus Pelger, and Greg Zanotti. Deep learning statistical arbitrage. 
+
+Management Science , 2025. Lars Peter Hansen and Ravi Jagannathan. Implications of security market data for models of dynamic economies. Journal of Political Economy , 99(2):225–262, 1991. Campbell R. Harvey, Yan Liu, and Heqing Zhu. . . . and the cross-section of expected returns. The Review of Financial Studies , 29(1):5–68, 2016. Narasimhan Jegadeesh and Sheridan Titman. Returns to buying winners and selling losers: Im-plications for stock market efficiency. Journal of Finance , 48(1):65–91, 1993. Qi Jin, Mihai Cucuringu, and ´Alvaro Cartea. Correlation matrix clustering for statistical arbitrage portfolios. In Proc. 4th ACM Int. Conf. on AI in Finance , ICAIF ’23, pages 557–564, New York, NY, USA, 2023. Association for Computing Machinery. Bryan T. Kelly, Seth Pruitt, and Yinan Su. Characteristics are covariances: A unified model of risk and return. Journal of Financial Economics , 134(3):501–524, 2019. Soohun Kim, Robert A. Korajczyk, and Andreas Neuhierl. Arbitrage portfolios. Review of Finan-cial Studies , 34(6):2813–2856, 2021. Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional net-works. In Proceedings of the 5th International Conference on Learning Representations , ICLR ’17, 2017. Adam Korniejczuk and Robert ´Slepaczuk. Statistical arbitrage in multi-pair trading strategy based on graph clustering algorithms in us equities market, 2024. Oliver Ledoit and Michael Wolf. Robust performance hypothesis testing with the Sharpe ratio. 
+
+Journal of Empirical Finance , 15(5):850–859, 2008. Olivier Ledoit and Michael Wolf. A well-conditioned estimator for large-dimensional covariance matrices. Journal of Multivariate Analysis , 88(2):365–411, 2004. 21 Haoran Li, Dhruv Patel, and Mihai Cucuringu. Alphamark: A benchmarking pipeline for financial forecast evaluation, 2025. URL https://github.com/mcucurin/alphamark . Python package. Andrew W. Lo and A. Craig MacKinlay. When are contrarian profits due to stock market overre-action? Review of Financial Studies , 3(2):175–205, 1990. Daiki Matsunaga, Toyotaro Suzumura, and Toshihiro Takahashi. Exploring graph neural networks for stock market predictions with rolling window analysis. In NeurIPS 2019 Workshop on Robust AI in Financial Services: Data, Fairness, Explainability, Trustworthiness, and Privacy , 2019. Robert Novy-Marx and Mihail Velikov. A taxonomy of anomalies and their trading costs. Review of Financial Studies , 29(1):104–147, 2016. Szil´ ard Pafka and Imre Kondor. Noisy covariance matrices and portfolio optimization II. Physica A: Statistical Mechanics and its Applications , 319:487–494, March 2003. Stephen A. Ross. The arbitrage theory of capital asset pricing. Journal of Economic Theory , 13 (3):341–360, 1976. Ramit Sawhney, Shivam Agarwal, Arnav Wadhwa, and Rajiv Ratn Shah. Spatiotemporal hyper-graph convolution network for stock movement forecasting. In 2020 IEEE Intl. Conference on Data Mining (ICDM) , pages 482–491. IEEE, 2020. Bumho Son and Jaewook Lee. Graph-based multi-factor asset pricing model. Finance Research Letters , 44:102032, 2022. Ajim Uddin, Xinyuan Tao, and Dantong Yu. Attention based dynamic graph neural network for asset pricing. Global Finance Journal , 58:100900, 2023. Ulrike von Luxburg. A tutorial on spectral clustering. Statistics and Computing , 17(4):395–416, 2007. 22

@@ -1,0 +1,1036 @@
+Title: Network Topology Evaluation and Dismantling:A Taxonomy, Tutorial, and Reproducible Benchmark
+
+URL Source: https://arxiv.org/pdf/2611.38830v1
+
+Published Time: Tue, 01 Dec 2026 02:20:12 GMT
+
+Number of Pages: 23
+
+Markdown Content:
+> PREPRINT SUBMITTED TO ARXIV 1
+
+# Network Topology Evaluation and Dismantling: A Taxonomy, Tutorial, and Reproducible Benchmark 
+
+Yizhong Hu, Yue Hu, Ao Shen, Junxiang Jia, Haoyang Meng, and Jianfeng Guan 
+
+Abstract —Two questions dominate the structural analysis of communication and infrastructure networks. The first is diag-nostic: how should the quality of a topology be measured ? The second is adversarial: how quickly can the topology be broken , and therefore how much structural margin does it really have? The literature answers both questions with a large and fragmented body of work—percolation thresholds, spectral gaps, robustness curves, centrality heuristics, message-passing decimation, spec-tral partitioning, and, more recently, graph neural networks and reinforcement learning—scattered across statistical physics, operations research, and networking, and seldom compared under a single protocol. This paper provides a self-contained treatment of the two questions and nothing else: we deliberately exclude topology redesign and recovery-oriented reconfiguration, and concentrate on (i) the metrics used to evaluate a topology and (ii) the algorithms used to dismantle it. We first give a taxonomy of structural evaluation metrics organised by what they observe—connectivity, distance, spectrum, removal trajectory, and node-level descriptors—and state for each its definition, input requirement, computational complexity, and failure mode. We then give a taxonomy of network dismantling methods covering static centrality heuristics, percolation and collective-influence approaches, core and decycling methods, spectral partitioning, information-theoretic entanglement, learning-based policies, and automated heuristic discovery, with an explicit account of the objective each method actually optimises. On this basis we present a reproducible benchmark of a unified, open-source library that exposes twenty-two dismantling methods behind a single interface 
+
+dismantle(G, method, stop_condition) on networkx 
+
+graphs. Using 3 synthetic ensembles (BA, ER, WS) at 𝑁 ∈{100 , . . . , 800 }, eleven real backbone topologies, and 10 random realisations per configuration, we quantify dismantling cost, trajectory area, secondary-component behaviour, and wall-clock cost, and we test which topology descriptors actually predict dismantling difficulty. Finally, we give a step-by-step tutorial that turns the taxonomy into an auditable workflow—question, graph, protocol, observables, verification, interpretation—and a checklist of nine recurring interpretation errors. The main empirical lessons are that (i) trajectory area and threshold cost agree in aggregate but invert specific method pairs, so the summary statistic must be named; (ii) the advantage of targeted over random removal tracks degree heterogeneity and grows with 𝑁 on heterogeneous ensembles while staying small on small-world ones; (iii) collective-influence and spectral methods are the consistent winners, whereas eigenvector centrality is no better than random removal and betweenness is dominated on both effectiveness and cost; and (iv) pooled descriptor correlations drastically overstate 
+
+The authors are with the School of Computer Science and Technology, 
+
+State Key Laboratory of Networking and Switching Technology ,Beijing University of Posts and Telecommunications, Beijing 100876, China (e-mail: yzhu@bupt.edu.cn ; huyue2023@bupt.edu.cn ;
+
+shenao0128@bupt.edu.cn ; jiajunxiang@bupt.edu.cn ;
+
+menghy@bupt.edu.cn ; jfguan@bupt.edu.cn ). (Corresponding author: Jianfeng Guan.) 
+
+Manuscript prepared for arXiv. The benchmark harness and all fig-ures of this paper are reproducible with the companion code repository 
+
+https://github.com/kuaiii/dismantling_topology .
+
+predictive power, because degree heterogeneity explains 95% of the variance across ensembles but only 25% within one. 
+
+Index Terms —Network topology, robustness metrics, percola-tion, network dismantling, structural vulnerability, benchmark, tutorial, reproducibility. 
+
+I. Introduction 
+
+# ACOMMUNICATION network is, before it is a protocol stack, a graph. Routers, satellites, base stations, and edge devices become vertices; fibre, radio, free-space optical, and acoustic links become edges. Whatever the network is asked to do—carry traffic, disseminate alerts, synchronise clocks—it can only do it through paths that exist in that graph. It follows that the shape of the graph is a first-order engineering asset, and that two questions about that shape recur in every phase of the lifecycle, from design review to post-incident forensics. The first question is diagnostic: how should the quality of a topology be measured ? The second is adversarial: how quickly can this topology be broken , and hence how much structural margin does it actually possess? The two questions are not independent. A metric such as “the network is 92% connected” is meaningless until one specifies under which disturbance 
+
+the 92% is attained. Conversely, a dismantling algorithm is not merely an attack recipe; run to completion it generates a 
+
+curve , and that curve is the most informative single object one can compute about the structural margin of a topology. 
+
+A. Why the Two Questions Must Be Treated Together 
+
+Consider the classical robustness picture. Under random edge or vertex loss, a scale-free network is remarkably re-silient, because the probability that an undirected random strike hits one of the few hubs is small [1], [2]. Under targeted 
+
+loss of the same hubs the picture inverts, and a handful of removals can fragment the network [3]. The metric used in the first statement (the size of the largest connected component after a fraction 𝑞 of random failures) and the metric used in the second (the same quantity after 𝑞 removals chosen by degree) are formally identical. They differ only in the disturbance. This is the single most important observation for anyone evaluating a topology: a structural metric is a functional of a disturbance protocol , and reporting one without the other is not a measurement but a convention. Network dismantling makes this observation operational. The dismantling problem asks for the smallest set of vertices whose removal reduces the largest connected component below a prescribed target, and it is NP-hard [4]. Because the exact optimum is out of reach, the field has produced a sequence of arXiv:2611.38830v1 [cs.NI] 28 Nov 2026 PREPRINT SUBMITTED TO ARXIV 2
+
+approximations: greedy centrality heuristics, percolation-based decimation with collective influence [5], core decomposition and decycling [6], spectral bisection with vertex cover [4], [7], belief-propagation decimation [8], information-theoretic entanglement [9], and, in the last five years, learned policies [10]–[12]. Each of these methods is, for evaluation purposes, a 
+
+lower bound generator : it produces an achievable removal cost, and therefore an upper bound on how much structural margin the topology really has against an intelligent adversary. 
+
+B. Scope and Deliberate Exclusions 
+
+The literature that touches these questions is enormous, and it is easy for a survey to expand until it becomes a survey of network science. We therefore fix a narrow scope and state it explicitly.  
+
+> •
+
+Included. Structural evaluation metrics for a given, static, unweighted or weighted graph under vertex or edge re-moval; the percolation theory that gives these metrics their meaning; algorithms that compute removal sets or removal orders; and the empirical protocol needed to compare such algorithms fairly.  
+
+> •
+
+Excluded. Topology redesign : rewiring, edge addition, onion-like construction, and the optimisation literature that seeks to improve a topology [13]–[15]. Also excluded are recovery-oriented reconfiguration and restoration schedul-ing [16], traffic-engineering metrics that require a demand matrix, and cascading-failure dynamics, which we treat only as a boundary condition (Section IV) because they add a load-redistribution layer on top of the purely structural problem. This exclusion is not arbitrary. Redesign and evaluation answer different questions and use different evidence: redesign papers need an optimisation baseline and report improvement over it, whereas evaluation papers need a disturbance protocol and report a curve. Mixing them produces surveys in which a metric cannot be traced to the disturbance that gives it meaning. 
+
+C. Application Contexts 
+
+The abstract questions above acquire urgency in four settings that recur throughout this paper. Space and airborne networks : a LEO constellation reconfigures its inter-satellite links on a tens-of-seconds timescale, so the topology is a sequence of snapshots rather than a fixed object, and a structural evaluation must be indexed by the snapshot it refers to [17]–[20]. Constrained and remote networks : underwater acoustic and industrial deploy-ments have low degree, long links, and repair times measured in hours, which removes redundancy as an option and makes the 
+
+cheapest dismantling set the relevant vulnerability [21], [22]. 
+
+Cyber-physical and IoT deployments : heterogeneity and scale make per-device analysis impossible, so the question becomes which aggregate metric is both computable and informative [23]–[25]. Interdependent infrastructure : when power, commu-nication, and transport couple, a structural failure in one layer propagates through the coupling, and the dismantling question becomes a multi-layer one [26]–[28]. In each case the underlying object is the same: a graph, a disturbance, and a trajectory. The classical apparatus for describ-ing such graphs—random-graph evolution [29], small-world structure [30], preferential attachment [31], and the standard textbook treatments [32], [33]—supplies the vocabulary, and the percolation literature supplies the quantitative predictions that make descriptors useful before any simulation is run. 
+
+D. Positioning with Respect to Existing Surveys 
+
+Several excellent references already cover parts of this ground, and we do not attempt to replace them. Reference [34] catalogues 
+
+a posteriori robustness measures and their algebraic properties; [35] surveys centrality metrics with an eye to resilience analysis; [36] is the standard reference for percolation on networks; [37] compares dismantling approaches empirically; and [38] catalogues faults and vulnerabilities of topological connectivity from a networking standpoint. Very recent work has begun to standardise benchmarking itself [39]. What is missing, and what this paper supplies, is a single 
+
+treatment in which (i) metrics are indexed by the disturbance they presuppose, (ii) dismantling algorithms are indexed by the objective they actually optimise and the complexity they incur, (iii) both are instantiated in one open library whose behaviour can be reproduced, and (iv) the resulting numbers are turned into a tutorial procedure that a practitioner can follow on their own topology. The empirical component is not a leaderboard; it is a demonstration that the choice of summary statistic changes the ranking, and that this must be reported. 
+
+E. Contributions 
+
+1) A disturbance-indexed taxonomy of topology metrics 
+
+(Section II). We organise metrics by the object they observe —connectivity, distance, spectrum, removal tra-jectory, and node-level descriptors— and record for each its definition, its input requirement, its asymptotic cost, and the specific way it can mislead. 2) A objective-indexed taxonomy of dismantling algo-rithms (Section III). We separate methods by what they optimise (a static score, a percolation threshold, a cycle rank, a spectral cut, an information-theoretic functional, or a learned policy), because methods with different objectives are not interchangeable even when they are benchmarked on the same curve. 3) A reproducible benchmark of a unified li-brary (Sections V–VI). Twenty-two methods are ex-posed through one call, dismantle(G, method, stop_condition) , on networkx graphs. We evalu-ate ten of them across four sizes and fourteen at one size, on three synthetic ensembles and eleven real backbone topologies with ten realisations per configuration, and we publish the harness alongside the paper. 4) Evidence on which descriptors predict difficulty (Sec-tion VI). We regress dismantling cost against ten topology descriptors across the synthetic ensemble and show which of them carry predictive information, and which are redundant. PREPRINT SUBMITTED TO ARXIV 3                        
+
+> Topology
+> 𝐺 =(𝑉 , 𝐸 )
+> ⟨𝑘 ⟩,CV (𝑘 ),𝐶 ,
+> 𝑟 ,𝜆 2,𝑘 -core
+> Disturbance
+> protocol 𝑞
+> random, degree, CI, core, spectral
+> Trajectory
+> 𝑆 (𝑞 )=|LCC |/ 𝑁
+> 𝑞 ∈ [ 0,1], full replay
+> Summary
+> statistics
+> 𝑞 𝑐 (𝜏 ), AUC, 𝑅 ,
+> max 𝑆 2, wall-clock redesign / reconfiguration: excluded from this paper
+> Fig. 1. The evaluation loop assumed throughout this paper. A topology is described by static descriptors (left), stressed by a declared disturbance protocol (centre), and observed as a removal trajectory 𝑆 (𝑞 )from which summary statistics are extracted (right). The decision layer consumes the summaries; the dashed edge marks the feedback that a negative evaluation would trigger in a design process—which is precisely the redesign loop that this paper excludes from its scope.
+
+5) A tutorial and an error checklist (Section VII). The tutorial converts the taxonomy into an ordered procedure with executable fragments, and closes with nine docu-mented interpretation errors, each paired with the check that detects it. 
+
+F. Reading Guide and Reproducibility Statement 
+
+Sections II and III are the survey; Sections IV and V define the measurement protocol and the software; Sections VI and VII are the empirical and pedagogical parts. A reader interested only in “what should I compute” can read Section II, then Section VII. A reader interested only in “which algorithm should I use” can read Section III, then Section VI. All numbers reported in Sections VI and VII were produced by the harness in bench/ against library commit fb292f6 .Graphs, seeds, removal sequences, trajectories, and per-run metrics are retained, and every table in the paper is generated by a script from those files rather than transcribed. Where a method could not be executed in our environment for a documented reason (Section V), it is discussed but not measured, and its reported performance is attributed to its original publication. II. A Disturbance-Indexed Taxonomy of Topology Metrics 
+
+A. Notation and Standing Assumptions 
+
+Let 𝐺 = (𝑉, 𝐸 ) be a simple undirected graph with 𝑁 = |𝑉 |
+
+and 𝑀 = |𝐸 |, and let 𝐴 ∈ { 0, 1}𝑁 × 𝑁 be its adjacency matrix with degree matrix 𝐷 = diag (𝑘 ) and Laplacian 𝐿 = 𝐷 − 𝐴 .A removal sequence is an ordering 𝜋 = (𝑣 1, . . . , 𝑣 𝑁 ) of 𝑉 ; the prefix 𝜋 1: 𝑘 is the set removed at budget 𝑘 , and 𝐺 𝑘 = 𝐺 [𝑉 \ 𝜋 1: 𝑘 ]
+
+is the residual graph. We write 
+
+𝑆 (𝑘 ) = |𝐶 max (𝐺 𝑘 )| 
+
+𝑁 , 𝑞 = 𝑘 𝑁 , (1) where 𝐶 max (·) denotes the largest connected component (LCC). The normalisation by the original 𝑁 is deliberate and is discussed in Section IV: it keeps removed vertices in the reference population, so that a small surviving fragment cannot appear intact merely because it contains every survivor. Throughout, “robustness” denotes the behaviour of 𝑆 under a specified disturbance, and “resilience” is reserved for the time-domain notion that additionally involves recovery [40], [41]. This paper measures robustness in the first sense; the temporal notion is only invoked in Section VIII. 
+
+B. Connectivity Metrics 1) Largest connected component: 𝑆 (𝑘 ) of (1) is the canon-ical observable. Its computation costs 𝑂 (𝑁 + 𝑀 ) per snap-shot with a breadth-first traversal, so a full trajectory costs 
+
+𝑂 (𝑁 (𝑁 + 𝑀 )) —linear in 𝑁 snapshots, which is why full trajectories up to 𝑁 ≈ 10 5 are practical in compiled code and why the per-step recomputation dominates the cost of naive evaluation. 𝑆 is dimensionless, monotone non-increasing along a fixed sequence, and directly interpretable as the fraction of devices that can still reach each other. 
+
+2) Percolation threshold: For random removal with reten-tion probability 𝑝 = 1 − 𝑞 , percolation theory predicts a critical 
+
+𝑝 𝑐 at which 𝑆 collapses. For a configuration-model graph with degree distribution 𝑝 𝑘 ,
+
+𝑝 𝑐 = ⟨𝑘 ⟩⟨𝑘 2⟩ − ⟨ 𝑘 ⟩ , (2) so that the removal threshold is 𝑞 rnd  
+
+> 𝑐
+
+= 1 − 𝑝 𝑐 = 1 − 1/( 𝜅 − 1)
+
+with 𝜅 = ⟨𝑘 2⟩/⟨ 𝑘 ⟩ [36], [42], [43]. Equation (2) is the reason degree heterogeneity is a first diagnostic: it fixes how much random loss a topology tolerates before any simulation is run. For ER graphs 𝜅 = ⟨𝑘 ⟩ + 1 and (2) reduces to 𝑝 𝑐 = 1/⟨ 𝑘 ⟩; for a pure scale-free degree sequence with exponent 𝛾 ≤ 3 the second moment diverges and 𝑝 𝑐 → 0 in the thermodynamic limit—the mathematical content of the statement that scale-free topologies are robust to random failure and fragile to targeted attack [1]– [3]. The mean-field form (2) is exact on configuration-model graphs [44] and becomes an approximation in the presence of clustering, degree correlations, or finite size, where it can be biased by several percent and must be corrected or estimated numerically [45]–[47]. 
+
+3) Secondary component and fragmentation: Write 𝑆 2 (𝑘 ) =
+
+|𝐶 2 (𝐺 𝑘 )|/ 𝑁 for the second-largest component. Its maximum over 𝑘 , max 𝑘 𝑆 2, locates the “shattering” regime: a large 𝑆 2
+
+signals a topology that breaks into a few comparable pieces rather than dissolving into singletons. 𝑆 2 is therefore a diagnostic of how a network fails, not how much ; it has no universal better-or-worse direction and should be read alongside 𝑆 [37], [48]. 
+
+4) Articulation points and 𝑘 -cores: A vertex whose removal increases the number of components is an articulation point; its existence bounds the vertex connectivity from above and identifies single points of failure that no averaged metric reveals [49]. The 𝑘 -core is the maximal subgraph of minimum degree 
+
+≥ 𝑘 ; the degeneracy of 𝐺 (the largest 𝑘 with a non-empty 𝑘 -core) measures how much “core” a removal procedure must destroy before the graph becomes a forest. Core-based dismantling PREPRINT SUBMITTED TO ARXIV 4             
+
+> Topology metrics
+> Descriptor
+> max betweenness degeneracy
+> 𝑟 ,𝐶
+> ⟨𝑘 ⟩,CV (𝑘 )
+> Spectral
+> DomiRank graph energy natural conn.
+> 𝜆 2
+> Distance
+> closeness diameter avg. path ¯𝑑
+> efficiency 𝐸
+> Connectivity
+> max 𝑆 2
+> area 𝐴 ,𝑅
+> threshold 𝑞 𝑐
+> LCC fraction 𝑆
+> Fig. 2. Taxonomy of topology evaluation metrics by observable. The four families are complementary rather than competing: descriptors are computed before any disturbance, connectivity and distance metrics observe a disturbed graph, and spectral metrics interpolate between the two because they degrade smoothly as disconnection approaches.
+
+exploits precisely this structure [6], and the core number of a vertex is a cheap proxy for its structural importance [50]. 
+
+C. Distance and Efficiency Metrics 
+
+Global efficiency [51] averages reciprocal shortest-path lengths, 
+
+𝐸 glob (𝑘 ) = 1
+
+𝑁 (𝑁 − 1)∑︁ 𝑖, 𝑗 ∈𝑉 𝑖 ≠ 𝑗 
+
+1
+
+𝑑 𝑘 (𝑖, 𝑗 ) , (3) with 1 /𝑑 = 0 when 𝑖 and 𝑗 are unreachable or removed. Retaining 𝑁 (𝑁 − 1) in the denominator makes 𝐸 glob sensitive to three distinct losses at once: lost endpoints, lost reachability, and lengthened surviving paths. This makes it a better proxy for service degradation than 𝑆 in networks where connectivity survives but latency collapses—for instance when a disman-tling procedure leaves a long chain— but it also means that 
+
+𝐸 glob and 𝑆 answer different questions and must not be used interchangeably. Average shortest-path length and diameter are the complementary “how far” summaries; both are undefined on disconnected graphs unless restricted to the LCC, and that restriction silently changes the population being averaged. 
+
+D. Spectral Metrics 1) Algebraic connectivity: The second smallest Laplacian eigenvalue 𝜆 2 is zero if and only if 𝐺 is disconnected, and by Cheeger-type inequalities it bounds how easily the graph can be cut into two large pieces. It is therefore a continuous counterpart of connectivity: 𝜆 2 degrades smoothly as the graph approaches disconnection, giving an early warning that 𝑆 cannot provide (because 𝑆 stays near 1 until the graph actually splits). Its cost is 𝑂 (𝑁 3) for a dense eigensolver and 𝑂 (𝑀 √𝑁 )–𝑂 (𝑁 2) for sparse iterative methods on the few smallest eigenvalues, which is acceptable for design review but not for per-step use inside a removal loop. 
+
+2) Natural connectivity and spectral radius: Natural con-nectivity, ¯ 𝜆 = ln 
+
+ 1
+
+> 𝑁
+
+Í𝑖 𝑒 𝜆 𝑖 
+
+
+
+over Laplacian eigenvalues, aggre-gates all eigenvalues and is monotonically related to the number of closed walks; the spectral measure of robustness of [52] and the graph-energy-based indicators of [53], [54] belong to the same family. These measures are smooth, differentiable, and cheap to evaluate incrementally, which makes them attractive as surrogates inside optimisation loops—but their absolute values are not comparable across graphs of different size or density. 
+
+3) Node-dominance centrality: DomiRank [55] assigns each vertex a dominance score through a linear system that mimics competitive spread, and its inverse ranks vertices by structural fragility. It is notable as a bridge between the metric and the algorithm halves of this paper: a centrality that predicts which vertex removal hurts most is, operationally, a one-step dismantling heuristic. 
+
+E. Trajectory Metrics 
+
+Because a single snapshot is a poor summary, the literature converged on functionals of the whole curve (1). 
+
+1) Robustness 𝑅 : Schneider et al. [48] define 
+
+𝑅 = 1
+
+𝑁 
+
+> 𝑁
+
+∑︁ 
+
+> 𝑘 =1
+
+𝑆 (𝑘 ), (4) the mean LCC fraction along the sequence. 𝑅 rewards topologies that retain connectivity for long, and it is the quantity maximised by onion-like constructions [13]. It is a rectangle-rule approxi-mation to the area under 𝑆 .
+
+2) Trajectory area: The trapezoidal area 
+
+𝐴 =
+
+∫ 10
+
+𝑆 (𝑞 ) d𝑞 (5) is the same idea with a finer quadrature and is what our harness reports as “AUC”. 𝐴 and 𝑅 differ by 𝑂 (1/𝑁 ) and are interchangeable in practice; both are aggregate measures that average over the entire trajectory, including the uninteresting tail where 𝑆 ≈ 0. PREPRINT SUBMITTED TO ARXIV 5                                                                                                                                                     
+
+> TABLE I Taxonomy of topology evaluation metrics. Cost is per evaluation on a graph with 𝑁 vertices and 𝑀 edges; “snapshot” refers to a single residual graph 𝐺 𝑘 . “Blind spot” states the failure mode that the metric cannot represent.
+> Family Metric Definition Cost Blind spot
+> Connectivity
+> 𝑆 (𝑞 )|𝐶 max (𝐺 𝑘 ) |/ 𝑁 𝑂 (𝑁 +𝑀 )/snapshot Says nothing until the graph splits
+> 𝑞 𝑐 (𝜏 )first 𝑞 with 𝑆 ≤𝜏 𝑂 (𝑁 (𝑁 +𝑀 ) ) Depends on 𝜏 ; tail-sensitive max 𝑆 2peak second component 𝑂 (𝑁 (𝑁 +𝑀 ) ) No better/worse direction deg. / 𝑘 -core degeneracy, core number 𝑂 (𝑁 +𝑀 )Ignores global position Distance
+> 𝐸 glob (3) 𝑂 (𝑁 (𝑀 +𝑁 log 𝑁 ) ) Conflates loss and detour ¯𝑑 , diam. LCC-restricted averages 𝑂 (𝑁 𝑀 )Undefined when disconnected closeness mean 1 /𝑑 per vertex 𝑂 (𝑁 𝑀 )Hides worst-case pairs Spectral
+> 𝜆 22nd Laplacian eigenvalue 𝑂 (𝑁 3)dense Continuous: no threshold ¯𝜆 ln 1
+> 𝑁
+> Í𝑒 𝜆 𝑖 𝑂 (𝑁 3)Not comparable across 𝑁
+> DomiRank linear dominance system 𝑂 (𝑁 3)One-step, not a trajectory Trajectory
+> 𝑅 (4) 𝑂 (𝑁 (𝑁 +𝑀 ) ) Averages over the trivial tail
+> 𝐴 (5) 𝑂 (𝑁 (𝑁 +𝑀 ) ) Ignores where the drop happens
+> 𝑞 𝑐 vs. 𝐴 ranking comparison —Rankings can disagree Descriptor CV (𝑘 )𝜎 𝑘 /⟨ 𝑘 ⟩𝑂 (𝑁 )Proxies 𝜅 , not structure
+> 𝑟 degree assortativity 𝑂 (𝑀 )Sign flips across ensembles
+> 𝐶 avg. clustering 𝑂 (𝑁 ⟨𝑘 ⟩2)Unrelated to cut size
+
+3) Threshold cost: The most decision-relevant summary is the cost of reaching a target, 
+
+𝑞 𝑐 (𝜏 ) = min {𝑞 : 𝑆 (𝑞 ) ≤ 𝜏 }, 𝜏 ∈ { 0.01 , 0.1}, (6) the operational dismantling threshold. The 1% convention is standard in the dismantling literature [4], [7] and matches the theoretical notion of a vanishing giant component up to finite-size effects; 𝜏 = 0.1 is a common engineering target. 𝑞 𝑐 and 𝐴 
+
+are not equivalent. Two procedures can reach the same target at the same cost while differing substantially in the middle of the curve, and conversely a procedure that is uniformly mediocre in the middle can reach the target earlier because of a late cascade. Section VI quantifies this disagreement. 
+
+F. Node-Level Descriptors 
+
+Descriptors are cheap, single-number summaries of the topology that are used for pre-screening rather than for eval-uation proper: mean degree ⟨𝑘 ⟩, degree heterogeneity CV (𝑘 ) =
+
+𝜎 𝑘 /⟨ 𝑘 ⟩, maximum degree, assortativity 𝑟 , average clustering 
+
+𝐶 , density, average path length, diameter, degeneracy, and maximum betweenness. Their appeal is cost: all are computable in at most 𝑂 (𝑁 𝑀 )—betweenness being the exception—and all can be obtained before any removal experiment. Their danger is over-interpretation: CV (𝑘 ) correlates with robustness on synthetic ensembles largely because those ensembles differ in 
+
+𝜅 , and the correlation weakens once 𝜅 is held fixed. Section VI tests this directly. 
+
+G. What the Metrics Do Not Measure 
+
+Three limitations recur and are worth isolating, because each corresponds to a documented error in the applied literature. 
+
+(i) Metrics are relative to a protocol. 𝑆 , 𝑅 , 𝐴 , and 𝑞 𝑐 are all functionals of a removal sequence 𝜋 . Reporting “robustness =
+
+0.42” without specifying whether 𝜋 is random, degree-ordered, or optimised is not reproducible. This is why the disturbance must be part of the metric definition and why the taxonomy is indexed by disturbance in the first place. 
+
+(ii) Aggregate metrics hide the mechanism. A topology can obtain a good 𝐴 by being uniformly mediocre, and a bad 𝐴 by being robust until a sudden collapse. The mechanism (gradual erosion vs. abrupt shattering) is visible only in the shape of 
+
+𝑆 (𝑞 ) and in 𝑆 2 (𝑞 ), which is why we plot both (Fig. 4) rather than reporting scalars alone. 
+
+(iii) Different measures rank the same networks differ-ently. Comparative studies of robustness measures report rank reversals across measures on identical graph sets [56], and application-specific variants—connection-pattern measures [57], quantitative resilience indices [58], transportation-specific topology measures [59]—inherit this ambiguity. The practical implication is that a single number should never be reported as “the robustness”; the family and the functional form must be named. 
+
+(iv) Static descriptors are not evaluations. A descriptor is a property of the graph; an evaluation is a property of the graph 
+
+under a disturbance . Replacing the latter by the former is the most common shortcut in practice, and Section VI shows how much explanatory power it actually retains. III. An Objective-Indexed Taxonomy of Dismantling Algorithms 
+
+A. Problem Statement 
+
+Given 𝐺 = (𝑉, 𝐸 ) and a target fraction 𝜏 , the network dismantling problem is min   
+
+> 𝑆 ⊆𝑉
+
+|𝑆 | s.t. |𝐶 max (𝐺 [𝑉 \ 𝑆 ])| ≤ 𝜏𝑁. (7) The problem is NP-hard [4], and it is closely related to the minimum feedback vertex set: removing a feedback vertex set destroys all cycles, after which the residual graph is a forest and can be fragmented cheaply by a tree-breaking procedure. This two-stage structure— decycle, then break trees —organises a large part of the algorithmic literature and explains why the PREPRINT SUBMITTED TO ARXIV 6 
+
+> Dismantling algorithms
+> Learning
+> AutoSND NIRM FINDER GDM
+> Spectral
+> directed embedding EGND GND
+> Core / decycling
+> tree break decycler min-sum CoreHD
+> Percolation
+> EI BPD (cavity) CI + reinsert CI ℓ
+> Static centrality
+> 𝑘 -core eigenvector, PR betweenness degree
+> Fig. 3. Taxonomy of dismantling algorithms by the surrogate they optimise. The five families are ordered by the amount of global structure they exploit, from a one-step local score (static centrality) to a learned policy that is itself adaptive. “AutoSND” denotes automated discovery of the heuristic rather than a fixed algorithm.
+
+best-performing methods tend to combine a global structural step with a local refinement. Two features of (7) deserve emphasis because they are frequently misstated. First, the objective is not submodular in 
+
+𝑆 : adding a vertex to 𝑆 can reduce |𝐶 max | by more when 𝑆 is already large than when it is small, so the standard (1 − 1/𝑒 )
+
+greedy guarantee does not apply, and greedy procedures are heuristics without worst-case approximation bounds. Second, the problem is stated for a worst-case adversary: a solution to (7) is a certificate that the topology can be broken at that cost, not a prediction of what a particular attacker will do. Evaluation and attack are therefore the same computation viewed from two sides. 
+
+B. Static Centrality Heuristics 
+
+The simplest family assigns each vertex a score computed once on 𝐺 and removes vertices in decreasing score order. Degree, betweenness, eigenvector centrality, PageRank, and closeness all belong here, and they differ only in what “impor-tant” means: local connectivity (degree), path intermediation (betweenness), eigenvector influence (eigenvector, PageRank), or average proximity (closeness). Their appeal is cost and transparency: degree ordering is 
+
+𝑂 (𝑁 log 𝑁 ); betweenness is 𝑂 (𝑁 𝑀 ) and dominates everything else at scale. Their characteristic failure is score staleness : a vertex that is central in 𝐺 may be irrelevant in 𝐺 𝑘 , so a static ordering wastes removals on vertices whose neighbourhood has already been destroyed. Recomputing scores at every step (an adaptive attack) repairs this at a cost of a factor 𝑁 ; the intermediate practice of recomputing every 𝑇 steps is common in applied work but is rarely reported, which is one of the reproducibility problems the protocol of Section IV is designed to eliminate. A second, subtler failure is that all of these scores are local or pairwise aggregates. They cannot see the global cut structure, which is why they are systematically beaten by methods that reason about the graph as a whole (Section VI). 
+
+C. Percolation-Based and Collective-Influence Methods 
+
+Morone and Makse recast dismantling as optimal percolation and introduced the collective influence score [5], [60], [61] CI ℓ (𝑖 ) = (𝑘 𝑖 − 1)∑︁   
+
+> 𝑗 ∈𝜕 Ball (𝑖,ℓ )
+
+(𝑘 𝑗 − 1), (8) where 𝜕 Ball (𝑖, ℓ ) is the frontier of the ball of radius ℓ around 
+
+𝑖 . The score is an approximation to the “energy” that a removal injects into the percolation problem, and ℓ = 2–3 is the usual operating range. The algorithm removes the maximum-CI vertex, updates scores locally, and repeats; a reinsertion pass afterwards restores vertices whose removal turned out to be unnecessary. CI is the reference method of the field: near-linear per sweep with a heap, and consistently among the best heuristics on sparse graphs. Two refinements are worth distinguishing. Belief-propagation-guided decimation (BPD) solves the optimal-percolation cavity equations and removes vertices in decreasing marginal probability of belonging to the giant component [8]; it is more accurate and considerably more expensive. Explosive immunization (EI) takes a different route, using a union–find structure to track component mergers and a greedy rule that maximises the immediate drop in the largest component [62]; it is conceptually a “greedy on the actual objective” method, which makes it accurate but, in pure-Python implementations, superlinearly expensive in our measurements (Section V). 
+
+D. Core Decomposition and Decycling 
+
+CoreHD [6] observes that the hard part of dismantling is destroying the 2-core: iteratively removing the highest-degree PREPRINT SUBMITTED TO ARXIV 7
+
+vertex within the 2-core —not in the whole graph—already achieves near-message-passing performance at 𝑂 (𝑁 log 𝑁 ) cost, and a subsequent tree-breaking and greedy reinsertion step recovers most of the remaining gap. The practical significance of CoreHD is that it is fast enough to serve as a default on million-vertex graphs, and that its simplicity makes it a fair baseline for learned methods. The decycling view is developed further by minimum-sum message passing and reinforced max-sum belief propagation on the cycle space [4]; these methods are the closest available approximations to the optimum on sparse random graphs but require careful implementation and do not parallelise trivially. The tree-breaking subroutine they share is itself a non-trivial optimisation: given a tree, the vertex whose removal minimises the largest remaining subtree is found by a centroid-like argument in linear time. 
+
+E. Spectral Partitioning Methods 
+
+Generalised network dismantling (GND) [7] attacks the problem globally. At each round it (i) extracts the current LCC, (ii) computes the Fiedler vector (the eigenvector of 𝜆 2) by power iteration, (iii) bisects the graph by the sign of that vector, (iv) builds the bipartite graph of crossing edges, and (v) solves a minimum vertex cover on that bipartite graph, whose solution disconnects the two sides. Recursing on the pieces yields the removal set. The spectral step is what makes GND robust: it finds the actual bottleneck rather than a proxy for it. The ensemble variant EGND runs GND with several random initialisations and keeps the best result, trading a constant factor in runtime for a consistent improvement. GND is the method against which later learned approaches are usually calibrated, and it remains the strongest purely combinatorial method on many real topologies—at the price of being the slowest method in our benchmark (Section VI). 
+
+F. Information-Theoretic and Entanglement Methods 
+
+A distinct line of work quantifies the “entanglement” of a vertex with the rest of the network through spectral or entropic functionals, and removes vertices in increasing order of entanglement. The multiscale entanglement and vertex-entanglement variants implemented in the library belong here, as does the network-entanglement key-player identification of [9]. These methods produce competitive removal orders on small and medium graphs, and their scores have an interpretation (they measure how much a vertex’s removal reduces the spectral complexity of the graph) that centrality scores lack. Their cost, however, is dominated by repeated spectral computations, which limits them to graphs of a few thousand vertices in interpreted languages. 
+
+G. Learning-Based Policies 
+
+Learned dismantling replaces a hand-designed score with a function fitted to data. 
+
+Supervised, one-shot. GDM [11] trains a graph attention network to regress a dismantling score per vertex, using CoreHD labels on thousands of synthetic and real graphs, and then removes vertices in decreasing predicted score, optionally followed by reinsertion. Inference is a single forward pass, so the marginal cost over degree ordering is small; the cost is paid once, offline. 
+
+Reinforcement, sequential. FINDER [10] trains a deep 𝑄 -network over a GraphSAGE embedding, rewarding reductions in the largest component, and learns a policy rather than a score. Because the policy is evaluated on the current residual graph, it is adaptive by construction, which is where its advantage over static scores comes from. 
+
+Embedding and geometric. Embedding-aided dismantling maps vertices into a low-dimensional geometric space and bisects the embedded point set, replacing the spectral step of GND with a cheaper geometric one [63]; related work extends the idea to signed networks [64] and to causal, influence-aware representations [65]. 
+
+Extensions beyond the simple-graph setting. Directed dis-mantling [66], [67], hypergraph dismantling [68], interde-pendent and multilayer dismantling [12], [69], and spatially embedded disintegration [70] each change the structure of (7) rather than merely its solver, and are surveyed here because the evaluation protocol of Section IV transfers to them with only the connectivity predicate replaced. 
+
+What learning buys and what it costs. Learned policies inherit the distribution of their training graphs. On ensembles drawn from that distribution they are excellent; off it, their advantage shrinks or reverses [11], [71]. This is not a defect of any particular model but a property of the problem: a policy is a prior over removal orders, and priors must be validated on the topology class at hand. Recent work attempts to remove the dependence on handcrafted inputs [71] and to learn the heuristic itself rather than its parameters [72]. 
+
+H. Variants That Change the Problem 
+
+Several lines of work keep the machinery of Section III but alter (7) itself, and they are worth separating from algorithmic improvements because they change what a “removal” costs. 
+
+Edge attacks and mixed budgets. Removing links rather than vertices is the natural model for jamming and for cut-based interdiction, and the comparative picture differs: link attacks are less effective per unit cost on heterogeneous graphs but harder to detect and repair [73], [74]. Budget-constrained variants make the cost of each removal heterogeneous—a knapsack problem rather than a cardinality problem—and the optimal strategy can then differ qualitatively from the uniform-cost case [75], [76]. 
+
+Better ranking, same greedy loop. A substantial literature improves the score while keeping the remove-and-repeat loop: neighbour-loop and diffusion-based centralities [77], [78], attack-specific rankings [79], [80], and evolutionary or memetic search over removal orders [81]. These are cheap to add to any benchmark and usually land between degree ordering and CI in performance, which makes them useful controls. 
+
+Better partitioning, same objective. GND has been refined by replacing the spectral bisection with alternative partition objectives [82], by dynamic programming over subproblems [83], and by encoding node diffusion competence into the removal score [84]. The consistent finding is that the vertex-cover step matters more than the bisection step: a mediocre PREPRINT SUBMITTED TO ARXIV 8                                                                                                                                                                                            
+
+> TABLE II Taxonomy of network dismantling algorithms. “Objective” is what the method actually optimises or approximates; “Adapt.” marks whether scores are recomputed on the residual graph; “Cost” is the dominant term for producing a full removal order on a sparse graph. Methods marked †are surveyed but not measured in this paper (see Section V for the reason).
+> Family Method Objective / principle Cost Adapt. Ref.
+> Static centrality Degree remove highest degree 𝑂 (𝑁 log 𝑁 )no [1] Betweenness remove max. path intermediation 𝑂 (𝑁 𝑀 )no [86] Eigenvector / PageRank remove max. eigenvector influence 𝑂 (𝑁 log 𝑁 )no [86]
+> 𝑘 -core remove from the deepest core 𝑂 (𝑁 +𝑀 )no [50] Random uniform order (null model) 𝑂 (𝑁 )no [2] Percolation CI ℓoptimal percolation energy, ℓ-hop 𝑂 (𝑁 2log 𝑁 )partial [5] CI + reinsertion CI with backward restoration 𝑂 (𝑁 2log 𝑁 )partial [60] BPD cavity marginals (BP decimation) 𝑂 (𝑁 𝑀 )yes [8] EI greedy drop of the largest cluster 𝑂 (𝑁 2𝛼 (𝑁 ) ) yes [62] Core / decycling CoreHD decycle the 2-core greedily 𝑂 (𝑁 log 𝑁 )yes [6] Min-Sum reinforced max-sum on cycle space 𝑂 (𝑁 𝑀 )yes [4] Decycler †reinforced BP + tree breaking 𝑂 (𝑁 𝑀 )yes [4] Spectral GND Fiedler bisection + vertex cover eigensolve yes [7] EGND ensemble of GND runs 𝑘 ×GND yes [87] Embedding-aided †geometric bisection of embedding 𝑂 (𝑁 log 𝑁 )yes [63] Entanglement Vertex ent. spectral entanglement score 𝑂 (𝑁 3)yes [9] Multiscale ent. entropy-based multiscale score 𝑂 (𝑁 2)–𝑂 (𝑁 3)yes [9] Learning GDM GAT-regressed score + reinsertion 𝑂 (𝑀 )infer. no [11] CoreGDM †GNN on the 2-core + tree breaking 𝑂 (𝑀 )infer. no [88] FINDER †DQN policy over GraphSAGE 𝑂 (𝑀 )per step yes [10] MultiDismantler †GNN + DQN for multilayer 𝑂 (𝑀 )per step yes [12] Discovery AutoSND †LLM-proposed structural policies search —[72] NetBreaker †cross-objective benchmark suite ——[39]
+
+partition combined with an exact cover outperforms a good partition with a greedy cover. 
+
+Physical and spatial constraints. When the adversary must reach the target physically, the cost of a removal is a distance, and the optimal set is no longer the topological minimum cut [70], [85]. This is the closest the dismantling literature comes to the operational reality of communication networks, where jamming and kinetic effects have ranges. 
+
+I. Automated Heuristic Discovery and Benchmarking 
+
+The newest layer does not propose a single algorithm but a 
+
+search over algorithms . AutoSND [72] couples an execution sandbox with a language model that proposes structural poli-cies, evaluates them, and retains the best, effectively treating dismantling as program synthesis. In parallel, NetBreaker [39] argues that the field lacks a common evaluation protocol across objectives, scales, and topologies, and provides one. Both developments point to the same conclusion that motivates this paper: at the current state of the art, the protocol is as important as the algorithm, because rankings are protocol-dependent. 
+
+J. How the Families Differ, and Why It Matters for Evaluation 
+
+The families above are not successive improvements on a single axis; they optimise different surrogates. A static centrality method minimises a one-step proxy, a percolation method minimises an asymptotic threshold functional, a core method minimises cycle rank, a spectral method minimises a cut, and a learned method minimises an expected loss under a training distribution. Consequently:  
+
+> •
+
+Rankings are ensemble-dependent. A method that is optimal in the thermodynamic limit of a random graph need not win at 𝑁 = 200, and a method tuned on scale-free graphs need not win on lattice-like backbones [37], [89].  
+
+> •
+
+The “best” method depends on the budget. For very small removal budgets the ranking is dominated by the quality of the first few picks (a local question); for budgets near 𝑞 𝑐 it is dominated by the global cut structure. Adaptive methods win the latter and pay for it in runtime.  
+
+> •
+
+Comparisons must fix the protocol. Whether scores are recomputed, whether a reinsertion pass is included, and whether the sequence is completed after the target is reached all change the measured cost. Section IV therefore fixes all three. IV. Evaluation Protocol A benchmark is only as meaningful as its protocol. This section fixes, in the order in which they affect the numbers, the disturbance, the observable, the ensemble, and the statistics. Everything that follows in Sections V–VI implements exactly this protocol. 
+
+A. Step 1: Fix the Disturbance 
+
+We consider vertex removal only. Four choices define a disturbance: 
+
+Target versus budget. We fix a target 𝜏 and measure the 
+
+budget 𝑞 𝑐 (𝜏 ) required to reach it, rather than fixing a budget and measuring the residual connectivity. The two are dual; the first is preferred here because it makes methods with PREPRINT SUBMITTED TO ARXIV 9
+
+different aggressiveness directly comparable, and because 𝜏 
+
+is the quantity a design requirement usually specifies (“no fragment larger than 10% of the network”). 
+
+Ordering rule. Random, degree-ordered, betweenness-ordered, CI-ordered, and optimised orders are all legitimate disturbances, but they answer different questions. Random ordering estimates expected damage under uncoordinated fail-ure; optimised ordering bounds worst-case damage under an intelligent adversary. Reporting both is the minimum: a topology that is robust to one and fragile to the other is precisely the scale-free signature, and the gap between the two curves is the quantity of interest. 
+
+Static versus adaptive. A static method computes scores once and applies them throughout; an adaptive method recom-putes at every step. Adaptive methods are strictly stronger per removal and strictly more expensive. Mixing them in a single ranking without labelling is a common error, so Table II records adaptivity explicitly. 
+
+Sequence completion. Some methods stop natively when the LCC reaches a size threshold (CI, for instance, stops at a configured size). If the residual graph is then filled by degree-descending removal, the resulting trajectory is longer than the native one and its tail is not attributable to the method. We therefore replay the native order, record the target crossing on that order, and only afterwards complete the sequence so that the 𝑞 = 1 endpoint is well defined. Target crossings are read from the native prefix, never from the completion. 
+
+B. Step 2: Fix the Observable 
+
+The observable is the trajectory 𝑆 (𝑘 ) of (1) for 𝑘 = 0, . . . , 𝑁 ,computed by replaying the sequence and recomputing connected components after every deletion. From it we report:  
+
+> •
+
+𝑞 𝑐 (1% ): the first 𝑘 with |𝐶 max (𝐺 𝑘 )| ≤ max (1, ⌈0.01 𝑁 ⌉) ; 
+
+> •
+
+𝑞 𝑐 (10% ): the same with ⌈0.1𝑁 ⌉; 
+
+> •
+
+𝐴 : the trapezoidal area (5) over 𝑞 ∈ [ 0, 1], including 𝑘 = 0and 𝑘 = 𝑁 ; 
+
+> •
+
+max 𝑘 𝑆 2 (𝑘 ) and the location of that maximum;  
+
+> •
+
+wall-clock time for the method call only, excluding replay. Two normalisation choices matter and are stated once: the denominator of 𝑆 is the original 𝑁 , and the area is integrated over the full [0, 1] range. The first prevents a tiny survivor set from looking intact; the second makes 𝐴 comparable across methods whose native sequences differ in length. 
+
+Finite-size caveat. At 𝑁 = 100 the 1% criterion reduces to “all vertices isolated”, which is a much stricter target than at 
+
+𝑁 = 800 where up to eight vertices may remain connected. We therefore report both thresholds throughout and never compare 
+
+𝑞 𝑐 (1% ) across sizes without noting this. This is not a defect of the protocol but a consequence of applying an asymptotic criterion at finite size, and it is one of the nine errors listed in Table X. 
+
+C. Step 3: Fix the Ensemble 
+
+Synthetic ensembles. Three generative families with matched mean degree ⟨𝑘 ⟩ ≈ 8: Barab´ asi–Albert preferential attachment with 𝑚 = 4 (heterogeneous, 𝑀 = 4𝑁 − 16); Erd˝ os– R´ enyi with 𝑝 = 8/( 𝑁 − 1) (homogeneous, 𝑀 fluctuating around 4𝑁 ); and Watts–Strogatz with neighbourhood 8 and rewiring probability 0 .3 (homogeneous with high clustering, 𝑀 = 4𝑁 ). Matching ⟨𝑘 ⟩ rather than 𝑀 exactly is deliberate: it isolates the effect of degree heterogeneity from the effect of average connec-tivity , at the cost of leaving ER edge counts stochastic. Sizes are 
+
+𝑁 ∈ { 100 , 200 , 400 , 800 } with 10 independent realisations per (family, size), generated with seeds 1000 , . . . , 1009 and shared verbatim across all methods, so that every method faces exactly the same graphs (a paired design). 
+
+Real topologies. Eleven backbone networks from the Topol-ogy Zoo collection distributed with the library’s dataset folder, spanning 𝑁 = 19 to 𝑁 = 193: Aarnet, Abvt, Agis, Geant2009, Geant2012, Uunet, Dfn, Switch, Uninett2010, Pern, and Dial-telecomCz. Where a stored graph is disconnected, the largest connected component is extracted and this is recorded, because extraction changes the evaluated deployment. Real topologies are planar-ish, low-degree, and clustered—properties that no synthetic family reproduces— which is exactly why they are included. 
+
+D. Step 4: Fix the Statistics 
+
+For each (ensemble, method) cell we report the mean and the sample standard deviation over realisations. Standard deviations quantify graph-to-graph variability, not uncertainty about a population mean, and we do not attach significance stars: with ten paired realisations and nine methods, a multiplicity-corrected test would have low power, and the interesting effects (differences of 0 .1–0 .3 in 𝑞 𝑐 ) are far larger than the realisation noise ( 𝜎 ≈ 0.03–0 .06). Where a ranking is close enough that a test would be needed, we say so instead of implying one. 
+
+Paired design. Because all methods see the same graphs, between-method differences are paired and the relevant noise is the standard deviation of the difference , which is smaller than the standard deviation of either marginal. We report marginals for readability but interpret differences with the paired structure in mind. 
+
+E. What This Protocol Deliberately Excludes Cascading failures. Adding load redistribution converts a purely structural problem into a dynamical one, with capacities, redistribution rules, and a second timescale. The structural trajectory is a valid input to such a model but is not a substitute for it, and mixing the two produces numbers that cannot be attributed to either. Cascade models are surveyed elsewhere [90]–[93]. 
+
+Weighted and directed topologies. Capacities, delays, and asymmetric reachability change the connectivity predicate. The protocol transfers formally, but the constants do not, so we restrict measurements to the unweighted undirected case and discuss the extensions in Section III. 
+
+Recovery. Any notion of resilience that includes restoration requires a repair model (crews, spares, travel time). This is the excluded half of the resilience literature [16], [40]. Algorithm 1 states the procedure in full. Note that the target is read from the native prefix (line 8) while completion happens afterwards (line 10): this is the detail that most naive implementations get wrong, and it is the one that changes 𝑞 𝑐 PREPRINT SUBMITTED TO ARXIV 10 
+
+Algorithm 1 Structural evaluation of one topology under one protocol 
+
+Require: graph 𝐺 , method 𝑚 , target 𝜏 , seed 𝑠 
+
+Ensure: trajectory {𝑆 (𝑘 )} , threshold 𝑞 𝑐 (𝜏 ), area 𝐴  
+
+> 1:
+
+𝐻 ← simple undirected copy of 𝐺 ; relabel 0 ..𝑁 − 1; keep reverse map  
+
+> 2:
+
+𝑁 ← | 𝑉 (𝐻 )| ; ℓ ← 0; 𝑆 (0) ← | 𝐶 max (𝐻 )|/ 𝑁  
+
+> 3:
+
+𝜋 ← Dismantle (𝐻, 𝑚, stop = 1, 𝑠 ) {native order } 
+
+> 4:
+
+for 𝑣 in 𝜋 do  
+
+> 5:
+
+𝐻. Remove (𝑣 ); ℓ ← ℓ + 1 
+
+> 6:
+
+𝑆 (ℓ) ← | 𝐶 max (𝐻 )|/ 𝑁 ; 𝑆 2 (ℓ) ← | 𝐶 2 (𝐻 )|/ 𝑁  
+
+> 7:
+
+if 𝑞 𝑐 unset and |𝐶 max (𝐻 )| ≤ max (1, ⌈𝜏𝑁 ⌉) then 𝑞 𝑐 ←
+
+ℓ/𝑁  
+
+> 8:
+
+end for  
+
+> 9:
+
+complete 𝜋 by degree-descending order; continue recording until 𝑆 = 0 
+
+> 10:
+
+𝐴 ← Trapezoid (𝑆, 𝑞 ) {over 𝑞 ∈ [ 0, 1]} 
+
+> 11: 12:
+
+return 𝑆, 𝑞 𝑐 , 𝐴, max 𝑆 2, and the recorded runtime of step 3when a method’s native stopping rule differs from the reporting threshold. V. The Unified Library 
+
+A. Design Goals 
+
+The algorithms of Section III are published in mutually incompatible forms: C with Boost, C++ with OpenMP, Python 2 with graph_tool , TensorFlow 1.x, PyTorch, and a handful of scripts whose only interface is argv . Comparing them therefore requires either re-implementation, which introduces silent divergences, or containerisation, which is heavy for a reader who wants one number. The library studied here takes a third route: it keeps each method’s upstream code, wraps it behind a single function, and standardises everything that is not the algorithm. The interface is 
+
+seq = dismantle(G, method, stop_condition, **kwargs) 
+
+where G is any networkx graph, method is a registry key, and the returned seq is a list of original vertex identifiers in removal order. The wrapper performs five standardisation steps before the method is called and two after: 1) Undirected, simple. Directed graphs are symmetrised, parallel edges and self-loops are removed. This changes the problem for directed inputs—a caveat that the library documents and that we restate in Section VIII. 2) Relabelling. Vertices are relabelled 0 , . . . , 𝑁 −1 internally; a reverse map restores the caller’s identifiers. This is what allows string-labelled topologies (hostnames, city names) to be processed by C code that expects integers. 3) Sequence completion. If a method’s native output covers only part of the graph, the remainder is appended in degree-descending order. Completion cannot affect 𝑞 𝑐 
+
+if the target was already crossed, but it does affect the trajectory tail. 4) Return of original identifiers. Downstream analysis never sees internal labels. The registry is a dictionary from method name to callable, populated by a decorator, so a new method is added by writing one function. Twenty-two names are registered in the current release: degree ,
+
+pagerank , betweenness , eigenvector , random ,
+
+brute_force , entanglement_small/mid/large ,
+
+vertex_entanglement , CI_L1/L2/L3 , CoreHD , GND ,
+
+EGND , EI_s1/s2 , GDM , GDM+R , NIRM , and AutoSND .
+
+B. Implementation Notes That Affect the Numbers 
+
+Four implementation facts are relevant to anyone reading the tables that follow. 
+
+Pure-Python re-implementations. CoreHD, GND, EGND, and EI are provided as networkx /NumPy re-implementations of the original C++/C/ graph_tool codes, because 
+
+graph_tool is not installable on native Windows and the original build chains are fragile. These re-implementations reproduce the algorithms’ logic but not their constants. The EI variant in particular exhibited a reproducibility failure that we report rather than hide: of thirty attempted 𝑁 = 100 instances (three ensembles, ten realisations, two parameter settings), two completed in under 0 .04 s while the remaining twenty-eight exceeded a 45 s budget, with no dependence on 𝑁 , density, or parameter setting that we could identify. The same behaviour appeared at 𝑁 = 120 and 𝑁 = 300 on individual instances that are structurally unremarkable. We therefore exclude EI from all aggregate tables and report the two successful runs only as a sanity check that the implementation produces a sensible order when it terminates ( 𝑞 𝑐 = 0.83 and 0 .72 on the BA-100 instance, against 0 .96 for random removal and 0 .61 for CI at the same size). A runtime for EI in this implementation would not reproduce, and quoting one would be worse than quoting none. 
+
+Compiled components. CI runs through a small C executable compiled from the upstream source with GCC. The binary is architecture-specific; the library ships the source and a one-line build command, and we rebuilt it for this study. 
+
+Optional backends. The registry imports the GDM backend at module load time. In our environment the GDM model weights are not distributed with the repository, so that import fails and, in the unmodified code, prevents the whole registry from loading. For this study we applied a three-line guard that makes the import optional and skips registration when the backend is unavailable. This is a packaging fix, not an algorithmic change; it is disclosed here because it means GDM 
+
+and GDM+R are absent from our measurements even though they are present in the registry. 
+
+Environment isolation. FINDER requires TensorFlow 1.15, which cannot coexist with the PyTorch 2.x stack used by GDM-style models. The library documents a separate Python 3.7 environment for FINDER and recommends exporting its results to CSV for merging. We did not run FINDER; it is therefore discussed but not measured, and its numbers are attributed to [10]. PREPRINT SUBMITTED TO ARXIV 11                                                
+
+> TABLE III Methods registered in the library and their status in this study. “Measured” means included in at least one table of Section VI. Method Status Note degree, pagerank measured all ensembles eigenvector, betweenness measured all ensembles random measured all ensembles CI L1, CI L2, CI L3 measured compiled binary CoreHD measured Python re-impl. GND, EGND measured Python re-impl. EI s1, EI s2 not run stalls on 28/30 instances entanglement small measured 𝑁 =100 (cost) entanglement mid measured 𝑁 =100 (cost) vertex entanglement measured 𝑁 =100 (cost) brute force not run exact; 𝑁 ≤30 only GDM, GDM+R not run weights absent (see text) NIRM not run checkpoint present; not evaluated AutoSND not run requires LLM credentials FINDER not run separate TF1.x env.
+
+C. Reproducibility Artefacts 
+
+The whole study is replayable from three files: the harness ( bench/run_grid.py , bench/run_real.py ,
+
+bench/run_grid_timeout.py ), the analysis script (bench/analyze.py ), and a manifest recording the library commit (fb292f6 ), the interpreter and package versions (Python 3.10.20, networkx 3.4.2, NumPy 1.26.4, SciPy 1.15.3, pandas 2.3.3), the random seeds, and the SHA-256 of every output file. Removal sequences, trajectories, and per-run metrics are retained as CSV/NPZ so that any table can be regenerated without re-running the methods; the tables in this paper are \input fragments produced by analyze.py rather than transcribed values. This matters for the argument of the paper, not only for hygiene. Because the tables are generated, the ranking of methods can be recomputed under a different 𝜏 or a different normalisation by changing one line—which is the practical test of whether a claimed “best method” is a property of the method or of the protocol. VI. Empirical Results The configuration is summarised in Table IV. Everything below is a consequence of those choices, and every table is generated from the retained CSV/NPZ artefacts rather than transcribed. 
+
+A. Shape of the Trajectories 
+
+Figure 4 shows the trajectories that all subsequent numbers summarise. The qualitative difference between the three ensem-bles is the first result, and it is not visible in any single scalar. 
+
+BA erodes. The random curve stays high— 𝑆 (𝑞 ) > 0.9 up to 𝑞 ≈ 0.8—and then falls steeply, whereas every targeted procedure produces a nearly linear decay from the first removal. The gap between the two is the well-known scale-free signature [1], [3]: the topology has many vertices whose removal is nearly irrelevant, and a few whose removal is decisive, so an attacker who can identify the latter converts a long plateau into a long ramp. 
+
+ER collapses. The random curve bends over gradually and the targeted curves fall with an inflection near 𝑞 ≈ 0.3; the ensemble has no privileged set of vertices, so targeting gains less than on BA and the curves are closer together. The second-largest-component panel shows the mechanism: 𝑆 2 rises to a pronounced maximum just before the collapse in ER, the signature of a system breaking into a few large pieces, whereas on BA under CI the maximum is smaller and much earlier. 
+
+WS resists local attack. On the small-world ensemble the degree- and betweenness-ordered curves are only slightly below the random curve, while CI and GND remain substantially below both. This is the most practically important shape in the figure: in a clustered, homogeneous topology the vertices that a local centrality ranks highly are not the ones whose removal fragments the graph, because redundancy is distributed rather than concentrated. An evaluation that tests only degree-ordering will therefore conclude that a small-world topology is nearly as robust as a random one, and will be wrong by a factor of 1 .4 in 
+
+𝑞 𝑐 (Table V). 
+
+B. Cost of Dismantling 
+
+Table V is the central quantitative result. Four readings matter. 
+
+Targeting buys the most on heterogeneous ensembles. At 
+
+𝑁 = 800 the gap between random removal and degree ordering is 0 .455 on BA, 0 .152 on ER, and only 0 .056 on WS. The ordering of the gaps tracks the ordering of degree heterogeneity, which is the quantitative version of the qualitative statement in Section II. 
+
+The gap grows with size on BA and is flat elsewhere. 
+
+On BA the degree gap rises from 0 .275 at 𝑁 = 100 to 0 .455 at 
+
+𝑁 = 800, because larger scale-free graphs have heavier hubs; on ER and WS it stays within 0 .05 of its asymptotic value already at 𝑁 = 200. This is a concrete warning against extrapolating small-𝑁 rankings: the magnitude of every effect in the table is size-dependent even where the ordering is stable. 
+
+CI is the most consistent heuristic; GND is its equal only at small 𝑁 . CI with ℓ = 1 attains the lowest cost on BA and ER at 𝑁 = 800 (0 .379 and 0 .551) and CI with ℓ = 2 on WS (0 .591). GND is best at 𝑁 = 100 on BA (0 .600 versus 0 .609 for CI) and at 𝑁 = 200 (0 .501), but is overtaken beyond 𝑁 ≈ 400. The margin is small in absolute terms—0 .017 at 𝑁 = 800—but it is consistent across seeds and it has a structural explanation: GND’s advantage is its exact vertex cover on the crossing-edge bipartite graph, which is most valuable when the graph is small enough for the spectral bisection to be accurate. 
+
+Two centrality rules are worse than they look, and one is worse than random. Betweenness ordering is dominated by degree ordering on BA and ER at every size, and on WS it is worse than degree at 𝑁 = 100 and better at 𝑁 = 800—a rank reversal within a single ensemble. Eigenvector centrality is the clearest negative result in the study: it reaches 𝑞 𝑐 = 0.810 on BA at 𝑁 = 800 (against 0 .476 for degree) and 0 .918 on WS, where it is worse than random removal (0 .891). The mechanism is that eigenvector centrality concentrates on the densest core, whose removal leaves a large periphery intact; a centrality that is a good description of influence is not therefore a good description of vulnerability .PREPRINT SUBMITTED TO ARXIV 12 
+
+TABLE IV Benchmark configuration. Every row is a decision that changes the numbers; all are fixed for every table in Section VI. Item Setting Value Input undirected, unweighted, simple; largest component if disconnected —Synthetic families BA ( 𝑚 =4), ER ( 𝑝 =8/( 𝑁 −1)), WS ( 𝑘 =8, 𝛽 =0.3) ⟨𝑘 ⟩ ≈ 8Sizes 𝑁 100, 200, 400, 800 Replication independent realisations per (family, size); seeds 1000–1009 10 Pairing all methods evaluated on the identical graph instance paired Methods (grid) random, degree, PageRank, eigenvector, betweenness, CoreHD, CI ℓ=1,2,3, GND 10 Methods (small) + EGND, entanglement (small, mid), vertex entanglement, EI ( 𝜎 =1, 2) 16 Target thresholds 𝜏 for 𝑞 𝑐 1%, 10% Trajectory replay of the full native order, then degree-descending completion 𝑞 ∈ [ 0, 1]
+
+Area trapezoidal, including 𝑞 =0 and 𝑞 =1 𝐴 
+
+Real topologies Topology Zoo subset shipped with the library 11 graphs, 𝑁 =19–193 Runtime method call only, single thread, no replay seconds Software Python 3.10.20; networkx 3.4.2; NumPy 1.26.4; SciPy 1.15.3 library commit fb292f6 
+
+Build CI C binary, GCC 13, -O3 rebuilt locally 0.0 0.2 0.4 0.6 0.8 1.0 
+
+> S(q) = |LCC|/ N
+
+BA (scale-free) 
+
+> Random Eigenvector Betweenness CoreHD CI ( ℓ=2) GND
+> 0.0 0.2 0.4 0.6 0.8 1.0
+
+ER (Poisson) 
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+
+WS (small-world)      
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+
+removed fraction q     
+
+> 0.00 0.05 0.10 0.15
+> S2(q)/ N
+> 0.0 0.2 0.4 0.6 0.8 1.0
+
+removed fraction q     
+
+> 0.00 0.02 0.04 0.06 0.08 0.0 0.2 0.4 0.6 0.8 1.0
+
+removed fraction q
+
+> 0.00 0.05 0.10 0.15 0.20 0.25
+
+Fig. 4. Dismantling trajectories at 𝑁 = 400, mean over ten paired realisations (shaded band: ± one standard deviation). Top row: largest component fraction 𝑆 (𝑞 );the dotted line marks the 10% target. Bottom row: second-largest component fraction 𝑆 2 (𝑞 ), the fragmentation diagnostic. The three ensembles fail differently: BA erodes gradually because heterogeneity gives the attacker a long sequence of individually valuable hubs; ER collapses over a narrow window once the giant component’s susceptibility diverges; WS retains connectivity until the global bottleneck is found, which local centralities cannot locate. 
+
+C. Area versus Threshold: When the Summary Changes the Ranking 
+
+Table VI reports the trajectory area alongside the runtime. Aggregated over methods, area and threshold agree closely: the Spearman correlation between method-mean 𝐴 and method-mean 𝑞 𝑐 is 0 .86 (BA), 0 .89 (ER) and 0 .87 (WS) at 𝑁 = 200, rising to 0 .90–0 .95 at 𝑁 = 800. It is therefore tempting to treat them as interchangeable, and most of the literature effectively does. They are not. The clearest counterexample is GND versus CoreHD on BA at 𝑁 = 800: GND has the lower threshold (𝑞 𝑐 = 0.396 versus 0 .467) but the higher area ( 𝐴 = 0.255 versus 0.234). The same inversion occurs on ER at 𝑁 = 800 ( 𝑞 𝑐 : 0 .576 vs 0 .605; 𝐴 : 0 .363 vs 0 .350). The explanation is that GND removes a small number of vertices to cut the graph, producing a steep drop late in the sequence, whereas CoreHD erodes the 2-core steadily and therefore keeps 𝑆 lower throughout . Which one is “better” depends entirely on the question: a defender who cares about the moment of collapse should use 𝑞 𝑐 ; a defender who cares about cumulative connectivity loss should use 𝐴 .Reporting both, and saying which one the claim refers to, is the only defensible practice. A second pattern in Table VI is that the area of random 
+
+removal is remarkably universal: 0 .471–0 .476 across all three families and all sizes. Random removal, in other words, produces the same normalised damage profile regardless of degree distribution, which is what one expects if the profile is governed by the percolation transition rather than by the specific topology. Targeted procedures break this universality, and the amount by which they break it is a compact measure of how much structure PREPRINT SUBMITTED TO ARXIV 13 
+
+TABLE V Threshold cost 𝑞 𝑐 (1% ): mean over ten paired realisations. Each procedure occupies one row, each ensemble four consecutive columns headed by 𝑁 . Bold marks the lowest cost within a column, i.e. the strongest procedure at that size. Lower is worse for the defender. Source: 
+
+> D A T A
+
+/S Y N T H _R E S U L T S .C S V .BA (scale-free) ER (Poisson) WS (small-world) Procedure 100 200 400 800 100 200 400 800 100 200 400 800 Random 0.960 0.954 0.936 0.931 0.948 0.954 0.919 0.917 0.964 0.938 0.912 0.891 Eigenvector 0.934 0.915 0.852 0.810 0.958 0.911 0.884 0.857 0.964 0.956 0.937 0.918 Betweenness 0.768 0.654 0.559 0.497 0.879 0.837 0.772 0.723 0.945 0.921 0.862 0.805 Degree 0.685 0.652 0.574 0.476 0.939 0.858 0.789 0.765 0.930 0.909 0.851 0.835 PageRank 0.672 0.597 0.506 0.444 0.918 0.825 0.758 0.708 0.923 0.869 0.801 0.735 CoreHD 0.602 0.567 0.520 0.467 0.709 0.676 0.650 0.605 0.759 0.749 0.736 0.700 CI ( ℓ=1) 0.645 0.560 0.424 0.379 0.728 0.652 0.578 0.551 0.767 0.720 0.640 0.603 CI ( ℓ=2) 0.609 0.582 0.437 0.400 0.708 0.682 0.582 0.552 0.769 0.746 0.667 0.591 
+
+CI ( ℓ=3) 0.648 0.565 0.452 0.388 0.708 0.640 0.587 0.554 0.754 0.726 0.647 0.615 GND 0.600 0.501 0.432 0.396 0.719 0.644 0.602 0.576 0.766 0.707 0.644 0.596 0.20 0.25 0.30 0.35 0.40 0.45 
+
+AUC of S(q)      
+
+> 0.4 0.6 0.8 1.0
+> qc
+> BA: r= 0.98 ,ρs= 0.90
+> 0.35 0.40 0.45
+
+AUC of S(q)      
+
+> ER: r= 0.97 ,ρs= 0.95
+> 0.35 0.40 0.45
+
+AUC of S(q)    
+
+> WS: r= 0.96 ,ρs= 0.94
+
+Fig. 5. Relation between the two summary statistics at 𝑁 = 800, one point per (realisation, method). The two are strongly related in the aggregate—Spearman 
+
+𝜌 = 0.90–0 .95 across method means, Pearson 𝑟 > 0.97—but individual method pairs invert, and the inversion is systematic rather than noise: GND minimises the threshold while CoreHD minimises the area. TABLE VI Trajectory area 𝐴 (mean ± s.d. over ten realisations) at 𝑁 = 200 and 𝑁 = 800, and wall-clock time 𝑡 800 of one method call at 𝑁 = 800 in seconds, for each ensemble. Lower 𝐴 means connectivity is lost earlier. Source: D A T A /S Y N T H _R E S U L T S .C S V .BA ER WS Procedure 𝐴 200 𝐴 800 𝑡 800 (s) 𝐴 200 𝐴 800 𝑡 800 (s) 𝐴 200 𝐴 800 𝑡 800 (s) Random 0.471 ±0.010 0.472 ±0.004 0.28 0.476 ±0.007 0.476 ±0.002 0.32 0.471 ±0.007 0.471 ±0.003 0.28 Eigenvector 0.380 ±0.021 0.391 ±0.010 0.30 0.448 ±0.013 0.447 ±0.004 0.32 0.468 ±0.008 0.465 ±0.005 0.35 Betweenness 0.285 ±0.011 0.266 ±0.008 2.70 0.407 ±0.012 0.407 ±0.006 2.71 0.428 ±0.009 0.424 ±0.007 2.69 Degree 0.288 ±0.017 0.258 ±0.005 0.26 0.412 ±0.014 0.409 ±0.006 0.29 0.434 ±0.011 0.430 ±0.006 0.28 PageRank 0.276 ±0.011 0.249 ±0.006 0.26 0.400 ±0.014 0.397 ±0.006 0.30 0.419 ±0.009 0.417 ±0.005 0.30 CoreHD 0.263 ±0.007 0.234 ±0.005 1.28 0.355 ±0.009 0.350 ±0.004 1.47 0.390 ±0.006 0.378 ±0.004 1.09 CI ( ℓ=1) 0.243 ±0.008 0.218 ±0.005 0.14 0.329 ±0.010 0.322 ±0.003 0.15 0.340 ±0.008 0.328 ±0.005 0.16 CI ( ℓ=2) 0.247 ±0.009 0.219 ±0.005 0.16 0.328 ±0.011 0.320 ±0.005 0.19 0.329 ±0.008 0.317 ±0.005 0.17 CI ( ℓ=3) 0.247 ±0.006 0.218 ±0.005 0.32 0.328 ±0.012 0.322 ±0.004 0.55 0.343 ±0.006 0.328 ±0.006 0.35 GND 0.273 ±0.010 0.255 ±0.005 4.02 0.368 ±0.017 0.363 ±0.007 2.93 0.352 ±0.012 0.347 ±0.006 3.93 
+
+an attacker can exploit. 
+
+D. Cost of Computing the Answer 
+
+Figure 6 makes the cost-effectiveness trade-off explicit. At 
+
+𝑁 = 800 on BA, CI needs 0 .08 s, degree and PageRank 0 .09 s, CoreHD 0 .44 s, betweenness 0 .89 s, and GND 1 .52 s—a factor of 19 between the cheapest and the most expensive procedure, for a difference in 𝑞 𝑐 of 0 .017 between CI and GND. Betweenness ordering, the most expensive centrality, is also worse than degree ordering on two of the three ensembles, so it is dominated on both axes: there is no regime in this study where betweenness is the right choice. The scaling slopes are diagnostic. CI and the static centralities are near-linear in 𝑁 with a slope close to 1 on this axis, CoreHD is slightly superlinear (the 2-core maintenance cost), and betweenness is clearly superlinear with a slope near 2, as its 𝑂 (𝑁 𝑀 ) cost requires. GND’s slope reflects the repeated eigensolve on the current giant component, which is why its cost grows faster than the others even though its per-step work is on a shrinking graph. PREPRINT SUBMITTED TO ARXIV 14 100 200 400 800 
+
+N
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> qc (1\% criterion)
+
+BA (scale-free)    
+
+> 100 200 400 800
+
+N
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+
+ER (Poisson)    
+
+> 100 200 400 800
+
+N
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+
+WS (small-world)    
+
+> 100 200 400 800
+
+N
+
+> 10 −2
+> 10 −1
+> 10 0
+> wall-clock (s)
+
+BA: cost of one order      
+
+> Random Eigenvector Betweenness CoreHD CI ( ℓ=2) GND
+
+Fig. 6. Left three panels: threshold cost 𝑞 𝑐 (1% ) versus 𝑁 (log scale), error bars are one standard deviation over ten realisations. Right: wall-clock cost of producing a full removal order on the BA ensemble, log–log. The ordering of methods by cost spans nearly two orders of magnitude at 𝑁 = 800 while their ordering by effectiveness spans a factor of 2 .4. 0.0 0.2 0.4 0.6 0.8 1.0 
+
+qc
+
+> Random Eigenvector Betweenness Vertex ent. Degree Ent. (small) Ent. (mid) PageRank CI ( ℓ=3) CI ( ℓ=1) CI ( ℓ=2) CoreHD GND EGND
+
+BA (scale-free)      
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+
+qc
+
+ER (Poisson)      
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+
+qc
+
+WS (small-world) 
+
+Fig. 7. Threshold cost at 𝑁 = 100 for every procedure measured, grouped by ensemble. Error bars are one standard deviation over ten realisations. The ordering is stable across ensembles for the extremes (spectral and collective-influence methods best, eigenvector and random worst) and unstable in the middle, where entanglement-based and centrality-based scores interleave within one standard deviation. TABLE VII All procedures measured at 𝑁 = 100 (mean ± s.d. over ten realisations; EI excluded, see Section V). Sorted by BA cost. Source: 
+
+> D A T A
+
+/Z O O _R E S U L T S .C S V .Method BA ER WS 𝑡 (s) EGND 0.585 ±0.014 0.714 ±0.019 0.759 ±0.009 1.84 GND 0.600 ±0.022 0.719 ±0.018 0.766 ±0.011 0.18 CoreHD 0.602 ±0.014 0.709 ±0.023 0.759 ±0.017 0.03 CI ( ℓ=2) 0.609 ±0.022 0.708 ±0.019 0.769 ±0.015 0.04 CI ( ℓ=1) 0.645 ±0.031 0.728 ±0.020 0.767 ±0.013 0.04 CI ( ℓ=3) 0.648 ±0.026 0.708 ±0.032 0.754 ±0.015 0.04 PageRank 0.672 ±0.026 0.918 ±0.042 0.923 ±0.033 0.01 Ent. (mid) 0.680 ±0.024 0.928 ±0.050 0.915 ±0.031 0.39 Ent. (small) 0.683 ±0.016 0.955 ±0.030 0.959 ±0.036 0.40 Degree 0.685 ±0.020 0.939 ±0.037 0.930 ±0.039 0.01 Vertex ent. 0.748 ±0.121 0.926 ±0.045 0.934 ±0.019 0.64 Betweenness 0.768 ±0.063 0.879 ±0.042 0.945 ±0.022 0.04 Eigenvector 0.934 ±0.028 0.958 ±0.020 0.964 ±0.023 0.01 Random 0.960 ±0.024 0.948 ±0.020 0.964 ±0.010 0.01 
+
+E. Breadth: Fourteen Procedures at One Size 
+
+Table VII and Fig. 7 widen the comparison to the full measured set. Three observations. First, the ensemble average EGND gives the lowest cost on BA (0 .585) and ties CoreHD on WS (0 .759); its advantage over a single GND run is 0 .015 on BA for a tenfold cost increase. Whether that is worth paying is an engineering decision, but it should be made explicitly rather than by default. Second, the entanglement-based scores occupy the middle of the ranking: on BA they are competitive with PageRank (0 .680 versus 0 .672) and clearly better than eigenvector, and on ER and WS they are indistinguishable from degree ordering within one standard deviation. Their computational cost, however, is two orders of magnitude higher (0 .39–0 .64 s versus 0 .01 s at 𝑁 =
+
+100), and it grows faster, so they are not a practical substitute for CI at larger sizes. Their interest is conceptual—they rank by a spectral loss rather than by a structural proxy—and they would be worth revisiting if a faster implementation existed. Third, the middle of the ranking is not resolvable at this sam-ple size. Differences of 0 .01–0 .03 in 𝑞 𝑐 with standard deviations PREPRINT SUBMITTED TO ARXIV 15 
+
+TABLE VIII Eleven real backbone topologies, ordered by size: descriptors, threshold cost for three procedures, and the ratio 𝑞 CI  
+
+> 𝑐
+
+/𝑞 rnd  
+
+> 𝑐
+
+. Source: 
+
+> D A T A
+
+/D E S C R I P T O R S .C S V , D A T A /R E A L _R E S U L T S .C S V .Network 𝑁 𝑀 ⟨𝑘 ⟩ CV (𝑘 ) 𝐶 𝑟 𝜆 2 𝑞 rnd  
+
+> 𝑐
+
+𝑞 deg  
+
+> 𝑐
+
+𝑞 CI  
+
+> 𝑐
+
+ratio Aarnet 19 24 2.53 0.39 0.07 +0.03 0.12 0.68 0.84 0.53 0.77 Abvt 23 31 2.70 0.39 0.15 -0.28 0.18 0.74 0.87 0.52 0.71 Agis 25 30 2.40 0.63 0.05 -0.51 0.21 0.72 0.56 0.56 0.78 Geant2009 34 52 3.06 0.57 0.24 -0.17 0.21 0.91 0.85 0.53 0.58 Geant2012 40 61 3.05 0.63 0.15 -0.20 0.14 0.95 0.78 0.50 0.53 Uunet 49 84 3.43 0.83 0.14 +0.05 0.20 0.90 0.63 0.49 0.55 Dfn 58 87 3.00 0.90 0.14 -0.11 0.25 0.95 0.76 0.50 0.53 Switch 74 92 2.49 0.62 0.11 -0.37 0.04 0.81 0.73 0.54 0.67 Uninett2010 74 101 2.73 0.57 0.03 +0.14 0.07 0.88 0.77 0.54 0.62 Pern 127 129 2.03 2.10 0.00 -0.67 0.02 0.80 0.08 0.08 0.10 DialtelecomCz 138 151 2.19 0.39 0.02 -0.11 0.01 0.86 0.81 0.48 0.56 Aarnet 19 Abvt 23 Agis 25 G.2009 34 G.2012 40 Uunet 49 Dfn 58 Switch 74 Uninett 74 Pern 127 Dialtel. 138 
+
+real topology (number of vertices)   
+
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> qc(1%)
+> Real backbone topologies
+> Random Degree Betweenness CoreHD CI ( ℓ=2) GND
+> Random Degree Betweenness CoreHD CI ( ℓ=2) GND Aarnet Abvt Agis Geant2009 Geant2012 Uunet Dfn Switch Uninett Pern Dialtel.
+> extra budget qc(1%) − qc(10%)
+> 0.0 0.1 0.2 0.3 0.4 0.5
+
+Fig. 8. Left: threshold cost 𝑞 𝑐 (1% ) of six procedures across the real topologies; the second line of each tick label gives the number of vertices. Right: extra budget 
+
+𝑞 𝑐 (1% ) − 𝑞 𝑐 (10% ), i.e. how many further removals are needed to shrink the largest component from 10% to 1% of 𝑁 . A small value means the collapse is abrupt: the second threshold follows the first almost immediately. 
+
+of 0 .02–0 .05 are not distinguishable with ten realisations, and we do not claim an ordering there. This is a statement about the field as much as about our data: published comparisons of dismantling heuristics routinely report differences of this magnitude without replication, and those differences should be treated as unresolved. 
+
+F. Real Backbone Topologies 
+
+Table VIII reports the eleven backbone topologies. The dominant pattern is uniformity of normalised cost : for ten of the eleven graphs, CI needs between 0 .48 and 0 .56 of the vertices, despite a sevenfold range in 𝑁 and a wide range of descriptors. Only Pern departs from this, and it departs completely: with 
+
+𝑁 = 127 and 𝑀 = 129 it is essentially a tree, so 𝑞 CI  
+
+> 𝑐
+
+= 0.08— eight percent of the vertices suffice. The lesson is that the normalised worst-case cost of a well-connected backbone is roughly one half, and that a topology can look unremarkable on every descriptor ( ⟨𝑘 ⟩ = 2.03, modest clustering) while being an order of magnitude easier to dismantle. The right panel of Fig. 8 adds a second reading. On most backbones the gap between the 10% and 1% thresholds is large, meaning that after the structure breaks the remaining fragments are still sizeable and further removals are needed; on Pern and on Aarnet the gap is small, meaning the collapse is essentially complete at the first threshold. Two topologies with the same 𝑞 𝑐 
+
+can therefore differ in whether the failure is abrupt or gradual— which is the real-topology analogue of the 𝑆 2 diagnostic in Fig. 4. Random removal, for comparison, costs 0 .68–0 .95 on the same graphs, so the targeted-to-random ratio is 0 .10 (Pern), 0.53–0 .67 (most backbones), and 0 .78 (Agis). A defender who budgets for random failures will therefore systematically underestimate the required redundancy by a factor of 1 .5–2, and by a factor of 10 on tree-like backbones. 
+
+G. Which Descriptors Predict Difficulty? 
+
+Table IX answers the question the tutorial poses in Step 3, and the answer is more subtle than the pooled correlations suggest. Across all 30 graphs, degree heterogeneity is an almost perfect predictor ( 𝑟 = −0.953), followed by average path length (+0.918), maximum degree ( −0.906), maximum betweenness (−0.855) and degeneracy ( +0.859). Algebraic connectivity, the metric most often recommended for structural robustness, is a distant sixth ( −0.607). Read naively, this says: compute CV (𝑘 )
+
+and you know the answer. The within-family column destroys that reading. Inside a family, the same correlation collapses to −0.25 on average, PREPRINT SUBMITTED TO ARXIV 16 ⟨k⟩          
+
+> degree CV assortativity clustering
+> λ2
+> avg. path diameter max betweenness
+> k-core density
+> ⟨k⟩
+> degree CV assortativity clustering
+> λ2
+> avg. path diameter max betweenness
+> k-core density
+> descriptor-descriptor Pearson r
+> −1.00 −0.75 −0.50 −0.25 0.00 0.25 0.50 0.75 1.00
+> 0.2 0.4 0.6 0.8 degree heterogeneity CV( k)
+> 0.55 0.60 0.65 0.70 0.75
+> qc (CI,  N=200)
+> r= −0.95
+> BA ER WS
+> 1.0 1.5 2.0 algebraic connectivity λ2
+> 0.55 0.60 0.65 0.70 0.75
+> qc (CI,  N=200)
+> r= −0.61
+
+Fig. 9. Left: descriptor–descriptor correlations, showing that the descriptors are not independent measurements. Centre and right: dismantling cost against degree heterogeneity and against algebraic connectivity, coloured by family. The two descriptors separate the families (different clusters) but do not order the graphs inside a family (overlapping points). TABLE IX Correlation between topology descriptors and dismantling cost 𝑞 𝑐 
+
+(CI, ℓ = 2, 𝑁 = 200). “Pooled” uses all 30 graphs; “within-family” averages the Pearson correlation computed separately inside BA, ER and WS. A descriptor that predicts across ensembles need not predict within one. Descriptor pooled ( 𝑛 =30) within-family 
+
+𝑟 𝜌 𝑝 mean 𝑟 
+
+⟨𝑘 ⟩ +0.318 +0.544 1.9e-03 -0.124 CV (𝑘 ) -0.953 -0.929 1.4e-13 -0.251 
+
+𝑘 max -0.906 -0.886 7.6e-11 -0.254 
+
+𝑟 (assort.) +0.686 +0.596 5.1e-04 +0.070 
+
+𝐶 (clustering) +0.568 +0.416 2.2e-02 -0.268 
+
+𝜆 2 -0.607 -0.474 8.2e-03 +0.228 ¯𝑑 (avg. path) +0.918 +0.911 2.8e-12 +0.291 diameter +0.717 +0.679 3.7e-05 -0.236 max betweenness -0.855 -0.713 9.8e-06 -0.337 
+
+𝑘 -core +0.859 +0.803 9.5e-08 -0.176 
+
+and for algebraic connectivity it changes sign ( +0.23). The pooled correlation is therefore mostly a between-family effect: it measures the fact that BA graphs are heterogeneous and hard to break, and WS graphs are homogeneous and easy to break, which was never in doubt. It does not tell a designer which of two scale-free topologies is more robust. That question requires measurement, and the residual variance after conditioning on family is exactly the part that the descriptors cannot see. Fig. 9 shows why. The families form distinct clusters in 
+
+(CV (𝑘 ), 𝑞 𝑐 ) space, and a single regression line through all clusters has a steep slope that is driven by the separation between clusters, not by the spread within them. Reporting the pooled 𝑟 
+
+without the within-family 𝑟 is a regression instance of error 8 in Table X: attributing to a descriptor an effect that belongs to the ensemble. 
+
+H. Checking the Random Baseline Against Theory 
+
+As a check on the whole pipeline—graph generation, or-dering, replay, threshold detection—we compare the measured random-removal threshold with the mean-field prediction (2). The mean degree is matched at ⟨𝑘 ⟩ ≈ 8 by construction, so the prediction is essentially the same for all three families (1 − 1/( 𝜅 − 1) = 0.850–0 .861). Every measured value lies above the prediction: by 0 .087– 0.110 at 𝑁 = 100 and by 0 .034–0 .075 at 𝑁 = 800, and the excess decreases monotonically in 1 /𝑁 in every ensemble (Fig. 10). This is expected and is not evidence against (2): at 
+
+𝑝 𝑐 the largest component is subextensive but not of size one, so requiring |𝐶 max | ≤ 0.01 𝑁 necessarily demands more removals than the percolation threshold, and the discrepancy is larger when 𝑁 is small enough for the critical window to overlap the 1% scale. The check therefore validates the implementation and simultaneously quantifies the finite-size bias discussed in Section IV—which is the reason we report 𝑞 𝑐 (10% ) alongside 
+
+𝑞 𝑐 (1% ) throughout. 
+
+I. Summary of Empirical Findings 
+
+1) Trajectory shape, not just cost, distinguishes ensem-bles. BA erodes, ER collapses with a pronounced 𝑆 2
+
+peak, WS resists local attack and yields only to global procedures. 2) The targeted–random gap is set by heterogeneity and grows with 𝑁 on heterogeneous ensembles (0 .275 →
+
+0.455 on BA) while remaining small on homogeneous ones (0 .056 on WS at 𝑁 = 800 for degree ordering). 3) CI is the most consistent heuristic across ensembles and sizes, at the lowest computational cost; GND is competitive only for 𝑁 ≲ 400, where its exact vertex cover pays off. 4) Two popular centralities fail: betweenness is dominated by degree on two of three ensembles and is the most expensive procedure, and eigenvector centrality is worse than random removal on the small-world ensemble. 5) Area and threshold can invert a ranking for specific method pairs (GND versus CoreHD at 𝑁 = 800), so the summary statistic must be named. PREPRINT SUBMITTED TO ARXIV 17 0.845 0.850 0.855 0.860 0.865                     
+
+> asymptotic prediction 1 − 1/( κ− 1)
+> 0.86 0.88 0.90 0.92 0.94 0.96 0.98
+> measured  qc(1%)
+> random removal: finite-size overshoot
+> asymptotic 1 − pc
+> N=100
+> N=200
+> N=400
+> N=800
+> 0.002 0.004 0.006 0.008 0.010
+> 1/ N
+> 0.04 0.06 0.08 0.10
+> qc(1%) − (1 −  pc)
+> gap vanishes as Ngrows
+> BA ER WS
+> Fig. 10. Left: measured random-removal threshold against the asymptotic prediction 1 −1/( 𝜅 −1); marker shape encodes the family and colour encodes 𝑁 .Every point lies above the diagonal, and the vertical distance shrinks with 𝑁 . Right: the same distance as a function of 1 /𝑁 . The residual offset is the finite-size cost of the 1% criterion, not a failure of the theory.
+
+6) Real backbones have a near-universal normalised worst-case cost of about one half of their vertices, with tree-like outliers an order of magnitude cheaper. 7) Descriptors predict across ensembles but not within them: the pooled 𝑟 = −0.95 of degree heterogeneity falls to −0.25 inside a family, and algebraic connectivity changes sign. VII. Tutorial: From a Topology to Defensible Evidence The preceding sections define metrics and methods. This section turns them into a procedure that produces evidence a reader can audit. It is written for the practitioner who has one topology—a planned constellation, a backbone upgrade, a software-defined network snapshot—and needs to state some-thing true about its structural margin. The procedure has seven steps; each produces an artefact that the next step consumes. 
+
+A. Step 1: Ask a Question the Graph Can Answer 
+
+Begin with a question whose answer is a property of the graph under a stated disturbance. Three forms are useful, in increasing order of strength: 1) Descriptive with a baseline : “how many vertex removals does this topology require before no fragment exceeds 10% of the nodes?” 2) Comparative : “does this topology require more removals than a random graph with the same degree sequence?” 3) Adversarial : “what is the smallest number of removals any of the tested procedures needs?” The first form is a measurement; the second is a controlled comparison and requires the null model to be stated; the third is a bound and requires the procedure set to be stated. A question that mixes them—“is this network resilient?”—cannot be answered, and attempting to answer it is the root cause of most of the errors in Table X. 
+
+B. Step 2: Declare the Graph 
+
+Record, before any computation: what a vertex is (router, satellite, PoP, city), what an edge is (physical fibre, a feasible line-of-sight link, a measured adjacency), and under which operating condition the edge set was taken. Then record four decisions:  
+
+> •
+
+Isolated vertices. Keep a node roster and add isolated devices explicitly; a topology file that lists only edges silently drops them, and dropping isolated vertices inflates every connectivity metric.  
+
+> •
+
+Disconnected input. If the stored graph is disconnected, either evaluate it as is or extract the largest component—but state which. Extraction changes the evaluated deployment and makes 𝑁 smaller, which changes 𝑞 𝑐 (1% ) through the finite-size effect of Section IV.  
+
+> •
+
+Directed and weighted data. Symmetrisation and bina-risation are irreversible; record that they were applied.  
+
+> •
+
+Identification. Preserve original identifiers so that aremoval order can be reported in the operator’s own vocabulary. 
+
+C. Step 3: Pre-Screen with Descriptors 
+
+Descriptors cost seconds and eliminate whole classes of questions. Compute ⟨𝑘 ⟩, CV (𝑘 ), assortativity 𝑟 , clustering 𝐶 ,algebraic connectivity 𝜆 2, and degeneracy. Two readings are immediately available:  
+
+> •
+
+From (2), the random-removal threshold is approximately 1 − 1/( 𝜅 − 1) with 𝜅 = ⟨𝑘 2⟩/⟨ 𝑘 ⟩. A topology with 𝜅 ≈ 3cannot survive more than about half of its vertices failing at random, regardless of how it is wired; if the design requirement is “tolerate 50% random loss”, the ensemble is infeasible before any simulation.  
+
+> •
+
+A large CV (𝑘 ) together with a small 𝜆 2 is the signature of a hub-and-spoke topology with weak lateral connectivity: robust to random loss, fragile to targeted loss. This prediction is testable in Step 5 and, if it fails, is informative. Descriptors are a filter, not a verdict. Section VI shows that they explain a substantial share of the variance in dismantling cost but not all of it, and that the residual is where the topology-specific structure lives. PREPRINT SUBMITTED TO ARXIV 18 
+
+D. Step 4: Choose the Protocol 
+
+Run at least three procedures, always including random as a null: 1) Random (seeded, several seeds): the null model. Without it, a targeted result cannot be interpreted. 2) One cheap targeted procedure : degree ordering is the standard choice, and it is also the one an unsophisticated adversary would use. 3) One optimised procedure : CI ( ℓ = 2) for large graphs, GND for graphs below a few thousand vertices where its cost is acceptable. If the three answers differ by less than the realisation noise, the topology is structurally homogeneous and the choice of attacker does not matter—a useful conclusion in itself. If they differ substantially, the gap is the result, and it should be reported as the headline number. 
+
+E. Step 5: Run, Record, and Replay 
+
+The following fragment is the complete measurement for one topology. It uses the harness of this paper, which in turn calls the library’s public interface.                                  
+
+> from pathlib import Path import networkx as nx from bench.common import (normalize, run_method, topology_descriptors) G=nx.read_edgelist("topology.edgelist", data=False, nodetype=str) G.add_nodes_from( Path("nodes.txt").read_text().split()) G=normalize(G) #undirected, simple, 0..n-1 print(topology_descriptors(G)) for method in ("random", "degree", "CI_L2", "GND"): r=run_method(G, method, seed=0) print(f"{method:10s} q_c={r[’q_c’]:.3f} "f"q_c10={r[’q_c_10’]:.3f} "f"A={r[’auc’]:.3f} "f"maxS2={r[’slcc_peak’]:.3f} "f"t={r[’time’]:.2f}s")
+
+Three details make the output reproducible. The seed is explicit for every procedure that has one. The full trajectory is retained, not only the summary, so that a different threshold can be read later without re-running. And the target is read from the native prefix (Step 2 of Section IV), so changing 𝜏 does not change the procedure. 
+
+F. Step 6: Verify Before Interpreting 
+
+Two checks catch most implementation errors, and both are cheap. 
+
+An analytical case. Take the 5-vertex star and remove the hub first. The trajectory is 𝑆 = (1, 0.2, 0.2, 0.2, 0.2, 0) over 𝑞 ∈{0, 0.2, . . . , 1}, hence 
+
+𝐴 = 15
+
+h 1+0.22 + 3 · 0.2+0.22 + 0.2+02
+
+i
+
+= 0.26 , (9) and the initial global efficiency (3) is 120 
+
+
+
+8 · 1 + 12 · 12
+
+
+
+= 0.7. An evaluator that does not reproduce both numbers has a normalisation or an endpoint bug. 
+
+A structural case. Recompute the trajectory by reverse addition : start from the empty graph and add vertices back in reverse removal order, maintaining component sizes with a union–find structure. The two trajectories must agree exactly. This check is independent of the forward implementation and catches off-by-one errors at the sequence boundary, which are otherwise invisible except as a small bias in 𝑞 𝑐 .
+
+G. Step 7: Report 
+
+A report that can be audited contains, at minimum: the graph declaration (Step 2); the descriptor table (Step 3); the protocol table, listing each procedure, its adaptivity, its native stopping rule, and the seed set (Step 4); the trajectory figure with 𝑆 and 𝑆 2;the threshold table for at least two values of 𝜏 ; and the runtime, measured on the same machine as the comparison. Table X closes this section with the errors that most often survive into publication. 
+
+H. Transferring the Procedure 
+
+To apply the procedure to a new topology, only Step 2 changes. Supply an undirected two-column edge list plus a node roster, decide the disconnected-input treatment, and run the same fragment. For sizes at which efficiency (3) is affordable, add it as a second observable: it separates “the network still connects” from “the network still connects well ”, and the two can diverge sharply—a point we quantify in Section VI. VIII. Discussion, Open Problems, and Conclusion 
+
+A. Limitations of This Study 
+
+The benchmark of Section VI is deliberately narrow, and three of its boundaries should be read as scoping decisions rather than oversights. 
+
+Unweighted, undirected, vertex-only. Capacity, delay, and direction change both the connectivity predicate and the cost of the algorithms. The protocol transfers, but the constants do not; a weighted network in which links carry heterogeneous capacity can be structurally intact and functionally destroyed, which is precisely the gap that distance-based metrics of Section II are designed to expose. 
+
+Finite size and finite replication. Ten realisations at four sizes up to 𝑁 = 800 suffice to separate methods that differ by more than the realisation noise, and we have avoided claims about differences smaller than that. They do not suffice to establish asymptotic rankings, and the reversal we observe between 𝑁 =
+
+100 and 𝑁 = 800 for the two centrality rules is a warning against exactly such extrapolation. 
+
+Incomplete method coverage. GDM, FINDER, NIRM, and AutoSND are surveyed but not measured, for the packaging and environment reasons documented in Section V. This matters for the claim “which method is best”: the learned methods would plausibly occupy the top of the ranking at small 𝑁 , and their absence makes our ranking a ranking of classical and spectral 
+
+methods. We state this in the caption of every table rather than in a footnote. PREPRINT SUBMITTED TO ARXIV 19                                                       
+
+> TABLE X Nine recurring interpretation errors, the check that detects each, and the section that specifies the fix. #Error Check Fix 1Reporting a metric without its disturbance protocol Can a reader reproduce the removal order from the text? Sec. IV 2Comparing static and adaptive procedures as if equivalent Is the adaptivity flag recorded per row? Tab. II 3Reading 𝑞 𝑐 from the completed sequence rather than the native prefix Do 𝑞 𝑐 values shift when 𝜏 changes? Alg. 1 4Using 𝑁 surviving as the denominator of 𝑆 Does a 3-node fragment report 𝑆 =1? Sec. II 5Treating 𝐴 and 𝑞 𝑐 as interchangeable summaries Do the two rankings agree on your data? Sec. VI 6Comparing 𝑞 𝑐 (1% )across sizes without noting the finite-size effect At 𝑁 =100, is 𝑞 𝑐 close to 1 for every method? Sec. IV 7Counting thresholds as independent repetitions Are 𝜏 values read from one trajectory? Sec. IV 8Attributing a ranking to the algorithm when it is an ensemble artefact Does the ranking survive a change of family or 𝑁 ?Sec. VI 9Extrapolating a structural result to service performance Is a flow or capacity model stated? Sec. VIII
+
+B. Relation to the Wider Resilience Literature 
+
+“Resilience” entered the quantitative literature through ecol-ogy, as the capacity of a system to absorb disturbance and reorganise while retaining function [94]; engineering and regional-economics traditions subsequently sharpened it into a time-domain property with an absorption, a recovery, and an adaptation phase [95]–[99]. Every measure in that tradition is a functional of a performance curve over time , not over removal budget . The distinction matters: our 𝑆 (𝑞 ) has the same shape as a resilience curve and is often presented as one, but the abscissa is an attack budget, and the recovery limb is absent. The bridge between the two is the observation that a structural trajectory provides the input to a time-domain model. If one knows how performance falls as a function of damage, and one has a model of how damage accumulates in time (failure arrivals, repair rates, cascade dynamics), then the time-domain resilience integral follows. Analytical efforts to make that link quantitative include universal resilience patterns derived by dimension reduction [100], collapse prediction from early-warning signals [101]–[103], and learned resilience inference [104]; reviews of the assessment landscape are given in [105]–[108]. Importance-measure approaches [109] occupy an intermediate position: they rank components by their contribution to a resilience functional, which is the time-domain analogue of the vertex rankings studied here. For coupled systems the picture is further complicated by inter-layer propagation [110]–[113], where a structural removal in one layer can trigger functional failure in another. The multilayer dismantling literature [12], [68], [69] is the structural counterpart. 
+
+C. Applications of the Dismantling Viewpoint 
+
+The same computation that bounds worst-case damage also answers questions that are not adversarial. In epidemic control, the removal set is a vaccination or quarantine target, and the percolation formulation is exactly the one used for immunization strategies [114]–[116]; the explosive-percolation heuristic be-hind EI was proposed in that context [62], [117]. In infrastructure protection, the removal set identifies assets whose duplication removes a bottleneck, and network isolators exploit the same cut structure defensively [118]; flow-weighted variants extend the idea to networks where connectivity is not the binding constraint [119], [120]. In systems biology the targets are proteins or metabolites, and the objective is a functional one rather than a connectivity one, which is why the survey stops at the structural boundary. The complementary design problem— changing the topology to raise its dismantling cost—is deliberately outside our scope, but it is where most of the recent engineering literature lives: reinforcement-learning rewiring [121], [122], IoT-specific robustness evolution [123]–[125], multi-objective and memetic construction [126], [127], simulated annealing and cascade-aware optimisation [13], [15], [128], and criticality-based dynamic optimisation for swarm networks [129]. A reader who has completed the evaluation of this paper is in a position to use those methods correctly: the evaluation supplies the objective function, and the redesign literature supplies the search. 
+
+D. Open Problems 
+
+Reporting standards. The single most valuable contribution the community could make is a mandatory protocol block in every dismantling paper: graph declaration, target definition, adaptivity, native stopping rule, seed set, and runtime environ-ment. The recent benchmarking efforts [37], [39] move in this direction; the present paper is an argument that the block should be standard, because without it numbers are not comparable even when the algorithms are. 
+
+Evaluation at operational scale. Full-trajectory evaluation costs 𝑂 (𝑁 (𝑁 + 𝑀 )) , which is prohibitive for 𝑁 ≳ 10 6 in interpreted code. Two directions are plausible: incremental component maintenance under deletions (the reverse-addition union–find trick used as a verification in Section VII generalises to a forward structure with rollback), and online evaluation in which the metric is updated as the topology changes rather than recomputed. The second is what a deployed network actually needs, and it is largely open. 
+
+Temporal topologies. Satellite constellations, UAV swarms, and tactical edge networks have topologies that change on a timescale comparable to the attack. The structural trajectory 
+
+𝑆 (𝑞 ) then becomes a family 𝑆 (𝑞, 𝑡 ), and the relevant question is not “how many removals” but “how many removals within one connectivity window ” [18], [20], [130]. Temporal percolation is developing rapidly [131], [132] but has not produced a consensus evaluation protocol. PREPRINT SUBMITTED TO ARXIV 20 
+
+Higher-order and multilayer structure. Hypergraph and multiplex dismantling [12], [68], [69], [93] change the objective rather than the solver: in a hypergraph, a single removal can destroy many pairwise connections, so the “cost” of a removal is no longer one. Whether the classical summaries ( 𝑞 𝑐 , 𝐴 ) remain the right ones in this setting is unresolved. 
+
+Learned methods and their evidence. Three specific questions recur. First, leakage : training on graphs from the same generator as the test set inflates performance, and the field has no standard split. Second, transfer : a policy trained on synthetic ensembles is applied to backbones with qualitatively different structure (planar, clustered, low degree), and the degradation is rarely quantified [71]. Third, reproducibility :checkpoints, preprocessing, and inference environments are often unavailable, which is why a library that pins them is more valuable than a leaderboard. 
+
+Theory of the finite-size regime. Universality classes for dismantling transitions have been characterised asymptotically [133], but engineering decisions are made at 𝑁 = 10 2–10 3. A finite-size scaling theory that predicts 𝑞 𝑐 (𝑁 ) from descriptors would replace the empirical pre-screening of Section VII with a formula—and would make the descriptor regressions of Section VI interpretable rather than merely predictive. 
+
+E. Dual-Use Considerations 
+
+Dismantling algorithms are attack algorithms. The same procedure that identifies the vertices an adversary should remove identifies the vertices a defender should protect, duplicate, or monitor, and the literature is explicit that the defensive use is the intended one [5], [48]. Two practical consequences follow. First, rankings of critical vertices are sensitive and should be handled as such when they concern deployed infrastructure. Second, the marginal risk of publishing a heuristic is low— the methods are already public and reproducible—whereas the marginal benefit of publishing a protocol is high, because protocol standardisation is what allows a defender to know whether a claimed robustness figure is real. 
+
+F. Conclusion 
+
+This paper treated two questions and their interdependence: how the quality of a network topology should be measured, and how quickly it can be broken. The first answer is that a structural metric is a functional of a disturbance protocol, so metrics must be indexed by the disturbance they presuppose; the second is that dismantling algorithms are lower-bound generators whose output is a curve, not a number. On that basis we organised the metric literature by observable and the algorithmic literature by objective, implemented twenty-two methods behind a single interface, measured ten of them across four sizes and fourteen at one size, on three synthetic ensembles and eleven real backbones with a paired, replicated protocol, and converted the result into a tutorial with two ver-ification checks and a nine-item error checklist. The empirical findings that we consider most portable are these: aggregate area and threshold cost agree in the aggregate yet invert specific method pairs, so the summary statistic must be named; the targeted-versus-random gap tracks degree heterogeneity and 
+
+widens with 𝑁 on heterogeneous ensembles while staying small on small-world ones; CI is the most consistent heuristic, whereas eigenvector centrality is no better than random removal and betweenness is dominated on both effectiveness and cost; and pooled descriptor correlations overstate predictive power, since degree heterogeneity explains 95% of the variance across ensembles but only 25% within one, which makes descriptors a screening tool and not a substitute for measurement. The broader point is methodological. In a field where every paper proposes a new procedure, the durable contribution is not the procedure but the conditions under which it can be compared. A topology evaluation that states its disturbance, its observable, its normalisation, and its ensemble is reproducible even if its conclusion is negative; one that does not is unreproducible even if its conclusion is favourable. References                                              
+
+> [1] R. Albert, H. Jeong, and A.-L. Barab´ asi, “Error and attack tolerance of complex networks,” Nature , vol. 406, no. 6794, pp. 378–382, 2000. [2] R. Cohen, K. Erez, D. Ben-Avraham, and et al., “Resilience of the internet to random breakdowns,” Physical review letters , vol. 85, no. 21, p. 4626, 2000. [3] R. Cohen, K. Erez, D. ben Avraham, and S. Havlin, “Breakdown of the internet under intentional attack,” Physical Review Letters , vol. 86, no. 16, pp. 3682–3685, 2001. [4] A. Braunstein, L. Dall’Asta, G. Semerjian, and et al., “Network dismantling,” Proceedings of the National Academy of Sciences , vol. 113, pp. 12 368 – 12 373, 2016. [5] F. Morone and H. A. Makse, “Influence maximization in complex networks through optimal percolation,” Nature , vol. 524, pp. 65–68, 2015. [6] L. Zdeborov´ a, P. Zhang, and H. Zhou, “Fast and simple decycling and dismantling of networks,” Scientific Reports , vol. 6, 2016. [7] X. Ren, N. Gleinig, D. Helbing, and et al., “Generalized network dismantling,” Proceedings of the National Academy of Sciences of the United States of America , vol. 116, pp. 6554 – 6559, 2018. [8] S. Mugisha and H. Zhou, “Identifying optimal targets of network attack by belief propagation,” Physical review. E , vol. 94 1-1, p. 012305, 2016. [9] Y. Huang, H. Wang, X. Ren, and et al., “Identifying key players in complex networks via network entanglement,” Communications Physics ,vol. 7, pp. 1–11, 2024. [10] C. Fan, L. Zeng, Y. Sun, and et al., “Finding key players in complex networks through deep reinforcement learning,” Nature Machine Intel-ligence , vol. 2, pp. 317 – 324, 2020. [11] M. Grassia, M. D. Domenico, and G. Mangioni, “Machine learning dismantling and early-warning signals of disintegration in complex systems,” Nature Communications , vol. 12, 2021. [12] W. Gu, C. Yang, L. Li, and et al., “Deep-learning-aided dismantling of interdependent networks,” Nature Machine Intelligence , vol. 7, pp. 1266 – 1277, 2025. [13] H. J. Herrmann, C. M. Schneider, A. A. Moreira, and et al., “Onion-like network topology enhances robustness against malicious attacks,”
+> Journal of Statistical Mechanics: Theory and Experiment , vol. 2011, no. 01, p. P01027, 2011. [14] M. Zhou and J. Liu, “A two-phase multiobjective evolutionary algorithm for enhancing the robustness of scale-free networks against multiple malicious attacks,” IEEE Transactions on Cybernetics , vol. 47, pp. 539– 552, 2017. [15] P. Buesser, F. Daolio, and M. Tomassini, “Optimizing the robustness of scale-free networks with simulated annealing,” in International Conference on Adaptive and Natural Computing Algorithms , 2011. [16] R. O’Neil, C. Diallo, A. Khatab, and et al., “Enhancing critical network infrastructure resilience through optimal post-disruption maintenance and routing decisions,” Reliability Engineering and System Safety , vol. 257, no. 110717, 2025. [17] Q. Chen, L. Yang, J. Guo, and et al., “Leo mega-constellation network: Networking technologies and state of the art,” Journal on Communica-tions , vol. 43, no. 5, pp. 177–189, 2022. [18] M. Farhan, N. Shah, L. Wang, and et al., “Rdg-te: Link reliability-aware drl-gnn-based traffic engineering in sdn,” Expert systems with applications , vol. 265, p. 125963, 2025. PREPRINT SUBMITTED TO ARXIV 21
+
+[19] E. Kang, A. Ramanathan, and S. A. Jyothi, “A deep dive into the impact of solar storms on leo satellite networks,” in Proceedings of the 2025 3rd Workshop on LEO Networking and Communication, Mobicom 2025 , ser. LEO-NET ’25. New York, NY, USA: Association for Computing Machinery, 2025, p. 74–81. [Online]. Available: https://doi.org/10.1145/3748749.3749094 [20] M. Alhassan and P. Hu, “Digital twin satellite networks: A paradigm for intelligent, efficient, and resilient operations,” arXiv preprint arXiv:2608.12865 , 2026. [21] I. F. Akyildiz, D. Pompili, and T. Melodia, “Underwater acoustic sensor networks: research challenges,” Ad Hoc Networks , vol. 3, no. 3, pp. 257–279, 2005. [22] T. K. Sarker and D. K. Tosh, “Low latency and resilient industrial network with next generation sdn and plc virtualization,” in IEEE Military Communications Conference . IEEE, 2024, pp. 1040–1045. [23] C. Berger, P. Eichhammer, H. P. Reiser, and et al., “A survey on resilience in the iot: Taxonomy, classification, and discussion of resilience mechanisms,” ACM Computing Surveys , vol. 54, no. 7, pp. 1–39, 2021. [24] S. Kim, K.-J. Park, and C. Lu, “A survey on network security for cyber– physical systems: From threats to resilient design,” IEEE Communica-tions Surveys & Tutorials , vol. 24, no. 3, pp. 1534–1573, 2022. [25] S. M. Alhidaifi, M. R. Asghar, and I. S. Ansari, “A survey on cyber resilience: Key strategies, research challenges, and future directions,” 
+
+ACM computing surveys , vol. 56, no. 8, pp. 1–48, 2024. [26] D. Helbing, “Globally networked risks and how to respond,” Nature , vol. 497, no. 7447, pp. 51–55, 2013. [27] M. Kivel¨ a, A. Arenas, M. Barthelemy, and et al., “Multilayer networks,” 
+
+Journal of Complex Networks , vol. 2, no. 3, pp. 203–271, 2014. [28] J. Gao, S. V. Buldyrev, H. E. Stanley, and et al., “Networks formed from interdependent networks,” Nature Physics , vol. 8, pp. 40 – 48, 2011. [29] P. Erd˝ os and A. R´ enyi, “On the evolution of random graphs,” Publ. Math. Inst. Hung. Acad. Sci , vol. 5, no. 1, pp. 17–60, 1960. [30] D. J. Watts and S. H. Strogatz, “Collective dynamics of ‘small-world’ networks,” Nature , vol. 393, no. 6684, pp. 440–442, 1998. [31] A.-L. Barab´ asi and R. Albert, “Emergence of scaling in random networks,” Science , vol. 286, no. 5439, pp. 509–512, 1999. [32] M. E. J. Newman, Networks: An Introduction . Oxford, U.K.: Oxford University Press, 2010. [33] A.-L. Barab´ asi, Network Science . Cambridge University Press, 2016. [34] Y. Lou, L. Wang, and G. Chen, “Structural robustness of complex networks: A survey of a posteriori measures [feature],” IEEE Circuits and Systems Magazine , vol. 23, no. 1, pp. 12–35, 2023. [35] Z. Wan, Y. Mahajan, B. W. Kang, and et al., “A survey on centrality metrics and their network resilience analysis,” IEEE Access , vol. 9, pp. 104 773–104 819, 2021. [36] M. Li, R.-R. Liu, L. L¨ u, and et al., “Percolation on complex networks: Theory and application,” Physics Reports , vol. 907, pp. 1–68, 2021. [37] S. Wandelt, X. Sun, D. Feng, and et al., “A comparative analysis of approaches to network-dismantling,” Scientific Reports , vol. 8, 2018. [38] C. Pedroso and A. Santos, “A survey on faults and vulnerabilities in network topological connectivity: Logical and physical perspectives,” 
+
+ACM Computing Surveys , 2025. [39] W. Yang, T. Bu, S. Tan, C. Fan, Z. Zhou, and X. Lu, “NetBreaker: Bench-marking network dismantling across objectives, scales, and topologies,” 
+
+arXiv preprint arXiv:2611.19298 , 2026. [40] X. Liu, D. Li, M. Ma, and et al., “Network resilience,” Physics Reports ,vol. 971, pp. 1–108, 2022. [41] O. Artime, M. Grassia, M. De Domenico, and et al., “Robustness and resilience of complex networks,” Nature Reviews Physics , vol. 6, no. 2, pp. 114–131, 2024. [42] M. Molloy and B. Reed, “A critical point for random graphs with a given degree sequence,” Random Structures & Algorithms , vol. 6, no. 2-3, pp. 161–180, 1995. [43] S. N. Dorogovtsev, A. V. Goltsev, and J. F. Mendes, “Critical phenomena in complex networks,” Reviews of Modern Physics , vol. 80, no. 4, pp. 1275–1335, 2008. [44] D. S. Callaway, M. E. J. Newman, S. H. Strogatz, and D. J. Watts, “Network robustness and fragility: Percolation on random graphs,” 
+
+Physical Review Letters , vol. 85, no. 25, pp. 5468–5471, 2000. [45] M. ´ A. Serrano and M. Bogun´ a, “Percolation and epidemic thresholds in clustered networks,” Physical review letters , vol. 97, no. 8, p. 088701, 2006. [46] Q. Rong, J. Zhang, X. Sun, and et al., “On the estimation of percolation thresholds for real networks,” Chaos, Solitons & Fractals , vol. 158, p. 111968, 2022. [47] T. Rohlf and S. Bornholdt, “Criticality in random threshold networks: annealed approximation and beyond,” Physica A: Statistical Mechanics and its Applications , vol. 310, no. 1-2, pp. 245–259, 2002. [48] C. M. Schneider, A. A. Moreira, J. S. Andrade, and et al., “Mitigation of malicious attacks on networks,” Proceedings of the National Academy of Sciences , vol. 108, pp. 3838 – 3841, 2011. [49] L. Tian, A. Bashan, D.-N. Shi, and et al., “Articulation points in complex networks,” Nature Communications , vol. 8, 2016. [50] M. Kitsak, L. K. Gallos, S. Havlin, F. Liljeros, L. Muchnik, H. E. Stanley, and H. A. Makse, “Identification of influential spreaders in complex networks,” Nature Physics , vol. 6, no. 11, pp. 888–893, 2010. [51] V. Latora and M. Marchiori, “Efficient behavior of small-world net-works,” Physical Review Letters , vol. 87, p. 198701, 2001. [52] J. Wu, M. Barahona, Y. Tan, and et al., “Spectral measure of structural robustness in complex networks,” IEEE Transactions on Systems, Man, and Cybernetics , vol. 41, pp. 1244–1252, 2011. [53] C. M. Edwards, M. Vierlboeck, R. R. Nilchiani, and et al., “Method for measuring resilience of complex systems using network theory and graph energy,” IEEE Open Journal of Systems Engineering , vol. 2, pp. 15–25, 2024. [54] C. M. Edwards, R. R. Nilchiani, and I. M. Miller, “Impact of graph energy on a measurement of resilience for tipping points in complex systems,” 
+
+Systems Engineering , vol. 27, no. 4, pp. 745–758, 2024. [55] M. Engsig, A. Tejedor, Y. Moreno, and et al., “Domirank centrality reveals structural fragility of complex networks via node dominance,” 
+
+Nature Communications , vol. 15, no. 1, p. 56, 2024. [56] J. Liu, M. Zhou, S. Wang, and et al., “A comparative study of network robustness measures,” Frontiers of Computer Science , vol. 11, pp. 568– 584, 2017. [57] R. Cerqueti, G. Ferraro, and A. Iovanella, “Measuring network resilience through connection patterns,” Reliability Engineering & System Safety ,vol. 188, pp. 320–329, 2019. [58] N. Ahmadian, G. J. Lim, and et al., “A quantitative approach for assess-ment and improvement of network resilience,” Reliability Engineering & System Safety , vol. 200, p. 106977, 2020. [59] X. Zhang, E. Miller-Hooks, and K. Denny, “Assessing the role of network topology in transportation network resilience,” Journal of transport geography , vol. 46, pp. 35–45, 2015. [60] F. Morone, B. Min, L. Bo, and et al., “Collective influence algorithm to find influencers via optimal percolation in massively large social media,” 
+
+Scientific Reports , vol. 6, 2016. [61] F. Morone, B. Min, L. Bo, R. Mari, and H. A. Makse, “Collective influence algorithm to find influencers via optimal percolation in massively large social media,” Scientific Reports , vol. 6, p. 30062, 2016. [62] P. Clusella, P. Grassberger, F. J. P´ erez-Reche, and et al., “Immunization and targeted destruction of networks using explosive percolation,” 
+
+Physical review letters , vol. 117 20, p. 208301, 2016. [63] S. Osat, F. Papadopoulos, A. S. Teixeira, and F. Radicchi, “Embedding-aided network dismantling,” arXiv preprint arXiv:2208.01087 , 2022. [64] C. Xie, C. Liu, C. Li, X.-X. Zhan, and X. Li, “ESND: An embedding-based framework for signed network dismantling,” arXiv preprint arXiv:2406.08899 , 2024. [65] J. Gao, K. Zhou, Y. Zhu, and K. Wu, “Importance ranking in complex networks via influence-aware causal node embedding,” arXiv preprint arXiv:2511.01228 , 2025. [66] X. Liu, J. Hu, Y. Wang, Y.-Y. Liu, and H.-T. Zhang, “Optimal dismantling of directed networks,” arXiv preprint arXiv:2512.11416 , 2025. [67] W. Zhang, Z. Jiang, and Q. Yao, “Dnd: Deep learning-based directed network disintegrator,” IEEE Journal on Emerging and Selected Topics in Circuits and Systems , vol. 13, pp. 841–850, 2023. [68] Y. Hao, L. Liu, X. Wang, Z. Han, H. Zheng, and S. Tang, “Identifying vul-nerable nodes for hypergraph dismantling via higher-order competition dynamics,” arXiv preprint arXiv:2606.23289 , 2026. [69] S. Osat, A. Faqeeh, and F. Radicchi, “Optimal percolation on multiplex networks,” Nature Communications , vol. 8, 2017. [70] Z. Wang, Z. Su, Y. Deng, and et al., “Spatial network disintegration based on kernel density estimation,” Reliability Engineering & System Safety ,vol. 245, p. 110005, 2024. [71] H. Tian, P. Ferraro, R. Shorten, M. Jalili, and H. Hamedmoghadam, “Learning network dismantling without handcrafted inputs,” arXiv preprint arXiv:2508.00706 , 2025. [72] Z. Hu, C. Fan, Y. Deng, and Z. Cao, “AutoSND: From execution evidence to structural policies for automated network dismantling heuristic discovery,” arXiv preprint arXiv:2608.03653 , 2026. [73] B. Duan, J. Liu, M. Zhou, and et al., “A comparative analysis of network robustness against different link attacks,” Physica A-statistical Mechanics and Its Applications , vol. 448, pp. 144–153, 2016. [74] A. E. Motter and Y.-C. Lai, “Cascade-based attacks on complex networks,” Physical Review E , vol. 66, no. 6, p. 065102(R), 2002. PREPRINT SUBMITTED TO ARXIV 22 
+
+[75] T. Zhao, W. Si, W. Li, and et al., “Optimizing the maximum vertex coverage attacks under knapsack constraint,” IEEE/ACM Transactions on Networking , vol. 29, pp. 1088–1104, 2021. [76] J. Song, F. Jing, W. Huang, X. Qi, and Q. Zhang, “Target-aware network dismantling with limited budgets,” arXiv preprint arXiv:2610.07926 ,2026. [77] Q. Liu, B. Wang, J. Qi, and et al., “A new centrality measure based on neighbor loop structure for network dismantling,” Digital Communications and Networks , vol. 10, pp. 472–480, 2022. [78] A. Zareie and A. Sheikhahmadi, “A new centrality measure for iden-tifying influential nodes in social networks,” Physica A: Statistical Mechanics and its Applications , vol. 492, pp. 345–358, 2018. [79] X. Li, Z. Zhang, J. Liu, and et al., “A new complex network robustness attack algorithm,” Proceedings of the 2019 ACM International Sympo-sium on Blockchain and Secure Critical Infrastructure , 2019. [80] S. Zhang, W. Si, T. Qiu, and et al., “Toward more effective centrality-based attacks on network topologies,” IEEE International Conference on Communications , pp. 1–6, 2020. [81] W. Lin, S. Wandelt, and X. Sun, “Efficient network dismantling through genetic algorithms,” Soft Computing , vol. 26, no. 6, pp. 3107–3125, 2022. [82] Z. Feng, Z. Cao, and X. Qi, “Generalized network dismantling via a novel spectral partition algorithm,” Information Sciences , vol. 632, pp. 285–298, 2023. [83] Z. Feng, H. Song, and X. Qi, “A novel algorithm for the generalized network dismantling problem based on dynamic programming,” Chaos, Solitons & Fractals , 2024. [84] J. Zhang and B. Wang, “Encoding node diffusion competence and role significance for network dismantling,” Proceedings of the ACM Web Conference 2023 , 2023. [85] L. Blagojevi´ c, I. Bonamassa, and M. P´ osfai, “Network dismantling by physical damage,” arXiv preprint arXiv:2412.09524 , 2024. [86] P. Holme, B. J. Kim, C. N. Yoon, and et al., “Attack vulnerability of complex networks,” Physical Review E , vol. 65, no. 5, p. 056109, 2002. [87] X.-L. Ren and N. Antulov-Fantulin, “Ensemble approach for generalized network dismantling,” in Complex Networks and Their Applications VIII , ser. Studies in Computational Intelligence. Springer, 2020, pp. 783–793. [88] M. Grassia and G. Mangioni, “CoreGDM: Geometric deep learning net-work decycling and dismantling,” in Complex Networks XIV (CompleNet 2023) , ser. Springer Proceedings in Complexity. Springer, 2023. [89] S. Wandelt, W. Lin, X. Sun, and et al., “From random failures to targeted attacks in network dismantling,” Reliability Engineering & System Safety , vol. 218, p. 108146, 2021. [90] S. V. Buldyrev, R. Parshani, G. Paul, H. E. Stanley, and S. Havlin, “Catastrophic cascade of failures in interdependent networks,” Nature ,vol. 464, no. 7291, pp. 1025–1028, 2010. [91] S. Havlin, N. A. M. Ara´ ujo, S. V. Buldyrev, and et al., “Catastrophic cascade of failures in interdependent networks,” Nature , vol. 464, pp. 1025–1028, 2009. [92] R. Parshani, S. V. Buldyrev, and S. Havlin, “Critical effect of dependency groups on the function of networks,” Proceedings of the National Academy of Sciences , vol. 108, pp. 1007 – 1010, 2010. [93] C. Qian, D. Zhao, and B. Zhang, “Robustness of one-to-many interde-pendent higher-order networks against cascading failures,” arXiv preprint arXiv:2509.23716 , 2025. [94] C. S. Holling, “Resilience and stability of ecological systems,” Annual Review of Ecology, Evolution, and Systematics , vol. 4, pp. 1–23, 1973. [95] V. Proag, “The concept of vulnerability and resilience,” Procedia Economics and Finance , vol. 18, pp. 369–376, 2014. [96] R. Martin and P. Sunley, “On the notion of regional economic resilience: Conceptualization and explanation,” Journal of Economic Geography ,vol. 15, no. 1, pp. 1–42, 2015. [97] J. Bergstr¨ om, R. van Winsen, and E. Henriqson, “On the rationale of resilience in the domain of safety: A literature review,” Reliability Engineering & System Safety , vol. 141, pp. 131–141, 2015. [98] M. Wied, J. Oehmen, and T. Welo, “Conceptualizing resilience in engineering systems: An analysis of the literature,” Systems Engineering ,vol. 23, pp. 3–13, 2020. [99] Y. Y. Haimes, K. Crowther, and B. M. Horowitz, “Homeland security preparedness: Balancing protection with resilience in emergent systems,” 
+
+Systems Engineering , vol. 11, no. 4, pp. 287–308, 2008. [100] J. Gao, B. Barzel, and A.-L. Barab´ asi, “Universal resilience patterns in complex networks,” Nature , vol. 530, no. 7590, pp. 307–312, 2016. [101] C. Wu and D. Duan, “Collapse process prediction of mutualistic dynamical networks with k-core and dimension reduction method,” 
+
+Chaos, Solitons & Fractals , vol. 180, p. 114489, 2024. [102] D. Duan, X. Zhao, Z. Cai, and et al., “Resilience prediction and tipping point control of multilayer ecological networks based on dimensionality reduction method,” Chaos, Solitons & Fractals , vol. 191, p. 115914, 2025. [103] S. Panahi, L.-W. Kong, M. Moradi, and et al., “Machine learning prediction of tipping in complex dynamical systems,” Physical Review Research , vol. 6, no. 4, p. 043194, 2024. [104] C. Liu, F. Xu, C. Gao, and et al., “Deep learning resilience inference for complex networked systems,” Nature Communications , vol. 15, no. 1, p. 9203, 2024. [105] B. Cassottana, M. M. Roomi, D. Mashima, and et al., “Resilience analysis of cyber-physical systems: A review of models and methods,” Risk Analysis , vol. 43, no. 11, pp. 2359–2379, 2023. [106] X. Qi and G. Mei, “Network resilience: Definitions, approaches, and ap-plications,” Journal of King Saud University-Computer and Information Sciences , vol. 36, no. 1, p. 101882, 2024. [107] L. Fraccascia, I. Giannoccaro, and V. Albino, “Resilience of complex systems: State of the art and directions for future research,” Complexity ,vol. 2018, no. 1, p. 3421529, 2018. [108] R. Xu, J. Liu, J. Li, K. Yang, and et al., “Tsosra: A task-oriented resilience assessment framework for system-of-systems,” Reliability Engineering & System Safety , vol. 248, p. 110186, 2024. [109] H. Dui, M. Liu, J. Song, and et al., “Importance measure-based resilience management: Review, methodology and perspectives on maintenance,” 
+
+Reliability Engineering & System Safety , vol. 237, p. 109383, 2023. [110] F. Battiston, G. Cencetti, I. Iacopini, and et al., “Networks beyond pairwise interactions: structure and dynamics,” Physics Reports , vol. 874, pp. 1–92, 2020. [111] Z. Mahabadi, L. Varga, and T. Dolan, “Network properties for robust multilayer infrastructure systems: A percolation theory review,” IEEE Access , vol. 9, pp. 135 755–135 773, 2021. [112] M. M. Danziger and A.-L. Barab´ asi, “Recovery coupling in multilayer networks,” Nature Communications , vol. 13, no. 1, p. 955, 2022. [113] G. Ferraz de Arruda, A. Aleta, and et al., “Contagion dynamics on higher-order networks,” Nature Reviews Physics , vol. 6, no. 8, pp. 468–482, 2024. [114] R. Pastor-Satorras and A. Vespignani, “Epidemic spreading in scale-free networks,” Physical review letters , vol. 86, no. 14, p. 3200, 2001. [115] M. Bogun´ a, C. Castellano, and R. Pastor-Satorras, “Nature of the epidemic threshold for the susceptible-infected-susceptible dynamics in networks,” Physical review letters , vol. 111, no. 6, p. 068701, 2013. [116] O. Kinouchi and M. Copelli, “Optimal dynamical range of excitable networks at criticality,” Nature physics , vol. 2, no. 5, pp. 348–351, 2006. [117] D. Achlioptas, R. M. D’Souza, and J. Spencer, “Explosive percolation in random networks,” Science , vol. 323, no. 5920, pp. 1453–1455, 2009. [118] F. Kaiser, V. Latora, and D. Witthaut, “Network isolators inhibit failure spreading in complex networks,” Nature Communications , vol. 12, no. 1, p. 3143, 2024. [119] T. Zhu, X. Yang, Z. Ma, and et al., “A small set of critical hyper-motifs governs heterogeneous flow-weighted network resilience,” Nature Communications , vol. 16, no. 1, p. 7809, 2025. [120] ——, “Can a bottleneck capacity enhancement policy postpone infras-tructure network collapse?” Transport Policy , vol. 163, pp. 1–13, 2025. [121] Z. Li, Y.-W. Chen, F. Liu, and et al., “Network topology optimization via deep reinforcement learning,” IEEE Transactions on Communications ,vol. 71, no. 5, pp. 2847–2859, 2023. [122] S. Yang, M. Kaili, B. Wang, and et al., “Learning to boost resilience of complex networks via neural edge rewiring,” Transactions on Machine Learning Research , 2023. [123] Y. Peng, C. Liu, S. Liu, Y. Liu, and Y. Wu, “Smarttro: Optimizing topology robustness for internet of things via deep reinforcement learning with graph convolutional networks,” Computer Networks , vol. 218, p. 109385, 2022. [124] N. Chen, T. Qiu, W. Si, and D. O. Wu, “Daimo: motif density enhances topology robustness for highly dynamic scale-free iot,” IEEE Transactions on Mobile Computing , 2024. [125] T. Qiu, X. Yang, N. Chen, and et al., “A self-adaptive robustness optimization method with evolutionary multi-agent for iot topology,” 
+
+IEEE/ACM Transactions on Networking , vol. 32, no. 2, pp. 1346–1361, 2023. [126] S. Wang and J. Liu, “A multi-objective evolutionary algorithm for promoting the emergence of cooperation and controllable robustness on directed networks,” IEEE Transactions on Network Science and Engineering , vol. 5, pp. 92–100, 2018. [127] M. Zhou and J. Liu, “A memetic algorithm for enhancing the robustness of scale-free networks against malicious attacks,” Physica A-statistical Mechanics and Its Applications , vol. 410, pp. 131–143, 2014. PREPRINT SUBMITTED TO ARXIV 23 
+
+[128] A. Gutfraind, “Optimizing network topology for cascade resilience,” in 
+
+Handbook of Optimization in Complex Networks: Communication and Social Networks . Springer, 2011, pp. 37–59. [129] R. Huang, H. Wang, and Y. Shen, “Criticality-based dynamic topology optimization for enhancing aerial-marine swarm resilience,” arXiv preprint arXiv:2508.00688 , 2025. [130] P. Holme and J. Saram¨ aki, “Temporal networks,” Physics Reports , vol. 519, no. 3, pp. 97–125, 2012. [131] J. Xu, C. Niu, and D. J. Nair, “Quantum percolation theory for dynamic propagation connectivity of transport networks,” arXiv preprint arXiv:2606.30218 , 2026. [132] J. Jiang, A. C. Zhuang, and P. Holme, “Robustness of ‘small’ networks,” 
+
+arXiv preprint arXiv:2509.23670 , 2025. [133] L. Cirigliano, C. Castellano, M. Kim, F. Radicchi, and H. Sun, “Criticality and universality in network dismantling,” arXiv preprint arXiv:2608.27613 , 2026.

@@ -1,0 +1,597 @@
+Title: Beyond Invoice Volumes: Temporal Network Structure, Maturity Concentration, and Systemic Liquidity Exposure in SME Trade-Credit Networks
+
+URL Source: https://arxiv.org/pdf/2611.28876v1
+
+Published Time: Tue, 24 Nov 2026 02:23:46 GMT
+
+Number of Pages: 30
+
+Markdown Content:
+# Beyond Invoice Volumes: Temporal Network Structure, Maturity Concentration, and Systemic Liquidity Exposure in SME Trade-Credit Networks 
+
+Sai Srikanth Madugula ∗1 , Peplluis Esteva de la Rosa †2 , and Daya Shankar ‡3 1School of Technology, Woxsen University, Hyderabad, Telangana 502345, India 
+
+> 2
+
+Universitat de Girona, 17004 Girona, Spain 
+
+> 3
+
+School of Sciences, Woxsen University, Hyderabad, Telangana 502345, India 
+
+Abstract 
+
+Trade-credit invoices encode directed contractual obligations whose temporal synchroniza-tion and counterparty concentration are routinely obscured by annual volume aggregates. This study conducts a comprehensive, leakage-free empirical and computational evalua-tion of 749,952 atomic B2B invoices issued between 2012 and 2023—representing EUR 99.705 billion in recorded face value across 75,343 analytical firms—drawn from the open pseudonymized Mendeley Data repository (Esteva de la Rosa, 2026). Rigorous prove-nance validation separates the 2012–2023 analytical cohort from 1,240 terminal 2024 bridge records (EUR 630.12 million; 9 bridge-only firms) and isolates 13 extreme-duration contracts ( > 3,650 days; EUR 297.75 thousand) for explicit sensitivity auditing. Using directed weighted graphs, Herfindahl–Hirschman concentration indices (HHI), Shannon entropy, top-counterparty shares (CR1), spectral centralities, and multi-cadence (daily to annual) temporal operators, we formulate and benchmark a Maturity-Aware Network Exposure (MANE) indicator. Face values exhibit severe concentration: the top 1% of invoices account for 81.41% of total face value (Gini = 0 .9742). Two-way fixed-effects panel models with circular date-score block bootstrapping ( B = 999, 12-month blocks) and Holm–Bonferroni multiplicity control reveal that higher lagged debtor counterparty concentration is significantly associated with lower maturity-aware exposure ( ˆβ = −0.494, 95% CI [ −0.752 , −0.248], pHolm = 0 .004) after scale and maturity controls. Four extended robustness batteries (R1–R4) confirm that this association survives 2021 separate-pipeline exclusion ( ˆβ = −0.402, p = 0 .004), Shannon entropy ( ˆβ = +0 .257, p = 0 .001) and CR1 ( ˆβ = −0.515, p = 0 .001) substitution, 1%–99% Winsorization ( ˆβ = −0.462), and restriction to multi-invoice debtors (count ≥ 2, ˆβ = −0.334, p = 0 .031). Conversely, within-fixed-effects variance-inflation diagnostics reveal severe multicollinearity in joint-concentration models (VIF = 22 .22), whose positive sensitivity vanishes among multi-invoice debtors (p = 0 .719), while sub-period splitting uncovers a striking structural sign reversal in macro weighted-reciprocity dynamics between 2012–2019 ( ˆβ = −0.706, p = 0 .001) and 2020–2023 
+
+> ∗
+
+Corresponding Author. Email: saisrikanth.madugula_phd.2023@woxsen.edu.in | ORCID: 0000-0001-6479-8443 
+
+> †
+
+Email: joseplluis.delarosa@udg.edu | ORCID: 0000-0003-1412-4170 
+
+> ‡
+
+Email: daya.shankar@woxsen.edu.in 
+
+1arXiv:2611.28876v1 [cs.SI] 21 Nov 2026 ( ˆβ = +0 .232, p = 0 .001). In 12-month purged out-of-sample forecasting of an internal contractual-maturity target, adding MANE does not yield a statistically robust error re-duction over direct maturity seeds alone (∆MSE = 2 .668, 95% CI [ −0.027 , 7.954]; trimmed ∆MSE = 0 .067, 95% CI [ −0.035 , 0.194]). Our findings position MANE as a transparent, reproducible diagnostic for contractual screening and data-quality auditing—rather than a standalone proxy for realized default—and establish rigorous engineering requirements for supply-chain finance, multilateral clearing, and real-world-asset (RWA) tokenization pipelines.  
+
+> Keywords: Trade credit; Temporal networks; Maturity concentration; Systemic liquidity exposure; Counterparty risk; Complex financial networks; Supply chain finance; Explainable fintech.
+
+## 1 Introduction and Theoretical Motivation 
+
+Interfirm trade credit represents one of the largest sources of short-term external financing for small and medium-sized enterprises (SMEs), embedding both a directed debtor–creditor claim and an explicit maturity schedule within every commercial invoice. Conventional portfolio reporting aggregates these invoices into annual face-value totals. Yet annual volume summaries cannot distinguish a diversified obligations book spread smoothly across counterparties and settlement dates from an identically sized portfolio clustered onto a single anchor counterparty or a narrow maturity window. Foundational corporate-finance literature links SME reliance on supplier credit to credit rationing in institutional lending markets (Petersen and Rajan, 1997), while contract-theoretic models emphasize the lower diversion risk of physical goods relative to cash and show that bank credit and trade credit can operate as either complements or substitutes (Burkart and Ellingsen, 2004). Accordingly, dense trade-credit linkages cannot be treated a priori as purely fragile or purely stabilizing. Contractual maturities also reflect asymmetric bargaining and working-capital dynamics. Empirical studies associate weaker supplier bargaining power with expanded credit provision and extended payment terms (Fabbri and Klapper, 2016), and connect receivables and inventory conversion cycles to firm profitability (Deloof, 2003). Although contractual invoice ledgers alone do not observe realized cash settlements, balance-sheet liquidity buffers, or formal bankruptcy events, they enable a rigorous computational inquiry: to what extent do directed topology, tem-poral maturity alignment, and counterparty–maturity concentration expose structural liquidity patterns that aggregate invoice volumes conceal? 
+
+Recent advances in computational supply-chain finance—spanning multilateral invoice clear-ing (Esteva de la Rosa and Madugula, 2026a,b), ex-ante supplier payable-relief estimation (Es-teva de la Rosa and Desmukh, 2026), and explainable machine learning for under-collateralized decentralized SME credit pricing (Madugula et al., 2026b,a,c)—underscore the urgent need for auditable, leakage-free network diagnostics built directly on atomic invoice graphs. Supply-chain finance encompasses both bank-intermediated receivables financing and broader interfirm working-capital coordination (Gelsomino et al., 2016); evaluating the contractual invoice layer with strict separation between topological exposure and realized default is a prerequisite before operational deployment. 2In this paper, we perform an independent, end-to-end empirical and computational audit of the publicly released Mendeley Data master invoice corpus (Esteva de la Rosa, 2026) (DOI: 
+
+10.17632/28rbmvwsm9.1 , CC BY 4.0) and its companion software architecture ( https: //github.com/peplluis7/onemillioninvoices ). Our contributions are fourfold: 1. Cryptographically Auditable Data Reconciliation: We independently validate exact integer-cent totals, SHA-256 integrity, schema invariants, and cohort boundaries across all 751,192 raw records, isolating the 749,952 analytical 2012–2023 invoices (75,343 firms) from 1,240 terminal 2024 bridge records (9 bridge-only firms) and quantifying the exact impact of 13 extreme-duration contracts ( > 3,650 days). 2. Maturity-Aware Network Exposure (MANE) Formulation: Building on dynamic Katz re-solvents and time-ordered walk operators, we formalize directional snapshot and recursive temporal MANE indicators with provable spectral convergence, scale equivariance, and upper bounds. 3. Multiplicity-Controlled Econometrics and Extended R1–R4 Robustness Audits: We eval-uate four operational hypotheses (H1–H4) via two-way fixed-effects panels with circu-lar date-score block bootstrapping ( B = 999) and Holm–Bonferroni family-wise error control, reinforced by four targeted diagnostic batteries: (R1) 2021 separate-pipeline co-hort exclusion at both snapshot and raw-ledger levels, (R2) within-fixed-effects variance-inflation factor (VIF) collinearity diagnostics, (R3) 2012–2019 versus 2020–2023 structural regime splits uncovering a macro sign reversal in H3, and (R4) Shannon entropy, CR1 top-counterparty share, 1%–99% Winsorization, and multi-invoice debtor filtering (count ≥ 2). 4. Leakage-Free Out-of-Sample Benchmarking and Privacy-Safe Reporting: Adopting strict 12-month temporal purging aligned with leakage-free financial ML standards (Madugula et al., 2026b), we test whether MANE improves forward prediction of contractual maturity pressure beyond direct maturity seeds, while further masking entity identifiers ( Entity-0 1–Entity-10 ) to mitigate graph-linkage re-identification risks. 
+
+## 2 Literature Review and Critical Comparison 
+
+2.1 Financial Interconnectedness Versus Realized Loss 
+
+Network analyses of interfirm credit consistently demonstrate that structural position carries information beyond firm size. Studies of Korean interfirm credit networks relate PageRank cen-trality to modeled liquidity-shortage propagation (Lee et al., 2016) and identify central buyers as key drivers of potential systemic risk (Kwon et al., 2018). Using Italian bank transaction records, Berloco et al. (2021) combine firm-level balance-sheet features with trade-credit net-work spillover metrics to substantially improve corporate bankruptcy recall. Crucially, however, modeled liquidity shortages, topological centrality, and realized corporate defaults represent distinct estimands that must not be conflated. Theoretical financial-network models reinforce this caution. Acemoğlu et al. (2015) estab-lish a robust-yet-fragile phase transition in which dense interconnections absorb small shocks 3through diversification yet amplify systemic contagion once shock magnitudes exceed a critical threshold. Eboli (2025) demonstrates that centralized interbank topologies contain localized distress but experience abrupt systemic breakdown when core hubs face simultaneous stress. Empirically, Asgharian et al. (2022) find in syndicated loan networks that network central-ity primarily acts as a moderator amplifying firm-specific risk rather than an unconditional standalone risk factor, while agent-based supply-network simulations show that financial ripple effects depend jointly on network topology, exposure weights, and bargaining terms (Proselkov et al., 2023). Clearing and multilateral settlement studies introduce explicit equilibrium and feasibility mechanisms beyond pure graph topology. Eisenberg and Noe (2001) formalize simultaneous clearing payments under limited liability and debt priority; Hayakawa (2019) links sequential settlement liquidity demands to directed graph structure; and Gaffeo et al. (2018) show that multilateral netting can reduce total defaults while redistributing residual losses across cred-itors. Recent work by our group directly models multilateral invoice clearing on temporal invoice graphs—comparing path-enabled compensation against bounded-cycle netting under common-day causal scheduling (Esteva de la Rosa and Madugula, 2026b,a)—and estimates ex-ante payable relief for supplier selection (Esteva de la Rosa and Desmukh, 2026). The present study complements rather than duplicates those clearing interventions: it audits the underlying contractual exposure geometry without claiming realized clearing savings or unobserved default outcomes. 
+
+2.2 Directionality, Edge Weights, and Structural Centralities 
+
+Classical network science distinguishes distinct structural dimensions of node centrality from global network centralization (Freeman, 1978) and demonstrates that exchange power can di-verge from simple degree centrality (Bonacich, 1987). In weighted socio-economic networks, link intensity and topological connectivity jointly govern structural heterogeneity (Barrat et al., 2004), motivating weighted centrality generalizations that balance tie count against transaction volume (Opsahl et al., 2010). Consequently, undirected gross-volume rankings conflate debtor liabilities with creditor receivables and obscure directional bottlenecks. Path-based and spectral metrics likewise carry nuanced operational semantics. While Bran-des (2001) enables scalable shortest-path betweenness computation on sparse graphs, topologi-cal shortest paths in an invoice network do not automatically correspond to legally enforceable settlement routes. Similarly, PageRank—originally engineered for hypertext authority rank-ing (Brin and Page, 1998)—serves here strictly as a directed structural comparator. Surveys of complex network architecture emphasize joint evaluation of degree distributions, clustering, and assortativity (Newman, 2003); directed triangle motifs require orientation-aware clustering (Fagiolo, 2007), and weighted motif intensity can overturn unweighted topological conclusions (Onnela et al., 2005). 
+
+2.3 Temporal Structure, Concentration, and Mesoscale Organization 
+
+Static aggregation of time-stamped interactions frequently induces time-violating paths that are causally infeasible in the underlying event sequence (Holme and Saramäki, 2012). Time-ordered 4graphs generalize centrality to evolving edges (Kim and Anderson, 2012), and dynamic com-municability employs time-ordered matrix products to enforce causal directionality (Grindrod et al., 2011). Crucially, Colman and Charlton (2016) prove that temporal walk-based centralities blend temporal ordering with static topological density, requiring explicit decoupling against static baselines. Attenuated multi-hop walk scoring traces back to Katz (1953), extended into aging-discounted dynamic matrix iterations (Grindrod and Higham, 2013) and dynamic Katz resolvent formulations (Arrigo et al., 2022). Recent temporal-betweenness work further con-firms that active versus passive walk definitions substantially alter node intermediacy rankings (Naima, 2025). Our MANE operator belongs squarely within this dynamic resolvent family rather than claiming a disjoint mathematical paradigm. Unlike two-layer B2B network evolu-tion and monetary-flow models calibrated to Japanese transaction data (Ozaki et al., 2024), our dataset captures contractual issue–due windows rather than settled cash flows, making explicit sensitivity benchmarking indispensable. At the portfolio and mesoscale levels, counterparty concentration (HHI) and maturity-bin concentration capture orthogonal dimensions of liquidity vulnerability, complemented by Shan-non entropy as an allocation-diversity benchmark (Shannon, 1948). Weighted reciprocity simi-larly distinguishes balanced bidirectional flows from asymmetric binary reciprocal links (Squar-tini et al., 2013). For community detection, Louvain modularity optimization (Blondel et al., 2008) offers high scalability on large sparse graphs, though it can occasionally produce poorly connected clusters—a limitation addressed by the Leiden refinement (Traag et al., 2019). Fi-nally, k-core decomposition identifies nested minimum-degree shells (Seidman, 1983), which differs conceptually from formal core–periphery blockmodels (Borgatti and Everett, 2000); re-porting both diagnostics prevents misinterpreting hub-dominated stars as cohesive economic cores. 
+
+2.4 Supply-Chain Finance, Explainable AI Credit Scoring, and Tokenization 
+
+Contemporary empirical finance highlights sharp directional asymmetries in trade credit. Gu et al. (2026) find that enterprise blockchain implementation reduces received trade credit from suppliers while expanding trade credit provided to customers under demand uncertainty. Yang et al. (2025) similarly uncover asymmetric industry peer contagion in trade-credit decisioning. In corporate debt studies, Zhang et al. (2024) document a nonlinear relationship between supplier concentration and debt maturity structure, and Li and Jin (2024) show that supply-chain finance mitigates investment–financing maturity mismatches. Meanwhile, Grigoris et al. (2022) tie trade-credit counterparty risk and relationship duration to cross-sectional asset pricing, and a recent systematic review of multilayer financial networks warns that single-layer analyses can miss substantial cross-channel amplification when cash, bank credit, and portfolio overlaps are unobserved (Scattergood and Oléron-Evans, 2026). Crucially, digital infrastructure alone does not neutralize structural liquidity risk. Critical reviews of blockchain supply-chain finance emphasize persistent legal, governance, and data-oracle bottlenecks (Ioannou and Demirel, 2022). Analytical models confirm that smart-contract adoption (Wang and Xu, 2022) and deep-tier invoice tokenization (Chen, 2026) yield liquidity-5and regime-dependent value rather than unconditional gains. Practitioner analyses (Sangari et al., 2025), empirical comparisons of successful versus failed blockchain supply-chain finance initiatives (Sriraman et al., 2026), and multi-platform case studies (Jia et al., 2026) consistently stress alignment between ledger architecture and invoice-level information-processing frictions. This insight directly bridges our empirical invoice-network study with recent decentralized credit-underwriting architectures. Madugula et al. (2026b) demonstrate that rigorous out-of-sample credit-risk pipelines must eliminate cross-validation data leakage, enforce probabilistic calibration, and explicitly audit privacy vulnerabilities such as membership inference on SME borrower records. Complementarily, Madugula et al. (2026a) and Madugula et al. (2026c) inte-grate SHAP-interpretable risk scores with a Reverse Kelly Automated Market Maker (rkAMM) for dynamic loan pricing on real-world assets. Grounded in this emerging paradigm, the present study supplies the missing empirical upstream layer: testing whether temporal invoice-graph concentration and maturity synchronization yield robust, leakage-free contractual screening sig-nals before underwriting or tokenization. 
+
+## 3 Research Questions and Operational Hypotheses 
+
+To rigorously evaluate structural liquidity exposure beyond raw invoice volumes, we operational-ize four two-sided empirical hypotheses alongside descriptive topology, rank-stability, extended R1–R4 diagnostics, and purged out-of-sample predictive benchmarks: • H1 (Counterparty Concentration → Exposure): Lagged debtor counterparty concentration (HHI counter,out  
+
+> i,t −1
+
+) is conditionally associated with current log(1 + MANE i,t ), controlling for firm and month fixed effects, lagged gross scale, lagged debtor invoice count, and lagged value-weighted remaining maturity. • H2 (Role Balance → Maturity Concentration): Lagged debtor–creditor role balance (Bi,t −1) is conditionally associated with current debtor seven-day maturity-bin concen-tration (HHI mat,out  
+
+> i,t
+
+). We explicitly distinguish this firm-level role-balance proxy from a structural core-versus-periphery contrast, which we examine separately via retrospective 
+
+k-core stratification. • H3 (Macro Topology Dynamics → System Maturity Concentration): Monthly first dif-ferences in system-wide weighted reciprocity (∆ rw,t ) are associated with monthly first differences in system-wide value-weighted debtor maturity HHI (∆HHI mat,out  
+
+> t
+
+), adjusting for active node/edge growth and annual seasonality. • H4 (Joint Concentration → Exposure): Lagged joint counterparty–maturity concentration (HHI joint,out  
+
+> i,t −1
+
+) is conditionally associated with current log(1 + MANE i,t ) after controlling for both marginal HHIs (HHI counter,out  
+
+> i,t −1
+
+and HHI mat,out  
+
+> i,t −1
+
+) and scale controls. All four primary p-values constitute a single inference family adjusted via the sequentially re-jective Holm–Bonferroni procedure (Holm, 1979), controlling family-wise Type-I error without assuming independence among tests. 64 Data Provenance, Validation, and Sample Construction 
+
+All empirical quantities in this study are computed directly from the atomic master dataset 
+
+pseudonymized_atomic_invoice_records_2012_2024- 02- 08.csv (independently verified decompressed SHA-256: e139b8dc75b7334d243874b6ebdaf1798c9969038b193f7eb4 cd0e873bcc1a88 ), published in Mendeley Data V1 under a CC BY 4.0 license (Esteva de la Rosa, 2026) with companion curation and scheduling code archived at https://github.com /peplluis7/onemillioninvoices . The underlying records originate from pseudonymized commercial invoice filings sourced via the Ministry of Economics (IMI), Romania, and contain eight normalized fields: invoice_code , debtor_code , creditor_code , integer amount_cents ,ISO issue_date , ISO due_date , integer issue_cohort , and analysis_role (issue_cohort 
+
+vs. terminal_bridge_only ). Annual year-split files from the repository were reconciled row-for-row against the master on all identifiers and substantive fields and were never concatenated to prevent double counting. Validation enforced strict computational invariants prior to graph construction: string-typed firm and invoice identifiers, positive integer euro-cent amounts summed in arbitrary-precision Python integers (verified to fit within signed 64-bit integers prior to sparse matrix construc-tion), zero missing values, zero duplicate invoice IDs, zero self-invoices ( di̸ = ci), zero negative contractual terms ( ui ≥ si), and exact alignment between issue_date year and issue_cohort .Calendar dates were mapped to exact integer epoch days relative to 1970-01-01 to avoid 64-bit nanosecond timestamp overflow caused by extreme recorded due dates (maximum recorded due date: 5656-03-08). Two curation characteristics govern interpretation (Esteva de la Rosa, 2026; Esteva de la Rosa and Madugula, 2026a). First, 58,239 analytical records belong to economic-duplicate groups sharing identical debtor, creditor, face value, issue date, and due date under distinct 
+
+invoice_code identifiers; consistent with atomic accounting, all distinct invoice codes are retained. Second, the 2021 corpus was curated via a separate upstream extraction pipeline without a publicly released entity crosswalk, and the dataset has no pre-2012 opening ledger state; inter-year shifts therefore reflect both economic dynamics and administrative coverage variation, motivating our explicit R1 (2021 exclusion) and R3 (sub-period regime split) audits. Finally, to minimize graph-linkage disclosure risk beyond repository pseudonymization, all firm-level highlights and Top-10 rankings reported in this manuscript replace repository codes with further-masked analytical identifiers ( Entity-01 –Entity-10 , Entity-PR1 ). 
+
+## 5 Mathematical Formulation and Feature Engineering 
+
+5.1 Directed Contractual Graphs and Topological Diagnostics 
+
+Let each atomic invoice i specify debtor di, creditor ci, positive integer amount ai (euro cents), issue day si, and due day ui, with contractual term Li = ui − si ≥ 0. For an observation date 
+
+t and rolling lookback ℓ (with ℓ = 0 denoting full observed history), the issued invoice set is 
+
+Iiss (t, ℓ ) = {i : t − ℓ + 1 ≤ si ≤ t}, and the scheduled active set is Isch (t, ℓ ) = {i ∈ I iss (t, ℓ ) : 
+
+ui ≥ t}. Scheduled membership represents an active contractual window rather than verified 7unpaid status. The directed integer-cent adjacency matrix is 
+
+Wvw (t, ℓ ) = ∑
+
+> i∈I (t,ℓ )
+
+ai 1(di = v, c i = w). (1) For each active firm v, outgoing (debtor) strength is sout  
+
+> v
+
+= ∑ 
+
+> w
+
+Wvw , incoming (creditor) strength is sin  
+
+> v
+
+= ∑ 
+
+> w
+
+Wwv , gross incident value is Gv = sout  
+
+> v
+
++ sin  
+
+> v
+
+(noting that summing Gv
+
+across all nodes counts each invoice twice), and role balance is 
+
+Bv = 2 min (sout  
+
+> v
+
+, s in 
+
+> v
+
+)
+
+Gv
+
+∈ [0 , 1] . (2) Directed density is m/ [n(n − 1)], and weighted reciprocity follows Squartini et al. (2013): 
+
+rw =
+
+∑  
+
+> v̸=w
+
+min( Wvw , W wv )
+
+∑  
+
+> v̸=w
+
+Wvw 
+
+. (3) Adjacent snapshot edge stability is evaluated via weighted Jaccard persistence: 
+
+Jw(t) = 
+
+∑ 
+
+> v,w
+
+min 
+
+(
+
+W (t) 
+
+> vw
+
+, W (t−1) 
+
+> vw
+
+)∑ 
+
+> v,w
+
+max 
+
+(
+
+W (t) 
+
+> vw
+
+, W (t−1) 
+
+> vw
+
+) . (4) Conventional structural comparators include directed incoming PageRank on W and out-going PageRank on W ⊤ (damping 0 .85, uniform teleportation, dangling redistribution over active nodes), shortest-path weighted betweenness with edge distance 100 /W vw (exact for 
+
+n ≤ 5,000; 64-source sampled for n > 5,000), largest strongly connected component (SCC) eigenvector centrality (validated via scaled ARPACK solver with relative residual < 10 −14 ), di-rected weighted clustering (Fagiolo, 2007), directed weighted Louvain modularity (Blondel et al., 2008), undirected k-core shell numbers (Seidman, 1983), and a restricted degree-ordered binary core–periphery template maximizing Pearson correlation with an ideal hub-incident template (Borgatti and Everett, 2000). 
+
+5.2 Counterparty, Maturity-Bin, and Joint Concentration 
+
+For firm v with positive directional volume in role r ∈ { out , in }, let prv,w denote the face-value share allocated to counterparty w. Counterparty concentration is measured via three complementary metrics: the Herfindahl–Hirschman index HHI counter ,r v = ∑
+
+> w
+
+(prv,w )2, the top-counterparty concentration ratio CR1 counter ,r v = max w prv,w , and Shannon allocation entropy 
+
+Hcounter ,r v = − ∑ 
+
+> w
+
+prv,w log prv,w (Shannon, 1948). Partitioning remaining contractual maturity into discrete bins bi = ⌊(ui − t)/h ⌋ (primary width h = 7 days; sensitivities h ∈ { 1, 30 }
+
+days) defines maturity-bin concentration HHI mat ,r v = ∑
+
+> b
+
+(prv,b )2 and joint counterparty–maturity concentration HHI joint ,r v = ∑
+
+> w,b
+
+(prv,w,b )2. Single-counterparty or single-bin active portfolios mechanically attain HHI = 1, CR1 = 1, and H = 0; inactive roles are encoded as missing rather than zero. 85.3 Maturity-Aware Network Exposure (MANE) 
+
+To encode contractual proximity to maturity, we define euro-scaled directional maturity seeds with exponential urgency decay parameter τ > 0: 
+
+qout  
+
+> v
+
+(t) = ∑
+
+> i:di=v
+
+ai
+
+100 exp 
+
+(
+
+− ui − tτ
+
+)
+
+, qin  
+
+> v
+
+(t) = ∑
+
+> i:ci=v
+
+ai
+
+100 exp 
+
+(
+
+− ui − tτ
+
+)
+
+. (5) Let Cout  
+
+> t
+
+row-normalize W (t, ℓ ) and Cin  
+
+> t
+
+row-normalize W (t, ℓ )⊤, preserving zero rows so each operator is row-substochastic ( ∥Crt ∥∞ ≤ 1). The static snapshot resolvent comparator is 
+
+M rt = (1 − α) ( I − αC rt )−1 qrt , r ∈ { out , in }, α ∈ [0 , 1) . (6) Across ordered observation dates t1 < t 2 < · · · < t J , temporal MANE updates recursively with memory decay γ > 0: 
+
+zrtj = (1 − aj ) qrtj + aj Crtj zrtj−1 , aj = α exp 
+
+(
+
+− tj − tj−1
+
+γ
+
+)
+
+, zrt1 = qrt1 . (7) Combined temporal MANE is Tv,t = ( zout  
+
+> v,t
+
++ zin 
+
+> v,t
+
+)/2, with primary calibration α = 0 .5, τ = 30 days, and γ = 90 days. 
+
+Proposition 1 (Spectral Existence, Boundedness, and Scale Equivariance) . For any row-substochastic matrix Crt and α ∈ [0 , 1) : (i) (I − αC rt )−1 = ∑∞ 
+
+> k=0
+
+αk(Crt )k converges abso-lutely; (ii) both M rt and zrtj are elementwise nonnegative and satisfy ∥M rt ∥∞ ≤ ∥ qrt ∥∞ and 
+
+∥zrtj ∥∞ ≤ max 1≤m≤j ∥qrtm ∥∞; and (iii) scaling all invoice face values by c > 0 scales M rt , zrtj ,and Tv,t identically by c while leaving Crt invariant. Proof sketch. See Appendix B. Because Crt averages neighbor states, an individual node’s Tv,t 
+
+can exceed its own gross face value Gv when linked to high-seed neighbors; thus MANE captures contractual network-contextual exposure rather than conserved monetary loss. 
+
+## 6 Statistical Methodology and Extended Robustness Design 
+
+Monthly scheduled panels are constructed across rolling 30-, 90-, and 365-day windows plus full observed history, complemented by daily 90-day scalar topology/MANE tracks and quar-terly/annual matching-date comparisons. For firm-level hypotheses (H1, H2, H4), we estimate two-way fixed-effects models restricted to strictly consecutive observed calendar-month lags: 
+
+yi,t = μi + λt + β x i,t −1 + θ⊤Xi,t −1 + εi,t , (8) where μi and λt denote firm and month fixed effects absorbed via alternating projections, and 
+
+Xi,t −1 controls for lagged log(1 + gross EUR), lagged log(1 + debtor invoice count), and lagged value-weighted remaining maturity (with H4 additionally conditioning on lagged marginal coun-terparty and maturity HHIs). For macro hypothesis H3, monthly first differences in value-weighted debtor maturity HHI are regressed on first-differenced weighted reciprocity, ∆ log(1 + 
+
+nt), ∆ log(1 + mt), and annual sine/cosine seasonal harmonics ( N = 143 months). 9To account for serial correlation and arbitrary within-date cross-firm correlation without dis-torting fixed-effect projections, inference employs circular whole-date score-block bootstrapping (B = 999 draws, primary block length L = 12 months; sensitivities L ∈ { 6, 18 } months) along-side date-aggregated HAC standard errors (Künsch, 1989; Politis and Romano, 1994; Cameron et al., 2011). Beyond the baseline block-length, maturity-bin, and extreme-term sensitivities, we execute four independent structural diagnostics directly on the raw master CSV: • R1 (2021 Separate-Pipeline Exclusion): Re-estimating H1–H4 both after excluding 2021 snapshot dates from the panel (R1a) and after dropping all issue_cohort==2021 invoices from the raw ledger and rebuilding the entire 2012–2023 temporal network from scratch (R1b). • R2 (Within-FE Multicollinearity Audit): Computing exact variance inflation factors (VIF) and condition numbers on the within-demeaned design matrices of H1, H2, H4, and H4+seeds to diagnose collinearity between joint and marginal HHIs. • R3 (Sub-Period Structural Regime Split): Estimating H1–H4 separately across the early low-volume regime (2012–2019; 95 dates) and the high-volume surge regime (2020–2023; 48 dates). • R4 (Alternative Concentration, Winsorization, and Multi-Invoice Filtering): Testing H1 with Shannon counterparty entropy (R4a) and CR1 top-counterparty share (R4b), apply-ing 1%–99% Winsorization to continuous variables (R4c), and restricting firm panels to genuinely multi-invoice debtors (count out  
+
+> i,t −1
+
+≥ 2, R4d) to rule out mechanical single-invoice HHI = 1 boundary effects. For out-of-sample predictive benchmarking, we predict next-month log(1 + qout 
+
+> i,t +1
+
+) using expanding training windows separated from each held-out calendar year (2016–2023; 95 held-out dates) by a strict 12-month temporal purge, fitting all scaling and preprocessing transfor-mations exclusively on training partitions to eliminate look-ahead leakage (Madugula et al., 2026b). Nested models successively add volume/maturity controls, conventional centrality, con-centration metrics, current maturity seeds, and temporal MANE, benchmarked against a zero-parameter persistence baseline. Equal-date MSE differences between the maturity-seed and seed-plus-MANE models are evaluated via 12-month block intervals. 
+
+## 7 Empirical Results 
+
+7.1 Sample Reconciliation and Heavy-Tailed Distribution 
+
+Table 1 summarizes the independently audited provenance and distribution profile of the master corpus (Esteva de la Rosa, 2026). Separating the 1,240 terminal 2024 bridge records removes 9 bridge-only firms from the 75,352 full-stream firm union, establishing an exact analytical denominator of 75,343 firms and 749,952 invoices totaling EUR 99.705 billion (9,970,501,556,950 cents). Invoice face values display extreme right skewness: the median invoice is EUR 1,272.35 versus a mean of EUR 132,948.53 (SD EUR 5.39 million; max EUR 1.921 billion), yielding a 10 Gini coefficient of 0.9742 and a top-1% face-value share of 81.41%. In accordance with Clauset et al. (2009), we characterize this heavy tail via exact quantiles and concentration shares rather than asserting an unvalidated parametric power law. Median contractual duration is 10 days (99th percentile: 268 days), with 71,123 same-day contracts (9.48%) and 13 extreme-duration contracts exceeding 3,650 days (total EUR 297,751.10; 0.0003% of analytical value). Table 1: Master Dataset Provenance Audit and Distributional Summary (2012–2024). Com-puted directly from Esteva de la Rosa (2026).                               
+
+> Audit / Distributional Metric Analytical (2012–2023) Bridge (2024)
+> Invoice records ( N)749,952 1,240 Total face value (exact EUR cents) 9,970,501,556,950 63,011,692,269 Total face value (EUR billions) 99.705 0.630 Unique firms (bridge-only in col. 2) 75,343 9 (75,352 total) Integrity violations (missing / dup ID / self / neg. term) 00Economic-duplicate records (distinct IDs retained) 58,239 —Same-day contractual terms ( Li= 0 days) 71,123 (9.48%) —Extreme terms ( Li>3,650 days; EUR face value) 13 (EUR 297,751.10) —Face value: Median / Mean / SD (EUR) 1,272.35 / 132,948.53 / 5,389,195.79 —Face value: 95th / 99th / Max (EUR) 147,080.08 / 1,239,060.41 / 1.921B —Face value inequality: Gini / Top-1% value share 0.9742 / 81.41% —Contractual term: Q25 / Median / Q75 / Q99 (days) 10.0 / 10.0 / 30.0 / 268.0 —
+
+Annual issued-cohort topology (Table 2 and Fig. 1) demonstrates pronounced non-stationarity in administrative coverage and value density: 2020 accounts for 50.05% of all analytical invoices (375,386 records across 63,371 firms), whereas 2022 captures 41.70% of total face value (EUR 41.576 billion across just 3,743 firms) alongside peak annual weighted reciprocity (0.633). Table 2: Annual Issued-Cohort Trade-Credit Network Structure (2012–2023). Reciprocity is value-weighted; 2024 bridge records excluded. 
+
+Year Invoices Active Firms Directed Pairs Value (EUR bn) Weighted Reciprocity 
+
+2012 339 138 129 0.069 0.008 2013 540 184 158 0.119 0.000 2014 666 196 153 0.197 0.006 2015 1,069 256 196 0.538 0.004 2016 2,078 400 323 0.679 0.015 2017 4,004 601 491 0.257 0.040 2018 7,798 1,160 1,070 0.460 0.077 2019 70,155 25,383 26,358 4.424 0.151 2020 375,386 63,371 67,600 14.020 0.470 2021 121,844 14,250 17,116 15.153 0.413 2022 79,471 3,743 5,883 41.576 0.633 2023 86,602 4,460 6,409 22.212 0.493 
+
+7.2 Role Asymmetry, Concentration, and Mesoscale Architecture 
+
+On the terminal 31 December 2023 90-day scheduled snapshot, 4,526 invoices connect 698 active firms across 971 directed pairs, with 405 firms holding dual debtor–creditor roles. Among the 587 active debtors, 85.52% exhibit counterparty HHI = 1 .0 (mean 0 .947, SD 0 .160) and 64.22% 11 2012 2014 2016 2018 2020 2022 Issue cohort 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 Invoice records 1e5 Invoice records               
+
+> 2012 2014 2016 2018 2020 2022 Issue cohort 0123456Active  fi rms 1e4 Active fi rms
+> 2012 2014 2016 2018 2020 2022 Issue cohort 01234567Directed  fi rm pairs 1e4 Directed fi rm pairs
+
+Figure 1: Annual analytical issue-cohort invoice counts, active firms, and directed pairs (2012– 2023; 2024 bridge excluded). Source: Esteva de la Rosa (2026). exhibit seven-day maturity-bin HHI = 1 .0 (mean 0 .855, SD 0 .231); comparable distributions appear among the 516 active creditors (counterparty HHI mean 0 .942; maturity HHI mean 0.845). Crucially, these high firm-level HHI shares largely reflect thin active-snapshot portfolios (median outgoing invoice count = 1 .0, 75th percentile = 3 .75) rather than pervasive insolvency risk (Figs. 2–4). 2023 annual issued network: Debtor-to-creditor network Induced 60 highest-strength fi rms; no identifying labels 
+
+> 0.0 0.2 0.4 0.6 0.8 1.0 Outgoing-degree fraction
+
+Figure 2: Directed 2023 issued-cohort subgraph induced by the top 60 firms by total incident face value. Edges point debtor → creditor; node color encodes outgoing degree share. Across the full 2023 annual issued cohort ( n = 4 ,460), Louvain partitioning yields 300 communities with modularity Q = 0 .703, an undirected maximum k-core of 5 comprising 16 firms, a largest weakly connected component (WCC) spanning 81.10% of firms, and a largest strongly connected component (SCC) containing 27.85% (1 ,242 firms; Figs. 5–6). Strikingly, fitting the degree-ordered binary core–periphery template selects a 3-firm core whose core–core density is exactly zero —illustrating that hub-centric star motifs can achieve positive template correlation without forming an internally cohesive economic core. ARPACK spectral decomposition of the 2023 largest SCC (relative residual 7 .79 × 10 −16 ,12 0 10 0 10 1 10 2         
+
+> Debtor counterparties 0.0 0.2 0.4 0.6 0.8 1.0 Cumulative  fi rm proportion 10 −310 −210 −1
+> Incoming PageRank 0.0 0.2 0.4 0.6 0.8 1.0 Cumulative  fi rm proportion 10 110 210 310 410 510 610 710 8
+> Temporal MANE (EUR-scaled) 0.0 0.2 0.4 0.6 0.8 1.0 Cumulative  fi rm proportion
+
+Figure 3: Distributions of debtor counterparty count, incoming PageRank, and temporal MANE across active firms in the 31 December 2023 90-day scheduled snapshot. 0.0 0.2 0.4 0.6 0.8 1.0 Counterparty HHI 0.0 0.2 0.4 0.6 0.8 1.0 Cumulative  fi rm proportion Firm direction out in 0.2 0.4 0.6 0.8 1.0 Seven-day maturity-bin HHI 0.0 0.2 0.4 0.6 0.8 1.0 Cumulative  fi rm proportion Firm direction out in 
+
+Figure 4: Firm-level counterparty and seven-day maturity-bin HHI distributions by debtor (outgoing) and creditor (incoming) roles on 31 December 2023. 2023 annual issued network: Louvain communities Induced 60 highest-strength fi rms; no identifying labels 
+
+Figure 5: Louvain community labels on the induced 60-firm 2023 subgraph. Algorithmic parti-tions reflect transactional clustering rather than legal ownership. 13 2023 annual issued network: Minimum-degree core structure (not a fi tted blockmodel) Induced 60 highest-strength fi rms; no identifying labels 
+
+> 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0 k-core number
+
+Figure 6: Undirected k-core shell numbers on the induced 60-firm 2023 subgraph. strictly nonnegative) places maximum eigenvector mass on Entity-01 and Entity-02 , which also occupy Ranks 1 and 2 on 31 December 2023 temporal MANE, whereas incoming PageRank peaks at Entity-PR1 (0 .1671). Table 3 presents the further-masked Top-10 temporal MANE entities, revealing how network propagation elevates low-volume nodes attached to systemically concentrated counterparties: Entity-10 , with just EUR 0.16M in gross incident value, registers EUR 61.62M in temporal MANE—a 374 .80 × score-to-gross ratio arising entirely from neighbor-seeded exposure. Table 3: Further-Masked Top-10 Firms Ranked by Temporal MANE (31 December 2023, 90-Day Scheduled Snapshot). Monetary figures in EUR millions; raw repository pseudonyms are masked to mitigate graph-linkage disclosure risk. 
+
+Rank Masked ID Gross (M) MANE (M) qout (M) qin (M) Role Bal. dout din 
+
+1 Entity-01 706.27 189.41 78.88 490.70 0.252 10 52 Entity-02 596.64 166.59 471.28 0.00 0.000 1 03 Entity-03 105.81 94.57 83.88 10.39 0.382 7 34 Entity-04 46.13 90.58 1.95 43.12 0.130 1 15 Entity-05 2.25 73.21 1.87 0.17 0.150 2 16 Entity-06 13.88 66.08 0.00 13.88 0.000 0 17 Entity-07 10.50 64.99 0.00 10.50 0.000 0 18 Entity-08 0.43 61.71 0.00 0.36 0.000 0 19 Entity-09 0.32 61.64 0.00 0.14 0.000 0 110 Entity-10 0.16 61.62 0.00 0.06 0.000 0 1
+
+7.3 Temporal Evolution and Ranking Divergences 
+
+In the terminal 90-day snapshot, system-level weighted reciprocity stands at 0 .170, month-over-month weighted edge Jaccard persistence at 0 .473 (partly mechanical due to overlapping 90-day windows), and value-weighted debtor maturity HHI at 0 .536 (Fig. 7). Across the 698 active 14 firms (Fig. 8), temporal MANE correlates moderately with gross incident value ( ρ = 0 .665), weakly with incoming PageRank ( ρ = 0 .343), role balance ( ρ = 0 .343), and direct outgoing seed (ρ = 0 .286), negatively with debtor maturity HHI ( ρ = −0.163, n = 587), and near-orthogonally with debtor counterparty HHI ( ρ = 0 .040, n = 587). Conversely, temporal MANE tracks the static snapshot resolvent closely ( ρ = 0 .969), indicating that recursive temporal carry-over refines rather than completely overturns single-date resolvent rankings at the terminal horizon. 0.0 0.2 0.4 0.6 0.8 1.0 Index Weighted reciprocity Weighted edge persistence 2012 2014 2016 2018 2020 2022 Month-end observation 0.4 0.5 0.6 0.7 0.8 0.9 1.0 Index Value-weighted debtor maturity HHI 
+
+Figure 7: Monthly 90-day scheduled-snapshot weighted reciprocity, weighted edge persistence, and value-weighted debtor maturity HHI (2012–2023). 0 100 200 300 400 500 600 700 Gross recorded-value rank 0100 200 300 400 500 600 700 Temporal MANE rank 
+
+2023-12-31; lower rank denotes higher score 
+
+Figure 8: Comparison of firm ranks by gross incident value versus temporal MANE on 31 December 2023 ( n = 698; lower rank denotes higher exposure). 15 7.4 Primary Hypothesis Tests and Extended R1–R4 Robustness Audits 
+
+Table 4 reports the primary exploratory fixed-effects estimates, while Tables 5 and 6 (visualized in Fig. 9) present the full baseline sensitivity and independent R1–R4 robustness batteries computed directly from the master CSV. Under H1, lagged debtor counterparty concentration exhibits a statistically significant negative association with log(1 + MANE) ( ˆβ = −0.494, 95% circular block CI [ −0.752 , −0.248], pHolm = 0 .004, N = 92 ,495 firm-months across 15,523 firms and 143 dates): a +0 .10 rise in lagged counterparty HHI corresponds to a −0.0494 shift in log(1 + MANE), holding gross scale, invoice count, remaining maturity, and firm/date fixed effects constant. Table 4: Primary Hypothesis Tests (H1–H4) Using Two-Way Fixed Effects (H1, H2, H4) and Macro First Differences (H3). Inference uses 999 circular whole-date score-block bootstrap draws ( L = 12 months) and Holm–Bonferroni family adjustment.                                     
+
+> Hypothesis & Predictor Estimate ( ˆβ)95% Block CI HAC SE Approx. ppHolm Obs.
+> H1: Lagged debtor counterparty HHI −0.494 [−0.752 ,−0.248] 0.130 0.001 0.004 92,495 H2: Lagged role balance 0.0067 [−0.0050 ,0.0182] 0.0058 0.236 0.472 89,032 H3: ∆ Weighted reciprocity −0.0049 [−0.3850 ,0.4027] 0.2138 0.987 0.987 143 H4: Lagged joint HHI 0.812 [−0.008 ,1.721] 0.471 0.081 0.243 92,495
+
+Neither H2 ( pHolm = 0 .472) nor H3 ( pHolm = 0 .987) receives support in the pooled full-sample specification. In a retrospective descriptive stratification on 31 December 2023, active debtors in the k-core ≥ 3 shell ( n = 66, median MANE EUR 1.52M, dual-role share 73.7%) showed lower mean outgoing maturity HHI (0 .770) than peripheral k-core = 1 debtors ( n = 418, mean maturity HHI 0 .877, dual-role share 54.8%); however, this descriptive contrast is unadjusted for confounding and leaves formal core–periphery causal inference open. Our four extended diagnostic batteries (R1–R4) uncover three high-impact structural mech-anisms that clarify every primary result: 1. H1 Survives Every Structural Stress Test (R1, R3, R4): Excluding the separately curated 2021 corpus leaves H1 robustly negative both when dropping 2021 snapshots (R1a: ˆβ =
+
+−0.392, p = 0 .005, N = 76 ,222) and when removing issue_cohort==2021 invoices at the raw ledger level and rebuilding the temporal network from scratch (R1b: ˆβ = −0.402, 
+
+p = 0 .004, N = 75 ,894). Substituting alternative concentration measures confirms exact theoretical sign coherence: Shannon counterparty entropy (R4a, where higher values mean greater diversity) yields ˆβ = +0 .257 (95% CI [0 .136 , 0.400], p = 0 .001), while CR1 top-counterparty share (R4b) reproduces HHI closely ( ˆβ = −0.515, 95% CI [ −0.814 , −0.244], 
+
+p = 0 .001). Applying 1%–99% Winsorization (R4c: ˆβ = −0.462, p = 0 .001) or restricting the panel strictly to multi-invoice debtors (count out  
+
+> i,t −1
+
+≥ 2, R4d: ˆβ = −0.334, 95% CI [−0.642 , −0.053], p = 0 .031, N = 39 ,106) confirms that H1 is not a mechanical artifact of single-invoice HHI = 1 portfolios. 2. Severe Within-FE Multicollinearity Explains H4 Fragility (R2 & R4d): Table 5 reveals pris-tine conditioning in H1 (max VIF = 1 .32, condition number = 1 .72) and H2 (max VIF = 1.19, condition number = 1 .56), but severe within-FE multicollinearity in H4: lagged joint 16 HHI attains VIF = 22 .22 and lagged marginal maturity HHI attains VIF = 19 .65 (con-dition number = 10 .92; 11 .64 with seed controls). Because joint counterparty–maturity cells collapse onto maturity bins whenever a firm holds one or few counterparties, tiny tail perturbations swing H4 dramatically (rising to +1 .209 under 13-record trimming and +1 .639 under 1%–99% Winsorization). Crucially, once mechanical single-invoice debtors are excluded in R4d (count ≥ 2), H4 collapses completely to null ( ˆβ = −0.094, 95% CI [−0.527 , 0.460], p = 0 .719), proving that positive H4 spikes are a collinearity and thin-portfolio artifact. 3. Structural Regime Sign Reversal in Macro H3 (R3): Splitting the timeline into the early sparse regime (2012–2019; 95 months) versus the post-2020 high-volume surge regime (2020–2023; 48 months) exposes a striking macro sign reversal masked by the pooled H3 null ( −0.0049, p = 0 .987). During 2012–2019, increases in weighted reciprocity strongly 
+
+reduced system maturity concentration ( ˆβ = −0.706, 95% CI [ −0.841 , −0.577], p = 0 .001), whereas during 2020–2023, increases in weighted reciprocity significantly raised maturity concentration ( ˆβ = +0 .232, 95% CI [+0 .117 , +0 .354], p = 0 .001). Meanwhile, H1 remains consistently negative across both eras ( −0.375 in 2012–2019; −0.344, p = 0 .001 in 2020– 2023). Table 5: R2 Within-Fixed-Effects Multicollinearity Diagnostics (Variance Inflation Factors and Design-Matrix Condition Numbers on Absorbed Firm–Month Panels).                                           
+
+> Within-FE Regressor H1 Model H2 Model H4 Model H4 + Seeds
+> Lagged debtor counterparty HHI 1.157 —1.586 1.591 Lagged role balance —1.047 ——Lagged debtor maturity HHI ——19.648 19.650
+> Lagged joint counterparty–maturity HHI ——22.218 22.243
+> Lagged log(1 + gross EUR) 1.170 1.191 1.172 2.012 Lagged log(1 + debtor count) 1.315 1.189 1.740 1.765 Lagged value-weighted remaining maturity 1.000 1.000 1.000 1.005 Lagged log(1 + qout ) / log(1 + qin )———1.761 / 1.263
+> Condition Number ( κ)1.72 1.56 10.92 11.64
+
+7.5 Parameter, Lookback, Cadence, and Purged Forward Prediction Audits 
+
+Across the parameter grid on 31 December 2023 ( n = 698, Fig. 10), temporal MANE rankings remain highly stable across non-zero damping and decay variations ( α ∈ { 0.25 , 0.75 } ⇒ ρ ∈
+
+[0 .994 , 0.997]; τ ∈ { 7, 90 } ⇒ ρ ∈ [0 .979 , 0.996]; γ ∈ { 30 , 365 } ⇒ ρ ∈ [0 .994 , 0.999]), whereas removing network propagation entirely ( α = 0) drops rank correlation sharply to ρ = 0 .598. Across lookbacks (Fig. 11), the 365-day and full-history windows match the 90-day baseline closely ( ρ = 0 .996 and 0 .995), while the 30-day window yields ρ = 0 .954 globally ( n = 597) yet only 76% top-100 overlap—demonstrating that high global Spearman correlation can conceal material churn among top-ranked firms. Sampling cadence exerts an even stronger effect: daily-versus-monthly rank correlation drops to −0.010 at the 31 December 2021 boundary, whereas quarterly and annual cadences correlate with monthly MANE at 0 .969 and 0 .899 on 31 December 17 Table 6: Comprehensive Sensitivity and Extended R1–R4 Robustness Battery Across Baseline Perturbations, 2021-Cohort Exclusion (R1), Regime Splits (R3), and Concentration/Winsorization/Multi-Invoice Checks (R4). All CIs use 999 circular date-score block draws. 
+
+Hyp. Specification / Diagnostic Test ˆβ 95% Block CI HAC SE Approx. p Obs. 
+
+Panel A: Baseline Block, Extreme-Term, and Bin-Width Sensitivities 
+
+H1 Circular block L = 6 / L = 18 months −0.494 [−0.771 , −0.233] / [ −0.749 , −0.215] 0.140 / 0.139 0.004 / 0.001 92,495 H1 Exclude terms > 3,650 days (13 inv.) −0.376 [−0.569 , −0.200] 0.092 0.001 92,488 H4 Exclude terms > 3,650 days (13 inv.) 1.209 [0 .475 , 2.101] 0.448 0.008 92,488 H4 Add lagged direct maturity seeds 1.248 [0 .453 , 2.105] 0.443 0.006 92,495 
+
+Panel B: R1 — 2021 Separate-Pipeline Exclusion 
+
+H1 R1a: Exclude 2021 snapshot dates −0.392 [−0.681 , −0.127] 0.141 0.005 76,222 H1 R1b: Exclude 2021 raw cohort & rebuild −0.402 [−0.669 , −0.135] 0.134 0.004 75,894 H2 R1b: Exclude 2021 raw cohort & rebuild 0.0073 [−0.0015 , 0.0162] 0.0044 0.105 73,199 H3 R1b: Exclude 2021 raw cohort & rebuild −0.125 [−0.554 , 0.353] 0.241 0.584 132 H4 R1b: Exclude 2021 raw cohort & rebuild 0.740 [−0.209 , 1.866] 0.525 0.162 75,894 
+
+Panel C: R3 — Structural Regime Split (2012–2019 vs. 2020–2023) 
+
+H1 R3a: Early regime (2012–2019; 95 mos.) −0.375 [−1.214 , 0.387] 0.417 0.367 12,725 H1 R3b: Surge regime (2020–2023; 48 mos.) −0.344 [−0.536 , −0.177] 0.084 0.001 79,770 H3 R3a: Early regime (2012–2019; 95 mos.) −0.706 [−0.841 , −0.577] 0.104 0.001 95 H3 R3b: Surge regime (2020–2023; 48 mos.) +0.232 [0 .117 , 0.354] 0.063 0.001 48 H4 R3b: Surge regime (2020–2023; 48 mos.) 0.801 [0 .130 , 1.805] 0.424 0.059 79,770 
+
+Panel D: R4 — Alternative Concentration, Winsorization, and Multi-Invoice Filter 
+
+H1 R4a: Shannon counterparty entropy +0.257 [0 .136 , 0.400] 0.067 0.001 92,495 H1 R4b: CR1 top-counterparty share −0.515 [−0.814 , −0.244] 0.148 0.001 92,495 H1 R4c: 1%–99% Winsorized continuous vars −0.462 [−0.642 , −0.278] 0.089 0.001 92,495 H2 R4c: 1%–99% Winsorized continuous vars 0.0078 [−0.0047 , 0.0195] 0.0060 0.187 89,032 H4 R4c: 1%–99% Winsorized continuous vars 1.639 [0 .830 , 2.512] 0.448 0.001 92,495 H1 R4d: Multi-invoice debtors (count ≥ 2) −0.334 [−0.642 , −0.053] 0.155 0.031 39,106 H2 R4d: Multi-invoice debtors (count ≥ 2) 0.0052 [−0.0059 , 0.0141] 0.0049 0.279 37,577 H4 R4d: Multi-invoice debtors (count ≥ 2) −0.094 [−0.527 , 0.460] 0.265 0.719 39,106 1.25 1.00 0.75 0.50 0.25 0.00 0.25   
+
+> Point Estimate and 95% Circular Block CI
+> Baseline H1 (Full 2012 2023)
+> Excl. >3,650d Terms (13 inv.) R1a: Excl. 2021 Snapshots R1b: Excl. 2021 Raw Ledger R3a: Early Regime (2012 2019)
+> R3b: Surge Regime (2020 2023)
+> R4b: CR1 Top-Counterparty Share R4c: 1% 99% Winsorized
+> R4d: Multi-Invoice Only (cnt 2)
+> R4a: Shannon Entropy (+sign exp.)
+> (A) H1 Stability Across R1 R4 Specifications
+
+1 0 1 2  
+
+> Point Estimate and 95% Circular Block CI
+> H3 Pooled (2012 2023)
+> H3 R3a: Early (2012 2019)
+> H3 R3b: Surge (2020 2023)
+> H4 Pooled (VIF = 22.2) H4 Excl. >3,650d Terms H4 R4c: Winsorized 1% 99%
+> H4 R4d: Multi-Invoice (cnt 2)
+> (B) H3 Regime Reversal & H4 Fragility
+
+Figure 9: Extended R1–R4 robustness summary. (A) H1 remains stably negative across 2021-cohort exclusion, regime splits, CR1 share, Winsorization, and multi-invoice filtering, flipping cleanly positive under Shannon diversity entropy. (B) Macro H3 undergoes a sharp sign reversal between 2012–2019 ( −0.706) and 2020–2023 (+0 .232), while collinear H4 (VIF = 22 .2) vanishes completely once single-invoice debtors are excluded. 2023. Finally, Table 7 and Fig. 12 summarize the 12-month purged out-of-sample forecast eval-uation of next-month log(1 + qout 
+
+i,t +1 ) across 95 held-out dates. Adding temporal MANE on top of direct maturity seeds yields an equal-date MSE difference of +2 .668 (95% block CI [−0.027 , 7.954]), failing to outperform maturity seeds alone. Extreme untrimmed errors in the 2016 fold (volume RMSE = 98 .05 vs. trimmed RMSE = 3 .48) collapse upon removing the 13 18 Figure 10: Final-date Spearman rank correlations against baseline temporal MANE ( α =0.5, τ = 30 , γ = 90) across parameter perturbations ( n = 698). 
+
+Figure 11: Monthly common-firm Spearman rank stability across rolling 30-, 90-, and 365-day and full-history scheduled lookbacks. extreme-duration records, shrinking the MSE difference to +0 .067 (95% CI [ −0.035 , 0.194]). Remarkably, simple zero-parameter persistence achieves competitive accuracy (2016 trimmed RMSE = 1 .878; 2017 RMSE = 1 .955), confirming that complex recursive graph features should be deployed strictly as structural screening diagnostics rather than presumed superior short-horizon forecasters. Table 7: Purged Out-of-Sample Forward Prediction Summary (Next-Month log(1 + qout ), 12-Month Temporal Purge, 95 Held-Out Dates). Positive ∆MSE indicates higher error for the augmented MANE model relative to direct maturity seeds alone.                         
+
+> Evaluation Regime / Benchmark Comparison Point Estimate 95% Block CI 2016 Fold RMSE 2017 Fold RMSE
+> ∆MSE (Seed+MANE minus Seed, Untrimmed) +2 .668 [−0.027 ,7.954] 9.513 vs. 8.561 1.955 vs. 1.952 ∆MSE (Seed+MANE minus Seed, Excl. >3,650d) +0 .067 [−0.035 ,0.194] 1.990 vs. 1.866 1.955 vs. 1.952 Volume Baseline (Untrimmed / Trimmed) ——98.049 / 3.482 3.444 / 3.443 Persistence Benchmark (Untrimmed / Trimmed) ——1.876 / 1.878 1.955 / 1.955
+
+19 2016 2017 2018 2019 2020 2021 2022 2023 Held-out year 10 1       
+
+> 10 2
+> RMSE: log(1 + contractual seed in EUR)
+> All retained invoices
+> 2016 2017 2018 2019 2020 2021 2022 2023 Held-out year
+> Sensitivity: exclude terms >3,650 days
+> centrality concentration maturity_seed maturity_seed_plus_mane persistence volume
+
+Figure 12: Held-out-year prediction RMSE for next-month log(1 + qout ) with and without excluding the 13 extreme-duration contracts ( > 3,650 days), using a 12-month purge between training and test years. 
+
+## 8 Discussion, Theoretical Contribution, and Practical Implica-tions 
+
+Our findings yield four substantive insights for computational network science, SME finance, and decentralized supply-chain infrastructure. First, data provenance, population hygiene, and within-FE collinearity audits are first-order inferential safeguards. Failing to separate the 2024 terminal bridge inflates the analytical firm population by nine firms; retaining just 13 anomalous due-date records (0 .0017% of rows) inflates 2016 out-of-sample volume RMSE by 28 ×; and ignoring within-FE collinearity (VIF = 22 .22) would misinterpret H4’s positive spike under Winsorization as a true joint-concentration effect even though it completely vanishes among multi-invoice debtors (R4d: p = 0 .719). Second, directionality, maturity alignment, and neighbor propagation generate genuine struc-tural separation from gross invoice volume ( ρ = 0 .665 ) with robust micro-level consistency. The negative conditional association under H1 ( ˆβ = −0.494, confirmed across 2021-cohort exclusion, Shannon entropy +0 .257, CR1 share −0.515, Winsorization −0.462, and multi-invoice filtering 
+
+−0.334) demonstrates that, holding firm scale and fixed effects constant, diversified debtors em-bedded across multiple counterparties accumulate significantly greater neighbor-propagated ma-turity exposure than single-counterparty specialists. Conversely, zero core–core density within an apparently optimal binary core–periphery template cautions against equating hub-star heuris-tics with cohesive systemic cores (Borgatti and Everett, 2000; Eboli, 2025). Third, macro-level network relationships are non-stationary across liquidity regimes. Uncov-ering the opposite-signed H3 regime reversal—strongly negative in 2012–2019 ( ˆβ = −0.706) yet significantly positive in 2020–2023 ( ˆβ = +0 .232)—shows how pooling heterogeneous coverage and macro-liquidity eras can induce Simpson’s paradox at the network level. In sparse pre-2020 trading networks, reciprocal bilateral pairs corresponded to smoother staggered billing sched-ules, whereas in the dense, high-value 2020–2023 network (where annual reciprocity reached 0.633), reciprocal commercial hubs synchronized contractual due dates onto common settlement windows. Fourth, for SME supply-chain finance, multilateral clearing, and real-world-asset (RWA) tokenization , contractual invoice graphs provide an auditable upstream screening layer that 20 complements—but cannot replace—verified payment outcomes, cash reserves, and credit bu-reaus (Scattergood and Oléron-Evans, 2026). In multilateral invoice clearing (Esteva de la Rosa and Madugula, 2026a,b), directed temporal graphs nominate candidate common-day clearing cycles and paths, yet actual liquidity relief depends on verifiable residual claims, legal enforce-ability, and participant consent. Likewise, in explainable AI-driven decentralized lending and dynamic loan pricing (Madugula et al., 2026b,a,c), invoice-graph concentration and maturity-synchronization features must pass strict leakage-free validation, collinearity screening, anomaly-date filtering, and privacy-preserving disclosure audits before feeding on-chain pricing or collat-eralization rules. 
+
+## 9 Limitations and Future Research 
+
+Several boundaries qualify these results. First, the Mendeley Data corpus (Esteva de la Rosa, 2026) reflects administrative filings with heterogeneous annual coverage, no pre-2012 opening stock, and a separately curated 2021 cohort lacking a public entity crosswalk; while R1 con-firms H1’s robustness to 2021 removal, temporal aggregates still combine economic evolution with administrative coverage changes. Second, contractual due dates do not record actual settle-ment timestamps, partial payments, disputes, credit notes, or corporate defaults, nor does the schema disclose firm size, industry sector, or banking facilities. Third, while circular date-score block bootstrapping handles time-series correlation and within-date cross-sectional dependence conditional on the observed panel, it does not replicate full graph-reconstruction uncertainty; additionally, large-graph annual betweenness relies on 64-source sampling, and Louvain cluster-ing should be benchmarked against Leiden (Traag et al., 2019) and stochastic core–periphery blockmodels in future work. Promising avenues for subsequent research include: (i) linking contractual MANE diag-nostics to external realized payment-delay and corporate bankruptcy registries; (ii) evaluating privacy-preserving graph embeddings under membership-inference threat models (Madugula et al., 2026b); (iii) formalizing regime-switching models for the 2012–2019 versus 2020–2023 reciprocity–maturity transition discovered in R3; and (iv) integrating maturity-concentration signals into ex-ante multilateral clearing and RWA dynamic loan pricing frameworks (Esteva de la Rosa and Desmukh, 2026; Madugula et al., 2026c). 
+
+## 10 Conclusion 
+
+Analyzing 749,952 atomic commercial invoices totaling EUR 99.705 billion across 75,343 firms demonstrates that trade-credit obligations exhibit extreme value skewness (Gini = 0 .9742; top 1% holding 81.41% of value) and rich directed temporal structure obscured by annual volume totals. Across rigorous two-way fixed-effects panels with circular block inference and Holm– Bonferroni correction, higher lagged debtor counterparty concentration is robustly associated with lower maturity-aware network exposure ( ˆβ = −0.494, pHolm = 0 .004)—a relationship that survives 2021-cohort exclusion, Shannon entropy and CR1 substitution, 1%–99% Winsoriza-tion, and multi-invoice filtering. Conversely, our extended R2–R4 diagnostics prove that H4’s 21 positive sensitivity stems from severe within-FE multicollinearity (VIF = 22 .22) and single-invoice boundary effects, while pooled macro H3 conceals a sharp regime sign reversal between 2012–2019 ( −0.706) and 2020–2023 (+0 .232). Because purged 12-month out-of-sample fore-casting shows no statistically robust error reduction from appending MANE to direct maturity seeds, maturity-aware temporal graph analytics are best positioned as transparent, reproducible screening and data-auditing instruments within multi-layer SME credit, multilateral clearing, and RWA finance architectures. 
+
+## Data Availability, Ethics, and Declarations 
+
+Data and Code Availability. The primary pseudonymized dataset analyzed in this study is publicly archived on Mendeley Data under a Creative Commons Attribution 4.0 International (CC BY 4.0) license: Esteva de la Rosa (2026), DOI: 10.17632/28rbmvwsm9.1 . Companion data-curation utilities and invoice-graph software are publicly available at https://github.com /peplluis7/onemillioninvoices . All analytical scripts—including the baseline pipeline and the extended R1–R4 robustness suite ( paper1_extended_R1_R4_robustness.py )—together with exact-cent audit logs and aggregate tables required to reproduce every figure and table from the Mendeley master file are included in the replication archive. 
+
+Ethics and Privacy Statement. All invoice records were pseudonymized prior to public release on Mendeley Data, with no company names, tax/VAT identifiers, or reversible crosswalks included. Because exact transaction dates, amounts, and graph neighborhoods can still pose indirect linkage risks, no attempt was made to re-identify any entity, and all firm-level exposure rankings reported in this manuscript have been further masked ( Entity- 01 –Entity- 10 ,
+
+Entity-PR1 ). 
+
+Declaration of Generative AI and AI-Assisted Technologies in the Writing and An-alytical Process. In accordance with publisher fair-use and research-integrity policies, the authors declare that generative AI tools were used to assist with manuscript review, language editing, citation verification, and analytical code auditing. All empirical computations, sta-tistical analyses, interpretations, and conclusions were independently reviewed, verified, and approved by the authors, who take full responsibility for the integrity and accuracy of the published work. 
+
+CRediT Author Contributions. Sai Srikanth Madugula: Conceptualization, Methodology, Formal analysis, Software, Validation, Writing – original draft, Writing – review & editing. 
+
+Peplluis Esteva de la Rosa: Data curation, Conceptualization, Supervision, Validation, Writing – review & editing. Daya Shankar: Supervision, Validation, Formal analysis review, Writing – review & editing. 
+
+Funding. This research received no specific grant from funding agencies in the public, com-mercial, or not-for-profit sectors. 
+
+Declaration of Competing Interest. The authors declare that they have no known compet-ing financial interests or personal relationships that could have appeared to influence the work reported in this paper. 22 A Data Dictionary and Repository Schema 
+
+Table 8 documents the eight fields of the master CSV file pseudonymized_atomic_invoice_r ecords_2012_2024-02-08.csv archived at doi:10.17632/28rbmvwsm9.1 (Esteva de la Rosa, 2026) and processed by the companion repository https://github.com/peplluis7/onemill ioninvoices .Table 8: Schema Definition of the Master Atomic Invoice File (SHA-256: e139b8dc...bcc1a88 ).                                        
+
+> Column Name Type / Format Analytical Role and Invariant Check
+> invoice_code String (unique ID) Atomic primary key; zero duplicates verified across 751,192 rows.
+> debtor_code String (pseudonym) Directed edge source di; verified di̸=ci(zero self-loops).
+> creditor_code String (pseudonym) Directed edge target ci; 75,343 unique firms in 2012–2023 union.
+> amount_cents Positive Integer Exact EUR cents ( >0); summed in arbitrary-precision integers.
+> issue_date ISO-8601 Date Contractual issue day si; converted to integer epoch days.
+> due_date ISO-8601 Date Contractual due day ui≥si; 13 records >3,650d flagged.
+> issue_cohort Integer Year Calendar year of si; verified exact match for all rows.
+> analysis_role Categorical issue_cohort (2012–2023, N= 749 ,952) vs. terminal_bridge_only (2024, N= 1 ,240).
+
+## B Mathematical Derivations and Spectral Bounds 
+
+Because each row of Crt is either all zeros or sums to one, ∥Crt ∥∞ ≤ 1, implying ∥αC rt ∥∞ ≤ α < 1for α ∈ [0 , 1). By the Banach Neumann series theorem, ( I − αC rt )−1 = ∑∞ 
+
+> k=0
+
+αk(Crt )k exists, is elementwise nonnegative, and satisfies 
+
+∥M rt ∥∞ ≤ (1 − α)
+
+> ∞
+
+∑
+
+> k=0
+
+αk∥Crt ∥k
+
+> ∞
+
+∥qrt ∥∞ ≤ (1 − α) 11 − α ∥qrt ∥∞ = ∥qrt ∥∞. (9) For temporal MANE, since aj = α exp[ −(tj − tj−1)/γ ] ∈ [0 , α ] and zrt1 = qrt1 , induction gives 
+
+∥zrtj ∥∞ ≤ (1 − aj )∥qrtj ∥∞ + aj ∥Crtj ∥∞∥zrtj−1 ∥∞ ≤ max  
+
+> 1≤m≤j
+
+∥qrtm ∥∞. (10) Finally, multiplying all amounts ai by c > 0 multiplies Wvw and qrv by c while leaving row-normalized Crt invariant; hence M rt (ca) = cM rt (a) and zrtj (ca) = cz rtj (a). 
+
+## C Feature Definitions and Analytical Grain 
+
+Four distinct analytical grains prevent cross-denominator conflation: (1) invoice grain (749,952 rows) for audit invariants, face-value Gini, and duration quantiles; (2) annual issued-cohort graph grain (12 yearly directed graphs) for PageRank, betweenness, SCC eigenvector, Louvain modularity, k-core, and core–periphery diagnostics; (3) firm–month scheduled panel grain (active firms within rolling ℓ-day scheduled windows, restricted to strictly consecutive lags yielding 92,495 firm-months for H1/H4 and 89,032 for H2; 39,106 under the R4d multi-invoice filter); and (4) monthly system aggregate grain (N = 143 monthly transitions; 95 in 2012–2019 and 48 in 2020–2023) for H3 and cadence/window stability comparisons. 23 D Complete Econometric and Block-Bootstrap Methodology 
+
+Fixed effects ( μi, λ t) in H1, H2, and H4 are absorbed via alternating demeaning until maxi-mum residual change falls below 10 −8. Let st = ∑ 
+
+> i∈N t
+
+˜xi,t −1 ˆei,t denote the date-t aggregated estimating-equation score vector from the within-transformed regression. Circular block boot-strap draws ( B = 999, primary block length L = 12 months) resample contiguous blocks of whole-date score vectors modulo T , constructing centered score-based p-values and percentile confidence intervals that preserve arbitrary contemporaneous cross-firm correlation while ac-counting for serial correlation across overlapping windows. Date-level Newey–West HAC stan-dard errors are computed in parallel as an analytical cross-check, and R2 VIF diagnostics invert the standardized correlation matrix of the within-demeaned design matrix ˜X.
+
+## E Extended Parameter-Grid and Comparator Correlations 
+
+Table 9 details the complete final-date parameter perturbation grid and comparator rank cor-relations supplementing Figs. 8–11. Table 9: Complete Parameter Sensitivity Grid and Final-Date Comparator Correlations (31 December 2023, 90-Day Scheduled Snapshot).                                                                    
+
+> Comparison / Parameter Setting Parameters ( α, τ, γ )Common Firms Spearman ρ
+> No network recursion ( α= 0) (0 .00 ,30 ,90) 698 0.598 Lower damping ( α= 0 .25) (0 .25 ,30 ,90) 698 0.994 Higher damping ( α= 0 .75) (0 .75 ,30 ,90) 698 0.997 Short maturity decay ( τ= 7d) (0 .50 ,7,90) 698 0.979 Long maturity decay ( τ= 90d) (0 .50 ,90 ,90) 698 0.996 Short memory decay ( γ= 30d) (0 .50 ,30 ,30) 698 0.994 Long memory decay ( γ= 365d) (0 .50 ,30 ,365) 698 0.999 Temporal MANE vs. Snapshot Resolvent Baseline 698 0.969 Temporal MANE vs. Gross Incident Value Baseline 698 0.665 Temporal MANE vs. Incoming PageRank Baseline 698 0.343 Temporal MANE vs. Role Balance Baseline 698 0.343 Temporal MANE vs. Direct Outgoing Seed ( qout )Baseline 698 0.286 Temporal MANE vs. Debtor Counterparty HHI Baseline 587 0.040 Temporal MANE vs. Debtor Maturity HHI Baseline 587 −0.163
+
+## F Software Pipeline and GitHub Architecture 
+
+The empirical pipeline executes offline in Python ( ≥ 3.11; pandas , numpy , scipy , networkx ,
+
+matplotlib ) across five modular scripts linked to the upstream data-curation repository at 
+
+https://github.com/peplluis7/onemillioninvoices :1. paper1_empirical_selftest.py : Synthetic unit tests verifying exact integer sparse sums, HHI edge cases, MANE spectral recursion bounds, and block indexing. 2. paper1_empirical_analysis.py : Master CSV SHA-256 verification, graph construction, monthly panel assembly, H1–H4 circular block-bootstrap estimation, and 12-month purged forward forecasting. 24 3. paper1_extended_checks.py : Extreme-term exclusion ( > 3,650 days), maturity-bin width (1 , 7, 30 days), and seed-controlled H4 sensitivities. 4. paper1_extended_R1_R4_robustness.py : Independent R1–R4 robustness suite exe-cuting 2021-cohort exclusion (snapshot and raw-ledger), within-FE VIF/condition-number diagnostics, 2012–2019 vs. 2020–2023 regime splits, Shannon entropy, CR1 share, 1%–99% Winsorization, and multi-invoice (count ≥ 2) panel re-estimation. 5. paper1_empirical_diagnostics.py : Row-by-row annual-file reconciliation, ARPACK SCC eigenvector residual check, and degree-ordered core–periphery template fitting. 
+
+## G Conceptual Framework and Pipeline Architecture 
+
+Standalone Mermaid source definitions ( paper1_empirical_conceptual.mmd and pape r1_empirical_pipeline.mmd ) are archived under replication/ . Conceptually, atomic invoices map into directed weighted contractual layers (debtor/creditor strengths, role balance, and counterparty and maturity-bin HHI, CR1, and entropy measures), feeding both static resolvent and recursive temporal MANE operators; downstream stages enforce 12-month purged temporal validation, R1–R4 structural audits, and disclosure masking prior to any financing or tokenization interpretation. 
+
+## H Reproducibility Protocol 
+
+To reproduce all empirical results independently: (1) download pseudonymized_atomic_inv oice_records_2012_2024-02-08.csv from Mendeley Data ( doi:10.17632/28rbmvwsm9.1 )and verify SHA-256 e139b8dc75b7334d243874b6ebdaf1798c9969038b193f7eb4cd0e873bcc1 a88 ; (2) clone upstream utilities from https://github.com/peplluis7/onemillioninvoices ;(3) install dependencies in an isolated Python ≥ 3.11 environment; and (4) run paper1_empir ical_analysis.py , paper1_extended_checks.py , paper1_empirical_diagnostics.py , and 
+
+paper1_extended_R1_R4_robustness.py sequentially against a private output directory ( ≈ 31 seconds for the R1–R4 suite; ≈ 508 seconds for the complete multi-cadence pipeline). Annual split files must be passed strictly to reconciliation diagnostics and never appended to the master ledger. 
+
+## References 
+
+Daron Acemoğlu, Asuman Ozdaglar, and Alireza Tahbaz-Salehi. Systemic risk and stability in financial networks. American Economic Review , 105(2):564–608, 2015. doi: 10.1257/aer.20 130456. Francesca Arrigo, Desmond J. Higham, Vanni Noferini, and Ryan Wood. Dynamic Katz and related network measures. Linear Algebra and Its Applications , 649:1–30, 2022. doi: 10.101 6/j.laa.2022.05.002. 25 Hossein Asgharian, Dominika Krygier, and Anders Vilhelmsson. Systemic risk and centrality: The role of interactions. European Financial Management , 28(5):1199–1226, 2022. doi: 10.1 111/eufm.12334. Alain Barrat, Marc Barthélemy, Romualdo Pastor-Satorras, and Alessandro Vespignani. The architecture of complex weighted networks. Proceedings of the National Academy of Sciences ,101(11):3747–3752, 2004. doi: 10.1073/pnas.0400087101. Claudia Berloco, Gianmarco De Francisci Morales, Daniele Frassineti, Greta Greco, Hashani Kumarasinghe, Marco Lamieri, Emanuele Massaro, Arianna Miola, and Shuyi Yang. Predict-ing corporate credit risk: Network contagion via trade credit. PLOS ONE , 16(4):e0250115, 2021. doi: 10.1371/journal.pone.0250115. Vincent D. Blondel, Jean-Loup Guillaume, Renaud Lambiotte, and Etienne Lefebvre. Fast unfolding of communities in large networks. Journal of Statistical Mechanics: Theory and Experiment , 2008(10):P10008, 2008. doi: 10.1088/1742-5468/2008/10/P10008. Phillip Bonacich. Power and centrality: A family of measures. American Journal of Sociology ,92(5):1170–1182, 1987. doi: 10.1086/228631. Stephen P. Borgatti and Martin G. Everett. Models of core/periphery structures. Social Net-works , 21(4):375–395, 2000. doi: 10.1016/S0378-8733(99)00019-2. Ulrik Brandes. A faster algorithm for betweenness centrality. Journal of Mathematical Sociology ,25(2):163–177, 2001. doi: 10.1080/0022250X.2001.9990249. Sergey Brin and Lawrence Page. The anatomy of a large-scale hypertextual web search engine. 
+
+Computer Networks and ISDN Systems , 30(1–7):107–117, 1998. doi: 10.1016/S0169-7552(98 )00110-X. Mike Burkart and Tore Ellingsen. In-kind finance: A theory of trade credit. American Economic Review , 94(3):569–590, 2004. doi: 10.1257/0002828041464579. A. Colin Cameron, Jonah B. Gelbach, and Douglas L. Miller. Robust inference with multiway clustering. Journal of Business & Economic Statistics , 29(2):238–249, 2011. doi: 10.1198/jb es.2010.07136. Liang Chen. Tokenization-enabled sustainable deep-tier supply chain finance. International Journal of Production Research , 64(15):6351–6373, 2026. doi: 10.1080/00207543.2026.262319 5. Aaron Clauset, Cosma Rohilla Shalizi, and Mark E. J. Newman. Power-law distributions in empirical data. SIAM Review , 51(4):661–703, 2009. doi: 10.1137/070710111. Ewan R. Colman and Nathan Charlton. Separating temporal and topological effects in walk-based network centrality. Physical Review E , 93(6):062317, 2016. doi: 10.1103/PhysRevE.9 3.062317. 26 Marc Deloof. Does working capital management affect profitability of Belgian firms? Journal of Business Finance & Accounting , 30(3–4):573–588, 2003. doi: 10.1111/1468-5957.00008. Mario Eboli. Systemic risk in centralised interbank networks. Journal of Financial Stability , 81: 101471, 2025. doi: 10.1016/j.jfs.2025.101471. Larry Eisenberg and Thomas H. Noe. Systemic risk in financial systems. Management Science ,47(2):236–249, 2001. doi: 10.1287/mnsc.47.2.236.9835. Peplluis Esteva de la Rosa. Atomic common-day invoice clearing: Pseudonymized invoice records and reproducibility data, 2012–2023. Mendeley Data, Version 1 (CC BY 4.0); Companion code: https://github.com/peplluis7/onemillioninvoices , 2026. Peplluis Esteva de la Rosa and Amogh Desmukh. Ex ante estimation of payable relief and compensation timing for supplier selection. arXiv preprint arXiv:2609.07293 , 2026. doi: 10.48550/arXiv.2609.07293. Peplluis Esteva de la Rosa and Sai Srikanth Madugula. Atomic common-day invoice clear-ing under causal daily scheduling: Path-enabled and bounded-cycle policies. arXiv preprint arXiv:2608.23060 , 2026a. doi: 10.48550/arXiv.2608.23060. Peplluis Esteva de la Rosa and Sai Srikanth Madugula. Multilateral clearing on invoice graphs: Path-enabled compensation versus cycle-restricted netting. arXiv preprint arXiv:2606.26126 ,2026b. doi: 10.48550/arXiv.2606.26126. Daniela Fabbri and Leora F. Klapper. Bargaining power and trade credit. Journal of Corporate Finance , 41:66–80, 2016. doi: 10.1016/j.jcorpfin.2016.07.001. Giorgio Fagiolo. Clustering in complex directed networks. Physical Review E , 76(2):026107, 2007. doi: 10.1103/PhysRevE.76.026107. Linton C. Freeman. Centrality in social networks: Conceptual clarification. Social Networks , 1 (3):215–239, 1978. doi: 10.1016/0378-8733(78)90021-7. Edoardo Gaffeo, Lucio Gobbi, and Massimo Molinari. The economics of netting in financial networks. Journal of Economic Interaction and Coordination , 13(3):559–583, 2018. doi: 10.1007/s11403-018-0226-7. Luca Mattia Gelsomino, Riccardo Mangiaracina, Alessandro Perego, and Angela Tumino. Sup-ply chain finance: A literature review. International Journal of Physical Distribution & Logistics Management , 46(4):348–366, 2016. doi: 10.1108/IJPDLM-08-2014-0173. Fotis Grigoris, Yunzhi Hu, and Gill Segal. Counterparty risk: Implications for network linkages and asset prices. Review of Financial Studies , 36(5):1976–2022, 2022. doi: 10.1093/rfs/hhac 069. Peter Grindrod and Desmond J. Higham. A matrix iteration for dynamic network summaries. 
+
+SIAM Review , 55(1):118–128, 2013. doi: 10.1137/110855715. 27 Peter Grindrod, Mark C. Parsons, Desmond J. Higham, and Ernesto Estrada. Communicability across evolving networks. Physical Review E , 83(4):046120, 2011. doi: 10.1103/PhysRevE.8 3.046120. Minhao Gu, Peizhi Zhang, Rui Chang, Wai Fong Boh, and Baofeng Huo. The impact of blockchain implementation on received and provided trade credit. IEEE Transactions on Engineering Management , 2026. doi: 10.1109/TEM.2025.3640643. Hitoshi Hayakawa. Liquidity in financial networks. Computational Economics , 54(4):1473–1498, 2019. doi: 10.1007/s10614-019-09895-x. Sture Holm. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics , 6(2):65–70, 1979. Petter Holme and Jari Saramäki. Temporal networks. Physics Reports , 519(3):97–125, 2012. doi: 10.1016/j.physrep.2012.03.001. Ilias Ioannou and Gökhan Demirel. Blockchain and supply chain finance: A critical literature review at the intersection of operations, finance and law. Journal of Banking and Financial Technology , 6(1):83–107, 2022. doi: 10.1007/s42786-022-00040-1. Fu Jia, Tianyu Zhang, Lujie Chen, and Chenho Chao. How do supply chain finance plat-forms adopt blockchain to achieve better service performance? an information processing perspective. Supply Chain Management: An International Journal , 31(3):446–465, 2026. doi: 10.1108/SCM-06-2025-0507. Leo Katz. A new status index derived from sociometric analysis. Psychometrika , 18(1):39–43, 1953. doi: 10.1007/BF02289026. Hyoungshick Kim and Ross Anderson. Temporal node centrality in complex networks. Physical Review E , 85(2):026107, 2012. doi: 10.1103/PhysRevE.85.026107. Hans R. Künsch. The jackknife and the bootstrap for general stationary observations. The Annals of Statistics , 17(3):1217–1241, 1989. doi: 10.1214/aos/1176347265. Ohsung Kwon, Sung-guan Yun, Seung Hun Han, Yang Hon Chung, and Duk Hee Lee. Network topology and systemically important firms in the interfirm credit network. Computational Economics , 51(4):847–864, 2018. doi: 10.1007/s10614-017-9648-x. Jungwon Lee, Duk Hee Lee, and Sung-guan Yun. Systemic risk on trade credit systems: With the tangible interconnectedness. Computational Economics , 48(4):539–565, 2016. doi: 10.100 7/s10614-015-9534-2. Jiaye Li and Laiqun Jin. Supply chain finance and its impact on mitigating the maturity mis-match between corporate investment and financing: Evidence from China. Applied Economics Letters , 2024. doi: 10.1080/13504851.2024.2424951. 28 Sai Srikanth Madugula, Peplluis Esteva de la Rosa, and Daya Shankar. Explainable AI-driven dynamic loan pricing on Ethereum: Integration of SHAP-interpretable risk models, reverse Kelly AMM, and blockchain trust mechanisms. Preprints.org , 2026a. doi: 10.20944/preprin ts202605.1749.v1. Sai Srikanth Madugula, Peplluis Esteva de la Rosa, and Daya Shankar. Data leakage-free explainable AI for decentralized credit scoring: A SHAP-interpretable approach to default prediction. Preprints.org , 2026b. doi: 10.20944/preprints202606.0556.v1. Sai Srikanth Madugula, Peplluis Esteva de la Rosa, and Daya Shankar. Dynamic interest rate discovery in decentralized finance: A reverse Kelly automated market maker for risk-adjusted lending. arXiv preprint arXiv:2607.04178 , 2026c. doi: 10.48550/arXiv.2607.04178. Mehdi Naima. Temporal betweenness centrality on shortest walks variants. Applied Network Science , 10:14, 2025. doi: 10.1007/s41109-024-00685-5. Mark E. J. Newman. The structure and function of complex networks. SIAM Review , 45(2): 167–256, 2003. doi: 10.1137/S003614450342480. Jukka-Pekka Onnela, Jari Saramäki, János Kertész, and Kimmo Kaski. Intensity and coherence of motifs in weighted complex networks. Physical Review E , 71(6):065103, 2005. doi: 10.110 3/PhysRevE.71.065103. Tore Opsahl, Filip Agneessens, and John Skvoretz. Node centrality in weighted networks: Generalizing degree and shortest paths. Social Networks , 32(3):245–251, 2010. doi: 10.1016/ j.socnet.2010.03.006. Jun’ichi Ozaki, Eduardo Viegas, Hideki Takayasu, and Misako Takayasu. Integration of B-to-B trade network models of structural evolution and monetary flows reproducing all major empirical laws. Scientific Reports , 14(1):4628, 2024. doi: 10.1038/s41598-024-54719-0. Mitchell A. Petersen and Raghuram G. Rajan. Trade credit: Theories and evidence. Review of Financial Studies , 10(3):661–691, 1997. doi: 10.1093/rfs/10.3.661. Dimitris N. Politis and Joseph P. Romano. The stationary bootstrap. Journal of the American Statistical Association , 89(428):1303–1313, 1994. doi: 10.1080/01621459.1994.10476870. Yaniv Proselkov, Jie Zhang, Liming Xu, Erik Hofmann, Thomas Y. Choi, Dale S. Rogers, and Alexandra Brintrup. Financial ripple effect in complex adaptive supply networks: An agent-based model. International Journal of Production Research , 62(3):823–845, 2023. doi: 10.1080/00207543.2023.2173509. Mohamad Sadegh Sangari, Kar Wai So, and Atefeh Mashatan. Breaking the mold: The pursuit of decentralized trade and supply chain finance. Industrial Management & Data Systems , 125 (1):279–305, 2025. doi: 10.1108/IMDS-03-2023-0197. Joe Scattergood and Thomas Oléron-Evans. Multilayer networks in finance: A systematic review. Applied Network Science , 11, 2026. doi: 10.1007/s41109-026-00816-0. 29 Stephen B. Seidman. Network structure and minimum degree. Social Networks , 5(3):269–287, 1983. doi: 10.1016/0378-8733(83)90028-X. Claude E. Shannon. A mathematical theory of communication. Bell System Technical Journal ,27(3):379–423, 1948. doi: 10.1002/j.1538-7305.1948.tb01338.x. Tiziano Squartini, Francesco Picciolo, Franco Ruzzenenti, and Diego Garlaschelli. Reciprocity of weighted networks. Scientific Reports , 3:2729, 2013. doi: 10.1038/srep02729. Sairam Sriraman, David Wuttke, Volodymyr Babich, and Eve D. Rosenzweig. Blockchain-enabled supply chain financing (BCF). Production and Operations Management , 2026. doi: 10.1177/10591478261422989. Vincent A. Traag, Ludo Waltman, and Nees Jan van Eck. From Louvain to Leiden: Guaran-teeing well-connected communities. Scientific Reports , 9:5233, 2019. doi: 10.1038/s41598-0 19-41695-z. Xin Wang and Feng Xu. The value of smart contract in trade finance. Manufacturing & Service Operations Management , 25(6):2056–2073, 2022. doi: 10.1287/msom.2022.1126. Dong Yang, Lei Wang, and Yu Xiong. The asymmetric industry contagion effects of peer behaviours for decisioning trade credit. International Journal of Production Research , 2025. doi: 10.1080/00207543.2025.2579762. Tiesheng Zhang, Ying Wang, and Xiangfei Zeng. Supplier concentration and debt maturity structure. Business Process Management Journal , 30(2):490–513, 2024. doi: 10.1108/BPMJ -06-2023-0475. 30

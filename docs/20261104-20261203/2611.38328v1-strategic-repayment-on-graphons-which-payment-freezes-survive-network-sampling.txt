@@ -1,0 +1,1575 @@
+Title: Strategic Repayment on Graphons: Which Payment Freezes Survive Network Sampling
+
+URL Source: https://arxiv.org/pdf/2611.38328v1
+
+Published Time: Tue, 01 Dec 2026 01:28:32 GMT
+
+Number of Pages: 34
+
+Markdown Content:
+> Working Paper November 2026
+
+# Strategic Repayment on Graphons: Which Payment Freezes Survive Network Sampling 
+
+By H icham El Kaissi *
+
+In the two-date settlement model of El Kaissi [2026], banks can defer payments they can a ff ord to retain cash for an interim funding need. We extend the game to directed graphons to assess settlement risk when bilateral liabilities are unobserved. In a four-bank economy, the least strategic equilibrium repays between 50% and 100% 
+
+across networks with identical balance-sheet totals. Both bounds are attained, and mechanical clearing uniquely gives full payment throughout. For bounded kernels and growing Dirichlet concentration, equilibria of Sparsemax–Dirichlet networks approach the graphon equilibrium set. Strict repayment margins and an invertible interior equilibrium equation give exact finite equilibria near individual graphon equilibria, including some noncontractive branches. A finite-sample probability bound gives conditions for a freeze and full early payment to coexist. In an acyclic economy with full terminal settlement, fixed concentration creates a persistent early-payment shortfall, which we derive exactly. At unit concentration it is approximately 
+
+14 .04 percentage points. 
+
+(JEL C72, D85, E42, G21)  
+
+> Keywords: directed graphons, financial networks, strategic repayment, payment freezes, network recon-struction, equilibrium multiplicity.
+
+I. Introduction A bank can have enough cash to pay and still choose to wait. In the two-date settlement model of El Kaissi [2026], banks weigh the cost of deferring principal against the value of retaining cash for an uncertain funding need. The need arises after early settlement and before deferred principal falls due. When a counterparty misses a payment, the creditor loses cash and may want to hold more in reserve. If both e ff ects operate and repayment stays interior, a pound of missed receipts cuts the creditor’s own early payments by more than a pound. Deferred principal can still be paid in full at the final date. How much can an analyst infer about early repayment from bank-level liabilities and claims when bilateral exposures are unobserved? In El Kaissi’s finite settlement model, those totals, opening liquidity and reserve parameters give tests for system-wide zero and full early payment. Proposition 4 establishes that the tests are invariant across feasible reconstructions. At a mixed  
+
+> *Hicham El Kaissi: University of Kent (email: h.el-kaissi@kent.ac.uk).
+> 1arXiv:2611.38328v1 [q-fin.RM] 27 Nov 2026 2STRATEGIC REPAYMENT ON GRAPHONS
+
+repayment profile, receipts depend on which debtors pay. In the four-bank example of Sec-tion VI.A, the least strategic repayment rate has sharp bounds of 50% and 100% across feasible reconstructions. Every reconstruction has unique full mechanical clearing. Feasible reconstructions change bilateral exposures while matching both balance-sheet margins. Sparsemax–Dirichlet sampling varies allocations around a fitted directed kernel, preserving each debtor’s total obligations and letting creditor claims vary. Sparsemax selects and reweights creditor links. Dirichlet draws vary the shares on that support. The step-kernel embedding preserves early cash flows, reserve choices and equilibria exactly. For bounded kernels and growing Dirichlet concentration, every finite equilibrium approaches the equilibrium set of the target graphon. Strict repayment margins and invertibility of the interior equilibrium equation give an exact finite counterpart to a graphon equilibrium, even for some branches with feedback too strong for contraction. The equilibrium sets converge in Hausdor ff distance when every graphon equilibrium satisfies these conditions. An explicit finite-sample condition certifies coexistence of a freeze and full early payment, together with unique full mechanical clearing. In an acyclic economy with a unique graphon equilibrium, fixed concentration leaves dispersion in sampled receipts and the payment cap turns it into a persistent shortfall. Theorem 13 derives the limiting shortfall, which is approximately 14 .04 percentage points at unit concentration. 
+
+Related literature. Proportional clearing links payments to realised resources [Eisenberg and Noe, 2001]. Dependency cycles can sustain self-fulfilling insolvency when default is costly [Jackson and Pernoud, 2024]. Precautionary reserve choice allows an early payment freeze to coexist with unique full mechanical clearing. Graph limits and exchangeable sampling motivate the graphon representation [Lovász and Szegedy, 2006, Diaconis and Janson, 2008]. Graphon equilibria approximate sampled-network equilibria under uniqueness [Parise and Ozdaglar, 2023]. With multiplicity, existing results identify limits of convergent finite equilibria and approximate graphon equilibria by finite ε-equilibria [Rokade and Parise, 2026]. Strict repayment margins and an invertible interior equilibrium equation yield exact nearby finite equilibria in our game. Related work uses graphons to study threshold contagion and extremal solvency cuto ff s [Erol et al., 2023, Dasaratha et al., 2026]. Feng [2026] establishes sampled-network convergence for dynamic distress paths under a condition on the mass near the distress threshold. II. The strategic settlement model The directed graphon embedding of the two-date settlement game of El Kaissi [2026] preserves early cash flows, reserve choices and equilibria for any finite liability network. 
+
+A. Early repayment and terminal settlement 
+
+At date 0, banks simultaneously choose how much of their interbank principal to repay out of opening liquidity and incoming payments. They hold the remaining cash as a reserve against an uncertain funding need that arises before deferred principal falls due. At date 1, cash released from temporary interim use and other retained reserves, together with continuation cash, are available to settle deferred principal. Holding cash back can save a bank the cost of covering an interim shortfall, but another pound kept in reserve means another pound of principal deferred. A missed receipt leaves the creditor EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 3
+
+with less cash and can increase the scale of its interim funding need. A creditor that responds by paying less passes this pressure on to its own creditors. 
+
+Cash, reserves and funding needs. In an n-bank network, Li j ≥ 0 is bank i’s nominal liability to bank j, with Lii = 0, ¯ pi = ∑ j Li j and ¯ zi = ∑ j L ji . Let An = {i : ¯ pi > 0} be the active debtors. For i ∈ An, set Πi j = Li j / ¯pi. The other rows are zero. A repayment profile s ∈ [0 , 1] n specifies early repayment fractions, with s j = 0 for j ∉ An. Bank i receives zi(s) = ∑ j L ji s j.An active bank i takes its counterparties’ payments as given when choosing its own early repayment fraction u. Its net unrestricted external liquidity ei accounts for senior near-term obligations outside the network and can be negative. For conjecture s, define missed receipts ∆i,available cash ai, funding need scale κi, and the cash reserve Ri left after payment. 
+
+∆i(s) = ¯zi − zi(s), ai(s) = [ei + zi(s)] +,κi(s) = ωi + ψi∆i(s), Ri(u | s) = ai(s) − ¯piu. (1) Here [ r]+ = max {0, r}, and feasibility requires 0 ≤ u ≤ min {1, ai(s)/ ¯pi}. The funding need is 
+
+κi(s)Yi, with ωi > 0, ψi ≥ 0 and a nonnegative, profile-invariant shock Yi of finite mean. Its survival function Gi(t) = Pr( Yi > t) is continuous and strictly decreasing, with Gi(0) = 1 and limit zero as t → ∞ .
+
+The date-0 objective. The bank faces two costs. It pays χi > 0 per unit of interim funding need that reserves leave uncovered. It also bears a cost δi = dpriv  
+
+> i
+
++ ki > 0 per unit of deferred principal, comprising a private continuation-value cost dpriv  
+
+> i
+
+and a late-interest charge ki ≥ 0. The bank maximises 
+
+Unet  
+
+> i
+
+(u | s) = −χi𝔼 [( κi(s)Yi − Ri(u | s))+
+
+] − δi ¯pi(1 − u). (2) Interim funding expenses enter the payo ff outside the final settlement account. The bank pledges at least ki ¯pi in cash to cover interest even if it defers all principal. This pledge is excluded from unrestricted liquidity at both dates. 
+
+Optimal reserves and early repayment. An extra pound in reserve saves χi only when the funding need exceeds reserves. The desired reserve sets this expected marginal saving equal to the cost δi when δi < χ i. When δi ≥ χi, even the first pound costs at least as much as it saves. The normalised target and two reduced-form parameters are 
+
+ci =
+
+⎧⎪⎪⎨⎪⎪⎩
+
+G−1 
+
+> i
+
+(δi/χ i), 0 < δ i < χ i,
+
+0, δi ≥ χi, hi = ωici, νi = ψici. (3) The desired reserve is hi + νi∆i(s), where hi is the reserve target under full receipts and νi its rise per pound of missed receipts. Write clip( v) = min {1, max {0, v}} for clipping to [0 , 1], applied coordinatewise for vectors and pointwise for functions. The early repayment response is 
+
+Bi(s) = clip 
+
+( ei + zi(s) − hi − νi(¯ zi − zi(s)) ¯pi
+
+)
+
+.
+
+The proof of Proposition 1 gives this rule for both the finite and continuum games. While repayment stays interior, a pound of missed receipts reduces available cash by one pound and 4 STRATEGIC REPAYMENT ON GRAPHONS 
+
+increases desired reserves by νi pounds, cutting early payments by 1 + νi pounds. A bank with positive cash pays zero when its desired reserve is at least as large as its available cash. 
+
+Remark 1 (Date-1 settlement and timing invariance). Let p0 
+
+> i
+
+= ¯piu be early repayment, Ddue  
+
+> i
+
+=
+
+¯pi − p0 
+
+> i
+
+the deferred principal and Xi ≥ 0 unrestricted continuation cash at date 1. The bank pays late principal Q1 
+
+> i
+
+= min {Ddue  
+
+> i
+
+, ai(s) − p0 
+
+> i
+
++ Xi} from restored reserves and continuation cash, and late interest ki Ddue  
+
+> i
+
+from the pledge. Late receipts cannot be reused within the same settlement round. Total principal repayment and principal loss are 
+
+p0 
+
+> i
+
++ Q1 
+
+> i
+
+= min { ¯pi, ai(s) + Xi}, D1 
+
+> i
+
+= [ ¯ pi − ai(s) − Xi]+. (4) A pound paid earlier reduces deferred principal and the cash carried into final settlement by the same amount. At fixed counterparty payments and continuation cash, both quantities in (4) are therefore independent of the bank’s own early action. A penalty depending only on terminal principal loss D1 
+
+> i
+
+and having finite expectation leaves the early response intact if the conditional law of Xi given counterparty payments is invariant to the bank’s own action. For ki > 0, paying earlier reduces late interest, an incentive already captured by δi.
+
+B. Directed liability kernels and exact embedding 
+
+Let I = [0 , 1] carry Lebesgue measure. Let ¯ p : I → [0 , ∞) be the measurable liability profile and A = {x : ¯ p(x) > 0} the positive-measure set of active debtor types. Assume 0 < pmin ≤ ¯p ≤
+
+pmax < ∞ on A. A directed relative-liability kernel is a nonnegative P ∈ L2(I2) with 
+
+∫
+
+> I
+
+P(x, y) dy = 1 for a.e. x ∈ A, P(x, ·) = 0 for a.e. x ∉ A. (5) The first coordinate indexes the debtor, so ¯ p(x)P(x, y) is the nominal liability density from x to 
+
+y. Types outside A can receive payments. For s ∈ S A = {s ∈ L2(I) : 0 ≤ s ≤ 1A a.e. }, early cash payments are p = ¯ps . Define (K f )( x) =
+
+∫
+
+> I
+
+P(y, x) ¯ p(y) f (y) dy , z = K s , ¯z = K1A. (6) The inflow operator K : L2(I) → L2(I) is positive and Hilbert–Schmidt, with ∥K∥2→2 ≤ pmax ∥P∥2.Row normalisation gives ∫ 
+
+> I
+
+K s = ∫ 
+
+> A
+
+¯ps . Every unit paid is received by a creditor, including creditors outside A.For a finite n-bank matrix, partition I into intervals Ii of measure 1 /n. On Ii × I j set Pn = nΠi j ,and hold the primitives of bank i constant on Ii. Write Kstep  
+
+> n
+
+for the integral operator (6) of this embedded network. For x ∈ Ii,(Kstep  
+
+> n
+
+s)( x) =
+
+∑
+
+> j
+
+L ji ⟨s⟩ j, ⟨s⟩ j = n
+
+∫ 
+
+> Ij
+
+s(y) dy , ∥Pn∥22 =
+
+∑ 
+
+> i,j
+
+Π2
+
+> i j
+
+. (7) On step profiles this is the finite inflow matrix applied to the profile’s cell values. The factor 
+
+n preserves per-bank flows. Integrating a step profile gives a cross-sectional average. If ∥Pn∥2
+
+stays bounded, the average squared-share sum over all rows is O(n−1). The same bound holds for the average over active rows if |An|/n stays bounded away from zero. If the finite network has zero total liabilities, the embedding gives Pn = 0 and the unique profile is zero. The aggregate repayment rate requires positive total liabilities. EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 5
+
+An invertible measure-preserving relabelling π gives Pπ(x, y) = P(π(x), π (y)) and composes every bank characteristic with π. The resulting inflow operator satisfies Kπ( f ◦ π) = (K f ) ◦ π.Equilibria relabel with their types, and aggregate outcomes are invariant. Sorting an i.i.d. latent sample relabels the realised sample. Each type can encode a joint sender–receiver position. 
+
+C. Best responses and the finite-game correspondence 
+
+A continuum type x ∈ A faces the continuum analogue of (2), with z(x) = (K s )( x) and type-dependent primitives satisfying the individual bank assumptions above. The type has measure zero, so the inflow is fixed in its own optimisation. Assume e, ω, ψ are measurable and bounded, 
+
+χ, δ are finite and measurable, ( x, t) 7 → Gx(t) is jointly measurable, and the resulting h, ν are essentially bounded on A. The reserve quantile is measurable by the measurability of the survival probabilities. Changing the monetary unit scales all cash quantities together and leaves repayment fractions unchanged. On A define 
+
+g = e − h − ν¯z
+
+¯p , M f = 1 + ν
+
+¯p K f , M0 f = 1¯p K f . (8) The positive compact operators M, M0 act on L2(A), with inputs extended by zero outside A.
+
+Proposition 1 (Best responses and embedding). For each s ∈ S A, the unique best response for almost every type in A is B(s) = clip 
+
+( e + K s − h − ν(¯ z − K s )¯p
+
+)
+
+= clip( g + Ms ) on A , B(s) = 0 off A. (9) 
+
+The map B : SA → S A preserves order and satisfies 
+
+|B(s) − B(t)| ≤ M|s − t| a.e. on A . (10) 
+
+In the step embedding (7) , its fixed points are exactly the finite equilibria represented as step profiles, with their order preserved. D. Extremal equilibria and mechanical clearing 
+
+A continuum equilibrium is an almost-everywhere fixed point of B. A finite Nash equilibrium here is a generalised Nash equilibrium because each bank’s feasible actions depend on its counterparties’ payments. The mechanical comparator is 
+
+Φ(s) = clip 
+
+( e + K s 
+
+¯p
+
+)
+
+on A, Φ(s) = 0 off A. (11) When e ≥ 0, Φ extends the proportional clearing map of Eisenberg and Noe [2001] to directed graphons. Signed e accommodates senior external obligations, with available resources given by [e + K s ]+.
+
+Theorem 2 (Equilibrium lattice and comparison). Strategic equilibria form a nonempty complete lattice. Iteration of B from 1A and zero gives the greatest and least equilibria, s + and s −,respectively, almost everywhere and in L 2. The same holds for Φ, with extremal equilibria s +Φ, s−
+
+> Φ
+
+,and s+ ≤ s+Φ, s− ≤ s−
+
+> Φ
+
+. (12) 
+
+If δ ≥ χ almost everywhere on A, then B = Φ .6 STRATEGIC REPAYMENT ON GRAPHONS 
+
+While type x’s best response remains interior, one extra unit of receipts lowers its desired reserves by ν(x) = ψ(x)c(x) units. Each unit of missed receipts raises its expected funding need by ψ(x)𝔼 [Yx], which can di ff er from the reserve response. Writing the aggregate early repayment rate as RR( s) =
+
+∫ 
+
+> A
+
+¯p(x)s(x) dx 
+
+∫ 
+
+> A
+
+¯p(x) dx , (13) the excess shortfall for either pair of equilibrium extrema ( sG, sΦ) ∈ { (s−, s−
+
+> Φ
+
+), (s+, s+Φ)} decomposes as RR( sΦ) − RR( sG) = [ RR( Φ(sG)) − RR( sG)]
+
++ [ RR( sΦ) − RR( Φ(sG)) ]. (14) Since sG = B(sG) ≤ Φ(sG) ≤ Φ(sΦ) = sΦ, both terms are nonnegative. They measure the payments banks withhold from payable resources and the capacity they lose when counterparties pay less. Equation (4) separates early non-payment from terminal principal loss. For a common continuation cash schedule, a higher early repayment profile weakly lowers terminal principal losses through its e ff ect on receipts. 
+
+E. Uniqueness 
+
+Let TAA f (x) = ∫ 
+
+> A
+
+P(x, y) f (y) dy on L2(A), and let ℓout (x) = ∫ 
+
+> I\A
+
+P(x, y) dy be the share owed by an active debtor to pure creditors. Write ρ for spectral radius. 
+
+Proposition 3 (Spectral conditions). If ρ(M) < 1, the strategic equilibrium is unique, and iteration from any strategy converges to it in L 2. Furthermore, 
+
+ρ(M0) = ρ(TAA ) ≤ 1 − ess inf  
+
+> x∈A
+
+ℓout (x). (15) 
+
+The condition (1 + ∥ν∥∞)ρ(TAA ) < 1 su ffi ces for strategic uniqueness. Uniformly positive leakage implies mechanical uniqueness. 
+
+The order and clipping of the responses give the two monotone endpoint iterations. The spectral condition controls their separation through successive powers of M. With the liability kernel and other primitives fixed, if δm increases and cm ↓ 0 almost everywhere, both strategic extrema increase to fixed points of Φ. When mechanical clearing is unique, they converge to that profile in L2.III. From balance sheets to sampled networks With incomplete bilateral data, balance-sheet totals define the set of feasible point networks. A reconstruction selects a matrix from that set. A fitted graphon and a sampling law then specify how bilateral exposures vary across draws. 
+
+A. What the balance-sheet totals determine 
+
+Suppose that the bilateral matrix is unobserved and that each bank’s total nominal liabilities ¯ pi
+
+and total contractual claims ¯ zi are known. Write ¯ p = ( ¯ pi)ni=1 and ¯ z = (¯ zi)ni=1 for these vectors. A EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 7
+
+reconstruction selects a matrix from the feasible set 
+
+L( ¯ p, ¯z) = {L ∈ [0 , ∞)n×n : L1 = ¯p, L⊤1 = ¯z, Lii = 0 for all i}. (16) Assume this set is nonempty and hold the liquidity and reserve parameters ei, hi, ν i fixed across its elements. 
+
+Proposition 4 (Corner equilibria at fixed balance-sheet totals). For every matrix in L( ¯ p, ¯z), zero early payment is an equilibrium if and only if (17a) holds for every i ∈ An. Full early payment on An is an equilibrium if and only if (17b) holds for every i ∈ An.ei ≤ hi + νi ¯zi, (17a) 
+
+ei + ¯zi ≥ ¯pi + hi. (17b) 
+
+Consequently, all same-margins reconstructions agree on the existence of each corner, conditional on the bank parameters. 
+
+At zero payment, bank i receives zero and its desired reserve is hi + νi ¯zi. At full payment, it receives ¯ zi and its desired reserve is hi. Substitution into (9) gives the two tests. At intermediate profiles, realised receipts are ∑ j L ji s j, which can vary across reconstructions even when both totals are fixed. Section VI.A gives an exact example in which this changes the least equilibrium. 
+
+B. From a point reconstruction to a sampling kernel 
+
+Given an observed L or a matrix reconstructed from (16), form the relative shares Π as in Section II.B. A maximum-entropy allocation over eligible links is one approach to reconstruction from balance-sheet data [Anand et al., 2015]. A fitness-based support model can instead propose links, followed by fitting positive weights to both margins when the support is feasible. See Gandy and Veraart [2017] for a Bayesian approach to network reconstruction. To fit a directed surface, assign each bank a sender and a receiver coordinate ( ϕi, φ i). The left and right singular vectors of 
+
+Π provide one assignment. The coordinates and the balance-sheet marks are retained jointly for each bank. One specification fits a nonnegative a ffi nity W to o ff -diagonal densities nΠi j . Let ϕ(x) and 
+
+φ(x) denote the sender and receiver coordinates of type x, with values ϕi, φ i at an observed bank’s assigned type xi. Set Q(x, y) = W(ϕ(x), φ (y)). With positive normalising mass on the active rows, define 
+
+P(x, y) = Q(x, y)
+
+∫ 
+
+> I
+
+Q(x, v) d v (x ∈ A), P(x, ·) = 0 (x ∉ A).
+
+A bounded Q with normalising mass bounded away from zero gives a bounded P. This separates the fitted scores Q, the relative-liability density P, and the sharpened population target Pτ in (19). 
+
+C. Sparsemax–Dirichlet network generation 
+
+Fix a bounded, row-normalised liability kernel P, a sharpening parameter τ ∈ (0 , 1] and a row concentration γ ∈ (0 , ∞]. Sparsemax [Martins and Astudillo, 2016] allocates the debtor’s budget across a selected set of creditors by simplex projection. The Dirichlet draw varies the positive weights around their projected means. 8 STRATEGIC REPAYMENT ON GRAPHONS 
+
+1. Choose banks and marks. For a synthetic economy, draw x1, . . . , xn independently and uniformly on [0 , 1], with n ≥ 2, and set ( ¯ pi, ei, hi, ν i) = ( ¯ p, e, h, ν )( xi) using fixed bounded Borel representatives of the kernel and marks. An observed-bank rewiring exercise instead holds the bank set, assigned positions and marks fixed (Section III.B). The convergence results below use the synthetic design. 2. Mask and normalise scores. For each active debtor i ∈ An, exclude i from its creditor row and set qi j = P(xi, x j)/ ∑k≠i P(xi, xk) for j ≠ i. Use qi j = 1/(n − 1) if the denominator is zero. The type-sampling bound makes such rows rare under the synthetic design. For a fixed bank set, report any fallback rows, where all o ff -diagonal positions become eligible. 3. Project and identify the support. Project the vector ( qi j /τ ) j≠i onto the simplex of n − 1nonnegative shares summing to one. Let qi(1) ≥ · · · ≥ qi(n−1) be the sorted scores within the row. Then 
+
+mi = max 
+
+⎧⎪⎪⎨⎪⎪⎩k ∈ { 1, . . . , n − 1} :
+
+> k
+
+∑
+
+> ℓ=1
+
+(qi(ℓ) − qi(k)) < τ 
+
+⎫⎪⎪⎬⎪⎪⎭ , ti = τ−1 ∑mi 
+
+> ℓ=1
+
+qi(ℓ) − 1
+
+mi
+
+,
+
+wi j = [qi j /τ − ti]+ ( j ≠ i), wii = 0,
+
+∑
+
+> j≠i
+
+wi j = 1.
+
+The strict inequality selects the positive coordinates. A score qi j = τti receives zero weight. Since ∑ j≠i[qi j − τti]+ = τ, the supports S i = { j : wi j > 0} can only shrink as τ decreases, with mi = |S i|. At τ = 1, wi j = qi j for j ≠ i. On inactive rows, wi j = 0 for all j, S i = ∅ and 
+
+mi = 0. 4. Realise the weights. Conditional on the types, draw independently across active rows for finite γ. In the deterministic allocation mode, γ = ∞, use the projected weights directly. Each supported coordinate is positive almost surely in both modes, so γ changes the allocation on the support and leaves its exact zeros fixed. 5. Recover nominal liabilities. Multiply each row by its debtor’s nominal obligations. The two allocation modes give (Πi j ) j∈S i ∼ Dirichlet ((γwi j ) j∈S i
+
+) (γ < ∞),
+
+(Πi j ) j∈S i = (wi j ) j∈S i (γ = ∞), Πi j = 0 if j ∉ S i, Li j = ¯piΠi j . (18) Set inactive rows to zero. A singleton support gives unit weight on its one creditor in both modes. Thus Lii = 0 and ∑ j Li j = ¯pi exactly. 
+
+The scale of the projection. Direct projection of ( P(xi, x j)/τ ) j≠i uses an implicit row temperat-ure τ/ ∑ j≠i P(xi, x j) on the normalised scores ( qi j ) j≠i. That temperature is of order 1 /n under the synthetic design at fixed τ, since the empirical row average converges uniformly to one on active rows. Row normalisation gives a common scale for sharpening and for the limit below. 
+
+Population target. For almost every x ∈ A, let θτ(x) ≥ 0 solve 
+
+∫ 10
+
+[P(x, y)/τ − θτ(x)] + dy = 1, Pτ(x, y) = [P(x, y)/τ − θτ(x)] +. (19) Set Pτ = 0 on inactive rows. If P ≤ Pmax , the left side decreases continuously and strictly from 1/τ while positive, and is zero by Pmax /τ . Taking the infimum of thresholds with integral at most EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 9
+
+one gives measurability. The target has unit row mass and Pτ ≤ Pmax /τ . In particular P1 = P.For τ < 1, equality holds almost everywhere exactly when almost every active row is constant on its positive support. On that support equality requires ( τ−1 − 1) P(x, y) = θτ(x), which also su ffi ces for such a row. Taking Pmax (1 /τ − 1) as a threshold makes the excess at most P, so 
+
+∥Pτ − P∥∞ ≤ Pmax (1 /τ − 1). Write Kτ for the receipt operator (6) with kernel Pτ. The target contractual claims are ¯ zτ = Kτ1A.The simplex weights must be rescaled to compare them with a density. Put N = n − 1 and 
+
+Dn,i = N−1 ∑ j≠i P(xi, x j). For active i with positive score mass and j ≠ i,
+
+Nw i j = [P(xi, x j)/(τDn,i) − Nt i]+.
+
+For fixed τ, Lemma 16 gives the almost-sure errors Nt i − θτ(xi) = O( √log n/n) uniformly over active rows and wi j − Pτ(xi, x j)/N = O( √log n/n/N) uniformly over their o ff -diagonal entries. The same target governs actual and contractual receipts. Changing τ can change the contractual cash due to creditors even when the support is unchanged. 
+
+Support and exposure concentration. Since Pτ ≤ Pmax /τ and each active row integrates to one, its positive support has measure at least τ/ Pmax . At fixed τ the sampled active rows likewise have order n positive positions with high probability. The squared-share sum ∑ j Π2 
+
+> i j
+
+can still decay more slowly than 1 /n when γn grows sublinearly. Smaller values of τ can remove weak links in a finite sample. For rank-one power-law scores Q(x, y) = (xy )−α, 0 < α < 1, regularising the creditor factor to ( y + ϵ)−α with fixed ϵ > 0 gives a bounded row-normalised kernel in the regime of Section IV. 
+
+D. What the sampling law preserves 
+
+For an active row, conditional on x = (x1, . . . , xn), the Dirichlet moments give 
+
+𝔼 [Πi j | x] = wi j , Var( Πi j | x) = wi j (1 − wi j )
+
+γ + 1 ,
+
+Cov( Πi j , Πik | x) = − wi j wik 
+
+γ + 1 ( j ≠ k),
+
+𝔼 
+
+⎡⎢⎢⎢⎢⎢⎢⎣∑
+
+> j
+
+Π2
+
+> i j
+
+|||||||| x
+
+⎤⎥⎥⎥⎥⎥⎥⎦ = Hwi + 1 − Hwi
+
+γ + 1 , Hwi =
+
+∑
+
+> j
+
+w2
+
+> i j
+
+.
+
+(20) The realised nominal inflow ¯ z(n) 
+
+> i
+
+= ∑k≠i ¯pkΠki satisfies 
+
+𝔼 [¯ z(n) 
+
+> i
+
+| x] =
+
+∑
+
+> k≠i
+
+¯pkwki , Var(¯ z(n) 
+
+> i
+
+| x) =
+
+∑k≠i ¯p2 
+
+> k
+
+wki (1 − wki )
+
+γ + 1 . (21) Use 1 /(γ + 1) = 0 in the deterministic mode. The finite game uses the realised ¯ z(n) 
+
+> i
+
+as the nominal amount due when computing missed receipts. The sampler fixes debtor totals. Creditor totals are determined by the generated shares. 
+
+Calibrating support and concentration. Where observed creditor counts are available, choose 
+
+τ by matching their distribution, or its mean, against the counts mi on the same bank set. Given 
+
+τ, let ¯H be the average observed squared share sum over active debtors and ¯Hw the average for their projected rows. A finite positive γ matches this moment when ¯Hw < ¯H < 1, with 
+
+γ = (1 − ¯Hw)/( ¯ H − ¯Hw) − 1. The deterministic mode matches ¯H = ¯Hw. Report the selected 10 STRATEGIC REPAYMENT ON GRAPHONS 
+
+Table 1: Finite, continuum and sampled repayment economies 
+
+Object Finite network Continuum economy Sparsemax-sampled network Institution i = 1, . . . , n Type x ∈ I New draws xi or assigned positions Balance sheets and reserves ( ¯ pi, ei, hi, ν i) ( ¯ p, e, h, ν )( x) Evaluate at xi or hold the observed marks fixed Relative liabilities Πi j , with Πii = 0 P, or Pτ after sharpening Centres wi j , realised shares Πi j from (18) Contractual claims ¯zi = ∑j Lji ¯zτ = Kτ1A under Pτ ¯z(n) 
+
+> i
+
+= ∑j ¯pjΠji 
+
+Receipts ∑j Lji sj Kτ s under Pτ
+
+∑j ¯pjΠji sj with realised shares Repayment equilibrium Fixed point of the finite response Fixed point of Bτ Finite fixed point on the generated liabilities 
+
+parameters alongside formal creditor counts, e ff ective counts 1 / ∑ j Π2
+
+> i j
+
+, and the discrepancies in creditor totals. Conditional on the types and τ, γ changes the dispersion around row ( wi j ) j.Clipping and feedback can carry that dispersion through to mean repayment. Table 1 maps the same repayment quantities across the three economies. The approximation results compare their equilibria after aligning the sampled institutions with their continuum types. IV. Which equilibria survive sampling? For the sharpened kernel Pτ, define the intercept and feedback operators on A by 
+
+gτ = e − h − ν¯zτ
+
+¯p , Mτ f = 1 + ν
+
+¯p Kτ f, M0,τ f = 1¯p Kτ f.
+
+Write Uτ( f ) = gτ + Mτ f for the a ffi ne index and Bτ( f ) = clip( Uτ( f )) for the continuum response. Repayment profiles and response indices are zero o ff their respective active sets. For fixed Borel representatives of continuum functions, let Rn f = ( f (xi)) ni=1, extending functions defined only on 
+
+A by zero. For a set of indices S , write uS = (ui)i∈S . The sampled receipt matrix Kn and nominal inflows are (Knu)i =
+
+∑
+
+> k≠i
+
+¯pkΠki uk, ¯z(n) 
+
+> i
+
+= (KnRn1A)i (1 ≤ i ≤ n).
+
+On An, set 
+
+gn,i = ei − hi − νi ¯z(n)
+
+> i
+
+¯pi
+
+, (Mnu)i = 1 + νi
+
+¯pi
+
+(Knu)i, (M0,nu)i = 1¯pi
+
+(Knu)i,
+
+and set their entries to zero o ff An. The sampled a ffi ne index is Un(u) = gn + Mnu, and the sampled best response is 
+
+Bn(u) = clip( Un(u)) . (22) Here P ≤ Pmax < ∞, 0 < |A| ≤ 1, 0 < pmin ≤ ¯p ≤ pmax < ∞ on A, and ν is bounded. Use the synthetic design in (18) with independently drawn types within each sample, fixed τ and concentration γn unless stated otherwise. Since Pr( An = ∅) = (1 − | A|)n, almost surely An is EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 11 
+
+nonempty for all su ffi ciently large n. Set rn = √log n/n + √log n/γ n, with 1 /γ n = 0 in the deterministic case. 
+
+A. Convergence of equilibrium sets 
+
+Order the sampled types as x(1) ≤ · · · ≤ x(n). Let u(i) be the coordinate of u attached to x(i). Its sorted step profile ̃ un equals u(i) on Ii = (( i − 1) /n, i/n]. Write Tn(x) = x(i) on Ii. The sorted step profile of Rn f is then f ◦ Tn almost everywhere. Let Bstep  
+
+> n
+
+be the response associated with this sorted step embedding. By Proposition 1, finite equilibria and their step profiles are equivalent descriptions of the same game. Let Eτ ⊂ L2([0 , 1]) be the Nash equilibrium set of the continuum game with kernel Pτ, and let ̃ En be the set of sorted step profiles of the finite Nash equilibria. Both sets are nonempty by Theorem 2 and the exact finite-game embedding. When An = ∅,̃ En = {0}.
+
+Theorem 5 (Finite-network and graphon Nash equilibria). For fixed τ ∈ (0 , 1] , suppose P is bounded and the sampling law (18) has γn → ∞ . Almost surely, 
+
+sup 
+
+> v∈̃En
+
+inf 
+
+> s∈E τ
+
+∥v − s∥L2 −→ 0. (23) 
+
+In particular, if the graphon Nash equilibrium s τ is unique, then 
+
+sup  
+
+> v∈̃En
+
+∥v − sτ∥L2 −→ 0 almost surely . (24) The proof controls the sampled liability kernel in cut norm and uses compactness of the continuum response. The limit concerns Pτ, with Pτ = P for τ = 1. Under the same concentration condition, the L2
+
+conclusions target P when the deterministic sequence τn tends to one. The mean-weight bounds are uniform over temperatures bounded away from zero, and the threshold bound following (19) gives ∥Pτn − P∥∞ → 0. Theorem 6 gives the reverse approximation at each graphon equilibrium with strict repayment margins and an invertible interior equilibrium equation. 
+
+B. Exact persistence of a continuum branch 
+
+For an equilibrium s⋆ under Pτ, partition A into Z = {x ∈ A : s⋆(x) = 0}, J = {x ∈ A : 0 < s⋆(x) <
+
+1} and F = {x ∈ A : s⋆(x) = 1}. The sampled sets Zn, Jn, Fn contain the indices whose types lie in 
+
+Z, J, F, respectively. Let Mτ, JJ be Mτ restricted to outputs on J and inputs in L2(J) extended by zero. Say the equilibrium has strict margins if some η > 0 satisfies, almost everywhere, 
+
+Uτ(s⋆) ≤ − η on Z, η ≤ s⋆ ≤ 1 − η on J, Uτ(s⋆) ≥ 1 + η on F. (25) Under these margins, only banks with interior choices pass small changes in receipts through to repayment locally. 
+
+Theorem 6 (Exact equilibria near a nondegenerate branch). Suppose the sampling conditions of Theorem 5 hold, including γn → ∞ . Let s ⋆ be a continuum equilibrium with the strict margins in 
+
+(25) . If 1 ∉ σ(Mτ, JJ ), where σ denotes the spectrum on L 2(J), then almost surely there exist exact finite equilibria whose sorted step profiles converge to s ⋆ in L 2. The spectral condition is vacuous for a null interior set. 12 STRATEGIC REPAYMENT ON GRAPHONS 
+
+The proof treats strict margins as local stability of the clipping regions. The invertible interior equation and a fixed-point argument then give an exact sampled equilibrium nearby. If every continuum equilibrium satisfies the hypotheses, the equilibrium sets converge in Hausdor ff distance in L2. The direction from finite to continuum equilibria is (23). For the reverse direction, take a deterministic finite 1 /k-net of continuum equilibria for each integer k ≥ 1, using compactness. Intersect the probability-one events for all net points. On that event, for each k the reverse distance is at most 2 /k for all su ffi ciently large n.
+
+C. Survival of a freeze and full settlement 
+
+The corner tests in Proposition 4 also apply almost everywhere to Pτ. To protect both tests against sampling error, suppose that opening liquidity stays a strict distance from each threshold. Specifically, for some η > 0 require ¯p − ¯zτ + h + η ¯p ≤ e ≤ h + ν¯zτ − η ¯p a.e. on A. (26) The di ff erence between the unbu ff ered upper and lower thresholds is (1 + ν)¯ zτ − ¯p. At full payment all due inflows arrive, so the confidence coe ffi cient ν has no e ff ect on the lower threshold. In the canonical sampler, contractual claims can shift even though debtor totals are preserved. The strict margins bound the amount of such error the two equilibria can withstand. When ρ(M0,τ ) < 1, set 
+
+ζ0 =
+
+∑
+
+> k≥0
+
+Mk
+
+> 0,τ
+
+1A, V0 = ∥ζ0∥∞,
+
+with ζ0 = 0 o ff A. The bounded kernel and the spectral-radius bound give V0 < ∞, ζ0 ≥ 1 and 
+
+M0,τ ζ0 = ζ0 − 1A on A.
+
+Proposition 7 (Finite-sample coexistence and mechanical uniqueness). Suppose the strict corner conditions (26) hold and ρ(M0,τ ) < 1. For a sample of size n ≥ 2 with concentration γ ∈ (0 , ∞],fix a failure probability α ∈ (0 , 1) and evaluate the constants in Lemma 16 at ℓ = log(14 n/α ). If 
+
+ϵ ≤ 1/2, a γ < 1, and E ≤ pmin min 
+
+{ η
+
+max {1, ∥ν∥∞} , 12V0
+
+}
+
+, (27) 
+
+then with probability at least 1 − α, all sampled active banks pay zero in the least strategic equilibrium and one in the greatest, and the unique mechanical clearing vector is full early payment. The probability that these conclusions hold and A n ≠ ∅ is at least 1 − α − (1 − | A|)n. On this event, zero and full early payment on A n are distinct strategic equilibria. 
+
+Corollary 8 (Eventual survival of full settlement and a freeze). Suppose γn/ log n → ∞ and the strict continuum corner conditions (26) hold for P τ. Almost surely, the sampled least and greatest strategic equilibria are zero and one on the active banks for all su ffi ciently large n. If ρ(M0,τ ) < 1,the sampled mechanical clearing vector is eventually almost surely unique and full. 
+
+The strict margins matter at the endpoints of a coordination region. For example, a closed core with ν = 0, ¯ zτ = ¯p and e = h has every constant repayment fraction as an equilibrium. A uniform decrease in e makes zero the sole equilibrium in the one-block homogeneous example. This discontinuity can occur even though the shift in the best-response operator is arbitrarily small. EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 13 
+
+D. Uniform accuracy at sampled banks 
+
+When γn/ log n → ∞ , the receipt approximation in Appendix A.C gives errors of order rn for fixed profiles. 
+
+Theorem 9 (Nash equilibrium convergence under contraction). Suppose ρL2(A)(Mτ) < 1 and 
+
+γn/ log n → ∞ . Write s τ for the unique equilibrium of the sharpened kernel P τ. There exist constants C R, CM < ∞, β < 1 and a bounded measurable ζ ≥ 1 on A such that almost surely, for all su ffi ciently large n, the sampled network has a unique Nash equilibrium s (n) and 
+
+max 
+
+> i∈An
+
+|s(n) 
+
+> i
+
+− sτ(xi)| ≤ ∥ζ∥∞CRrn
+
+1 − β − CM rn
+
+. (28) 
+
+In particular, the sorted step profile of the finite Nash equilibrium converges to the graphon Nash equilibrium: 
+
+∥̃ sn − sτ∥L2 −→ 0 almost surely . (29) 
+
+If s τ is piecewise Lipschitz as in Lemma 17, the left-hand side of (29) is O (rn + (log n/n)1/4)
+
+almost surely. 
+
+Corollary 10 (Aggregate repayment and mechanical clearing). Under Theorem 9, the liability-weighted early repayment rate of the sample converges almost surely to 
+
+RR τ =
+
+∫ 10 ¯p(x)sτ(x) d x
+
+∫ 10 ¯p(x) d x
+
+.
+
+The analogous convergence holds for the mechanical repayment rate on the same liability network, and for the di ff erence between mechanical and strategic rates. 
+
+Proposition 11 (Bounds for all sampled equilibria). Suppose γn/ log n → ∞ . Almost surely, for every ε > 0 and all su ffi ciently large n, every sampled equilibrium v satisfies Rn s− − ε1An ≤ v ≤ Rn s+ + ε1An ,
+
+where 1An is the indicator vector of A n and s −, s+ are the continuum extremal equilibria under Pτ. In particular, if the continuum equilibrium is unique, every sampled equilibrium converges uniformly to its evaluations almost surely. 
+
+Theorem 12 (Persistence with several equilibria). Suppose γn/ log n → ∞ . Let s ⋆ be a continuum equilibrium under P τ satisfying (25) and ρ(Mτ, JJ ) < 1, with the spectral condition vacuous for a null interior set. There is a deterministic radius r > 0, independent of n, such that almost surely for all su ffi ciently large n the sampled game has exactly one equilibrium within maximum-norm distance r of R n s⋆. This equilibrium has the sampled partition (Zn, Jn, Fn) and is within O (rn) of Rn s⋆. Its sorted step profile converges to s ⋆ in L 2 almost surely. If s ⋆ is the continuum least or greatest equilibrium, the finite equilibrium in the neighbourhood is eventually almost surely the corresponding finite extremal equilibrium. 
+
+V. When aggregation fails Consider three equal-measure blocks U, V, D. Wholesale counterparties in U owe dealer banks in 
+
+V, which owe downstream cash clients in D. Each debtor owes one unit, and the clients have no 14 STRATEGIC REPAYMENT ON GRAPHONS 
+
+outgoing obligations in the modelled network. The two nonzero kernel rectangles have constant density three, so Sparsemax leaves this kernel unchanged. Set eU = eV = 1, hU = νU = νV = 0, and hV = 1. Each upstream debtor pays one. Each dealer in V pays its receipts capped at one. In the continuum, dealer receipts equal one and the acyclic game has a unique full-payment equilibrium. Since every debtor has ei = ¯pi = 1 in the finite game, mechanical clearing uniquely pays in full and terminal principal loss is zero at every feasible early-payment profile, even with 
+
+Xi = 0. 
+
+Theorem 13 (Exact aggregate repayment with fixed allocation concentration). Use the sampler in 
+
+(18) with fixed τ ∈ (0 , 1] and γ > 0. Let Z γ be the sum of the points of a Poisson random measure on (0 , 1) with intensity μγ(dx ) = γx−1(1 − x)γ−1 dx. Its Laplace transform is 
+
+𝔼 [e−tZ γ ] = exp 
+
+[
+
+−γ
+
+∫ 10
+
+(1 − e−tx ) (1 − x)γ−1
+
+x dx 
+
+]
+
+, t ≥ 0. (30) 
+
+When A n is nonempty, let RR n be the average over i ∈ An of s (n) 
+
+> i
+
+at any sampled equilibrium. This is the liability-weighted repayment rate because each debtor owes one. Almost surely, 
+
+RR n −→ 1 − Dγ, Dγ = 12 𝔼 [(1 − Zγ)+] > 0. (31) 
+
+The receipt law has mean one and variance 1/(γ + 1) , and 
+
+√γ Dγ −→ 12 √2π as γ → ∞ . (32) The receipt law is the total mass of a beta process with unit base mass and concentration γ
+
+[Thibaux and Jordan, 2007]. Upstream counterparties pay in full, yet individual dealers receive di ff erent amounts. Low receipts can leave a dealer below its payment cap, while extra receipts at a dealer already at the cap do not raise aggregate payments. Blocks U and V each account for half of active obligations in the limit, and only V can fall short. The mean shortfall in V therefore enters (31) with weight 1 /2. The sampler fixes each debtor’s outgoing liabilities and allows nominal claims to vary. In this example every upstream debtor pays in full, so each dealer’s realised receipts equal its nominal claims. Holding those claims fixed removes this source of receipt dispersion across draws. In particular, unit incoming claims give full repayment at each dealer. The fixed-γ result thus measures the e ff ect of exposure allocation in the canonical sampler. Comparisons that condition on both balance-sheet totals are discussed separately in Section VI. 
+
+Proposition 14 (More di ff use allocations reduce the limiting shortfall). The gap D γ is strictly decreasing in γ > 0. As γ ↓ 0, Z γ converges in distribution to a Poisson(1) random variable and Dγ → 1/(2 exp(1)) .
+
+At unit concentration the exact gap is 
+
+D1 = e−γE
+
+4 ≃ 0.1404 , (33) where γE is Euler’s constant. 
+
+Confidence-sensitive reserves. Suppose upstream debtors pay q ∈ (0 , 1) and dealers in V
+
+respond to missed receipts with ν > 0. A dealer owed ¯ z receives q¯z and misses (1 − q)¯ z. It repays min {1, a + b¯z}, where a = 1 − hV ∈ [0 , 1) and b = q − ν(1 − q) > 0. The continuum uses ¯ z = 1, EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 15 
+
+while the finite limit averages over ¯ z = Zγ. The cap gives a strictly positive gap, including when 
+
+a + b > 1 and continuum dealers have a strict full-payment margin. Appendix D derives the extension and reports numerical values for Dγ.VI. Network comparisons and stress testing 
+
+A. Same balance-sheet totals, di ff erent partial freezes 
+
+Consider two liquidity-sensitive dealers A, B and two cash-rich clearing banks C, D, each with ¯pi = ¯zi = 1. The dealers have ( ei, hi, ν i) = (2 /5, 1/10 , 1/2), and the clearing banks have (ei, hi, ν i) = (1 , 0, 0). For example, the first pair of reserve parameters is obtained with ci = 1, 
+
+ωi = 1/10 and ψi = 1/2, and the second pair with ci = 0. In each network below, an arrow of unit weight points from a debtor to its creditor. Both liability matrices belong to L( ¯ p, ¯z) in (16). By (9), banks C, D always pay one. A bank in A, B that receives repayment u from its debtor chooses f (u) = clip( −1/5 + 3u/2). With separate cycles A ↔ B and C ↔ D, the two fragile banks must pay the same amount. Indeed, sA < sB would imply sB = f (sA) ≤ f (sB) = sA, and the reverse strict inequality is excluded in the same way. The fixed points of f are 0 , 2/5, 1. In the alternating cycle A → C → B → D → A, each fragile bank receives payment from one of C, D,so it chooses f (1) = 1. Table 2 reports all the resulting strategic equilibria. Table 2: Strategic repayments under two same-margins reconstructions Liability links Equilibria in order A, B, C, D Least aggregate repayment 
+
+A ↔ B, C ↔ D (0 , 0, 1, 1) , (2 /5, 2/5, 1, 1) , 1 1/2
+
+A → C → B → D → A 1 1Mechanical clearing uniquely yields full early payment throughout this feasible set. At a mechanical fixed point, the unpaid fraction di = 1 − si satisfies di = [∑ j L ji d j − ei]+ by (11) and the unit claim totals. If D+ = {i : di > 0} were nonempty, the unit row sums would give 
+
+∑i∈D+ di ≤ ∑ j d j − ∑i∈D+ ei, which is impossible because each ei > 0. The strategic corner tests also agree across all reconstructions. Full payment satisfies (17b), and C, D violate (17a). Since C, D pay one in every strategic equilibrium, the least aggregate repayment rate lies between 1 /2 and 1 by (13). Both bounds are attained by the networks in Table 2. 
+
+B. Sharpening and the freeze threshold 
+
+The remaining comparisons take a population kernel as given. Contractual claims may vary across networks sampled under the canonical allocation rule. Three debtor blocks and one pure-creditor block each have mass 1 /4. Debtors have ¯ p = 1 and allocate shares 13 /25, 3 /25 and 9 /25 to the successor in the directed cycle, the predecessor and the pure creditors, respectively. The kernel equals four times the relevant share on each block rectangle. Sparsemax acts on the vector of block shares divided by τ. With equal block masses, cyclic routing and unit debts, the total share rτ that each debtor allocates to other debtors also 16 STRATEGIC REPAYMENT ON GRAPHONS 
+
+Figure 1: Strategic repayment branches in the four-block economy. Shading marks coexistence of a freeze and full payment. equals each debtor’s contractual claims at the target Pτ. It satisfies 
+
+rτ =
+
+⎧⎪⎪⎪⎪⎪⎪⎨⎪⎪⎪⎪⎪⎪⎩ 
+
+> 23
+
+− 275 τ , 16 /25 ≤ τ ≤ 1, 
+
+> 12
+
++ 225 τ , 4/25 ≤ τ < 16 /25 ,
+
+1, 0 < τ < 4/25 .
+
+(34) The predecessor link vanishes at τ = 16 /25, and the pure-creditor share vanishes at τ = 4/25. With common debtor characteristics, the feedback radius is (1 + ν)rτ, since the positive block operator has this constant row sum. Set ( e, h, ν ) = (13 /25 , 1/5, 9/20). At τ = 1, contraction gives unique repayment 4 /9. For τ ≤
+
+16 /25 only the successor link remains among debtors, and the block response to its predecessor’s repayment u is 
+
+Tτ(u) = clip 
+
+( 825 − 9rτ
+
+20 + 29 rτ
+
+20 u
+
+)
+
+.
+
+Every fixed point of T 3 
+
+> τ
+
+is a fixed point of Tτ by monotonicity, so equilibrium repayment is symmetric. A freeze exists for rτ ≥ 32 /45, and full strategic repayment exists for rτ ≥ 17 /25. The two corners coexist at and below τ = 36 /95, with an additional interior branch strictly below that cuto ff . Above the cuto ff , contraction gives uniqueness when rτ < 20 /29, and the remaining scalar maps have positive intercept and slope at least one, giving unique full payment. For example, the three strategic repayments at τ = 7/20 are 0, 11 /79 and 1. Mechanical clearing stays unique and full in Figure 1, where rτ < 1 and e + rτ > 1. With ( e, h, ν ) = (9 /20 , 1/4, 3/20), the settings τ = 16 /25 and τ = 2/5 both remove the predecessor link, but change continuum repayment by −1.62 and +9.32 percentage points relative to τ = 1. Sparsemax changes the weights on the retained links and therefore changes incoming claims at fixed debtor totals. Appendix B separates changes in the target from sampling errors using paired simulations. 
+
+C. Finite-network survival of the repayment branches 
+
+For a strict-margin calibration, set τ = 1/5 and ( e, h, ν ) = (18 /25 , 1/5, 23 /20). Nominal inflows are 9 /10, the freeze and full-payment margins are 103 /200 and 21 /50, and the mechanical EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 17 
+
+Figure 2: Exact coexistence frequency and median maximum error at the least strategic equilibrium across 48 draws per point. Table 3: Corner equilibria and exposure concentration at n = 4,096                                           
+
+> γnBoth Mech. full Least error Greatest error Eff ective Top share 4n48 48 001159.7 0.2%
+> √n47 48 0063.3 5.4% (log n)247 48 0068.0 5.0% 2 log n034 0.183 0.187 18.7 14 .0% 12 080.245 0.241 14.1 17 .4% Counts are out of 48. Errors are medians of the maximum deviations from the respective continuum corners. Exposure columns give medians across draws of the active-debtor averages of 1 /∑jΠ2
+> i j and max jΠi j .
+
+radius is 9 /10. The intermediate repayment 103 /187 satisfies Theorem 6: the nonzero feedback eigenvalues are 387 /200 times the cube roots of unity, so the spectrum excludes one even though the radius exceeds one. We sample 48 networks per size and concentration regime according to (18). We test the exact corner conditions and recover the least and greatest equilibria by monotone iteration where needed. Mechanical clearing is unique in every draw because active banks have strictly positive opening cash. Appendix C gives the argument and replication details. All 160 networks tested for the intermediate branch yielded profiles strictly interior on the active debtor coordinates, with maximum clipped residual at most 10 −9.With γn = 4n, both corners survive in 38 of 48 draws at n = 64 and 48 of 48 at every larger size. At n = 4,096, neither γn = 2 log n nor γn = 12 yields both exact corners in any draw (Figure 2 and Table 3). With γn = 12, the median aggregate extrema are 0 .0016 and 0 .9977, with median maximum bank-level deviations above 0 .24 at both ends. In this calibration, low receipts rule out both exact corners with probability tending to one at any fixed γ > 0 (Appendix C). For 
+
+γn = 2 log n, Theorem 6 gives exact finite equilibria approaching each continuum corner in L2.
+
+Reading the stress test. Across reconstructions with fixed balance-sheet totals and marks, report the least and greatest strategic repayment rates and which institutions withhold, together with mechanical clearing on each matrix. For draws conditional on a fitted kernel, report the 18 STRATEGIC REPAYMENT ON GRAPHONS 
+
+deviations in contractual claims alongside the repayment statistics. Aggregate repayment can be close to either continuum corner even when individual banks deviate substantially from it. 
+
+D. A core–periphery stress test 
+
+The Bank of England’s system-wide exploratory scenario examines how the responses of banks and non-banks amplify shocks [Bank of England, 2024]. We isolate a payment-timing channel in a synthetic network with a dealer core, a periphery of smaller banks, and downstream cash creditors. The three groups have masses 10%, 70%, and 20%. Each core bank owes four times a periphery bank’s obligations and has a confidence-sensitive reserve target. Periphery banks can pay in full from opening cash after retaining reserves. The cash creditors have no outgoing obligations. Use the block-a ffi nity specification of Section III.B, with unequal sender and receiver a ffi nities. At τ = 1 the graphon has a unique strategic equilibrium with 94 .97% aggregate early repayment. At τ = 1/5, the share of a core bank’s liabilities owed to the core rises from 30% to 86 .67%. The resulting equilibrium set includes full payment and a partial freeze in which the core pays zero and the periphery pays in full. Mechanical clearing remains uniquely full. Appendix F gives the affi nities, bank parameters and equilibrium calculations. Construct a maximum-entropy kernel at the liability and claim margins of the sharpened target 
+
+P1/5. It allocates each debtor’s obligations in proportion to creditor claims, yielding unique full payment under both strategic and mechanical clearing. The share of a core bank’s claims owed by other core banks rises from 4 /11 under maximum entropy to 208 /271 under P1/5. The least strategic repayment rate falls from one to 7 /11. These are the sharp bounds at the common margins because the periphery pays in full in every strategic equilibrium. We draw 120 finite networks with 600 institutions at the stated block proportions. At ( τ, γ ) =
+
+(1 /5, 16), the median active-row mean e ff ective counterparty count 1 / ∑ j Π2 
+
+> i j
+
+is 17 .18. Periphery banks pay in full at the least equilibrium in every draw, and the median of the within-core repayment rate is 0 .23%. The 5th and 95th percentiles of least aggregate repayment across draws are 63 .64% and 63 .93%. Mechanical clearing pays in full on each of the same matrices. Table 4 reports the equilibrium extrema. Table 4: Early repayment in the synthetic core–periphery economy (percent)                      
+
+> Model Core, least Aggregate, least Aggregate, greatest Unsharpened graphon P1, strategic 86.17 94.97 94.97
+> Graphons at the same sharpened margins
+> Sharpened graphon P1/5, mechanical 100.00 100.00 100.00 Maximum entropy, strategic 100.00 100.00 100.00 Sharpened graphon P1/5, strategic 0.00 63.64 100.00
+> Numerical equilibria for draws around the sharpened kernel
+> Sampled ( τ, γ )=(1 /5,16), strategic median 0.23 63.72 100.00
+
+The sampler preserves debtor obligations. Relative to the sharpened graphon, the median sum across banks of absolute di ff erences in creditor claims is 19 .86% of total liabilities. The comparison at common margins isolates bilateral wiring. The finite draws show how the stress scenario behaves under allocation dispersion at fixed debtor totals. EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 19 
+
+VII. Conclusion Given opening liquidity and reserve parameters, balance-sheet totals determine whether zero and full early payment are equilibria. To assess partial freezes, stress tests must also vary who owes whom across feasible reconstructions. With growing concentration, strict margins and an invertible interior equilibrium equation give exact finite counterparts to graphon equilibria, including some noncontractive branches. At fixed concentration, dispersed receipts and the payment cap can produce a persistent shortfall in early repayment even when all principal settles. Stress tests should track both aggregate repayment and which banks withhold payment. References 
+
+Kartik Anand, Ben Craig, and Goetz von Peter. Filling in the blanks: Network structure and interbank contagion. Quantitative Finance , 15(4):625–636, 2015. doi: 10.1080 /14697688.2014.968195. Bank of England. The Bank of England’s system-wide exploratory scenario exercise final report, 2024. URL 
+
+https://www.bankofengland.co.uk/financial-stability/boe-system-wide-explorato ry-scenario-exercise/boe-swes-exercise-final-report . 29 November. Krishna Dasaratha, Santosh Venkatesh, and Rakesh Vohra. Optimal bailouts in diversified financial networks. 
+
+The Review of Economic Studies , 2026. URL https://www.restud.com/optimal-bailouts-in-d iversified-financial-networks/ . Accepted manuscript. Persi Diaconis and Svante Janson. Graph limits and exchangeable random graphs. Rendiconti di Matematica e delle sue Applicazioni , 28:33–61, 2008. URL https://arxiv.org/abs/0712.2749 .Larry Eisenberg and Thomas H. Noe. Systemic risk in financial systems. Management Science , 47(2): 236–249, 2001. doi: 10.1287 /mnsc.47.2.236.9835. Hicham El Kaissi. Strategic Repayment and Latent Fragility in Financial Networks: Why Banks Delay Payments They Can Make. SSRN working paper 7709218, 2026. URL https://ssrn.com/abstrac t=7709218 . November 26, 2026. https://doi.org/10.2139/ssrn.7709218 .Selman Erol, Francesca Parise, and Alexander Teytelboym. Contagion in graphons. Journal of Economic Theory , 211:105673, 2023. doi: 10.1016 /j.jet.2023.105673. Pengbin Feng. Low-rank and graphon limits for dynamic threshold distress contagion in heterogeneous financial networks. arXiv working paper 2608.04529, 2026. URL https://arxiv.org/abs/2608.0 4529 .Axel Gandy and Luitgard A. M. Veraart. A bayesian methodology for systemic risk assessment in financial networks. Management Science , 63(12):4428–4446, 2017. doi: 10.1287 /mnsc.2016.2546. Matthew O. Jackson and Agathe Pernoud. Credit freezes, equilibrium multiplicity, and optimal bailouts in financial networks. The Review of Financial Studies , 37(7):2017–2062, 2024. doi: 10.1093 /rfs /hhad096. László Lovász and Balázs Szegedy. Limits of dense graph sequences. Journal of Combinatorial Theory, Series B , 96(6):933–957, 2006. doi: 10.1016 /j.jctb.2006.05.002. André F. T. Martins and Ramón Fernandez Astudillo. From softmax to sparsemax: A sparse model of attention and multi-label classification. In Proceedings of the 33rd International Conference on Machine Learning , volume 48 of Proceedings of Machine Learning Research , pages 1614–1623. PMLR, 2016. URL https://proceedings.mlr.press/v48/martins16.html .Francesca Parise and Asuman Ozdaglar. Graphon games: A statistical framework for network games and interventions. Econometrica , 91(1):191–225, 2023. doi: 10.3982 /ECTA17564. Kiran Rokade and Francesca Parise. Graphon games with multiple equilibria: Analysis and computation. 
+
+Mathematics of Operations Research , 2026. doi: 10.1287 /moor.2024.0566. Articles in Advance. Alfred Tarski. A lattice-theoretical fixpoint theorem and its applications. Pacific Journal of Mathematics , 5 (2):285–309, 1955. doi: 10.2140 /pjm.1955.5.285. Romain Thibaux and Michael I. Jordan. Hierarchical beta processes and the indian bu ff et process. In 
+
+Proceedings of the Eleventh International Conference on Artificial Intelligence and Statistics , volume 2 of Proceedings of Machine Learning Research , pages 564–571. PMLR, 2007. URL https://proceedi ngs.mlr.press/v2/thibaux07a.html .20 STRATEGIC REPAYMENT ON GRAPHONS 
+
+Appendix A: Proofs 
+
+A. Proofs for the repayment game Proof of Proposition 1. For a given type and profile, use the type-indexed counterparts of (1) and (2). Then optimising over early payments is equivalent to optimising over R ∈ [( a − ¯p)+, a]. Up to an additive constant in R, the objective in (2) is χ ∫ R 
+
+> 0
+
+Gx(t/κ ) dt − δR. Its derivative χGx(R/κ ) − δ
+
+is strictly decreasing. The unique optimal reserve is the target cκ clipped to the feasible reserve interval. Rewriting the resulting payment gives (9), using [[ e + K s ]+ − cκ]+ = [e + K s − cκ]+.Positivity of M and the monotonicity and unit Lipschitz constant of the clip give (10) and the order result. For the embedded economy, the conditional inflow in (7) is constant on each cell and depends on other cells because Lii = 0. Within each cell (9) equals the finite best response to the vector (⟨s⟩ j)nj=1 of cell averages. Every fixed point is therefore a step profile, and a step profile is a fixed point precisely when its vector is a finite equilibrium. □
+
+Proof of Theorem 2. The almost-everywhere order makes SA a complete lattice, using essential suprema and infima. The order-preserving map B has a nonempty complete lattice of fixed points by Tarski’s fixed-point theorem [Tarski, 1955]. Iteration from the top is decreasing and bounded. The dominated convergence theorem gives convergence in L2 to the almost-everywhere limit. For almost every receiver, the integrable function P(y, x) ¯ p(y) dominates the integrand in (6). Passing to the limit under the integral and using continuity of the clip shows that the limit is a fixed point. Every fixed point is bounded by each iterate from the top, which identifies the limit as greatest. Iteration from zero is increasing and yields the least fixed point by the same reasoning. The map 
+
+Φ has the same structure. Since desired reserves are nonnegative, B ≤ Φ pointwise. Comparing their iterates from each common endpoint gives (12). Under the stated discipline threshold both h
+
+and ν are zero. □
+
+Proof of Proposition 3. For two initial profiles, (10) gives |Bk(s) − Bk(t)| ≤ Mk|s − t| by induction. When ρ(M) < 1, the spectral radius formula implies ∥Mk∥2→2 → 0. Taking t to be an equilibrium proves convergence and uniqueness. The multiplication operator D ¯p : f 7 → ¯p f is bounded and invertible on L2(A). The adjoint of 
+
+TAA satisfies T ∗ 
+
+> AA
+
+= D ¯p M0 D−1¯p . To bound the radius of this compact operator, let λ be any nonzero eigenvalue of T ∗ 
+
+> AA
+
+with eigenfunction f . Positivity gives |λ|| f | ≤ T ∗
+
+> AA
+
+| f |. Integrating and using the rows of P shows that 
+
+|λ|
+
+∫
+
+> A
+
+| f | ≤ 
+
+∫
+
+> A
+
+(1 − ℓout )| f | ≤ (1 − ess inf  
+
+> A
+
+ℓout )
+
+∫
+
+> A
+
+| f |.
+
+Every nonzero spectral value of this compact operator is an eigenvalue. Since ρ(T ∗
+
+> AA
+
+) = ρ(TAA )and similarity preserves the spectrum, this gives (15). The comparison 0 ≤ M ≤ (1 + ∥ν∥∞)M0
+
+implies the same order for the corresponding powers and bounds their operator norms. Taking 
+
+k-th roots gives the su ffi cient condition for strategic uniqueness. Applying the first part with M0
+
+yields mechanical uniqueness under uniform leakage. □
+
+The mechanical limit. Holding the kernel and other primitives fixed, if δm increases and cm ↓ 0almost everywhere, the response maps increase pointwise and remain bounded above by Φ. Their extremal fixed points increase by the endpoint iterations. Dominated convergence in K, together with hm = ωcm → 0 and νm = ψcm → 0, makes each limit a fixed point of Φ. If it is unique, bounded convergence gives L2 convergence of both strategic extrema. EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 21 
+
+B. Stability under changes in the liability kernel 
+
+The following stability result compares kernels after aligning the types and their balance-sheet and behavioural characteristics. For an integrable signed kernel D, use the directed cut norm 
+
+∥D∥□ = sup   
+
+> S,T⊆[0 ,1]
+
+|||||∫ 
+
+> S×T
+
+D(x, y) d x dy
+
+||||| ,
+
+where the supremum runs over measurable sets. The sender and receiver sets may di ff er. 
+
+Proposition 15 (Stability under aligned cut-norm perturbations). Fix the type characteristics. Let Pm, P be bounded row-normalised liability kernels on a common type space, with ∥Pm − P∥□ → 0.Every sequence of equilibria under P m has a subsequence converging in L 1 to an equilibrium under P. If the equilibrium under P is unique, any sequence of such equilibria converges to it in L1, and the corresponding aggregate repayment rates converge. Proof. Let Bm and B be the best-response maps for Pm and P, respectively. Let KD be the inflow operator (6) with signed kernel D = Pm −P. For 0 ≤ f ≤ 1, use the layer-cake decomposition of ¯ p f 
+
+and the positive and negative parts of the sign of KD f to obtain ∥KD f ∥1 ≤ 2∥ ¯p∥∞∥D∥□. Applying the bound also to 1A controls nominal inflows. The lower bound on active ¯ p, boundedness of ν
+
+and Lipschitz clipping imply sup s∈S A ∥Bm(s) − B(s)∥1 → 0. The limiting map B has relatively compact image in L1: its linear part has a square-integrable kernel, so it is compact on L2, and clipping preserves relative compactness there and hence in L1. For a sequence of fixed points sm,the bound ∥sm − B(sm)∥1 → 0 gives an L1-convergent subsequence. The limit lies in SA and is fixed by B, since the bounded limiting kernel gives L1 continuity. Uniqueness identifies every subsequential limit. Integration against the bounded obligation function is continuous in L1. □
+
+The result concerns aligned marked economies. A relabelling of the kernel used to compare two economies must also be applied to their type characteristics. 
+
+C. Sampling bounds and equilibrium approximation Receipt concentration. Put bn = √log n/n and dn = √log n/γ n, with dn = 0 for deterministic allocations. In the bounds below, a maximum of nonnegative quantities over an empty index set is zero. 
+
+Lemma 16 (Uniform approximation of receipts). For a fixed finite collection F of m Borel functions taking values in [0 , 1] , fix ℓ > 0 and define H = Pmax /τ, Cw = 2H, ϵ = H(1 + 2Pmax ) √ℓ/ [2( n − 1)] ,
+
+aγ = √2ℓ/γ + 2ℓ/γ, dγ = √2Cwℓ/γ + 2ℓ/γ. 
+
+At any γ ∈ (0 , ∞] with ϵ ≤ 1/2 and a γ < 1,
+
+max   
+
+> f∈F
+
+max  
+
+> 1≤i≤n
+
+|(KnRn f )i − (Kτ f )( xi)| ≤ E,
+
+E = pmax 
+
+(
+
+(1 + 2Cw)ϵ + dγ + Cwaγ
+
+1 − aγ
+
+)
+
+,
+
+(A.1) 
+
+except on an event of probability at most (6 + 4m)ne −ℓ. At γ = ∞ use a γ = dγ = 0.22 STRATEGIC REPAYMENT ON GRAPHONS 
+
+If γn/ log n → ∞ , for any fixed finite collection F of bounded Borel functions and any q > 1
+
+there are finite deterministic C q, Dq such that for all su ffi ciently large n, 
+
+Pr 
+
+{
+
+max   
+
+> f∈F
+
+max  
+
+> 1≤i≤n
+
+|(KnRn f )i − (Kτ f )( xi)| > Cqrn
+
+}
+
+≤ Dqn−q. (A.2) 
+
+The bound holds eventually almost surely under any coupling across network sizes. Proof of Lemma 16. Put N = n − 1 and u = √ℓ/ (2 N). On each active row let Dn,k =
+
+N−1 ∑ j≠k P(xk, x j). Conditional Hoe ff ding bounds yield |Dn,k − 1| ≤ Pmax u and an error of at most Hu in the empirical mean of [ P(xk, x j)/τ − θτ(xk)] + from its population value one. The joint failure probability is at most 4 ne −ℓ. On this event Dn,k ≥ 1/2. Dividing the scores by Dn,k changes the excess mean by at most 2 HP max u, leaving it within ϵ of one at θτ(xk). Between this threshold and the empirical root at level one, the excess mean is at least 1 − ϵ, and the scores are bounded by Cw. The fraction of scores above the threshold is therefore at least (1 − ϵ)/Cw throughout this interval. Integrating that fraction between the thresholds bounds their di ff erence by 2 Cwϵ. Thus max   
+
+> k∈An,j≠k
+
+|Nw k j − Pτ(xk, x j)| ≤ 2HP max u + 2Cwϵ, max 
+
+> i
+
+∑
+
+> k≠i
+
+wki ≤ Cw. (A.3) For each f , bound the error of the ideal empirical column average of Pτ(xk, xi) ¯ p(xk) f (xk) from (Kτ f )( xi) by pmax Hu using Hoe ff ding conditional on xi. The failure probability over columns and functions is at most 2 mne −ℓ. Using (A.3), the total error of the mean-weight receipts is at most 
+
+pmax (1 + 2Cw)ϵ.At γ = ∞ this already proves the claimed error bound. For finite γ, draw conditionally independent Gki ∼ Gamma( γwki , 1) on the positive support and set Gki = 0 elsewhere. On active rows let Gk+ = ∑i Gki , so Gk+ ∼ Gamma( γ, 1) and Πki = Gki /Gk+. A gamma variate of shape b has centred log moment generating function bounded by bλ2/[2(1 − | λ|)] for |λ| < 1. Consequently |Gk+/γ − 1| ≤ aγ simultaneously on active rows with conditional failure probability at most 2 ne −ℓ. The same bound and (A.3) give |zraw   
+
+> i,f
+
+− 𝔼 [zraw   
+
+> i,f
+
+| x]| ≤ pmax dγ simultaneously for 
+
+zraw   
+
+> i,f
+
+= γ−1 ∑k ¯p(xk) f (xk)Gki , with conditional failure probability at most 2 mne −ℓ. The variance factor and scale in the latter tail bound are p2max Cw/γ and pmax /γ . Because zraw   
+
+> i,f
+
+≥ 0, restoring row normalisation changes it by at most aγzraw   
+
+> i,f
+
+/(1 − aγ), and its conditional mean is at most pmax Cw.Summing the error bounds and failure probabilities gives (A.1). For bounded signed f , apply this bound to its positive and negative parts divided by max {1, ∥ f ∥∞}, then add the two rescaled errors. Take ℓ = (q + 1) log n. The growth condition gives 
+
+ϵ = O(bn) and aγ, dγ = O(dn), so (A.2) follows. Borel–Cantelli gives the almost-sure claim. □
+
+Alignment of sampled types 
+
+For a continuum equilibrium profile s and sampled vector u,
+
+∥̃un − s∥L2 ≤ max  
+
+> 1≤i≤n
+
+|ui − s(xi)| + ∥s ◦ Tn − s∥L2 . (A.4) The first term compares actions at sampled types. The second records the error from representing a profile on equal cells. 
+
+Lemma 17 (Representation of continuum profiles). For any fixed bounded Borel profile f , 
+
+∥ f ◦ Tn − f ∥L2 → 0 almost surely. If f is Lipschitz on each interval of a finite partition of [0 , 1] ,this error is O ((log n/n)1/4) almost surely. If f is globally Lipschitz, it is O ((log n/n)1/2) almost surely. EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 23 
+
+Proof of Lemma 17. Let Femp  
+
+> n
+
+be the empirical distribution function of the sampled types. At each point of the grid { j/n}nj=0, Hoe ff ding’s inequality bounds the deviations of Femp  
+
+> n
+
+from the uniform distribution function. A union bound and monotonicity of Femp  
+
+> n
+
+between grid points give ∥Femp  
+
+> n
+
+− id ∥∞ = O((log n/n)1/2) almost surely by Borel–Cantelli. Since there are almost surely no ties, Femp  
+
+> n
+
+(x(i)) = i/n. Thus δn = ∥Tn − id ∥∞ has the same bound. The claim follows for continuous f by uniform continuity. For a bounded measurable f , take a sequence of continuous 
+
+gk converging to f in L2. For each k,
+
+∥( f − gk) ◦ Tn∥2 
+
+> L2
+
+= 1
+
+n
+
+> n
+
+∑
+
+> i=1
+
+| f (xi) − gk(xi)|2 −→ ∥ f − gk∥2 
+
+> L2
+
+almost surely .
+
+This follows from Hoe ff ding’s inequality and Borel–Cantelli for any coupling across n. On the common probability-one event, the triangle inequality gives lim sup n ∥ f ◦ Tn − f ∥L2 ≤ 2∥ f − gk∥L2
+
+for every k. For the piecewise Lipschitz rate, outside the δn-neighbourhood of the finitely many partition points, x and Tn(x) lie in the same piece and the di ff erence is O(δn). Those neighbourhoods have total length O(δn), and the profile is bounded there, giving O(δ1/2 
+
+> n
+
+) in L2.Global Lipschitz continuity gives O(δn) everywhere. □
+
+Equilibrium sets and nondegenerate branches Proof of Theorem 5. We first show that the realised step liability kernel Pn, with entries nΠi j 
+
+ordered by the latent types, converges to Pτ in cut norm almost surely. The corresponding mean-weight kernel Pmean  
+
+> n
+
+, with entries nw i j in the same order, converges to Pτ in L1. Indeed, the mean-weight bound (A.3) uses only the types and holds eventually almost surely by the summable Hoe ff ding bounds. It gives uniform approximation by the o ff -diagonal entries Pτ(xi, x j), since 
+
+n/(n − 1) → 1. The diagonal cells have total area 1 /n. To see that Pτ(Tn(x), Tn(y)) → Pτ(x, y)in L1, first use uniform continuity for a continuous kernel. For a bounded measurable kernel, approximate it in L1 by continuous kernels. For any fixed bounded Borel error function H on [0 , 1] 2, the empirical average n−2 ∑i, j H(xi, x j) converges almost surely to ∫ 
+
+> I2
+
+H(x, y) d x dy. Its expectation di ff ers from the integral by O(n−1), due to the diagonal. Changing a single type alters at most 2 n bounded terms, so the bounded-di ff erences inequality gives a summable probability of any fixed deviation. Taking H to be the absolute approximation error and using a countable sequence of continuous approximants proves the L1 claim, as in Lemma 17. At sizes with γn = ∞, Pn = Pmean  
+
+> n
+
+exactly. At sizes with finite γn, use the independent conditional gamma variables Gi j from Lemma 16, with inactive rows set to zero. For any coe ffi cients ai j ∈ {− 1, 0, 1}, the conditional log moment generating function of the centred sum 
+
+∑i, j ai j (Gi j − γnwi j ) is bounded by nγnλ2/(2(1 − | λ|)) for |λ| < 1, because the total shape is at most 
+
+nγn. The conditional probability that the sum divided by nγn exceeds t > 0 in absolute value is at most 2 exp[ −nγnt2/(2(1 + t))]. For a step kernel the cut norm maximisation reduces to subsets of cell indices, since the integrals are bilinear in the fractions of each cell included. Thus there are at most 4 n cuts. Taking ai j = 1{i∈S , j∈T } and t = C/ √γn gives an eventually summable failure probability for the maximum over cuts, for a large enough C. The cut error from normalising the gamma rows is bounded by ( nγn)−1 ∑i∈An |Gi+ − γn|, where Gi+ = ∑ j Gi j . Express the sum of absolute values as a maximum over at most 2 n row signs and apply the same bound with ai j equal to the sign on row i. It follows that ∥Pn − Pmean  
+
+> n
+
+∥□ = O(γ−1/2 
+
+> n
+
+) almost surely, with zero allocation error at deterministic sizes, and so ∥Pn − Pτ∥□ → 0. The sampled balance-sheet and reserve characteristics also converge as step functions in L1
+
+by Lemma 17. This applies to ¯ p, e, h, ν and the bounded reciprocal of ¯ p on A, extended by zero 24 STRATEGIC REPAYMENT ON GRAPHONS 
+
+off A. Set h and ν to zero o ff A for the step comparison. Define the continuum and step best responses on all [0 , 1]-valued profiles by using the corresponding inverse liability in the clipped index, which gives zero o ff the respective active set. To compare their inflows, first replace Pn
+
+by Pτ at the sampled obligation schedule and then replace that schedule by ¯ p. The uniform L1
+
+error for 0 ≤ f ≤ 1 is bounded by 2 pmax ∥Pn − Pτ∥□ + ∥Pτ∥∞∥ ¯p ◦ Tn − ¯p∥1 by the cut estimate of Proposition 15. The same bound applies to nominal inflows with f = 1. Limiting inflows are uniformly bounded. Together with convergence of the other characteristics and Lipschitz clipping, this gives uniform L1 convergence of the step best responses to the continuum response on that strategy set. The limiting response has relatively compact image in L1, as in Proposition 15. On the probability-one event just constructed, every sequence of step fixed points therefore has an L1-convergent subsequence whose limit is a continuum fixed point. Both step and continuum profiles take values in [0 , 1], so L1 convergence implies L2 convergence. If (23) failed, a sequence of step fixed points would stay a positive L2 distance from Eτ, contradicting the subsequence conclusion. A singleton Eτ gives (24). □
+
+Proof of Theorem 6. Extend the clipped a ffi ne formulas for Bτ and the sorted step response Bstep 
+
+> n
+
+to all of L2(I), setting responses to zero o ff their respective active sets. Let C clip input profiles to [−1, 2], and define ̂ B = Bτ ◦ C and ̂ Bn = Bstep  
+
+> n
+
+◦ C. These maps are continuous. Their outputs are in [0 , 1], so their fixed points are unchanged by input clipping. The limit map is compact because 
+
+Mτ is Hilbert–Schmidt and the input and output clips are Lipschitz. The finite map has bounded image in the n-dimensional space of step functions. The proof of Theorem 5 gives uniform L1 convergence of the response maps for inputs valued in [ −1, 2] as well. The cut norm estimate applies separately to the positive and negative parts of each bounded input, and the errors from sampling the type characteristics have the same bounds up to constants. Since the response values lie in [0 , 1], 
+
+∆n = sup  
+
+> f∈L2(I)
+
+∥̂ Bn( f ) −̂ B( f )∥2 −→ 0 almost surely .
+
+Let L0u = 1J Mτ(1Au) on L2(I), where the output is extended by zero o ff A. The kernel bound gives ∥Mτ(C f − s⋆)∥∞ ≤ c∥ f − s⋆∥2 for a finite constant c. Thus, for f su ffi ciently near s⋆ in L2,the output clip of the continuum response uses the same regions Z, J, F as at s⋆. Furthermore 
+
+∥C f − f ∥1 ≤ ∫   
+
+> {| f−s⋆|≥ 1}
+
+| f − s⋆| ≤ ∥ f − s⋆∥22, because s⋆ takes values in [0 , 1]. Boundedness of 
+
+Mτ : L1(A) → L∞(A) consequently gives 
+
+∥̂ B( f ) − s⋆ − L0( f − s⋆)∥2 ≤ c′∥ f − s⋆∥22
+
+for a finite constant c′. The operator L = Id − L0 is invertible: its equation first fixes the coordinates outside J, then solves with Id − Mτ, JJ on J.Consider Hn( f ) = L−1(̂ Bn( f ) − L0 f ). This is a continuous compact map on a closed ball about 
+
+s⋆, since ̂ Bn and L0 are compact there. If ∥ f − s⋆∥2 ≤ r for su ffi ciently small r, then 
+
+∥Hn( f ) − s⋆∥2 ≤ ∥ L−1∥(∆n + c′r2).
+
+For ∆n > 0 and su ffi ciently large n, take r = 2∥L−1∥∆n. The bound places Hn within this ball, so Schauder’s fixed-point theorem gives a fixed point there. If ∆n = 0, s⋆ itself is fixed by ̂ Bn.The equation f = Hn( f ) is equivalent to f =̂ Bn( f ). The finite equilibria constructed above have distance O(∆n) from s⋆. □EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 25 
+
+Corner equilibria Proof of Proposition 7. Apply Lemma 16 to F = {1A, ζ 0/V0}. Both receipt errors are at most 
+
+E with failure probability at most 14 ne −ℓ = α. For the zero strategic profile the a ffi ne index changes from its sampled continuum value by at most ∥ν∥∞ E/pmin . For the full strategic profile it changes by at most E/pmin , as actual and contractual inflows coincide. Condition (27) keeps both corners fixed, so they are the sampled extrema. If An = ∅, the zero profile is the only feasible profile and both corners coincide. Otherwise, the finite mechanical operator satisfies (M0,nRnζ0)i ≤ ζ0(xi)−1+V0 E/pmin ≤ ζ0(xi)−1/2 on active banks. Hence the mechanical response is a contraction in the weighted maximum norm with weights ζ0(xi). Its unique equilibrium is full early payment, since full strategic repayment is feasible. Intersecting the receipt-error event with 
+
+An ≠ ∅ and using Pr( An = ∅) = (1 − | A|)n gives the joint probability bound. □
+
+Proof of Corollary 8. Apply Lemma 16 to 1A. The error in each sampled nominal receipt tends to zero uniformly almost surely. Under (26), the sampled a ffi ne index therefore remains weakly below zero at the zero profile and weakly above one at the full profile. These are the extremal strategic equilibria. If ρ(M0,τ ) < 1, Theorem 9 with h = ν = 0 gives eventual almost-sure mechanical uniqueness. The full profile is a mechanical fixed point because full strategic repayment is feasible. □
+
+Bank-level and aggregate approximation Proof of Theorem 9. Put T = Mτ. Boundedness of Pτ, ¯ p and (1 + ν)/ ¯p makes T : L2(A) → L∞(A)bounded. The spectral-radius assumption implies that ∑k≥0 T k1A converges in L2(A). The same series converges in L∞(A) after its first term, by applying T : L2(A) → L∞(A) to its partial sums. Its sum ζ satisfies ζ ≥ 1 and T ζ = ζ − 1A ≤ βζ , with β = 1 − 1/∥ζ∥∞. Positivity of T and nonexpansiveness of clipping imply that Bτ is a contraction in the norm ess sup x∈A |u(x)|/ζ (x), so 
+
+sτ is unique. Apply Lemma 16 to 1A, sτ, ζ , extending ζ by zero o ff A. Almost surely, eventually, 
+
+|Bn(Rn sτ) − Rn sτ| ≤ CRrn1An , MnRnζ ≤ (β + CM rn)Rnζ on An.
+
+The first bound follows from (22), using KnRn1A for the nominal inflow. The second follows from 
+
+T ζ ≤ βζ and ζ ≥ 1. On the same event the sample map is a contraction in max i∈An |ui|/ζ (xi) once 
+
+β + CM rn < 1. The weighted norm of its fixed-point error is bounded by the weighted residual of Rn sτ divided by 1 − β − CM rn. Multiplying by ∥ζ∥∞ gives (28). Both profiles are zero at all sampled inactive types, so (A.4) and Lemma 17 give the L2 limit and rate. □
+
+Proof of Corollary 10. Replacing s(n) by Rn sτ changes the sample ratio by at most the maximum error in (28). Hoe ff ding’s inequality and Borel–Cantelli give almost-sure convergence of the remaining ratio since ∫ 
+
+> I
+
+¯p(x) d x > 0. The mechanical best response sets h = ν = 0. Its positive linear part M0,τ is dominated by Mτ, hence has spectral radius at most ρ(Mτ) by the operator norm comparison of their powers on L2(A). Theorem 9 and the same empirical-average argument then apply to the mechanical equilibrium. □
+
+Lemma 16 implies, for each fixed bounded profile f ,
+
+∥U n(Rn f ) − RnUτ( f )∥∞ = O(rn) almost surely . (A.5) The same lemma bounds the induced maximum norm ∥Mn∥∞ by a deterministic constant eventually almost surely. Indeed, the active row sums are (1 + νi)¯ z(n) 
+
+> i
+
+/ ¯pi, and nominal inflows are uniformly close to their bounded continuum counterparts. 26 STRATEGIC REPAYMENT ON GRAPHONS 
+
+Proof of Proposition 11. For a fixed integer t, apply (A.5) to the first t continuum iterates from 
+
+0 and 1A. The maximum-norm Lipschitz bound ∥Mn∥∞ and the Lipschitz property of clipping give ∥Btn(Rn f ) − Rn Bt
+
+> τ
+
+( f )∥∞ = O(rn) for f ∈ { 0, 1A}, almost surely by induction. Taking the intersection of these probability-one events over integer depths gives a single event for all fixed t.By monotonicity, these two sampled iterates bound every sampled equilibrium from below and above. The continuum iterates converge monotonically almost everywhere to their respective limits, hence also in L1. Boundedness of Pτ, ¯ p and ν, together with the positive lower bound on active ¯ p, gives ∥Bτ(u) − Bτ(v)∥∞ ≤ C∥u − v∥1 for a finite constant C. Applying Bτ once more gives uniform convergence in essential supremum. Choose t so that the continuum bounds are within 
+
+ε/ 2 of their limits. The corresponding almost-everywhere inequalities hold at the sampled types with probability one. □
+
+Proof of Theorem 12. If J is null, (A.5) preserves the strict saturation signs at Rn s⋆. The bound on ∥Mn∥∞ preserves them on a deterministic neighbourhood, where the clipped response is the constant Rn s⋆.Otherwise let wJ = ∑k≥0 Mk 
+
+> τ, JJ
+
+1J on J and extend it by zero elsewhere. The series converges in 
+
+L2(J) by the spectral-radius condition. It satisfies wJ = 1 + Mτ, JJ wJ almost everywhere on J, with 
+
+wJ ≥ 1. Since the kernel is bounded, Mτ, JJ maps L2(J) into L∞(J), so WJ = ∥wJ ∥∞ < ∞. Since J
+
+has positive measure, Jn is nonempty eventually almost surely. The inflow approximation applied to wJ gives the following inequality for the principal submatrix ( Mn)Jn Jn , eventually almost surely: (Mn)Jn Jn (RnwJ )Jn ≤ (RnwJ )Jn − 12 1 ≤
+
+(
+
+1 − 12WJ
+
+)
+
+(RnwJ )Jn .
+
+Thus the interior submatrix has operator norm at most 1 −1/(2 WJ ) in the weighted maximum norm max i∈Jn |vi|/wJ (xi). Fix repayments on Zn and Fn to zero and one and solve the a ffi ne equation on 
+
+Jn. The inverse of Id − (Mn)Jn Jn exists and has weighted norm at most 2 WJ . By (A.5), the resulting profile di ff ers from Rn s⋆ in maximum norm by O(rn) almost surely. It remains interior on Jn and retains the required a ffi ne signs on Zn, Fn by (25), (A.5) and the row-sum bound. It is therefore an equilibrium. For a su ffi ciently small deterministic radius, every profile in the corresponding neighbourhood has those same a ffi ne signs, including an a ffi ne index strictly between zero and one on Jn. Every equilibrium there solves the same invertible system. In either case, if s⋆ = s−, the least sampled equilibrium is below the constructed equilibrium by monotonicity and above Rn s⋆ − ε1An eventually almost surely by Proposition 11. It therefore lies in the same neighbourhood eventually almost surely. The greatest case follows by reversing the inequalities. Equation (A.4) and Lemma 17 give the L2 convergence of the matched branch. □
+
+Receipt dispersion and realised kernel norms 
+
+When γ stays fixed, the maximum over i of the absolute di ff erence between the conditional variance in (21) and ( Kτ ¯p)( xi)/(γ + 1) tends to zero in probability. The mean-weight part of Lemma 16 applies with f = ¯p after rescaling, and the w2 
+
+> ki
+
+terms vanish because the maximum weight is of order 1 /n. At types with positive limiting contractual claims, sampled claims retain positive conditional variance. Section V shows how this dispersion can a ff ect aggregate repayment. Equilibrium consistency can coexist with a diverging squared L2 norm of the realised liability kernel. Let Pn be the step kernel with values nΠki on the sampled debtor–creditor cells of area 1/n2. Then ∥Pn∥22 = ∑k∈An
+
+∑i Π2
+
+> ki
+
+. By (20) and (A.3), its conditional mean is |An|/(γn + 1) + O(1) on the high-probability normalisation event. Its conditional variance is at most its mean, because the row concentrations are conditionally independent and lie in [0 , 1]. If γn/ log n → ∞ and EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 27 
+
+γn = o(n), Chebyshev’s inequality and |An|/n → | A| give ∥Pn∥22/[n|A|/(γn + 1)] → 1 in probability. Creditors’ receipts can therefore concentrate even when the debtor rows’ squared share sums decay more slowly than the dense-row benchmark 1 /n.
+
+D. The fixed-concentration limit Proof of Theorem 13. Let Un, Vn, Dn be the sets of sampled banks in the three blocks and put 
+
+m = |Un|, ℓ = |Vn|. Hoe ff ding’s inequality and Borel–Cantelli give convergence of all block shares to 1 /3 almost surely, including for fresh draws at each n. Eventually all three blocks are represented and ℓ ≥ 2, so there are no fallback rows and the finite support is acyclic. Fix 
+
+j ∈ Vn. Its early receipts are Z j,n = ¯z(n) 
+
+> j
+
+= ∑i∈Un Πi j , since upstream banks pay one and owe one. Conditional on the types x, the shares Πi j for this j are independent across i ∈ Un, with law Beta( γ/ℓ, γ − γ/ℓ ). Put a = γ/ℓ and write B for the beta function. Then 
+
+ℓ 𝔼 [1 − e−tΠi j | x] = ℓ
+
+B( a, γ − a)
+
+∫ 10
+
+(1 − e−tx )xa−1(1 − x)γ−a−1 dx .
+
+The prefactor tends to γ and the integrand is bounded by t(1 − x)γ/ 2−1 for ℓ ≥ 2. Dominated convergence, followed by raising the single-row Laplace transform to the power m, gives (30) along any count sequence with ℓ → ∞ and m/ℓ → 1. The Poisson sum exists because ∫ x μγ(dx ) =
+
+1, and its transform follows by truncating jumps away from zero and taking the limit. The conditional mean of RR n is ( m + ℓ 𝔼 [min {Z j,n, 1} | x]) /(m + ℓ), which converges to 1 − Dγ
+
+by the continuity theorem for Laplace transforms and bounded continuity of z 7 → min {z, 1} on [0 , ∞). Changing one upstream row moves at most two units of total downstream repayment, since the row shares sum to one and the cap is 1-Lipschitz. The conditional probability of a deviation of size ε from the mean is thus at most 2 exp[ −ε2(m + ℓ)2/(2 m)]. This is summable when each block count lies within n/12 of n/3, as are the probabilities of the complementary count event. Borel–Cantelli gives the almost-sure limit in (31). The k-th cumulant of Zγ is γB( k, γ ). In particular, the mean is one and the variance is 
+
+σ2 
+
+> γ
+
+= (γ + 1) −1 > 0, so Pr( Zγ < 1) > 0. For ( Zγ − 1) /σ γ, Taylor expansion bounds the di ff erence between its log characteristic function and −t2/2 by |t|3γB(3 , γ )/(6 σ3
+
+> γ
+
+) → 0. The normal limit and unit variance give convergence of the expected negative part by uniform integrability, proving (32). □
+
+Proof of Proposition 14. Write μγ(dx ) = γx−1(1 − x)γ−11(0 ,1) (x) dx for the Lévy measure. Its size-weighted measure xμγ(dx ) is the probability law of Bγ ∼ Beta(1 , γ ). For the nondecreasing Lévy process X(γ) whose time-one law is Zγ, the generator for a Lipschitz payo ff f at w ≥ 0 is 
+
+Lγ f (w) =
+
+∫ 10
+
+( f (w + x) − f (w))μγ(dx ) = 𝔼 
+
+[ f (w + Bγ) − f (w)
+
+Bγ
+
+]
+
+.
+
+To verify the formula, first restrict jumps to x > ϵ and di ff erentiate the compound Poisson expectation at time zero. Restoring the smaller jumps changes the di ff erence quotient in time by at most Lip( f ) ∫ ϵ 
+
+> 0
+
+xμγ(dx ), uniformly in w. This tends to zero as ϵ ↓ 0. For convex f the quotient in the expectation increases weakly with the jump size. If γ1 < γ 2,the tail formula Pr( Bγ > b) = (1 − b)γ for b ∈ [0 , 1] therefore yields Lγ1 f ≥ L γ2 f . Interpolate between the time-one laws using independent processes and put Wt = X(γ1) 
+
+> t
+
++ X(γ2)1−t . Di ff erentiating the two convolution semigroups gives 
+
+ddt 𝔼 f (Wt) = 𝔼 [(Lγ1 − L γ2 ) f (Wt)].28 STRATEGIC REPAYMENT ON GRAPHONS 
+
+To see the derivative, for a small d > 0 condition both expectations on X(γ1) 
+
+> t
+
++ X(γ2)1−t−d. The remaining increments have time length d in the two respective processes. The uniform time-zero generator formula and stochastic continuity give the displayed derivative. For f (w) = (1 − w)+,the generator di ff erence is strictly positive at 0 < w < 1. Indeed, the quotient is −1 for jumps up to 1 − w and is strictly increasing thereafter, where the beta tails are strictly ordered. Each Wt has mean one, positive variance and no atom at zero because its Lévy measure has infinite total mass. Thus Pr(0 < Wt < 1) > 0, proving strict inequality of the expectations at the endpoints. Finally the log Laplace transform of Zγ is 𝔼 [(exp( −uB γ) − 1) /Bγ] for u ≥ 0. As γ ↓ 0, Bγ
+
+converges to one and the expression converges to exp( −u) − 1, the log Laplace transform of Poisson(1). The bounded continuous payo ff (1 − z)+ then gives the gap limit, since it equals one at zero and vanishes at every positive integer. □
+
+Derivation of (33) . At γ = 1, the change of variable x = e−u sends dx /x to unit Lebesgue intensity. The first Poisson arrival and independence of the remaining arrivals give Z1
+
+> d
+
+= U0(1 + Z′
+
+> 1
+
+), with U0
+
+uniform on (0 , 1) and Z′ 
+
+> 1
+
+an independent copy of Z1. Integrating over U0 gives D1 = 𝔼 [(1 +Z1)−1]/4. For L1(t) = 𝔼 [e−tZ 1 ], (30) implies ( tL 1(t)) ′ = e−t L1(t), so 
+
+𝔼 [(1 + Z1)−1] =
+
+∫ ∞
+
+> 0
+
+e−t L1(t) dt = lim  
+
+> t→∞
+
+tL 1(t).
+
+Integration by parts gives 
+
+∫ t
+
+> 0
+
+1 − e−u
+
+u du = (1 − e−t) log t −
+
+∫ t
+
+> 0
+
+e−u log u du = log t + γE + o(1) .
+
+The last equality uses Γ′(1) = −γE. By (30) the displayed limit is e−γE . □EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 29 
+
+Appendix B: Sampling error and movement of the continuum target Use the four-block kernel from Section VI.B and set e = 9/20, h = 1/4 and ν = 3/20 on the debtor blocks. The active banks’ common contractual claim rτ from (34) takes three values (r1, r16 /25 , r2/5) = (16 /25 , 5/8, 7/10). The continuum feedback radius (23 /20) rτ is less than one and the unique equilibrium is interior and symmetric. Its aggregate repayment rate is RR τ = 1/5 − (3 /20) rτ
+
+1 − (23 /20) rτ
+
+with (RR 1, RR 16 /25 , RR 2/5) =
+
+( 13 33 , 17 45 , 19 39 
+
+)
+
+.
+
+The mechanical population benchmark is uniquely full at all three targets, since e + rτ > 1 and 
+
+rτ < 1. Let RR n,τ be the aggregate equilibrium rate in a finite network sampled at τ with a unique equilibrium. The signed di ff erence from the original continuum prediction decomposes exactly as RR n,τ − RR 1 = (RR n,τ − RR τ) + (RR τ − RR 1). (B.1) The sampling error RR n,τ − RR τ includes variation in the sampled population and realised exposures. It converges to zero almost surely under γn = 4n. The change in the continuum target RR τ − RR 1 is zero at τ = 1 and can have either sign under sharpening. At both sharpened targets the predecessor link has zero weight in the population. At τ = 16 /25, the share owed to pure creditors rises from 0 .36 to 0 .375, reducing active banks’ contractual claims and lowering the equilibrium repayment rate by 1 .62 percentage points. Sharpening to 
+
+τ = 2/5 reduces the share owed to pure creditors to 0 .30, increasing the repayment rate by 9 .32 points relative to RR 1. The equilibrium rate increases in rτ throughout the interior regime. In this example, pruning the same set of links yields opposite changes relative to the original kernel because the remaining claims are allocated di ff erently. The sampler fixes each debtor’s total obligations and allows creditor totals to move, so the comparison includes changes in contractual claims. Figure B.1 reports 48 independent synthetic replications per size. Within each replication, all three values of τ use the same sampled types and conditionally independent Dirichlet allocations, with γn = 4n. Each of the 576 finite games passed the contraction certificate ∥Mkn∥∞ < 1 for some positive integer k. Extremal iteration bracketed each equilibrium to within 10 −10 in maximum norm. Table B.1 separates the two terms at the largest sample size. The finite rates cluster around their own targets as size increases. In particular, the gap from the original prediction under stronger sharpening remains large even when the sampling error is small. Table B.1: Signed repayment di ff erences at n = 2,048 in percentage points Sharpening τ
+
+Change in target Median sampling error Median total di ff erence Median absolute sampling error 1 0.00 −0.01 −0.01 0.88 16 /25 −1.62 +0.06 −1.55 0.80 2/5 +9.32 −0.03 +9.30 1.56     
+
+> The sampling and total di ff erences are RR n,τ −RR τand RR n,τ −RR 1. Values are rounded independently. The seed is 831729, using NumPy’s PCG64. 30 STRATEGIC REPAYMENT ON GRAPHONS
+
+Figure B.1: Finite repayment rates and continuum targets. Dots show the median and whiskers span the 10th to 90th percentiles across 48 draws at each size and sharpening parameter. The dashed line is the original continuum prediction RR 1. The solid line in each sharpened case is the corresponding target RR τ.Appendix C: Details for the four-block experiment 
+
+Calibration and computation. The calibrations with h > 0 can be generated using a unit exponential normalised funding shock, δ/χ = exp( −1), baseline funding scale ω = h and response coe ffi cient ψ = ν. This gives c = 1. The experiment in Section VI.C samples 48 independent networks per size and concentration, with uniform types and the Sparsemax–Dirichlet allocation (18). Its first three concentration regimes, 4 n, √n, (log n)2, satisfy γn/ log n → ∞ . The fourth regime, 2 log n, has γn → ∞ , as required for L2 persistence under nondegeneracy. The fifth holds concentration fixed at 12. We test the corner conditions at their unclipped indices. When a corner fails, monotone iteration starts at the corresponding endpoint, terminates once the maximum update is below 10 −11 , and verifies the clipped residual. To check the intermediate branch, we solve (Id − Mn)s = gn on the active debtor coordinates in the first eight draws in every size and concentration cell. Here gn and Mn are the intercept and linear part of the sampled a ffi ne index before clipping. A candidate counts only when its active coordinates lie in (10 −8, 1 − 10 −8) and the maximum absolute clipped residual is at most 10 −9. At 
+
+n = 4,096, the median maximum deviation from 103 /187 was 0 .0014 with γn = 4n and 0 .0551 with fixed 12. In a typical draw, the projected rows o ff er about 2,050 potential counterparties. Median e ff ective counterparty counts at this size are 1,159.7 with 4 n and 14.1 with fixed 12. 
+
+Uniqueness of finite mechanical clearing. Let s± 
+
+> Φ,i
+
+be the greatest and least mechanical repay-ment fractions. In monetary units write p± 
+
+> Φ,i
+
+= ¯pi s± 
+
+> Φ,i
+
+and set di = p+Φ,i − p−
+
+> Φ,i
+
+. Let D0 = {i : di > 0}.The mechanical cap is 1-Lipschitz in cash units, so di ≤ ∑ j Π ji d j. Summing over D0 forces every debtor in D0 to allocate its entire row to D0. Every bank there has p− 
+
+> Φ,i
+
+< ¯pi and strictly positive opening cash, so p− 
+
+> Φ,i
+
+= ei + ∑ j Π ji p− 
+
+> Φ,j
+
+. Positive opening cash and nonnegative outside receipts imply payments strictly greater than internal receipts when summed over D0. Row closure makes them equal, a contradiction. Thus D0 is empty. We test full mechanical clearing by its cap condition and use monotone iteration if that condition fails. 
+
+Failure of the exact corners under fixed concentration. Fix γ > 0 in the coexistence calibration. When the sampled block masses are close to 1 /4, the strict Sparsemax threshold eliminates the weaker active link, and the total mean share to the successor block tends to 9 /10. Conditional on EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 31 
+
+the types, each successor bank’s contractual claims are a sum of m independent Beta( γrsucc  
+
+> n
+
+/ℓ, γ (1 −
+
+rsucc  
+
+> n
+
+/ℓ )) allocations, where m and ℓ are the sizes of the predecessor and successor blocks and 
+
+rsucc  
+
+> n
+
+is the common projected share allocated to the successor block by a predecessor row. Since 
+
+rsucc  
+
+> n
+
+→ 9/10 and m/ℓ → 1, the Laplace-transform argument of Theorem 13 gives a limiting claim 
+
+Z with intensity 910 γx−1(1 − x)γ−1 dx on 0 < x < 1. For any a > 0, 𝔼 [( a − Z)+] > 0, since there is positive probability of no jumps above a small cuto ff . Independently, the sum below the cuto ff is less than a with positive probability by Markov’s inequality when the cuto ff makes its mean less than a/2. Changing one predecessor row changes the block average of ( a − ¯z(n) 
+
+> i
+
+)+ by at most 2 /ℓ . The Efron–Stein inequality thus bounds its conditional variance by 2 m/ℓ 2. Taking a = 52 /115 shows that the block average converges in probability to a positive number. With probability tending to one, at least one active bank therefore has claims below 52 /115, violating the freeze condition ¯ z(n) 
+
+> i
+
+≥ 52 /115 and the full-payment condition ¯ z(n) 
+
+> i
+
+≥ 12 /25 at that bank. 
+
+A partial freeze. Add a fifth block and give each block mass 1 /5, preserving the original outgoing block shares. The new block sends its debt only to the pure creditors and has ¯ p = 1, 
+
+e = 2 and h = ν = 0, which is consistent with any ω > 0 and δ ≥ χ. The three original debtors’ responses are una ff ected. At τ = 7/20 the least equilibrium has zero early payment in the original debtor blocks and full payment in the new block, for an aggregate early repayment rate of 1 /4. Appendix D: Fixed-concentration calculations In the three-block economy of Section V, Theorem 13 gives the limiting shortfall Dγ = 12 𝔼 [(1 −
+
+Zγ)+], where Zγ is the sum of the points of a Poisson random measure on (0 , 1) with intensity 
+
+μγ(dx ) = γx−1(1 − x)γ−1 dx . The receipt variable Zγ has mean one and variance σ2 
+
+> γ
+
+= 1/(γ + 1). Let Y = Zγ − 1. The fourth central moment satisfies 
+
+𝔼 [Y4] = 3σ4 
+
+> γ
+
++ γB(4 , γ ) ≤ 3σ4 
+
+> γ
+
++ σ2
+
+> γ
+
+,
+
+where B is the beta function. Since 𝔼 [Y] = 0, Dγ = 𝔼 |Y|/4. Hölder’s inequality gives 𝔼 |Y| ≥ 
+
+σ3
+
+> γ
+
+/ √𝔼 [Y4], yielding 
+
+Dγ ≥ 14 √(γ + 1)( γ + 4) .
+
+The bound decays as γ−1, while the gap decays as γ−1/2.
+
+A. Confidence-sensitive reserves 
+
+When wholesale counterparties in U pay in full, their payments to the dealers in V equal the dealers’ contractual claims, so there are no missed receipts on that link. Set hU = 1 − q so that the counterparties pay q ∈ (0 , 1), and keep eU = eV = 1. Set a = 1 − hV ∈ [0 , 1) and 0 < ν V = ν < q/(1 − q), so b = q − ν(1 − q) > 0. A dealer owed ¯ z receives q¯z and raises desired reserves by ν(1 − q)¯ z. It pays min {1, a + b¯z}. The bounded-di ff erences argument for aggregate repayment applies to this capped linear function. The limiting finite repayment and the continuum repayment are, respectively, 
+
+> 12
+
+(q + 𝔼 [min {1, a + bZ γ}]), 12
+
+(q + min {1, a + b}).32 STRATEGIC REPAYMENT ON GRAPHONS 
+
+Table D.1: Limiting early-payment shortfall under fixed concentration 
+
+γ Gap Dγ Limit 1 − Dγ Moment lower bound 1 0.14036 0.85964 0.07906 4 0.08860 0.91140 0.03953 16 0.04820 0.95180 0.01356 64 0.02471 0.97529 0.00376 100 0.01983 0.98017 0.00244             
+
+> Numerical entries use a discrete Fourier transform of the compound-Poisson law obtained by rounding each jump to adjacent grid points with its conditional mean preserved. The mesh is 2 −16 .For a grid width dand γ≥1, the gap error from rounding is at most d
+> 2
+> √γ(1 +log(1 /d)/4), by integrating the rounding variance against μγ. At grid period 16, the wrap-around error is at most
+> 12exp(15 −16 log 16), since each rounded jump is at most one and the sum has mean one. Together these bounds are below 0 .00015 for the values shown. The discrete intensities are integrated numerically using Gauss–Legendre quadrature. The replication code checks agreement across two grid resolutions and quadrature orders.
+
+By concavity, the sampled limit is strictly below the continuum rate: Zγ has positive probability on both sides of the cap threshold (1 − a)/b > 0. For its upper tail, arbitrarily many Poisson jumps can occur in a fixed interval bounded away from zero. For its lower tail, exclude jumps above a small cuto ff and apply Markov’s inequality to the independent sum of smaller jumps, whose expectation tends to zero with the cuto ff .Fix a = 1−q and vary ν within the stated range at fixed q. Continuum dealers repay 1 −ν(1 −q), and the aggregate sampling gap is 12 𝔼 [( bZ γ −q)+]. Raising ν lowers b, reducing both the continuum rate and the sampling gap. Choosing a = 1 − b puts continuum dealers exactly at their cap and gives gap bD γ. The gap remains positive for 1 − b < a < 1, when their continuum resources strictly exceed the cap. Appendix E: Smooth-kernel diagnostics Let A = [0 , 0.8] and P(x, y) = 1 + 0.5 cos(2 π(x − y)) on active rows, with P = 0 o ff A. On A, set ¯p(x) = 1 + x and e(x) = 0.3. The normalised funding shock is generalised Pareto with shape 1/2 and unit scale. With χ = 1.2, δ = 1 and ω = ψ = 0.5, the reserve and receipt-sensitivity coe ffi cients are h = ν = √1.2 − 1. We use the canonical sampler at τ = 1 and use the realised contractual claims ¯ z(n) 
+
+> i
+
+in the sampled best response (22). The cosine addition formula reduces continuum inflows to three moments of the monetary payment profile. In the norm ∥ f ∥1, ¯p = ∫ 
+
+> A
+
+¯p(x)| f (x)| dx, the continuum feedback operator has norm bounded by (1 + ν)(0 .8 + sin(0 .8π)/(2 π)) < 1, so the continuum equilibrium is unique. The 200,000-point midpoint rule gives RR 1 = 0.705867, and doubling the grid changes the evaluated repayment profile by less than 10 −10 on a uniform check grid. Table E.1 separates two experiments with 12 independent draws per specification. At n = 3,200, Panel A reports the mean signed di ff erence RR n,1 − RR 1 and the standard deviation of the sampled rates RR n,1. Panel B reports the mean of max i∈An |s(n) 
+
+> i
+
+− s1(xi)| at increasing sizes with γn = n,illustrating Theorem 9. Weighted contraction certifies uniqueness in all 96 draws. Iteration from the two lattice endpoints brackets each numerical repayment profile to within 10 −9 in maximum norm. The code uses PCG64 with seed 548902 and records the draws and summary statistics. EL KAISSI: STRATEGIC REPAYMENT ON GRAPHONS 33 
+
+Table E.1: Aggregate repayment and bank-level errors under a smooth kernel 
+
+Panel A. Fixed size n = 3,200 
+
+γ Mean shift Rate SD 5 −0.124 0.023 20 −0.049 0.030 5 √n −0.015 0.029 
+
+Panel B. Growing size, γn = nn Mean maximum error 200 0.225 400 0.170 800 0.142 1,600 0.119 3,200 0.081 Appendix F: Synthetic core–periphery stress test 
+
+Calibration. In the stress test of Section VI.D, let C, R, D denote the core, periphery and cash creditors. Their masses are 1 /10 , 7/10 , 1/5. The marks and the constant a ffi nity Q(x, y) on each debtor–creditor rectangle are given in Table F.1. In Q(x, y) = W(ϕ(x), φ (y)), ϕ and φ return the sender and receiver group labels, respectively, and W is the table of a ffi nity scores. All quantities are in normalised units. The parameters and counterparty counts are illustrative. Table F.1: Core–periphery marks and directed a ffi nity scores                             
+
+> Debtor group ¯pehνQ·CQ·RQ·D
+> Core 43.95 2.05 1.55 3.0 0.6 1.4 Periphery 11.10 0.05 01.1 0.9 1.3 The creditor group Dhas ¯ p=0 and a zero a ffi nity row. Each active row integrates to one, so the starting relative-liability kernel is P1=Q.
+
+Population benchmarks. The response is constant within each block, and the periphery always pays one under the stated marks. Write as C + b for a core bank’s receipts when the core pays fraction sC . Here a and b are the claims on the core and periphery, respectively, per core bank. The core response is min {1, max {0, (eC − hC + b − νC a + (1 + νC )as C )/ ¯pC }} .
+
+At τ = 1, ( a, b) = (6 /5, 77 /100), giving a contraction and sC = 81 /94. At τ = 1/5, Sparsemax gives outgoing block shares (13 /15 , 0, 2/15) and (3 /20 , 7/20 , 1/2) for the core and periphery, respectively. Then ( a, b) = (52 /15 , 21 /20). The zero core repayment profile is a fixed point because the unclipped intercept is negative. Full payment is a fixed point because the unclipped index at one exceeds one. Thus (0 , 1) and (1 , 1) are the least and greatest repayments of the two debtor groups. The core and periphery owe 2 /5 and 7 /10 in total, respectively. The least aggregate repayment rate is 7 /11. The sharpened target claims per bank are (271 /60 , 7/20 , 121 /60). The maximum-entropy benchmark has the same claim and liability margins. Set PME (x, y) = ¯z1/5(y)/(11 /10) on active rows and zero elsewhere. Normalising nominal liabilities by their total turns them into a joint density with specified debtor and creditor marginals. Its cross-entropy with the product of those marginals is fixed. Relative entropy is minimised at that product, giving the stated benchmark. In the resulting core response, a = 271 /165 and b = 1897 /660. Its intercept is positive and its slope 34 STRATEGIC REPAYMENT ON GRAPHONS 
+
+exceeds one, so the unique strategic equilibrium is full. All three population benchmarks have unique full mechanical clearing. With reserves suppressed, peripheral payments alone make full core payment feasible in each of them. 
+
+Draws and sensitivity. Each network contains 60 core banks, 420 periphery banks, and 120 cash creditors. We condition on these counts, mask the diagonal, and apply the row normalisation, Sparsemax and Dirichlet steps of (18). For each finite-concentration specification we generate 120 independent allocations with NumPy’s PCG64 and seed sequence (274339 , j, k), where j
+
+indexes the scenarios in script order and k indexes draws, both starting at zero. At γ = ∞ the projected weights give a single deterministic allocation. Monotone iteration from zero and full payment gives numerical extrema with maximum clipped residual at most 10 −11 . All 602 matrices satisfy the full mechanical clearing condition at every debtor. Strictly positive opening liquidity ensures mechanical uniqueness by the argument in Appendix C. Table F.2 reports the sensitivity to Sparsemax temperature and Dirichlet concentration. Table F.2: Sensitivity of the synthetic finite-network stress test 
+
+τ γ
+
+Least rate 5th / 50th / 95th Greatest median Eff ective count Claims deviation 1 ∞ 94.67 /94.67 /94.67 94.67 559.40 66.26 1 16 92.07 /94.10 /95.90 94.10 17.78 67.58 0.30 16 63.84 /64.19 /64.72 99.99 17.40 25.79 0.20 ∞ 63.64 /63.64 /63.64 100.00 327.42 0.59 0.20 8 63.79 /64.13 /64.68 100.00 9.71 26.87 0.20 16 63.64 /63.72 /63.93 100.00 17.18 19.86 0.20 32 63.64 /63.64 /63.67 100.00 30.75 14.22 Repayment rates and claim deviations are in percent. E ff ective count is the median across draws of the active-row mean of 1 / ∑j Π2
+
+> i j
+
+. Claims deviation is the median of ∑i |¯z(n) 
+
+> i
+
+− ¯z1/5(xi)|/ ∑i ¯pi, with both sums over all banks and the same target in every row. At (1 /5, 16), the medians of within-group row means are 15 .02 for the core and 17 .49 for the periphery.

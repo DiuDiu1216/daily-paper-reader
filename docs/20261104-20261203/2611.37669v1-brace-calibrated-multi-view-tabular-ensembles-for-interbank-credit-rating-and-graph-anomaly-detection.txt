@@ -1,0 +1,795 @@
+Title: BRACE: Calibrated Multi-View Tabular Ensembles for Interbank Credit Rating and Graph Anomaly Detection
+
+URL Source: https://arxiv.org/pdf/2611.37669v1
+
+Published Time: Mon, 30 Nov 2026 05:34:37 GMT
+
+Number of Pages: 23
+
+Markdown Content:
+## BRACE: Calibrated Multi-View Tabular Ensembles for Interbank Credit Rating and Graph Anomaly Detection 
+
+Zihe Wei, Zilong Yang, and Sheng Xiang (B)
+
+School of Computer Science and Technology, Tongji University, Shanghai, China 
+
+{weizihe, 2353257, xiangsheng}@tongji.edu.cn 
+
+Abstract. Risk assessment on networked entities is essential for credit rating and graph anomaly detection. Traditional tabular approaches focus on isolated node features, overlooking historical transitions and relational context. Graph-based techniques, particularly Graph Neural Networks (GNNs), advance node-level modeling using relational informa-tion. However, in real-world benchmarks, topologies span reconstructed bank exposures and heterophilous, disconnected anomaly graphs under shifting priors. Existing GNN and graph-flattening methods, though ef-fective in some scenarios, struggle to separate informative edges from noise. To address these challenges, we propose a novel framework, Bank Rating with Calibrated Ensembles (BRACE), decoupling views from calibrated decisions. Specifically, our approach pairs tabular foundation priors with convex log-score pooling under uncertain graph quality. Bank-ing panels are first converted into ego and historical-transition views, whereas static anomaly graphs form ego, relational, and deflated Beta wavelet views in BRACE-Ultra . Then we cross-fit tabular foundation models, plus cutoff-realigned historical heads on panels, gating views via KKT-certified log-score pooling. Furthermore, bias-corrected tem-perature scaling, panel MAP-EM, and F1-aligned decoding calibrate imbalanced decisions. Experiments on interbank rating and four anomaly graphs demonstrate that our approach outperforms state-of-the-art mod-els. Additionally, U.S. Call Report transfer and controlled edge-rewiring tests validate BRACE’s robustness and practical applicability. Code: https://github.com/AI4DataSynth/BRACE. 
+
+Keywords: Credit rating · Tabular foundation models · Spectral wavelets · Calibration · Graph anomaly detection. 
+
+1 Introduction 
+
+Systemic credit defaults and organized digital fraud inflict severe economic losses, drawing continuous attention from financial institutions, platform operators, and regulators. Reliable risk assessment across networked entities is essential for safeguarding counterparty solvency, pricing credit, and curbing anomalies under uneven disclosures and uncertain relational links. arXiv:2611.37669v1 [cs.LG] 27 Nov 2026 2 Z. Wei et al. '19 '20 '21 '22 '23     
+
+> Target year
+> 50 60 70 80
+> Macro-F1 (%)
+> held out
+> 76.15 66.78
+> (a) Macro-F1 per year
+> BRACE Best pub. tabular Best graph model Persistence '19 '20 '21 '22 '23
+> Target quarter
+> 020 40 60 80 100
+> Accuracy (%)
+> held out
+> (b) Accuracy of previous ratings
+> Own prev. rating Neighbors' majority Chance
+
+Fig. 1. Without reading the estimated interbank network, BRACE beats every graph and tabular baseline across 2019–2023, including preregistered 2023. (a) Annual query Macro-F1 of BRACE, top tabular and graph baselines (Table 3), and persistence. (b) Quarterly accuracy of own prior rating vs. neighbors’ majority prior rating relative to chance P 
+
+> k
+
+p2 
+
+> k
+
+.
+
+Within this landscape, our primary scope is partial-disclosure interbank credit rating . Quarterly bank filings arrive staggered, leaving updated grades for early filers while most banks await assessment. On AI4Risk [1], Tang et al. [45] formalize predicting four-class quarter-t grades for ≈ 4,150 query banks from lagged ratios and ratings of all 4,548 banks up to t − 1 plus ≤ 400 disclosed support banks across 2016–2023 (Fig. 1a), alongside U.S. Call Reports [14] and observed anomaly graphs [43]. Prior methods span three classical paradigms: (1) machine learning , such as logistic regression and LightGBM [27,17] fitted on historical panels or support banks; (2) deep learning , using MLPs and sequential encoders to model nonlinear attribute dynamics; and (3) graph neural networks (GNNs) ,adapting spatial [28,46], inductive [20], heterophily-aware [9], and spec-tral/fraud GNNs [44,47,8] to minimum-density bank networks [3] via TGAR [32], PSAGNN [33], HFTCRNet [30], and DPTAP [45]. Recently, Tabular Foundation Models (TFMs) pretrained via in-context learn-ing [36]—TabPFN [22,16,40], TabICL v2 [41], and LimiX-16M [51]—have set a new state of the art under scarce labels, inferring posteriors in one pass to beat tuned GBDTs [4], while G2T-FM [12] and TFM4GAD [35] adapt TFMs to graphs through feature augmentation and structural encodings, whereas Graph-PFN [13] incorporates attention-based neighborhood aggregation and pretraining on synthetic graphs. Despite these advances, existing GNN and TFM methods face sharp limita-tions. On interbank panels, confidential exposures force GNNs onto reconstructed graphs where neighbors’ majority prior rating trails chance P 
+
+> k
+
+p2 
+
+> k
+
+in 18/20 quar-ters (Fig. 1b) under negative adjusted homophily [39], leaving every GNN behind a matched MLP, whereas raw TFMs ignore cutoff drift (15% –69% re-cutting), 
+
+label shift (≈ 17 /36 /34 /12% ), and non-decomposable Macro-F1 [49,37]. On ob-BRACE: Calibrated Multi-View Tabular Ensembles 3
+
+served graphs, single-table TFM flattenings [12,35] collapse multi-relation edges, seesaw across single backbones, alias disconnected component nullspaces, and lack noise gating. To overcome these limitations, we propose BRACE (Bank Rating with Calibrated Ensembles ), decoupling multi-view posteriors from calibrated decisions (Fig. 2). Stage 1 omits estimated bank edges to cross-fit nine posteriors pairing cutoff-realigned historical GBDT heads with history-context TabPFN v2, while 
+
+BRACE-Ultra pools TabPFN and LimiX-16M over ego, per-relation, and component-deflated Beta wavelet views on graphs. Stage 2 gates views via KKT-certified log-score pooling before BCTS [2], panel MAP-EM [42,48], and F1-aligned decoding. Experiments across three banking panels and four anomaly graphs up to 5.78M nodes confirm both mechanisms. Support recalibration and MAP-EM alone lift tuned LightGBM from 56 .37 to 74 .07 (≥ +7 .29 over all GNNs), while frozen BRACE hits 76 .15 on 2023—beating 12 published baselines, six induc-tive/hetero/spectral GNN arms ( 66 .78 HFTCRNet, 65 .90 BWGNN), and Stage-2 TabPFN ( 75 .58 ) across 2019–2023 and eight FDIC years. Meanwhile, KKT pooling assigns 5.6% graph weight on bank edges ( 70 .45 dev MF1) versus 27 .9% –
+
+100 .0% on anomaly graphs, topping TFM4GAD and SignGAD [24] ( 94 .70 /80 .69 
+
+vs. 92 .03 /73 .61 on S; 92 .34 /75 .06 vs. 89 .90 /72 .20 unscreened 12c on B) and halving 100% -rewiring loss. Our main contributions are summarized as follows: 
+
+– Diagnosing and solving partial-disclosure bank rating. We show non-graph shifts dominate reconstructed bank graphs and design BRACE, achieving preregistered superiority on held-out 2023 (over 87 Base and 120 Base ∪ Matched arms) and transferring across eight U.S. Call Report years. 
+
+– Adaptive multi-view spectral-relational pooling. We introduce BRACE-Ultra with per-relation and component-deflated Beta wavelet views gated by KKT pooling, adapting automatically from noisy bank edges ( ≤ 0.37 pt GNN rewiring sensitivity) to 5.78M-node anomaly graphs. 
+
+– Protocol forensics and reproducible audit. We uncover evaluation confounds in bank GNN scripts, TFM4GAD eigensolvers, and cross-protocol GAD masks, releasing full code and KKT certificates. 
+
+2 Problem Formulation 
+
+A panel tracks N banks V = {1, . . . , N } over quarters t = 1 , . . . , T (Table 1), with ratios xi,t ∈ Rd (d=70 ), ordinal grade yi,t ∈ { 1, . . . , K } (K=4 ; agency-derived, ML-imputed, and quarterly re-ranked in AI4Risk [1]), and minimum-density network Gt = ( V, Et) [3]. Under DPTAP’s protocol [45], quarter t reveals balanced support St ⊂ V of nt = min(100 , m t) banks/class from a random half of 
+
+V (|S t|=400 from 2019Q4 onward; 292 –372 in 2019Q1–Q3), leaving Qt = V \ S t
+
+undisclosed. Predictors observe: 
+
+It = xi,s , y i,s : i ∈ V , s ≤ t − 1 ∪ yi,t : i ∈ S t , (1) 4 Z. Wei et al. 
+
+Table 1. Banking panels span skewed agency-derived grades and uniform quartiles. Interbank and external U.S. Call Report summary.                            
+
+> Property Interbank FDIC-1 FDIC-2 Source AI4Risk U.S. Call Reports U.S. Call Reports Banks / features 4,548 / 70 5,657 / 70 4,887 / 70 Years (dev / test) 2016–23 (19–22 / 23) 2008–14 (– / 11–14) 2012–18 (– / 15–18) Rating rule Agency-derived, imputed, quarterly re-ranked Composite quartiles Composite quartiles Class shares (%) ≈17 / 36 / 34 / 12 25 / 25 / 25 / 25 25 / 25 / 25 / 25 Quarterly change (%) 15–69 17–30 21–29 Support / query ≤400 / ≈4,150 400 / 5,257 400 / 4,487 Est. edges / quarter ≈12.3k 18.5k–27.8k 21.1k–27.3k
+
+plus Gt−1 when graph views are enabled (omitted by baseline BRACE). Pre-dictions on Qt are scored by Macro-F1 ( MF1 = 1
+
+> K
+
+PKk=1 2TP k   
+
+> 2TP k+FP k+FN k
+
+) and accuracy over 36 episodes/year (4 quarters × 3 support × 3 model seeds), forming nine quarterly-averaged seed-pair cells . Three obstacles shape BRACE: cutoff drift (15% –69% transitions), scarce shifted disclosures (≤ 400 vs. ≈ 4,150 skewed queries; zero shift on FDIC quartiles), and non-decomposable Macro-F1 [37]. 
+
+3 Methodology: BRACE and BRACE-Ultra 
+
+Fitting one model on historical quarters imports stale cutoffs, fitting on St alone starves nonlinear learners and bakes in support priors, and end-to-end message passing overfits when edges are noisy. BRACE separates multi-view posterior generation from certified pooling and F1 calibration (Fig. 2): Stage 1 maps It into 
+
+M cross-fitted posteriors ( M =9 in BRACE; M =15 –18 in Ultra-Bank; M =10 –12 
+
+in Ultra on observed graphs), and Stage 2 gates views via KKT log-score pooling before BCTS, MAP-EM, and Macro-F1 decoding. 
+
+3.1 Stage 1: Realigning History and Scarce Disclosures Support-realigned history heads (fixing cutoff drift). Multi-year transitions 
+
+(ϕi(τ ), y i,τ ) (τ ≤ t − 1) capture migration dynamics, yet raw historical posteriors misalign when quarter-t cutoffs shift. Using inputs up to t − 1, bank i has lag vector ϕlag  
+
+> i
+
+(t) = [ xi,t −1; eyi,t −1 ; xi,t −1 − xi,t −2; eyi,t −2 ] ∈ R148 and level vector 
+
+ϕlev  
+
+> i
+
+(t) = [mm t−1(xi,t −1); eyi,t −1 ] ∈ R74 , where ek ∈ { 0, 1}K is one-hot and 
+
+mm t−1 min–max scales across V at t−1. Three class-balanced GBDTs fit historical transitions: Ppool (annual histogram GBDT on ≤ 12 quarters of ϕlag ), Prec 
+
+(quarterly refit on 12 trailing quarters, half-life 4), and Plgb (annual LightGBM [27] on 8 quarters of unscaled level rows, decay 0.8). Five multinomial logistic heads on 
+
+St realign ℓH (i) = log max {pH (· | i), 10 −6} to current cutoffs: A(Ppool ), A (Prec )
+
+on [ϕlev  
+
+> i
+
+(t); ℓH (i)] , and R(Ppool ), R (Prec ), R (Plgb ) on [ℓH (i); eyi,t −1 ].
+
+History-context foundation models (fixing scarce support). Frozen TFMs (TabPFN v2 [22] by default, or TabPFN-2.6 [40] and LimiX-16M [51]) BRACE: Calibrated Multi-View Tabular Ensembles 5(a) Information at t (b) Stage 1: cross-fitted multi-view posteriors (c) Stage 2: certified mixing, recalibration, prior adaptation, and decoding 
+
+≤ t−1 t
+
+support St
+
+query Qt
+
+All N banks observed up to 
+
+t−1; partial ratings St at t.estimated bank graph: omitted (Ultra: spectral & relation views) 
+
+Ppool (HGB) 
+
+Prec (decay) 
+
+Plgb (LGBM) 
+
+A(H): ϕlev , ℓH
+
+R(H): ℓH , eyt−1
+
+5 posteriors 
+
+fixes cutoff drift Context St
+
+History DH
+
+> t
+
+Frozen TFMs: v2 (Ultra: +v2.5/LimiX) TFM views 
+
+fixes scarce St
+
+5-fold OOF on St + full-St inference for query posteriors. 
+
+1. Mix (KKT) 
+
+¯p = ∑ 
+
+> m
+
+ˆwmpm
+
+2. Recalibrate 
+
+˜p ∝ ¯p 1/T ebk
+
+3. Adapt prior 
+
+MAP-EM πc
+
+4. Decode F1 
+
+log ˜ pik + λk
+
+Ratings of Qt
+
+gates noisy views 
+
+OOF St + ( t−1) pool 
+
+fixes miscalibration 
+
+BCTS (T, b) on OOF fixes label shift 
+
+St → Q t prior πc aligns Macro-F1 
+
+soft-count F1 ascent 
+
+Fig. 2. BRACE pairs obstacle-targeted posterior views with certified mixing and Macro-F1 calibration. (a) Information It. (b) Stage 1 fixes cutoff drift via realigned history heads and scarce St via frozen TFMs. (c) Stage 2 gates noisy views via KKT pooling, recalibrates via BCTS, adapts priors via MAP-EM, and aligns decisions to Macro-F1. 
+
+supply Bayesian priors on ≤ 400 rows: St alone yields Lag and Level , while 
+
+Lag+H and Level+H prepend all N prior transitions with a regime flag: 
+
+DH
+
+t = ([ ϕj (t − 1); 0] , y j,t −1) : j ∈ V ∪ ([ ϕi(t); 1] , y i,t ) : i ∈ S t , (2) scoring queries at [ϕi(t); 1] (≈ 4,950 rows). One shared stratified 5-fold split of 
+
+St yields OOF posteriors poof 
+
+m (· | i) (keeping t − 1 rows fixed) and full-St query posteriors pm(· | i) (Table 2). 
+
+Table 2. History-augmented TabPFN views draw 48% of KKT weight in baseline BRACE. Stage-1 components across 2019–2023 (180 episodes). 
+
+Component Input features (dim.) Context Mean wt. Active (%) 
+
+A(Ppool ) ϕlev , ℓ (78) St 0.042 38 
+
+A(Prec ) ϕlev , ℓ (78) St 0.083 57 
+
+R(Ppool ) ℓ, eyt−1 (8) St 0.003 11 
+
+R(Prec ) ℓ, eyt−1 (8) St 0.013 14 
+
+R(Plgb ) ℓ, eyt−1 (8) St 0.044 54 TabPFN-Lag ϕlag (148) St 0.227 81 TabPFN-Level ϕlev (74) St 0.110 51 TabPFN-Lag+H ϕlag , flag (149) DH 
+
+> t
+
+0.329 85 TabPFN-Level+H ϕlev , flag (75) DH 
+
+> t
+
+0.148 61 6 Z. Wei et al. 
+
+3.2 Stage 2: View Gating, Calibration, and Macro-F1 Decoding KKT-certified simplex pool (gating noisy views). Uniformly averaging views lets weak backbones or noisy graphs dilute strong predictors. BRACE forms ¯p(k | i) = PMm=1 ˆwmpm(k | i) on ∆M −1 by maximizing class-balanced log score [19]: 
+
+ˆw = arg max  
+
+> w∈∆M−1
+
+X
+
+> i∈R
+
+ri log 
+
+> M
+
+X
+
+> m=1
+
+wm pm(yi | i), R = RS ∪ R P , (3) combining OOF support rows RS with prior-quarter query posteriors RP scored on yi,t −1, each source class-balanced via 1/n s,y i (s ∈ { S, P }) and normalized to 
+
+1/2 total mass (2019Q1 uses uniform 1/|S t| on RS alone). Active-set Newton steps certify KKT optimality ( gm = P 
+
+> i
+
+ripm(yi | i)/¯p(yi | i) = 1 if ˆwm > 0 and 
+
+≤ 1 else, to 10 −7; max residual 4.9 × 10 −9 BRACE, 2.2 × 10 −8 Ultra-Bank), pruning dominated views to exact ˆwm=0 .
+
+BCTS, MAP-EM, and soft-count F1 decoding. Fitting (T, b) (b1=0 )by maximum likelihood on ¯poof yields BCTS posteriors [2] ˜p(k | i) ∝ ¯p(k |
+
+i)1/T ebk . Extending maximum-likelihood EM label-shift estimation [42] with a symmetric Dir( c+1 , . . . , c +1) prior [48], regularized MAP-EM with strength 
+
+c ∈ { 0, 10 , 30 , 100 , 300 , 1000 , ∞} adapts ˜p to Qt from π(0)  
+
+> k
+
+= 1 /K (c=0 recovers MLE; c=∞ preserves uniform priors when no shift exists): 
+
+γ(j) 
+
+> ik
+
+= ˜p(k | i) π(j)
+
+> k
+
+P 
+
+> k′
+
+˜p(k′ | i) π(j)
+
+> k′
+
+, π(j+1)  
+
+> k
+
+=
+
+P 
+
+> i∈Q t
+
+γ(j) 
+
+> ik
+
++ c
+
+|Q t| + Kc , (4) 
+
+EF1(ˆ y; ρ) = 1
+
+K
+
+> K
+
+X
+
+> k=1
+
+2 P 
+
+> i:ˆ yi=k
+
+ρik 
+
+P 
+
+> i∈Q t
+
+ρik + |{ i : ˆ yi = k}| . (5) Denoting converged MAP-EM posteriors and priors at strength c by γ(c) and 
+
+π(c), BRACE sets ρ = γ(10) to target Macro-F1 [49,31], selects c⋆ maximizing 
+
+EF1(arg max k γik (c); ρ), and from λ = log( Kπ(c⋆)) runs coordinate ascent on 
+
+ˆyi(λ) = arg max k(log ˜ p(k | i) + λk) over step grid δ ∈ {− 1.50 , −1.45 , . . . , 1.50 }
+
+(≤ 30 sweeps; 11 s/yr vs. 41–60 min Stage 1). 
+
+3.3 Extending Stage 1 to Informative Graphs: BRACE-Ultra Why naive graph flattenings break. When observed graphs G = ( V, {E r }Rr=1 )
+
+carry fraud signal ( K=2 ), 1-hop relation means ( BRACE C0 ; 2-hop + OOF neighbor rates in Protocol G C4 ) smooth away heterophilous anomalies. Mean-while, single-table TFM4GAD [35] suffers from three bottlenecks: it collapses multi-relation edges into one graph, relies on one TFM backbone whose inductive bias seesaws across graph densities, and slices raw Laplacian eigensolvers with-out deflating disconnected components, so on a graph with Ccomp components (3,437 on T-Social, 26 on YelpChi), leading slices capture trivial degree-scaled component indicators ( λ=0 ) rather than structural Fiedler modes. BRACE: Calibrated Multi-View Tabular Ensembles 7
+
+Multi-scale views and nullspace deflation. BRACE-Ultra builds four label-free views on ˜L = I − ˜D−1/2(Asym + I) ˜D−1/2 (schemas in Appendix B): (i) ego (xi), preserving pure attributes when edges are noisy; (ii) rel-lowpass ,recording per-relation 1-hop moments, residuals xi − μi,r , and 1/2-hop SAGE means; (iii) spec-wavelet , combining C=3 Beta band-pass wavelets [44] (plus per-relation high-pass filters when R> 1), random-walk structural stats, and 
+
+component-deflated LapPE (k=16 ), projecting out the Ccomp component zero modes ( M⊥ = M − 2U0U ⊤ 
+
+> 0
+
+) before Lanczos to recover the 16 lowest nonzero Laplacian eigenvectors (sign-fixed); and (iv) joint-fusion , combining residuals, 2-hop means, wavelets, and LapPE .
+
+Cross-foundation pooling and bank exposure views. Because ℓ2 logistic heads over-smooth OOF log loss under < 100 labels (§5.6), BRACE-Ultra pools pure TFMs across TabPFN v2, v2.5, and LimiX-16M ( M =12 symmetric 3×4
+
+pool on B; M =10 S-val pool dropping v2.5/LimiX ego on S) via Eq. (3) and box-constrained BCTS ( T ∈ [0 .1, e 10 ]) under Train-Only (TO , Val=0 at fit: train-OOF weights, BCTS, threshold) and Train+Val (TV , 1/2 train-OOF + 1/2 val weights, val threshold). On 2016–2022 bank panels (2023/FDIC sealed), BRACE-Ultra-Bank pools counterparty momentum and log(1+ |W |) Beta wavelets ( net-sl 
+
+150d , net-hssl 135d ; Appendix B). 
+
+4 Experimental Setup 
+
+Our evaluation has two parts: Part I (Interbank Diagnosis & Solution) 
+
+tests 2023 and Stage-2 controls ( RQ1 ), zero-shift FDIC transfer ( RQ2 ), abla-tions ( RQ3 ), and GNN falsification ( RQ4 ); Part II (Counterfactual Graph Scaling) tests KKT gating on bank ( RQ5 ) and anomaly graphs ( RQ6 ). 
+
+Benchmarks and label budgets. Table 1 summarizes Interbank [1] (2019– 2022 dev, 2023 test; 2016–2018 history) and balanced U.S. FDIC Call Re-ports [14] FDIC-1 (2011–2014) and FDIC-2 (2015–2018), graded by quartiles (25/25/25/25% , zero shift) with minimum-density edges [3]. All methods run 36 episodes/yr under It, scored on Qt (upstream TGAR/HFTCRNet score St ∪Q t at the test-best epoch; Qt-only readouts put 22 /24 non-test readings below published values). For RQ6 , we test four GADBench graphs [43] ( Amazon : 11 .9k , R=3 ,
+
+Ccomp =1 ; YelpChi : 46 .0k , R=3 , Ccomp =26 ; T-Finance : 39 .4k , R=1 , Ccomp =4 ;
+
+T-Social : 5.78M nodes, 146 .2M edges, R=1 , Ccomp =3 ,437 ): Protocol B [43,35] (10 splits, cols 10 –19 : 100 train w/ 20 anomalies; Val=0 vs. Val=100 ), Protocol S [8] (5 seeds: 86 /459 /393 /578 train; Val=0 vs. 33% val [ 2.8k /15 .0k /12 .9k /1.91M ], 0
+
+S-test overlap), and Protocol G [24] (10 seeds, 1/49 .5/49 .5% ). 
+
+Matched baselines and protocol hygiene. Preregistered Published (12 arms) covers TGAR [32], HFTCRNet [30], GCN [28], and GAT [46] (final and 
+
+St-best, 8 arms), default/tuned LightGBM [27] (2), and lag/level TabPFN v2 [22] (2), plus Persistence and Support LR (Table 3). Before FDIC-1/2023, we froze 
+
+Base (87 single-family arms) and Matched (33 arms pairing single, history, and TabPFN arms with BRACE’s F1 decoder, ±BCTS). For cellwise lead d, we preregistered operational criteria chosen for this benchmark: superior if ¯d > 08 Z. Wei et al. 
+
+(d > 0 in ≥ 7/9 cells) and non-inferior if ¯d ≥ − 0.5 (d ≥ − 0.5 in ≥ 7/9
+
+cells). Reference [38] provides general guidance on prespecifying and reporting non-inferiority margins. Post-2023 arms (†) add TabPFN-2.6 [40] (registered on FDIC-2), LimiX-16M [51], six inductive/hetero/spectral GNN arms (inductive GraphSAGE [20], spectral d=2 BWGNN [44], heterophily-aware K=10 GPR-GNN [9] on Gt−2 → G t−1; 2019Q1 GCN parity < 10 −6, gap ≤ 0.67 pts), and a 300-epoch transductive ϕlev test on Gt−1 vs. a 256-unit MLP; BRACE-Ultra-Bank (‡) blocked ≥2023Q1/FDIC. On GAD, we test TFM4GAD [35] ( 0.00 –0.13 
+
+diff across 28 Table 2 means), GADBench max [43], MLP, GCN, GraphSAGE, GATv2 [7], GTAN [47], DGA-GNN [11], DiG-In-GNN [50], ConsisGAD [8], SpaceGNN [10], and SignGAD [24] ( refit_off on B/S). Since S-val overlaps B-test ( 199 ,990 –199 ,998 /200k T-Social S-val nodes), Table 6a uses unscreened 
+
+3×4 12c (no S-val selection) on B ( §C0 unranked); on S ( *), Val=0 uses zero val labels at fit on the S-val 10-TFM pool. 
+
+5 Experimental Results 
+
+5.1 RQ1: Decomposing Gains Over Graph and Tabular Baselines Three-step decomposition of the gain. Table 3 isolates three effects. First, tabular priors beat every GNN : adding inductive GraphSAGE ( 56 .78 dev MF1), spectral BWGNN ( 59 .23 dev, +12 .30 over GCN and ahead of TGAR and HFTCRNet), and heterophily-aware GPR-GNN ( 28 .07 under 2000-epoch decay) changes 0/45 cell maxima over 2019–2023, leaving raw TabPFN v2 ( 66 .67 dev / 
+
+75 .23 in 2023) on top. Second, output alignment rescues single learners : tuned LightGBM with support recalibration R(·) (R2 ) and dev MAP-EM ( c⋆=300 ,argmax; D* ) hits 66 .41 dev MF1 ( +10 .75 vs. argmax) and 74 .07 on 2023 ( +17 .70 ), topping every GNN by ≥ 7.29 pts without F1 decoding or a TFM; Stage 2 on stan-dalone TabPFN v2 lifts MF1 from 66 .67 → 68 .67 dev ( +2 .00 ) and 75 .23 → 75 .58 
+
+on 2023. Third, Stage-1 history and KKT pooling top calibrated TabPFN : frozen BRACE hits 69 .86 dev MF1 and 76 .15 (78 .36% Acc) on held-out 2023, beating Stage-2 TabPFN-lag by +1 .18 dev pts ( 35 /36 cells) and +0 .56 on 2023 ( 9/9 cells, superior yearly), and BWGNN by +10 .63 dev pts ( 180 /180 episodes; +5 .71 /+5 .65 
+
+over BWGNN+ R2 /GraphSAGE+ R2 ). Table 4 and Fig. 3a confirm preregistered 2023 superiority over Base ( 87 arms, +0 .57 , 9/9; 95% CI [+0 .30 , +0 .68] ), Base ∪
+
+Matched ( 120 arms, +0 .40 , 9/9), Published ( +0 .89 ), and the 18-arm set ( +0 .89 ), lifting minority tiers 3–4 by +8 .2/+8 .0 F1 and transition precision ( 57 .8% –66 .2% 
+
+vs. 49 .8% –55 .6% ). 
+
+5.2 RQ2: Transfer Under Low Churn and Zero Prior Shift Robustness without synthetic support-to-query shift. FDIC-1 and FDIC-2 test whether BRACE relies on AI4Risk’s balanced-support shift (Table 5, Fig. 3b): grades are exact quartiles ( 25/25/25/25% , zero shift), while lower churn (17% –30% ) lifts Persistence to 75 .60 –80 .52 MF1 and narrows headroom. Without BRACE: Calibrated Multi-View Tabular Ensembles 9
+
+Table 3. Output alignment rescues tabular baselines over GNNs, and Stage-1 history pooling lifts BRACE past Stage-2-calibrated TabPFN. Query Macro-F1 and Acc ( ×100 , 36 episodes/yr); bottom: cellwise MF1 leads d. †Post-2023. ‡2019–22 (2023 sealed). R2 : support head R(·); D* : dev MAP-EM ( c⋆=300 ), argmax. 
+
+Annual dev MF1 2019–22 Mean 2023 (held out) Method 2019 2020 2021 2022 MF1 Acc MF1 Acc 
+
+Graph models (estimated Gt−2 → G t−1)
+
+TGAR [32] 52.28 60.51 57.55 64.04 58.59 67.66 63.81 68.49 HFTCRNet [30] 51.47 60.39 57.11 64.64 58.40 63.93 66.78 68.01 GCN [28] 40.11 47.53 48.70 51.40 46.93 60.65 52.22 58.90 GAT [46] 44.05 54.75 53.04 56.21 52.01 63.77 57.23 63.29 BWGNN † [44] 51.78 60.84 58.20 66.12 59.23 66.82 65.90 68.54 GraphSAGE † [20] 50.00 58.76 57.18 61.17 56.78 67.31 62.02 67.35 GPR-GNN † [9] 32.61 31.15 27.05 21.47 28.07 48.22 30.54 46.24 
+
+Tabular & reference baselines (argmax) 
+
+Persistence 51.09 59.80 57.28 66.54 58.68 63.41 68.95 69.58 Support LR 60.12 60.77 58.92 70.70 62.63 66.86 72.37 75.11 LightGBM, default 36.05 56.95 61.37 56.62 52.75 57.66 53.57 51.78 LightGBM, tuned 44.88 55.15 61.93 60.69 55.66 62.11 56.37 55.02 TabPFN v2, lag rows 64.13 63.06 66.42 73.05 66.67 70.90 75.23 77.43 TabPFN v2, level rows 63.87 62.84 65.36 72.58 66.16 70.53 75.07 77.34 
+
+Output-aligned single-learner controls 
+
+LightGBM, tuned + R2 + D* 60.30 63.08 67.56 74.69 66.41 71.33 74.07 77.19 TabPFN v2, lag + Stage 2 67.31 65.04 67.90 74.45 68.67 73.75 75.58 77.85 
+
+Ours (Stage-1 history/multi-view + Stage-2 calibration & F1) 
+
+BRACE 67.95 65.80 69.69 75.99 69.86 74.62 76.15 78.36 BRACE-2.6 † 68.50 65.92 70.64 76.32 70.34 74.98 76.79 79.01 
+
+BRACE-LimiX † 68.26 65.86 70.14 76.01 70.07 74.78 76.15 78.43 BRACE-Ultra-Bank ‡ 68.73 66.12 70.62 76.34 70.45 75.02 – –BRACE − best pub. +3.80 +2.74 +3.27 +2.94 +3.18 (36/36) +0.89 (9/9) BRACE − Stage-2 TabPFN +0.65 +0.76 +1.79 +1.54 +1.18 (35/36) +0.56 (9/9) 
+
+retuning, MAP-EM shrinks toward uniform priors, keeping BRACE preregistered non-inferior to all 87 Base arms on FDIC-1 (95% CI ≥ − 0.18 , all 36 /36 cells 
+
+≥ − 0.23 pts; superior in 2012, 7/9 cells) and superior to Published in 2012–2014; on FDIC-2, BRACE-2.6 is preregistered superior to BRACE in 2016–2018 and superior to Published in 2016–2017 ( 8/9, 7/9 cells; all 36 /36 cells ≥ − 0.16 ), while GNNs trail by 0.9–21 .2 pts. 
+
+Table 4. Frozen BRACE achieves preregistered superiority on held-out 2023, including over Matched Stage-2 TabPFN arms, and retains it against the 18-arm GNN set ( †) (d in MF1 pts over 9 cells). 
+
+Comparison set Arms Mean d Cells d > 0 Min. d Verdict Base (primary) 87 +0.57 9/9 +0.07 superior Base ∪ matched 120 +0.40 9/9 +0.06 superior Published (preregistered) 12 +0.89 9/9 +0.46 superior Published + ind./hetero/spec. GNNs † 18 +0.89 9/9 +0.46 superior 10 Z. Wei et al. '19 '20 '21 '22 '23 012345
+
+> Lead (Macro-F1 pts)  held out
+
+(a) Interbank benchmark         
+
+> vs. best pub. vs. 87 base arms '11 '12 '13 '14 '15 '16 '17 '18 −0.6 −0.4 −0.2 0.0 0.2 0.4 0.6
+> Lead vs. pub. (pts)
+> non-inf. (-0.5)
+> FDIC-1 FDIC-2
+
+(b) External U.S. Call Reports  
+
+> BRACE BRACE-2.6
+
+Fig. 3. BRACE wins every Interbank cell against published baselines and stays superior or non-inferior across all eight external Call Report years. 
+
+(a) Interbank cell leads over Published (filled) and Base (open). (b) Post-hoc external FDIC-1 and FDIC-2 leads over Published relative to the −0.5 non-inferiority margin. 
+
+Table 5. BRACE and BRACE-2.6 stay superior or non-inferior across all eight zero-prior-shift U.S. Call Report years. Top: query Macro-F1 ( ×100 ). Bottom: mean cellwise lead d and verdict ( S superior, N non-inferior; vs. Base on FDIC-1 and BRACE-2.6 vs. BRACE on FDIC-2 are preregistered, vs. pub. post-hoc).                                                                  
+
+> FDIC-1 FDIC-2 Method / Reading 2011 2012 2013 2014 2015 2016 2017 2018 Persistence 80.52 80.39 78.57 77.27 75.99 76.06 75.60 75.71 BRACE 80.61 80.44 78.75 77.34 76.03 76.08 75.73 75.72 BRACE-2.6 ––––76.05 76.14 75.84 75.85 BRACE vs. base −0.06 N+0.01 S−0.06 N−0.01 N––––BRACE vs. pub. +0.06 N+0.15 S+0.16 S+0.10 S−0.01 N+0.03 N+0.02 N−0.04 N
+> BRACE-2.6 vs. pub. ––––+0.01 N+0.09 S+0.13 S+0.08 N
+> BRACE-2.6 vs. BRACE ––––+0.02 N+0.06 S+0.11 S+0.12 S
+
+5.3 RQ3: Stage-2 Ablation on Stored Posteriors F1 decoding outweighs prior shift alone. Fixing Stage-1 posteriors (Fig. 4), reverting from soft-count F1 ascent to calibrated argmax drops MF1 by 2.54 dev pts ( 36 /36 cells) and 0.48 on 2023 ( 9/9); MAP-EM + argmax still loses 2.35 /0.69 ,showing F1 coordinate ascent (rather than prior adjustment alone) drives most of Stage 2. Dropping BCTS or using scalar T costs 0.51 –0.65 dev and 0.33 –0.37 
+
+in 2023 (lifting Acc by 0.59 –0.70 ) and worsens prior-adjusted NLL ( 0.592 –0.595 
+
+vs. 0.579 dev; 0.558 –0.560 vs. 0.550 in 2023), Brier, and ECE. KKT pooling tops the best single arm ( TabPFN-Level+H by +0 .90 dev; TabPFN-Lag by +0 .56 in 2023), while equal weights lose 0.41 /0.58 , logistic heads alone lose 1.55 /1.80 , and dropping history costs 0.41 dev. BRACE: Calibrated Multi-View Tabular Ensembles 11 −2 −1 0     
+
+> Decoding
+> Argmax (no F1 decoding) Prior adapt, then argmax No calibration, argmax
+> Calibration
+> No calibration Temperature scaling only
+> Mixing weights
+> Support rows only Prev.-quarter rows only Unbalanced rows Equal weights
+> Components
+> TabPFN components only Logistic heads only Drop recency heads Drop history contexts
+> (a) Macro-F1 change (pts)
+> −3 −2 −1 01
+> (b) Accuracy change (pts)
+> 2019–2022 (36 cells) 2023 held-out (9 cells)
+
+Fig. 4. Soft-count Macro-F1 decoding drives the largest Stage-2 gain, com-plemented by BCTS calibration and KKT pooling. Change in (a) Macro-F1 and (b) accuracy on stored posteriors (2023 diagnostics are post-hoc). 
+
+5.4 RQ4: Why Message Passing Fails on Reconstructed Bank Graphs Five falsifications rule out homophily mismatch. On Gt−1 (Fig. 5): (i) ad-justed homophily [39] is negative in all 20 quarters ( −0.165 to −0.015 ) with label informativeness 0.001 –0.054 (Fig. 5a); (ii) in transductive tests (74-dim 
+
+ϕlev , 80 /20 St split, 300 balanced epochs), GraphSAGE ( 60 .32 dev / 69 .97 in 2023), GPR-GNN ( 60 .82 / 70 .89 ), and BWGNN ( 61 .57 / 70 .73 ) top GCN ( 56 .14 /
+
+65 .27 ), yet all four trail a 256-unit MLP yearly (64 .70 / 72 .91 ; −3.14 to −8.56 dev MF1, ≤ 1/36 positive dev cells; Fig. 5b), while GPR-GNN drives odd-hop sums negative in 144 /144 dev episodes (mean −0.594 ) on 70 ratios and, given eyt−1 ,lifts ego γ0 (0.100 → +0 .377 ) while canceling P10  
+
+> k=1
+
+γk (0.900 → 0.128 ); (iii) Cor-rect and Smooth [23] loses 0.99 /7.68 pts at αs=0 .2/0.5; (iv) loops/rewirings in TGAR/HFTCRNet move dev MF1 by ≤ 0.37 pts (Fig. 5c); and (v) 154 neighbor cols in TabPFN shift MF1 by −0.19 /+0 .01 (Fig. 5d). 
+
+5.5 RQ5: Counterfactual Part A: Bank Exposure Wavelets KKT gating down-weights weak exposure signal without hurting tabu-lar priors. For k ∈ { 10 , 25 , 50 , 100 , 200 }/class (Fig. 6a), BRACE wins 141 /144 
+
+cells from k=25 up ( +2 .67 at k=25 , +3 .41 at k=200 ). With Lag+H + Stage 2 (Fig. 6b), backbones hit 68 .07 dev MF1 for TabICL v2 [41], 68 .63 LimiX-16M [51] (69 .11 Level+H ), 68 .95 TabPFN v2, 69 .64 v3.5 [25], 69 .71 v2.5 [16], and 70 .05 
+
+v2.6 [40]; stacking hits 70 .07 in BRACE-LimiX (76 .15 on 2023), 70 .34 in BRACE-2.6 (76 .79 on 2023), and 70 .37 in BRACE-CF-13 (20 .4% LimiX wt.; 70 .43 
+
++v3.5). Adding counterparty momentum and log(1 + |W |) wavelets ( BRACE-Ultra-Bank , 2023 sealed), net-sl (68 .62 ) and net-hssl (69 .22 ) edge graph-free 12 Z. Wei et al. '19 '20 '21 '22 '23            
+
+> Target quarter
+> −0.1 0.0 0.1
+> Statistic
+> held out
+> (a) Ratings on the network
+> Adjusted homophily Label informativeness '19 '20 '21 '22 '23
+> Target year
+> −15 −10 −5 0
+> Δ Macro-F1 (pts)  held out
+> (b) Transductive GNNs vs. MLP
+> BWGNN GPR-GNN GraphSAGE GCN loops rewired loops rewired
+> Perturbed graph
+> −2 −1 01
+> Δ Macro-F1 (pts)  TGAR HFTCRNet
+> (c) Self-loops or rewired edges
+> last epoch support-sel. query-sel. '19 '20 '21 '22
+> Development year
+> −1 01
+> Δ Macro-F1 (pts)  (d) Graph columns in TabPFN
+> argmax BCTS + decode
+
+Fig. 5. Controlled falsification shows negative or negligible rating signal across homophilous, inductive, heterophily-aware, and spectral GNNs on 
+
+Gt−1. (a) Adjusted homophily and label informativeness. (b) Transductive ϕlev GNNs minus a 256-unit MLP. (c) Self-loops or rewired edges. (d) Lag-row TabPFN with 154 graph cols. 
+
+peers ( +0 .37 /+0 .11 ), while KKT assigns 8.2% (15c , 70 .38 , +0 .01 vs. 13c ; 70 .39 
+
+w/ net head) and 5.6% (18c , 70 .45 MF1, 75 .02% Acc; +0 .02 vs. 16c , +0 .59 vs. BRACE, 115 /144 ) mean weight. 
+
+5.6 RQ6: Counterfactual Part B: Informative Anomaly Graphs Spectral forensics of TFM4GAD. On skewed anomaly graphs ( 3% –14 .5% 
+
+anomalies, Table 6), TFM4GAD [35] ( Cloudy1225/TFM4GAD ) hits ≈ 97 /87% B/T-Social AUROC/AUPRC yet has three flaws: (i) relation collapse caps YelpChi at 
+
+70 .52 –71 .65 /30 .74 –31 .85 (B) and 81 .06 –81 .32 /41 .58 –44 .40 (S); (ii) backbones see-saw ( 91 .81 /62 .43 LimiX S/Amazon; 94 .46 /79 .52 v2.5 B/T-Finance); and (iii) on 3,437-component T-Social, 4bb8a51 runs randomized_svd (Lsym ) on highest-frequency modes ( σ ∈ [1 .80 , 1.82] ), while PR #1 (5bb1367 ) slices eigsh (2I −
+
+Lsym , k =17 , tol =10 −4) without deflation, aliasing zero/ ∼ 10 −5 modes ( 0.30 
+
+drift; Split-0 LimiX-16M 84 .16 → 81 .93 , 2M 71 .88 vs. 83 .26 PRC). 
+
+Disjoint Protocol S and unscreened Protocol B. On Protocol S (*10-TFM S-val pool), BRACE-Ultra (TO) (Val=0 fit) hits 94 .70 /80 .69 AU-ROC/AUPRC, beating TFM4GAD-v2.5 ( +2 .67 / + 7 .08 ) and LimiX ( +3 .07 / +10 .32 ) as YelpChi hits 90 .35 /65 .24 (+20 .84 PRC); at Val=33% , it hits 94 .99 /82 .36 
+
+(88 .24 MF1; T-Social 94 .16 /50 .15 → 97 .29 /90 .93 , vs. GNNs 34 .46 –65 .81 PRC). On Protocol B ( no S-val selection ), 3×4 BRACE-Ultra (12c, TO) (Val=0 )BRACE: Calibrated Multi-View Tabular Ensembles 13 10 25 50 100 200 
+
+Support banks / class 
+
+62.5 65.0 67.5 70.0 72.5 
+
+> Macro-F1 (%)
+> +0.7 +2.7 +2.7 +3.2 +3.4 default
+
+(a) Support budget 
+
+BRACE Best baseline 68 69 70 71 
+
+Macro-F1, 2019–22 (%) 
+
+TabICL v2 LimiX-16M TabPFN v2 TabPFN-3.5 TabPFN-2.5 TabPFN-2.6 BRACE (TabPFN v2) BRACE-LimiX BRACE-2.6 BRACE-CF-13 BRACE-Ultra-Bank (15c) BRACE-Ultra-Bank (18c) 
+
+> 68.07 68.63 68.95 69.64 69.71 70.05 69.86 70.07 70.34 70.37 70.38 70.45
+
+(b) Backbones and BRACE-Ultra 
+
+Fig. 6. BRACE scales from 25 banks/class; KKT gives 5.6%–8.2% mean weight to wavelets. (a) Support sweep (2019–22). (b) Backbones and pools. 
+
+Table 6. On observed graphs, KKT pooling assigns 27.9%–100.0% weight to spectral/relational views and leads TFM4GAD in AUROC/AUPRC. 
+
+Test AUROC/AUPRC (%; stds and all 25 GADBench / 18 ConsisGAD baselines in Appendix C). 12c : unscreened 3×4 TFM pool; *10-TFM (S), §C0 (unranked on B): S-val pools; SignGAD: refit_off .
+
+Dataset AUROC / AUPRC (%) 4-Graph Mean Method Val Amazon YelpChi T-Finance T-Social ROC PRC 
+
+(a) Protocol B: 10 GADBench splits (100 train labels; Val = validation labels used) 
+
+TFM4GAD-v2.5 [35] 0 96.13/87.25 71.65/31.70 94.46/79.52 97.17 /87.27 89.85 71.43 TFM4GAD-LimiX [35] 0 96.14/85.49 70.52/31.48 95.96 /84.83 96.98/87.01 89.90 72.20 BRACE-Ultra (12c, TO) 0 96.23/86.98 80.84/44.69 95.49/83.11 96.80/85.45 92.34 75.06 GADBench max [43] 100 95.20/85.60 69.30/27.40 95.00/81.10 93.60/58.20 88.28 63.08 SignGAD [24] 100 93.79/72.61 75.53/38.13 92.46/76.85 93.61/56.08 88.85 60.92 BRACE ( C0 )§ 100 96.58/87.93 79.34/42.54 94.86/80.66 94.73/54.15 91.38 66.32 BRACE-Ultra (12c) 100 96.45 /87.51 81.35 /45.58 95.73/84.06 97.06/ 87.68 92.65 76.21 
+
+(b) Protocol S: 5 seeds on pinned split (86/459/393/578 train; disjoint S-test) 
+
+TFM4GAD-LimiX [35] 0 91.81/62.43 81.32/44.40 95.81/84.45 97.58/90.22 91.63 70.37 TFM4GAD-v2.5 [35] 0 94.68/78.72 81.06/43.45 94.25/80.07 98.14 /92.20 92.03 73.61 BRACE-Ultra (TO) * 0 95.71/83.89 90.35/65.24 95.64/83.18 97.11/90.46 94.70 80.69 SpaceGNN [10] 33% 86.54/71.23 71.67/30.34 94.09/80.36 93.16/70.93 86.37 63.21 ConsisGAD [8] 33% 93.91/83.33 83.36/47.33 95.33/ 86.63 94.31/58.38 91.73 68.92 SignGAD [24] 33% 90.22/54.05 80.70/44.48 87.52/70.15 90.91/59.70 87.34 57.09 BRACE ( C0 ) 33% 96.28 /87.19 85.56/54.86 95.51/82.59 94.16/50.15 92.88 68.70 BRACE-Ultra * 33% 96.10/87.13 90.61 /66.22 95.96 /85.16 97.29/90.93 94.99 82.36 
+
+Graph wt. (TV, B/S) – 53.7/27.9% 94.4/100.0% 84.3/78.5% 98.2/95.2% 82.7/75.4% 
+
+hits 92 .34 /75 .06 (80 .23 MF1; +2 .44 / + 2 .86 vs. LimiX, +2 .26 vs. 72 .80 ora-cle PRC) while Val=100 hits 92 .65 /76 .21 , matching S-val 10-TFM ( 92 .38 /75 .00 ,
+
+92 .66 /76 .22 ); 16c (92 .20 /75 .01 , 92 .62 /76 .28 ) and B-val nested selection ( 91 .00 /
+
+72 .29 vs. 87 .54 /67 .27 LimiX, 3 graphs) win. YelpChi collapse (10-TFM TV) costs 
+
+−11 .31 /−7.70 (B/S) PRC; dropping LR adds +13 .12 PRC on S/Amazon TO (83 .89 vs. 70 .77 ); on G ( n=10 ), BRACE ( C4 ) tops SignGAD [24] ( 98 .98 /92 .60 ,
+
+97 .38 /90 .30 , 98 .16 /93 .34 , 99 .72 /96 .38 ROC/MF1). 14 Z. Wei et al. 0 25 50 75 100      
+
+> Edge rewiring (%)
+> 025 50 75 100
+> KKT graph weight (%)  (a) Adaptive KKT graph weight
+> T-Finance (TV, deg 1078) Amazon (TV) YelpChi (Val=0) YelpChi (TV)
+> 025 50 75 100
+> Edge rewiring (%)
+> 010
+> AUPRC gain (pts)
+> Pure Ego-3TFM -2.1 -4.7
+> (b) YelpChi gain vs. Ego-3TFM
+> JointFusion-only (3 TFMs) BRACE-Ultra (KKT)
+
+Fig. 7. Edge rewiring lowers KKT graph weight and halves YelpChi noise loss vs. Ego-3TFM . Splits 0–4: (a) KKT weight; (b) YelpChi gain ( ±1 SEM). 
+
+Controlled edge rewiring. Rewiring ρ ∈ { 0, 25 , 50 , 75 , 100 }% of edges to Erdős–Rényi graphs (fixed X, splits 0–4, 12c ; Fig. 7), YelpChi ( R=3 ) KKT graph weight falls monotonically under TV ( 99 .58 → 88 .19 → 79 .91 → 79 .67 → 49 .83% ,
+
+ego 0.42% → 50 .17% ) and Val=0 (99 .52 → 94 .63 → 92 .18 → 80 .32 → 57 .24% ); at 100% , 12c halves JointFusion-only loss vs. Ego-3TFM (−2.13 vs. −4.67 
+
+PRC; −0.74 vs. −2.46 TV, −0.12 vs. −1.64 Val=0 MF1). T-Finance (deg. 1,078 ,
+
+≈ 270 neighbors at 75% ) keeps +7 .11 PRC ( 84 .05 vs. 76 .94 ) and 84 .91% –94 .41% 
+
+weight ( 74 .18% at 100% , −2.23 vs. −4.06 ); Amazon ( Ego-3TFM 87 .28 ) drops 
+
+52 .34% → 37 .27% (∆PRC ∈ [−0.12 , +0 .69] ). 
+
+6 Related Work 
+
+Interbank rating and TFMs. AI4Risk works [1] use GNNs (TGAR [32], PSAGNN [33], HFTCRNet [30], DPTAP [45]) under weak homophily [34]. PFNs [36] (TabPFN [22,16,40,25], TabICL [41], LimiX [51]) outperform tuned GBDTs [27,17] on credit scoring [4]; recent extensions address temporal distribu-tion shifts [21] and improve accuracy through continued pretraining on real-world data [15]. 
+
+Anomaly models, calibration, and F1. Diffusion [23,5,43] rivals GNNs on homophily [39]; GAD uses spectral (GPR-GNN [9], BWGNN [44]) and fraud GNNs (GTAN [47], DGA-GNN [11], DiG-In-GNN [50], ConsisGAD [8], Space-GNN [10]), agentic SignGAD [24], GraphPFN [13], or TFM flattenings [12,35]. BRACE-Ultra gates views via KKT [6,19], BCTS [18,2], MAP-EM [42,48,29], F1 [49,31,37], and hygiene [26]. 
+
+7 Conclusion 
+
+Risk assessment on networked entities is essential for credit rating and graph anomaly detection. Tabular baselines overlook historical transitions and relational context, whereas GNN and graph-flattening methods struggle across reconstructed bank exposures and heterophilous, disconnected anomaly graphs. Therefore, we proposed BRACE, decoupling views from calibrated decisions by pairing tabular BRACE: Calibrated Multi-View Tabular Ensembles 15 
+
+foundation priors with convex log-score pooling. Banking panels form ego and historical-transition views (with cutoff-realigned heads), while static graphs form ego, relational, and deflated Beta wavelet views in BRACE-Ultra , gated via KKT-certified pooling. Bias-corrected temperature scaling, panel MAP-EM, and F1-aligned decoding then calibrate imbalanced decisions. Experiments on interbank rating and four anomaly graphs demonstrate that BRACE outperforms state-of-the-art models. Furthermore, U.S. Call Report transfer and controlled edge-rewiring tests confirm its robustness and practical applicability. In future work, we will study confidential supervisory exposures, exact filing timestamps, and feature-level gating within concatenated views. 
+
+References 
+
+1. AI4Risk: Interbank risk and credit rating: Datasets and methods. https://github. com/AI4Risk/interbank (accessed Sep. 2026) 2. Alexandari, A., Kundaje, A., Shrikumar, A.: Maximum likelihood with bias-corrected calibration is hard-to-beat at label shift adaptation. In: ICML. pp. 222–232 (2020) 3. Anand, K., Craig, B., von Peter, G.: Filling in the blanks: network structure and interbank contagion. Quant. Finance 15 (4), 625–636 (2015). https://doi.org/10. 1080/14697688.2014.968195 4. Baesens, B., Goethals, A., Lessmann, S., et al.: Foundation models for credit risk prediction: A game changer? arXiv:2605.18147v1 (2026) 5. Bazhenov, G., Platonov, O., Prokhorenkova, L.: GraphLand: Evaluating graph machine learning models on diverse industrial data. In: NeurIPS. pp. 110211–110237 (2025) 6. Breiman, L.: Stacked regressions. Mach. Learn. 24 (1), 49–64 (1996) 7. Brody, S., Alon, U., Yahav, E.: How attentive are graph attention networks? In: ICLR (2022) 8. Chen, N., Liu, Z., Hooi, B., He, B., et al.: Consistency training with learnable data augmentation for graph anomaly detection with limited supervision. In: ICLR (2024) 9. Chien, E., Peng, J., Li, P., Milenkovic, O.: Adaptive universal generalized PageRank graph neural network. In: ICLR (2021) 10. Dong, X., Zhang, X., Chen, L., et al.: SpaceGNN: Multi-space graph neural network for node anomaly detection with extremely limited labels. In: ICLR (2025) 11. Duan, M., Zheng, T., Gao, Y., et al.: DGA-GNN: Dynamic grouping aggregation GNN for fraud detection. In: AAAI. vol. 38, pp. 11820–11828 (2024). https://doi. org/10.1609/aaai.v38i10.29067 12. Eremeev, D., Bazhenov, G., Platonov, O., et al.: Turning tabular foundation models into graph foundation models. arXiv:2508.20906 (2025) 13. Eremeev, D., Platonov, O., Bazhenov, G., et al.: GraphPFN: A prior-data fitted graph foundation model. In: ICML. pp. 28149–28165 (2026) 14. Federal Deposit Insurance Corporation: BankFind Suite: API documentation. https: //api.fdic.gov/banks/docs/ (accessed Oct. 2026) 15. Garg, A., Ali, M., Hollmann, N., et al.: Real-TabPFN: Improving tabular foundation models via continued pre-training with real-world data. arXiv:2507.03971 (2025) 16. Grinsztajn, L., Flöge, K., Key, O., et al.: TabPFN-2.5: Advancing the state of the art in tabular foundation models. arXiv:2511.08667 (2025) 16 Z. Wei et al. 17. Grinsztajn, L., Oyallon, E., Varoquaux, G.: Why do tree-based models still outper-form deep learning on typical tabular data? In: NeurIPS. pp. 507–520 (2022) 18. Guo, C., Pleiss, G., Sun, Y., Weinberger, K.Q.: On calibration of modern neural networks. In: ICML. pp. 1321–1330 (2017) 19. Hall, S.G., Mitchell, J.: Combining density forecasts. Int. J. Forecast. 23 (1), 1–13 (2007) 20. Hamilton, W., Ying, Z., Leskovec, J.: Inductive representation learning on large graphs. In: NeurIPS. pp. 1024–1034 (2017) 21. Helli, K., Schnurr, D., Hollmann, N., Müller, S., Hutter, F.: Drift-resilient TabPFN: In-context learning temporal distribution shifts on tabular data. In: NeurIPS. pp. 98742–98781 (2024) 22. Hollmann, N., Müller, S., Purucker, L., et al.: Accurate predictions on small data with a tabular foundation model. Nature 637 (8045), 319–326 (2025). https: //doi.org/10.1038/s41586-024-08328-6 23. Huang, Q., He, H., Singh, A., Lim, S.N., Benson, A.R.: Combining label propagation and simple models out-performs graph neural networks. In: ICLR (2021) 24. Huang, T., Chen, Q., Wang, Y., Ma, Y., et al.: Detect by yourself: Self-designing agentic workflows for few-shot graph anomaly detection. arXiv:2605.27470 (2026) 25. Jäger, B., Erickson, N., Grinsztajn, L., Birkel, F., et al.: TabPFN-3.5: Technical report. arXiv:2609.17895 (2026) 26. Kapoor, S., Narayanan, A.: Leakage and the reproducibility crisis in machine-learning-based science. Patterns 4(9), 100804 (2023) 27. Ke, G., Meng, Q., Finley, T., Wang, T., et al.: LightGBM: A highly efficient gradient boosting decision tree. In: NeurIPS. pp. 3146–3154 (2017) 28. Kipf, T.N., Welling, M.: Semi-supervised classification with graph convolutional networks. In: ICLR (2017) 29. Lee, S.: Mitigating label shift in tabular in-context learning via test-time posterior adjustment. In: ICML. pp. 64764–64788 (2026) 30. Li, J., Zhou, Z., Zhang, J., et al.: HFTCRNet: Hierarchical fusion transformer for interbank credit rating and risk assessment. IEEE Trans. Neural Netw. Learn. Syst. 
+
+36 (7), 13006–13020 (2025). https://doi.org/10.1109/TNNLS.2024.3475484 31. Lipton, Z.C., Elkan, C., Naryanaswamy, B.: Optimal thresholding of classifiers to maximize F1 measure. In: ECML PKDD. pp. 225–239 (2014) 32. Liu, C.Z., Xiang, S., Cheng, D., et al.: Transformed graph attention for credit rating. In: IEEE ICIEA. pp. 1011–1016 (2023). https://doi.org/10.1109/ICIEA58696.2023. 10241546 33. Liu, J., Cheng, D., Jiang, C.: Preferential selective-aware graph neural network for preventing attacks in interbank credit rating. IEEE Trans. Neural Netw. Learn. Syst. 36 (6), 11414–11427 (2025). https://doi.org/10.1109/TNNLS.2024.3519169 34. Liu, J., Kok, S.: Prediction of bank credit ratings using heterogeneous topological graph neural networks. arXiv:2506.06293 (2025) 35. Liu, Y., He, T., Liu, Y., et al.: Tabular foundation models are strong graph anomaly detectors. In: WWW. pp. 8785–8788 (2026). https://doi.org/10.1145/3774904. 3792965 36. Müller, S., Hollmann, N., Pineda Arango, S., Grabocka, J., Hutter, F.: Transformers can do Bayesian inference. In: ICLR (2022) 37. Narasimhan, H., Ramaswamy, H.G., Tavker, S.K., et al.: Consistent multiclass algorithms for complex metrics and constraints. J. Mach. Learn. Res. 25 (367), 1–81 (2024) BRACE: Calibrated Multi-View Tabular Ensembles 17 38. Piaggio, G., Elbourne, D.R., Pocock, S.J., et al.: Reporting of noninferiority and equivalence randomized trials: Extension of the CONSORT 2010 statement. JAMA 
+
+308 (24), 2594–2604 (2012) 39. Platonov, O., Kuznedelev, D., Babenko, A., Prokhorenkova, L.: Characterizing graph datasets for node classification: Homophily-heterophily dichotomy and beyond. In: NeurIPS. pp. 523–548 (2023) 40. Prior Labs: TabPFN-2.6: Model card (rev. 2414887 ). https://huggingface.co/ Prior-Labs/tabpfn_2_6/tree/2414887 (accessed Sep. 2026) 41. Qu, J., Holzmüller, D., Varoquaux, G., Le Morvan, M.: TabICLv2: A better, faster, scalable, and open tabular foundation model. In: ICML. pp. 102477–102555 (2026) 42. Saerens, M., Latinne, P., Decaestecker, C.: Adjusting the outputs of a classifier to new a priori probabilities: A simple procedure. Neural Comput. 14 (1), 21–41 (2002) 43. Tang, J., Hua, F., Gao, Z., Zhao, P., Li, J.: GADBench: Revisiting and benchmarking supervised graph anomaly detection. In: NeurIPS. pp. 29628–29653 (2023) 44. Tang, J., Li, J., Gao, Z., Li, J.: Rethinking graph neural networks for anomaly detection. In: ICML. pp. 21076–21089 (2022) 45. Tang, J., Wang, W., Cheng, D., et al.: Dual pairwise pre-training and prompt-tuning with aligned prototypes for interbank credit rating. In: WWW. pp. 5234–5243 (2025). https://doi.org/10.1145/3696410.3714530 46. Veličković, P., Cucurull, G., Casanova, A., et al.: Graph attention networks. In: ICLR (2018) 47. Xiang, S., Zhu, M., Cheng, D., Li, E., et al.: Semi-supervised credit card fraud detection via attribute-driven graph representation. In: AAAI. vol. 37, pp. 14557– 14565 (2023). https://doi.org/10.1609/aaai.v37i12.26702 48. Ye, C., Tsuchida, R., Petersson, L., Barnes, N.: Label shift estimation for class-imbalance problem: A Bayesian approach. In: WACV. pp. 1073–1082 (2024). https: //doi.org/10.1109/WACV57701.2024.00111 49. Ye, N., Chai, K.M.A., Lee, W.S., Chieu, H.L.: Optimizing F-measures: A tale of two approaches. In: ICML. pp. 281–288 (2012) 50. Zhang, J., Xu, Z., Lv, D., et al.: DiG-In-GNN: Discriminative feature guided GNN-based fraud detector against inconsistencies in multi-relation fraud graph. In: AAAI. vol. 38, pp. 9323–9331 (2024). https://doi.org/10.1609/aaai.v38i8.28785 51. Zhang, X., Ren, G., Yu, H., Yuan, H., Wang, H., et al.: LimiX: Unleashing structured-data modeling capability for generalist intelligence. arXiv:2509.03505 (2025) 18 Z. Wei et al. 
+
+A Exact Component-Nullspace Deflation for Disconnected Graphs 
+
+Let G = ( V, {E r }Rr=1 ) be an undirected union graph with self-loops ˜A = Asym + I,node degrees ˜dv = dv + 1 , and normalized Laplacian ˜L = I − ˜D−1/2 ˜A ˜D−1/2. If 
+
+G decomposes into Ccomp connected components ( Ccomp = 1 on Amazon, 4 on T-Finance, 26 on YelpChi, and 3,437 on T-Social), then ˜L possesses an exact 
+
+Ccomp -dimensional zero eigenspace ( λ = 0 ) spanned by the analytically known degree-scaled orthonormal indicator matrix U0 ∈ R|V|× Ccomp :
+
+(uc)v =
+
+vuut ˜dv
+
+P 
+
+> j∈c
+
+˜dj
+
+I[v ∈ c], c ∈ { 1, . . . , C comp }. (A1) Equivalently, the shifted positive semi-definite operator M = 2 I − ˜L ⪰ 0 attains its maximum eigenvalue μ = 2 with multiplicity Ccomp . Calling eigsh(M, k=17, which="LA") and slicing [1:17] skips one zero mode, leaving min( Ccomp , 17) − 1
+
+trivial zero modes in the 16-column slice (all 16 columns on YelpChi and T-Social, and 3 of 16 on T-Finance) and aliasing near-zero Ritz vectors under finite Lanczos tolerances ( tol=1e-4 ). 
+
+BRACE-Ultra applies the exact orthogonal deflation operator 
+
+M⊥z = M z − 2U0(U ⊤ 
+
+> 0
+
+z), (A2) mapping span( U0) to 0 while leaving every non-trivial eigenvector ( μj < 2)invariant. Running Lanczos ( eigsh (M⊥, k =16 , which="LA" )) recovers the 16 lowest nonzero Laplacian eigenvectors ( min λ = 1 .137 × 10 −5 on T-Social, 4.764 ×
+
+10 −3 on YelpChi) with deterministic sign fixing (largest-magnitude coordinate positive). 
+
+B Four-View Feature Schemas and Bank Exposure Views 
+
+Let d denote the raw node attribute dimension, R the number of edge relations, and IR = I[R > 1] . All four node views in Table B1 are strictly label-free and mask-free. On Protocol B, the unscreened 12c pool is the symmetric 3 × 4 Carte-sian product of ( TabPFN v2 , TabPFN-2.5 , LimiX-16M ) × (ego , rel-lowpass ,
+
+spec-wavelet , joint-fusion ) with single-pass full-context inference; 16c ap-pends the four ℓ2 logistic regression views. On Protocol S, the 10-TFM pool selected on S-val (disjoint from S-test ) retains TabPFN v2 on all four views plus 
+
+TabPFN-2.5 and LimiX-16M on rel-lowpass , spec-wavelet , and joint-fusion .On 2016–2022 bank panels (2023 and FDIC sealed), BRACE-Ultra-Bank 
+
+combines row-normalized counterparty momentum Plend (eyt−1 − eyt−2 ) and 
+
+Pborrow (eyt−1 − eyt−2 ) with symmetrized log(1 + |W |) C=2 Beta wavelets and deflated LapPE (k=8) under [−1, 1] cross-sectional rank scaling to form net-sl 
+
+(150d ) and net-hssl (135d ). BRACE: Calibrated Multi-View Tabular Ensembles 19 
+
+Table B1. Label-free four-view feature schemas in BRACE-Ultra across the four GAD benchmarks. View Dimension Formula Cols (Amz / Yelp / TFin / TSoc) Operators Included                                                       
+
+> ego d25 /32 /10 /10 Raw node attributes X.
+> rel-lowpass (4 R+ 4) d+ 2 R406 /518 /82 /82 X; per-relation log in/out degrees, 1-hop mean μi,r ,std, max, and ego residual xi−μi,r ; union 2-hop mean; 1/2-hop self-loop SAGE means.
+> spec-wavelet (5 + 2 RI R)d+ 39 + 4 RI R326 /403 /89 /89 X; 3-SpMM C=3 Beta wavelets Wp, 3−p( ˜L)X(p∈{0.. 3}); per-relation C=2 band/high-pass wavelets when R> 1;PageRank at α∈{0.50 ,0.85 ,0.95 };exact diag( P2);ego density; component-deflated
+> LapPE (k=16) .
+> joint-fusion (6 + 2 R)d+ 39 + 4 RI R≤450 351 /435 /119 /119 Concatenation of X, 2-hop SAGE mean, per-relation
+> μi,r and xi−μi,r , union C=3 Beta wavelets, struc-tural statistics, and deflated LapPE (k=16) .
+
+C Complete GAD Baseline Breakdown, Protocol Alignment, and Reproduction Verification 
+
+All locally executed GAD runs are independently verified by a second-path script against frozen experiments/gad/metrics.py (SHA256 = fa3e631cd60d... ,
+
+max |∆| = 0 .0). Across model families on the four benchmarks: (1) Graph-free tabular & tree learners (MLP , KNN , SVM , RF , XGBoost , XGBOD , NA ) achieve strong accuracy on attribute-rich Amazon ( 81 .90% –85 .60% B AUPRC), but drop to 3.60% –7.00% AUPRC on 5.78M-node T-Social ( 6.12% under S MLP )and cap at 19 .30% –27 .40% on camouflaged YelpChi. (2) Tree-graph hybrids 
+
+(RF-Graph , XGB-Graph , BGNN ) lift T-Finance ( 78 .30% –81 .10% ) and T-Social (40 .60% –58 .20% ; XGB-Graph leads single GADBench models at 84 .68 /57 .03 
+
+Mean), yet homogeneous aggregation stalls at 17 .60% –24 .80% on YelpChi. (3) Standard spatial & message-passing GNNs (GCN , SGC , GIN , GraphSAGE , GAT ,
+
+GATv2 , GT , PNA ) suffer severe over-smoothing on heterophilous fraud links, causing 
+
+GCN (32 .80% /16 .40% B AUPRC) to trail a graph-free MLP on both Amazon and YelpChi. (4) Spectral, heterophilous & fraud GNNs (BernNet , AMNet , BWGNN ,
+
+GHRN , GAS , DCI , PC-GNN , GAT-sep , CARE-GNN , GraphConsis , H2-FDetector , GDN ,
+
+GAGA , GTAN , DGA-GNN , DiG-In-GNN [50], ConsisGAD , SpaceGNN ) and agentic 
+
+SignGAD recover relational/band-pass signals on T-Finance ( 77 .79% –86 .63% SAUPRC) and YelpChi ( ConsisGAD 47 .33% S, SignGAD 38 .13% B / 44 .48% S), while SpaceGNN reaches 58 .99% –61 .14% (B) / 70 .93% (S) on T-Social, yet still hit OOM/TLE ( CARE-GNN , GraphConsis , H2-FDetector , DiG-In-GNN on T-Social), overfit scarce labels ( DGA-GNN 51 .16% B / 29 .01% S on Amazon), or trail TFM priors by 16 –30+ AUPRC points on T-Social. (5) Single-backbone graph-flattened TFMs ( TFM4GAD ) vs. BRACE-Ultra : TFM4GAD lifts T-Social to 83 .26% –87 .27% 
+
+(B) and 90 .22% –92 .20% (S) AUPRC, but collapses YelpChi’s R=3 relations (30 .72% –31 .96% B AUPRC), seesaws across backbones ( LimiX-16M 62 .43% 
+
+S/Amazon; TabPFN-2.5 79 .52% B/T-Finance), and leaves 3,437 component zero modes un-deflated on T-Social. 
+
+Unpacking GADBench max and Protocol B alignment (Table C1): 
+
+In main-text Table 6(a), GADBench max (95 .20 /85 .60 , 69 .30 /27 .40 , 95 .00 /81 .10 ,
+
+93 .60 /58 .20 ; Mean 88 .28 /63 .08 ) is the columnwise per-dataset, per-metric maxi-20 Z. Wei et al. 
+
+mum across all 25 individual baselines in GADBench Table 11 (Amazon: XGBOD 
+
+95 .20 ROC / NA 85 .60 PRC; YelpChi: NA 69 .30 ROC / RF 27 .40 PRC; T-Finance: 
+
+RF-Graph 95 .00 /81 .10 ; T-Social: BGNN 93 .60 /58 .20 ). All our Protocol B runs use the exact same published mask columns 10 .. 19 (col = 10 + seed , verified by SHA256), including our locally executed 10-split runs of DGA-GNN , GTAN ,
+
+SpaceGNN , ConsisGAD , and SignGAD . Even under collapsed homogeneous inputs matching GADBench Table 11 ( BRACE-Ultra HomoCollapse : 96 .47 /87 .54 on Amazon, 72 .68 /34 .21 on YelpChi, Mean 90 .49 /73 .35 ), BRACE-Ultra surpasses every individual GADBench baseline and the GADBench max envelope. 
+
+Table C1. Complete Protocol B comparison across the 10 official GADBench splits (cols 10..19 ; AUROC ±std / AUPRC ±std , %; ppublished TFM4GAD Table 2 cell; §S-val reference pool). Method Val Amazon YelpChi T-Finance T-Social 4-Graph Mean 
+
+(a) GADBench Table 11 individual baselines (10 official splits cols 10..19, 100 train + 100 val, homo input) 
+
+MLP 100 92.20 ±2.30 / 83.00 ±1.60 64.70 ±3.20 / 23.60 ±2.30 89.90 ±1.40 / 53.40 ±13.90 59.10 ±5.20 / 3.90 ±0.80 76.48 / 40.98 KNN 100 89.50 ±0.90 / 76.20 ±1.20 60.30 ±3.30 / 19.30 ±1.70 87.70 ±0.90 / 49.10 ±6.50 56.90 ±2.80 / 3.80 ±0.40 73.60 / 37.10 SVM 100 89.40 ±4.70 / 62.20 ±21.50 65.80 ±3.00 / 25.60 ±2.00 83.40 ±9.90 / 20.60 ±10.80 57.60 ±5.40 / 3.60 ±0.60 74.05 / 28.00 RF 100 94.90 ±0.80 / 81.90 ±4.20 68.00 ±3.80 / 27.40 ±3.50 93.00 ±0.90 / 74.90 ±1.50 67.30 ±3.60 / 7.00 ±1.30 80.80 / 47.80 XGBoost 100 94.20 ±1.00 / 84.00 ±1.80 67.00 ±5.10 / 26.40 ±4.20 92.40 ±1.10 / 70.90 ±5.00 65.70 ±2.80 / 6.10 ±1.30 79.83 / 46.85 XGBOD 100 95.20 ±0.80 / 85.00 ±3.20 66.80 ±5.20 / 26.80 ±3.80 92.50 ±1.00 / 70.30 ±4.40 61.00 ±4.60 / 4.80 ±1.00 78.88 / 46.73 NA 100 94.90 ±1.30 / 85.60 ±1.60 69.30 ±3.60 / 27.30 ±3.80 92.00 ±1.20 / 73.90 ±1.50 64.90 ±3.10 / 6.40 ±1.30 80.28 / 48.30 GCN 100 82.00 ±0.30 / 32.80 ±1.20 51.20 ±3.70 / 16.40 ±2.60 88.30 ±2.50 / 60.50 ±10.80 71.60 ±10.40 / 8.40 ±3.80 73.28 / 29.53 SGC 100 80.20 ±1.50 / 29.50 ±2.60 51.10 ±2.90 / 16.10 ±1.90 74.50 ±12.30 / 31.30 ±18.60 64.80 ±5.60 / 4.70 ±1.10 67.65 / 20.40 GIN 100 91.60 ±1.70 / 75.40 ±4.30 62.90 ±7.30 / 23.70 ±5.40 84.50 ±4.50 / 44.80 ±7.10 70.40 ±7.40 / 6.20 ±1.70 77.35 / 37.53 GraphSAGE 100 81.40 ±2.00 / 42.50 ±6.10 58.90 ±4.30 / 20.90 ±3.50 68.90 ±5.50 / 11.70 ±5.20 72.00 ±2.90 / 7.80 ±1.30 70.30 / 20.73 GAT 100 92.40 ±1.90 / 81.60 ±1.70 65.60 ±4.00 / 25.00 ±2.90 85.00 ±4.50 / 28.90 ±8.60 75.40 ±4.80 / 9.20 ±2.00 79.60 / 36.18 GT 100 88.60 ±2.20 / 71.60 ±5.50 64.50 ±4.30 / 23.70 ±3.00 73.50 ±7.20 / 17.20 ±10.90 71.40 ±2.10 / 8.60 ±1.50 74.50 / 30.28 PNA 100 79.10 ±2.90 / 34.60 ±3.80 53.20 ±5.50 / 16.80 ±2.70 78.40 ±9.70 / 27.40 ±9.70 84.40 ±3.50 / 22.80 ±5.50 73.78 / 25.40 BGNN 100 83.70 ±2.50 / 39.00 ±5.90 54.40 ±1.20 / 17.60 ±1.30 93.70 ±0.70 / 75.80 ±2.20 93.60 ±1.40 / 58.20 ±14.60 81.35 / 47.65 GAS 100 91.60 ±1.90 / 80.70 ±1.70 61.10 ±5.20 / 21.70 ±3.30 88.70 ±1.10 / 45.70 ±13.40 72.10 ±8.80 / 8.60 ±2.40 78.38 / 39.18 BernNet 100 92.10 ±2.40 / 81.20 ±2.40 65.00 ±3.70 / 23.90 ±2.70 91.20 ±1.00 / 51.80 ±12.40 59.80 ±6.30 / 4.20 ±1.20 77.03 / 40.28 AMNet 100 92.80 ±2.10 / 82.40 ±2.20 64.80 ±5.20 / 23.90 ±3.50 92.60 ±0.90 / 60.20 ±8.20 53.70 ±3.40 / 3.10 ±0.30 75.98 / 42.40 BWGNN 100 91.80 ±2.30 / 81.70 ±2.20 64.30 ±3.40 / 23.70 ±2.90 92.10 ±2.70 / 60.90 ±13.80 77.50 ±4.30 / 15.90 ±6.20 81.43 / 45.55 GHRN 100 90.90 ±1.90 / 80.70 ±1.70 64.50 ±3.10 / 23.80 ±2.80 92.60 ±0.70 / 63.40 ±10.40 78.70 ±3.00 / 16.20 ±4.60 81.68 / 46.03 PCGNN 100 93.20 ±1.20 / 81.90 ±1.90 65.10 ±4.80 / 25.00 ±3.50 92.00 ±1.10 / 58.10 ±11.30 69.10 ±2.40 / 8.00 ±1.60 79.85 / 43.25 DCI 100 89.40 ±3.00 / 72.50 ±7.90 64.10 ±5.30 / 24.00 ±4.80 88.00 ±3.20 / 51.00 ±7.20 74.20 ±3.30 / 7.40 ±2.50 78.93 / 38.73 RF-Graph 100 92.50 ±1.30 / 70.70 ±5.10 61.60 ±2.70 / 23.60 ±2.50 95.00 ±0.70 / 81.10 ±2.70 88.60 ±1.60 / 51.30 ±6.20 84.43 / 56.68 XGB-Graph 100 94.70 ±0.90 / 84.40 ±1.10 64.00 ±3.50 / 24.80 ±3.10 94.80 ±0.60 / 78.30 ±3.10 85.20 ±1.80 / 40.60 ±7.60 84.68 / 57.03 GAT-sep 100 91.40 ±2.40 / 80.90 ±2.60 65.00 ±4.50 / 24.40 ±3.70 86.30 ±3.90 / 34.20 ±10.10 74.50 ±3.70 / 10.40 ±1.90 79.30 / 37.48 GADBench max (col. envelope) 100 95.20 ±0.80 / 85.60 ±1.60 69.30 ±3.60 / 27.40 ±3.50 95.00 ±0.70 / 81.10 ±2.70 93.60 ±1.40 / 58.20 ±14.60 88.28 / 63.08 
+
+(b) Specialized GAD baselines & reproduced TFM4GAD on the same 10 GADBench splits 
+
+ConsisGAD (pub. Tab. 2) 100 92.31 ±2.16 / 78.68 ±5.65 66.08 ±3.80 / 25.85 ±2.93 94.31 ±0.76 / 79.68 ±4.73 93.07 ±1.90 / 41.29 ±4.97 86.44 / 56.38 SpaceGNN (pub. Tab. 2) 100 91.08 ±2.50 / 81.14 ±2.29 66.81 ±2.75 / 25.73 ±2.35 93.41 ±0.96 / 81.03 ±3.46 94.72 ±0.65 / 58.99 ±5.69 86.51 / 61.72 DGA-GNN (local) 100 84.29 ±2.51 / 51.16 ±6.79 57.63 ±5.84 / 18.65 ±3.42 92.73 ±1.28 / 74.71 ±5.88 78.73 ±4.19 / 10.57 ±3.36 78.34 / 38.77 GTAN (local) 100 89.80 ±3.04 / 76.54 ±7.50 64.69 ±4.60 / 24.90 ±3.87 94.24 ±0.67 / 80.53 ±3.86 82.66 ±4.23 / 21.85 ±6.00 82.85 / 50.96 SpaceGNN (local) 100 92.01 ±0.85 / 82.01 ±1.45 64.82 ±3.29 / 24.22 ±2.32 92.97 ±1.46 / 80.30 ±3.98 92.27 ±1.59 / 61.14 ±7.89 85.52 / 61.92 ConsisGAD (local) 100 93.06 ±1.52 / 80.45 ±3.89 74.15 ±4.16 / 32.50 ±5.02 94.16 ±1.42 / 78.93 ±7.85 92.95 ±1.77 / 41.56 ±10.25 88.58 / 58.36 SignGAD ( refit_off , ours) 100 93.79 ±1.02 / 72.61 ±4.63 75.53 ±4.17 / 38.13 ±4.82 92.46 ±0.82 / 76.85 ±2.94 93.61 ±0.69 / 56.08 ±5.31 88.85 / 60.92 TFM4GAD-LimiX-2M 0 95.65 ±1.32 / 83.67 ±5.47 70.76 ±4.58 / 31.85 ±5.11 95.69 ±0.44 / 83.47 ±2.77 96.44 ±1.01 / 83.26 ±4.33 p 89.63 / 70.56 TFM4GAD-TabPFNv2 0 95.90 ±1.09 / 86.63 ±2.09 70.95 ±5.04 / 30.74 ±5.06 95.41 ±0.70 / 82.70 ±2.86 96.93 ±0.60 / 86.14 ±3.08 p 89.80 / 71.55 TFM4GAD-TabPFNv2.5 0 96.13 ±1.04 / 87.25 ±1.70 71.65 ±3.67 / 31.70 ±4.11 94.46 ±1.09 / 79.52 ±3.47 97.17 ±0.57 / 87.27 ±2.61 89.85 / 71.43 TFM4GAD-LimiX-16M 0 96.14 ±1.08 / 85.49 ±4.47 70.52 ±5.24 / 31.48 ±5.54 95.96 ±0.43 / 84.83 ±1.75 96.98 ±0.66 / 87.01 ±2.30 89.90 / 72.20 
+
+(c) BRACE and BRACE-Ultra (same cols 10..19 masks; HomoCollapse matches GADBench homo input on Amazon/YelpChi) 
+
+BRACE-Ultra (HomoCollapse, 10-TFM) 100 96.47 ±1.02 / 87.54 ±2.53 72.68 ±3.66 / 34.21 ±4.68 95.72 ±0.58 / 83.95 ±2.04 97.08 ±0.51 / 87.69 ±3.15 90.49 / 73.35 BRACE ( C0 , S-val ref §) 100 96.58 ±0.92 / 87.93 ±2.29 79.34 ±1.48 / 42.54 ±3.89 94.86 ±0.75 / 80.66 ±1.78 94.73 ±0.65 / 54.15 ±7.31 91.38 / 66.32 
+
+BRACE-Ultra (12c, TO) 0 96.23 ±0.82 / 86.98 ±1.75 80.84 ±2.39 / 44.69 ±5.83 95.49 ±0.68 / 83.11 ±2.22 96.80 ±0.82 / 85.45 ±5.80 92.34 / 75.06 
+
+BRACE-Ultra (16c, TO) 0 96.13 ±0.91 / 86.85 ±2.16 80.35 ±2.57 / 43.97 ±5.68 95.49 ±0.68 / 83.11 ±2.22 96.83 ±0.76 / 86.10 ±4.50 92.20 / 75.01 BRACE-Ultra (10-TFM ref, TO) 0 96.22 ±0.85 / 87.01 ±1.91 81.06 ±2.61 / 44.79 ±6.13 95.41 ±0.68 / 82.73 ±2.51 96.81 ±0.82 / 85.48 ±5.72 92.38 / 75.00 
+
+BRACE-Ultra (12c) 100 96.45 ±0.81 / 87.51 ±1.80 81.35 ±2.09 / 45.58 ±5.39 95.73 ±0.59 / 84.06 ±2.06 97.06 ±0.53 / 87.68 ±3.15 92.65 / 76.21 
+
+BRACE-Ultra (16c) 100 96.45 ±0.75 / 87.49 ±1.85 81.36 ±2.16 / 45.81 ±5.34 95.69 ±0.58 / 84.09 ±2.05 96.99 ±0.62 / 87.73 ±2.99 92.62 / 76.28 BRACE-Ultra (10-TFM ref) 100 96.42 ±0.83 / 87.72 ±1.70 81.42 ±2.10 / 45.53 ±5.42 95.72 ±0.58 / 83.95 ±2.04 97.08 ±0.51 / 87.69 ±3.15 92.66 / 76.22 
+
+TFM4GAD reproduction alignment and upstream commit forensics (Table C2): Across all 14 reproduced 10-split cells ( ddof=0 std first to match upstream script, sample ddof=1 std in parentheses), every mean aligns with published TFM4GAD Table 2 within 0.00 –0.13 percentage points. Upstream com-mit 4bb8a51 runs randomized_svd(L, n_components=k+1) when n > 100 ,000 
+
+(T-Social), extracting highest-frequency modes ( σ ∈ [1 .80 , 1.82] ), while PR #1 
+
+(5bb1367 ) calls eigsh(2*I - L, k=k+1, which="LA", tol=1e-4) and slices 
+
+[:, 1:k+1] without deflating the Ccomp = 3 ,437 component zero modes ( μ = 2 ). BRACE: Calibrated Multi-View Tabular Ensembles 21 
+
+Table C2. Cell-by-cell Protocol B reproduction alignment against published TFM4GAD 
+
+Table 2 across 10 official splits ( %; reproduced ddof=0 std with ddof=1 in parentheses). Dataset Backbone Repro. AUROC Pub. AUROC ∆ROC Repro. AUPRC Pub. AUPRC ∆PRC Amazon LimiX-2M 95.65 ±1.25 (1.32) 95.65 ±1.25 +0.00 83.67 ±5.19 (5.47) 83.67 ±5.19 +0.00 Amazon LimiX-16M 96.14 ±1.02 (1.08) 96.14 ±1.02 -0.00 85.49 ±4.24 (4.47) 85.50 ±4.24 -0.01 Amazon TabPFNv2 95.90 ±1.03 (1.09) 95.94 ±1.03 -0.04 86.63 ±1.99 (2.09) 86.76 ±1.91 -0.13 Amazon TabPFNv2.5 96.13 ±0.99 (1.04) 96.12 ±0.99 +0.01 87.25 ±1.62 (1.70) 87.28 ±1.61 -0.03 YelpChi LimiX-2M 70.76 ±4.34 (4.58) 70.83 ±4.36 -0.07 31.85 ±4.85 (5.11) 31.96 ±4.88 -0.11 YelpChi LimiX-16M 70.52 ±4.97 (5.24) 70.54 ±4.93 -0.02 31.48 ±5.25 (5.54) 31.57 ±5.16 -0.09 YelpChi TabPFNv2 70.95 ±4.78 (5.04) 70.91 ±4.92 +0.04 30.74 ±4.80 (5.06) 30.72 ±4.89 +0.02 YelpChi TabPFNv2.5 71.65 ±3.48 (3.67) 71.64 ±3.62 +0.01 31.70 ±3.89 (4.11) 31.69 ±4.13 +0.01 T-Finance LimiX-2M 95.69 ±0.42 (0.44) 95.69 ±0.40 -0.00 83.47 ±2.62 (2.77) 83.49 ±2.66 -0.02 T-Finance LimiX-16M 95.96 ±0.40 (0.43) 96.01 ±0.40 -0.05 84.83 ±1.66 (1.75) 84.92 ±1.63 -0.09 T-Finance TabPFNv2 95.41 ±0.67 (0.70) 95.38 ±0.66 +0.03 82.70 ±2.72 (2.86) 82.75 ±2.75 -0.05 T-Finance TabPFNv2.5 94.46 ±1.04 (1.09) 94.52 ±1.04 -0.06 79.52 ±3.29 (3.47) 79.55 ±3.37 -0.03 T-Social LimiX-16M 96.98 ±0.63 (0.66) 96.98 ±0.63 -0.00 87.01 ±2.18 (2.30) 87.01 ±2.18 -0.00 T-Social TabPFNv2.5 97.17 ±0.54 (0.57) 97.16 ±0.56 +0.01 87.27 ±2.48 (2.61) 87.19 ±2.48 +0.08 
+
+Complete Protocol S and Protocol G baseline alignment (Tables C3– C4): Table C3 pairs all 18 baselines reported in ConsisGAD Tables 1–2 with our 19 locally executed and second-path verified series on the exact pinned stratified split ( 1% train on Amazon/YelpChi/T-Finance, 0.01% on T-Social; 33% val, 
+
+67% disjoint S-test), confirming close reproduction alignment on shared architec-tures ( MLP , GCN , GIN , GraphSAGE , GAT , GATv2 , ConsisGAD(GNN) , ConsisGAD ) and extending the exact same split to GTAN , DGA-GNN , DiG-In-GNN [50], SpaceGNN ,
+
+SignGAD , and TFM4GAD . Table C4 reports Protocol G (10 seeds under Sign-GAD’s 1% /49 .5% /49 .5% refit split), where both BRACE ( C4 ) and BRACE-Ultra (+RefitLabel) outperform GTAN , ConsisGAD , DGA-GNN (in 3 of 4 graphs and 4-Graph Mean), and published full SignGAD across all four datasets, while label-free BRACE-Ultra (10-TFM / 12c) already surpasses SignGAD in Macro-F1 on all four graphs (and AUROC on 3 of 4 graphs plus 4-Graph Mean) without refit-neighbor labels. 22 Z. Wei et al. 
+
+Table C3. Complete Protocol S comparison on the pinned split (5 seeds, disjoint S-test, AUROC ±std / AUPRC ±std , %): (a) published ConsisGAD Tables 1–2 baselines and (b) our locally executed & verified runs ( un=4 , seed 4 hit upstream empty-positive-batch NaN ; on T-Social, 4 seeds hit 24h TLE and seed 1 hit empty-batch NaN ). Method Val Amazon YelpChi T-Finance T-Social 4-Graph Mean 
+
+(a) Published ConsisGAD Tables 1–2 reference baselines on the pinned split (5 seeds) 
+
+MLP (pub.) 33% 92.39 ±0.72 / 79.37 ±1.83 72.18 ±0.39 / 31.09 ±0.52 92.17 ±0.64 / 52.79 ±5.41 66.95 ±0.71 / 6.00 ±0.33 80.92 / 42.31 GCN (pub.) 33% 87.34 ±0.59 / 48.06 ±2.73 54.65 ±0.53 / 17.07 ±0.44 89.29 ±0.19 / 53.94 ±3.22 83.30 ±1.60 / 23.79 ±2.43 78.65 / 35.72 GraphSAGE (pub.) 33% 90.12 ±0.48 / 73.17 ±4.65 73.70 ±0.52 / 34.57 ±0.78 89.42 ±1.36 / 49.08 ±6.34 71.45 ±2.24 / 8.73 ±0.91 81.17 / 41.39 GAT (pub.) 33% 80.74 ±3.64 / 45.46 ±11.09 70.14 ±1.91 / 28.90 ±1.98 87.40 ±4.41 / 45.60 ±14.62 73.46 ±3.32 / 13.47 ±2.83 77.94 / 33.36 GIN (pub.) 33% 84.35 ±0.75 / 39.96 ±2.00 56.98 ±0.82 / 18.34 ±0.64 81.29 ±1.66 / 21.66 ±3.98 78.70 ±2.19 / 16.24 ±5.53 75.33 / 24.05 GATv2 (pub.) 33% 85.39 ±3.19 / 62.74 ±15.12 72.83 ±0.75 / 31.87 ±1.47 73.25 ±10.00 / 18.70 ±15.26 79.89 ±4.80 / 16.74 ±2.10 77.84 / 32.51 CARE-GNN (pub.) 33% 89.68 ±0.76 / 50.56 ±3.96 72.11 ±1.23 / 31.09 ±1.71 91.45 ±0.40 / 72.27 ±1.09 OOM –GraphConsis (pub.) 33% 64.23 ±13.83 / 21.38 ±10.37 78.91 ±0.88 / 38.40 ±2.63 92.61 ±0.47 / 70.70 ±1.85 OOM –PC-GNN (pub.) 33% 91.18 ±0.66 / 77.92 ±1.49 75.17 ±0.44 / 36.60 ±0.91 91.74 ±0.85 / 74.77 ±0.98 64.68 ±0.64 / 4.30 ±0.09 80.69 / 48.40 BWGNN(homo) (pub.) 33% 88.56 ±0.87 / 79.26 ±1.11 72.15 ±0.59 / 30.93 ±1.48 93.08 ±1.57 / 77.79 ±3.87 84.40 ±3.01 / 49.96 ±3.75 84.55 / 59.49 BWGNN(hetero) (pub.) 33% 84.64 ±1.31 / 64.00 ±7.00 77.62 ±2.37 / 39.87 ±1.79 – – –H2-FDetector (pub.) 33% 83.81 ±2.57 / 49.37 ±4.46 72.38 ±1.13 / 32.37 ±3.25 OOM OOM –GHRN(homo) (pub.) 33% 88.35 ±2.03 / 74.50 ±4.57 72.03 ±0.90 / 30.76 ±1.24 91.93 ±0.93 / 65.94 ±4.38 84.20 ±3.91 / 37.04 ±11.02 84.13 / 52.06 GHRN(hetero) (pub.) 33% 84.40 ±2.77 / 60.84 ±9.80 75.33 ±1.44 / 34.53 ±2.83 – – –GDN (pub.) 33% 92.16 ±0.12 / 81.87 ±0.17 75.92 ±0.51 / 38.04 ±0.83 88.75 ±1.79 / 54.27 ±4.31 67.69 ±1.49 / 7.51 ±0.79 81.13 / 45.42 GAGA (pub.) 33% 82.61 ±6.87 / 56.59 ±6.60 71.61 ±2.13 / 31.96 ±3.37 92.36 ±1.45 / 64.34 ±6.01 78.92 ±1.26 / 23.72 ±4.81 81.38 / 44.15 ConsisGAD(GNN) (pub.) 33% 92.01 ±0.71 / 78.49 ±0.40 80.95 ±0.36 / 43.25 ±0.31 94.72 ±0.11 / 83.92 ±0.15 93.54 ±0.35 / 53.40 ±1.28 90.31 / 64.77 ConsisGAD (pub.) 33% 93.91 ±0.58 / 83.33 ±0.34 83.36 ±0.53 / 47.33 ±0.58 95.33 ±0.30 / 86.63 ±0.44 94.31 ±0.20 / 58.38 ±2.10 91.73 / 68.92 
+
+(b) Locally executed & second-path verified runs on the exact pinned split (5 seeds; sample std) 
+
+MLP (local) 33% 91.36 ±0.97 / 77.46 ±2.26 72.36 ±0.22 / 31.81 ±0.43 92.24 ±0.36 / 58.70 ±2.10 66.52 ±1.18 / 6.12 ±0.46 80.62 / 43.52 GCN (local) 33% 87.03 ±0.89 / 46.06 ±2.47 54.83 ±0.86 / 17.14 ±0.67 88.70 ±0.51 / 53.24 ±5.64 82.66 ±0.76 / 21.38 ±0.72 78.30 / 34.46 GIN (local) 33% 84.26 ±0.42 / 45.53 ±2.46 58.04 ±0.78 / 18.94 ±0.69 81.72 ±0.30 / 35.76 ±4.55 77.80 ±2.62 / 12.11 ±2.75 75.45 / 28.09 GraphSAGE (local) 33% 90.68 ±0.82 / 75.27 ±2.06 73.25 ±0.27 / 34.07 ±0.64 90.49 ±0.82 / 56.19 ±4.66 71.69 ±0.80 / 9.20 ±0.77 81.53 / 43.68 GAT (local) 33% 79.53 ±8.47 / 43.68 ±16.19 69.97 ±0.83 / 28.43 ±1.13 72.42 ±13.34 / 21.00 ±19.41 72.35 ±5.37 / 11.07 ±1.84 73.57 / 26.05 GATv2 (local) 33% 83.49 ±4.74 / 52.04 ±19.10 73.16 ±0.74 / 32.34 ±1.34 88.05 ±4.10 / 45.84 ±14.94 73.44 ±4.38 / 13.47 ±4.24 79.54 / 35.92 GTAN (local) 33% 85.68 ±7.04 / 68.16 ±15.11 72.35 ±1.07 / 31.55 ±1.15 91.72 ±0.51 / 77.82 ±3.63 85.57 ±4.09 / 33.81 ±7.82 83.83 / 52.84 DGA-GNN (local) 33% 68.05 ±13.18 / 29.01 ±10.85 64.75 ±6.48 / 24.66 ±6.81 92.45 ±0.92 / 78.62 ±0.92 84.94 ±5.02 / 26.46 ±10.33 77.55 / 39.69 DiG-In-GNN (local) 33% 90.13 ±1.21 / 69.38 ±0.50 u 74.15 ±0.48 / 35.66 ±1.84 92.23 ±0.88 / 80.66 ±0.17 TLE / NaN –SpaceGNN (local) 33% 86.54 ±4.35 / 71.23 ±8.86 71.67 ±0.93 / 30.34 ±0.71 94.09 ±0.84 / 80.36 ±6.44 93.16 ±3.11 / 70.93 ±6.76 86.37 / 63.21 ConsisGAD(GNN) (local) 33% 90.90 ±0.32 / 77.21 ±1.06 81.26 ±0.47 / 44.58 ±0.51 95.48 ±0.30 / 85.94 ±0.84 94.61 ±0.28 / 50.16 ±1.14 90.57 / 64.47 ConsisGAD (local) 33% 92.43 ±0.45 / 81.49 ±1.15 83.75 ±0.39 / 47.48 ±1.17 95.07 ±0.39 / 85.07 ±2.35 94.55 ±0.10 / 49.20 ±0.85 91.45 / 65.81 SignGAD ( refit_off , local) 33% 90.22 ±1.07 / 54.05 ±2.17 80.70 ±2.19 / 44.48 ±2.27 87.52 ±0.05 / 70.15 ±0.05 90.91 ±0.46 / 59.70 ±0.19 87.34 / 57.09 TFM4GAD-LimiX-16M (local) 0 91.81 ±0.50 / 62.43 ±2.49 81.32 ±0.30 / 44.40 ±0.45 95.81 ±0.13 / 84.45 ±0.29 97.58 ±0.08 / 90.22 ±0.21 91.63 / 70.37 TFM4GAD-TabPFNv2.5 (local) 0 94.68 ±0.24 / 78.72 ±1.29 81.06 ±0.32 / 43.45 ±0.49 94.25 ±0.07 / 80.07 ±0.08 98.14 ±0.03 / 92.20 ±0.03 92.03 / 73.61 BRACE ( C0 ) 33% 96.28 ±0.12 / 87.19 ±0.33 85.56 ±0.92 / 54.86 ±2.00 95.51 ±0.09 / 82.59 ±0.39 94.16 ±0.04 / 50.15 ±0.45 92.88 / 68.70 BRACE-LimiX 33% 89.00 ±0.52 / 51.06 ±0.85 89.05 ±0.61 / 65.86 ±1.00 95.71 ±0.07 / 84.33 ±0.37 94.28 ±0.12 / 50.92 ±1.15 92.01 / 63.04 
+
+BRACE-Ultra (TO) * 0 95.71 ±0.75 / 83.89 ±4.29 90.35 ±0.24 / 65.24 ±1.79 95.64 ±0.17 / 83.18 ±0.85 97.11 ±0.07 / 90.46 ±0.32 94.70 / 80.69 BRACE-Ultra * 33% 96.10 ±0.37 / 87.13 ±0.67 90.61 ±0.13 / 66.22 ±1.29 95.96 ±0.12 / 85.16 ±0.60 97.29 ±0.05 / 90.93 ±0.20 94.99 / 82.36 Table C4. Protocol G comparison under SignGAD’s 1% /49 .5% /49 .5% refit protocol (10 seeds; AUROC ±std / AUPRC ±std / Macro-F1 ±std , %; SignGAD Table 1 does not report AUPRC; tn=9 completed seeds 0, 1, 3.. 9, seed 2 hit 24h TLE). Method Amazon YelpChi T-Finance T-Social Mean ROC / MF1 GTAN (local, n=10 ) 94.75 ±1.95 / 83.63 ±2.86 / 90.54 ±0.62 89.96 ±0.75 / 69.29 ±1.81 / 78.15 ±0.91 96.35 ±0.68 / 87.15 ±1.72 / 90.70 ±0.80 98.68 ±0.37 / 90.70 ±2.63 / 92.50 ±1.71 t 94.94 / 87.97 ConsisGAD (local, n=10 ) 96.93 ±0.15 / 86.34 ±0.52 / 91.27 ±0.26 90.71 ±0.51 / 65.69 ±2.30 / 77.45 ±0.73 97.02 ±0.13 / 88.47 ±0.38 / 91.15 ±0.42 96.11 ±0.19 / 68.43 ±4.80 / 81.55 ±1.58 95.19 / 85.36 DGA-GNN (local, n=10 ) 96.90 ±0.42 / 87.64 ±0.44 / 91.60 ±0.27 96.11 ±0.16 / 86.50 ±0.69 / 87.43 ±0.42 97.48 ±0.21 / 90.33 ±0.27 / 92.37 ±0.19 99.80 ±0.06 / 97.44 ±0.60 / 96.32 ±0.51 97.57 / 91.93 SignGAD (published Tab. 1, n=10 ) 97.41 ±0.54 / – / 91.17 ±0.35 92.68 ±0.84 / – / 81.55 ±0.37 96.79 ±0.48 / – / 90.42 ±0.26 98.37 ±0.25 / – / 93.72 ±0.61 96.31 / 89.22 BRACE ( C0 , n=10 ) 98.46 ±0.10 / 90.63 ±0.13 / 91.90 ±0.60 95.17 ±0.12 / 82.61 ±0.41 / 85.11 ±0.28 97.20 ±0.07 / 89.82 ±0.13 / 92.53 ±0.13 95.77 ±0.22 / 61.24 ±5.86 / 80.87 ±0.67 96.65 / 87.60 
+
+BRACE ( C4 , n=10 ) 98.98 ±0.03 / 92.50 ±0.13 / 92.60 ±0.36 97.38 ±0.12 / 90.74 ±0.37 / 90.30 ±0.16 98.16 ±0.02 / 92.06 ±0.06 / 93.34 ±0.11 99.72 ±0.01 / 97.35 ±0.09 / 96.38 ±0.09 98.56 / 93.16 
+
+BRACE-Ultra (10-TFM, n=10 ) 98.73 ±0.03 / 92.04 ±0.18 / 92.64 ±0.17 97.69 ±0.12 / 91.98 ±0.43 / 91.01 ±0.32 97.97 ±0.02 / 92.04 ±0.05 / 93.42 ±0.09 98.02 ±0.43 / 92.20 ±0.94 / 94.51 ±0.66 98.10 / 92.90 BRACE-Ultra (12c, n=10 ) 98.73 ±0.04 / 91.99 ±0.21 / 92.70 ±0.15 97.73 ±0.12 / 92.08 ±0.44 / 91.00 ±0.40 97.96 ±0.02 / 92.05 ±0.05 / 93.38 ±0.17 97.98 ±0.48 / 92.19 ±0.93 / 94.51 ±0.65 98.10 / 92.90 
+
+BRACE-Ultra (+RefitLabel, n=10 ) 98.73 ±0.04 / 92.00 ±0.20 / 92.71 ±0.15 97.80 ±0.11 / 92.13 ±0.45 / 91.02 ±0.37 98.07 ±0.03 / 92.12 ±0.16 / 93.28 ±0.24 99.70 ±0.05 / 96.97 ±0.59 / 95.68 ±0.52 98.58 / 93.17 BRACE: Calibrated Multi-View Tabular Ensembles 23 
+
+D Controlled Edge-Rewiring Curves and Non-Inferiority Margin Sensitivity 
+
+Table D1 details controlled within-dataset edge-rewiring trajectories across Pro-tocol B splits 0–4 (12c ). On banking panels (2,000 cluster-bootstrap resamples across 9 cells/year), held-out Interbank 2023 95% CIs on ¯d are [+0 .30 , +0 .68] 
+
+MF1 pts vs. Base (87 arms, 9/9 cells > 0, min d = +0 .07 ) and [+0 .15 , +0 .47] 
+
+vs. Base ∪ Matched (120 arms, 9/9 cells > 0, min d = +0 .06 ). On balanced FDIC-1 (2011–2014) vs. Base (87 arms), yearly 95% CIs are [−0.18 , −0.03] ,
+
+[−0.12 , +0 .02] , [−0.17 , −0.02] , and [−0.12 , +0 .01] MF1 pts, with all 36 /36 cells satisfying d ≥ − 0.23 MF1 pts; on balanced FDIC-2 (2015–2018), BRACE-2.6 vs. Published satisfies d ≥ − 0.16 MF1 pts in all 36 /36 cells, confirming that every non-inferiority verdict holds under margins more than 2× tighter than the preregistered −0.5 MF1 threshold. 
+
+Table D1. Controlled within-dataset edge-rewiring trajectories across Protocol B splits 
+
+0–4 (12c ). Dataset Mode Metric 0% 25% 50% 75% 100% YelpChi TV KKT graph wt. / 12c PRC 99.58% / 46.28 88.19% / 36.54 79.91% / 34.02 79.67% / 32.32 49.83% / 31.30 YelpChi TV ∆PRC vs. Ego ( 12c / JF-only ) +12.84 / +12.17 +3.10 / +1.89 +0.58 / −0.92 −1.12 / −3.07 −2.13 / −4.67 YelpChi TO KKT graph wt. / 12c PRC 99.52% / 45.96 94.63% / 35.16 92.18% / 31.41 80.32% / 32.22 57.24% / 30.47 T-Finance TV KKT graph wt. / 12c PRC 84.91% / 85.07 87.50% / 84.82 94.41% / 84.57 87.03% / 84.05 74.18% / 74.70 T-Finance TV ∆PRC vs. Ego ( 12c / JF-only ) +8.13 / +7.19 +7.88 / +7.44 +7.64 / +7.68 +7.11 / +6.71 −2.23 / −4.06 Amazon TV KKT graph wt. / 12c PRC 52.34% / 87.59 61.45% / 87.71 60.26% / 87.69 51.98% / 87.16 37.27% / 87.97

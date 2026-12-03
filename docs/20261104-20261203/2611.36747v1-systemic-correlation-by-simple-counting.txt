@@ -1,0 +1,576 @@
+Title: Systemic Correlation by Simple Counting
+
+URL Source: https://arxiv.org/pdf/2611.36747v1
+
+Published Time: Mon, 30 Nov 2026 04:00:43 GMT
+
+Number of Pages: 17
+
+Markdown Content:
+# Systemic Correlation by Simple Counting 
+
+Peter Reinhard Hansen a,∗ and Zhengtai Zheng b
+
+> a
+
+University of North Carolina at Chapel Hill, Chapel Hill, NC 27599, USA 
+
+> b
+
+University of Chicago, Chicago, IL 60637, USA 
+
+November 2026 
+
+Abstract 
+
+We show that the systemic correlation among the constituents of a stock index can be measured by simple counting of sign concordances, which bypasses the need to estimate volatilities. The daily measure depends only on the numbers of positive and negative stock returns, and is closely related to the sign concordance between the stocks and the index. We model these quantities with a simple score-driven model, and apply it to daily returns for the constituents of the S&P 500 index, 1990–2025. The sign-based measure is shown to closely track the average pairwise Pearson correlation. 
+
+Keywords: Systemic correlation; sign concordance; synchronicity; score-driven model. 
+
+JEL Classification: C13, C14, C32, C58, G10 
+
+# 1 Introduction 
+
+The average pairwise correlation among stocks, or systemic correlation, is widely used to summarize the dependence in equity markets. It predicts aggregate stock returns (Pollet and Wilson, 2010), and correlation risk appears to be priced (Krishnan et al., 2009; Driessen et al., 2009). Conventional estimators of the systemic correlation, such as the dynamic equicorrelation model of Engle and Kelly (2012), require a volatility model for every stock, which is demanding when the number of stocks is large and introduces a source of estimation and misspecification error. Comovement can also be measured by counting. The synchronicity measure of Morck et al. (2000) is the fraction of stocks that move in the majority direction. The sign concordance of two returns measures how often they have the same sign, and we show that the average sign concordance across all pairs of stocks on a given day is an increasing function of this fraction. Thus, a simple count delivers an average of pairwise dependence measures, and the mapping between sign concordance and correlation expresses it on the conventional 
+
+> ∗Corresponding author. Email address: hansen@unc.edu.
+
+1arXiv:2611.36747v1 [econ.EM] 27 Nov 2026 correlation scale. The measure is robust to outliers and requires no volatility estimates, which is convenient because volatility varies substantially across days and within the trading day, see, e.g., Hansen and Luo (2023). Next, we relate the average pairwise sign concordance, the systemic concordance, to the index concordance, defined as the average sign concordance between each stock and the equal-weighted index. The daily systemic statistic is an exact function of the squared daily index statistic, and this yields a lower bound for the systemic concordance that requires no distributional assumptions (Proposition 1). We establish an analogous result for Pearson correlations in Theorem 1. We model the daily time series of both concordance measures with the binomial model of Hansen and Schmidtblaicher (2021), which belongs to the class of score-driven models, see Creal et al. (2013) and Harvey (2013). In an empirical analysis of the constituents of the S&P 500 index over the period 1990–2025, we find that the sign-based measure closely tracks the average pairwise Pearson correlation. 
+
+# 2 Systemic and index sign concordance 
+
+For two returns X and Y , let τ = E[sgn( XY )] denote their sign concordance, which coincides with the quadrant correlation (Sheppard, 1898; Blomqvist, 1950) when both medians are zero. If ( X, Y ) is elliptically distributed around zero, with correlation ρ and P(( X, Y ) = (0 , 0)) = 0, then 
+
+ρ = ρ(τ ) ≡ sin ( π 
+
+> 2
+
+τ ) , (1) see Hansen and Luo (2023) for details. The sign concordance is invariant to the scale of each return. Thus, when each return is multiplied by its own positive and possibly time-varying volatility, ρ(τ ) continues to give the correlation of ( X, Y ). In contrast, the Pearson correlation of the scaled returns is closer to zero when the volatilities are predictable and not proportional. Outside this class the mapping need not recover the Pearson correlation, and even under ellipticity, applying (1) to an average of concordances need not give the average correlation, because the transformation is nonlinear. We therefore take sign concordances as the quantities of interest and use ρ(τ ) to express them on the conventional correlation scale. Consider the returns on n stocks on a given day, r1, . . . , r n, and let R = n−1 ∑ 
+
+> i
+
+ri be the equal-weighted index. Let U and D denote the numbers of positive and negative returns, and let B = ( U − D)/M denote the breadth, where M = U + D. The systemic statistic is 2the average of sgn( rirj ) over the pairs with a nonzero product, 1 which is given by ˆτ• = 1 − 4U D M (M − 1) = M B 2 − 1
+
+M − 1 ∈
+
+[
+
+− 1
+
+M − 1 , 1
+
+]
+
+. (2) The bounds coincide with those of an equicorrelation for even M , see Archakov and Hansen (2024). The fraction of stocks moving in the majority direction is F = max( U, D )/M , such that |B| = 2 F − 1, and ˆ τ• is an increasing function of the synchronicity measure of Morck et al. (2000). The index statistic is the corresponding average for the index, ˆ τ⋆ = M −1 ∑ 
+
+> i
+
+sgn( riR) = sgn( R)B, which is the breadth signed by the index return. The systemic statistic is invariant to rescaling the individual returns, whereas the index statistic is not, because rescaling can change the sign of R.Weights are simple to accommodate. With weights wi ≥ 0 that sum to one over the stocks with nonzero returns, the breadth is replaced by the weighted breadth, Bw = ∑ 
+
+> i
+
+wi sgn( ri), and (2) becomes ˆ τ• = ( B2w − ∑ 
+
+> i
+
+w2 
+
+> i
+
+)/(1 − ∑ 
+
+> i
+
+w2 
+
+> i
+
+). We define the systemic concordance and the index concordance as the conditional means of the two statistics given the number of nonzero returns, τ• = E[ˆ τ•|M ] and τ⋆ = E[ˆ τ⋆|M ]. Without zero returns, M = n, and τ• is the average of the pairwise concordances, E[sgn( rirj )], whereas τ⋆ is the average of the concordances between each stock and the index, E[sgn( riR)]. 
+
+Proposition 1. Suppose that M ≥ 2 and R̸ = 0 . Then ˆτ• = ( M ˆτ 2 
+
+> ⋆
+
+− 1) /(M − 1) , and 
+
+1 + ( M − 1) τ•
+
+M − τ 2 
+
+> ⋆
+
+= var(ˆ τ⋆|M ), so that τ• ≥ M τ 2 
+
+> ⋆
+
+− 1
+
+M − 1 .
+
+The first part follows from (2), because ˆ τ 2 
+
+> ⋆
+
+= B2, and the second by taking conditional ex-pectations. The result requires neither ellipticity nor equal volatilities, and it accommodates zero returns. The identity has the following simple interpretation: The index concordance, 
+
+τ⋆, is the conditional mean of the index statistic, and [1 + ( M − 1) τ•]/M is its conditional second moment, such that the left-hand side is its conditional variance. Thus, the systemic concordance exceeds the lower bound by more when the index statistic is more variable. Note that ˆ τ⋆ and B can differ in sign, because a majority of stocks can rise on a day when the equal-weighted index falls. 
+
+2.1 The analogous result for Pearson correlations 
+
+Under ellipticity, each pairwise sign concordance maps to the corresponding Pearson corre-lation through (1). Next, we derive a result for Pearson correlations that is analogous to   
+
+> 1Zero returns are rare after decimalization in 2001 (0.8% of stock-days), but were common in the first part of our sample, when prices moved in eighths of a dollar (12% of stock-days in 1990–1996). Counting pairs with a zero return as τ= 0 lowers the average filtered systemic correlation from 0.23 to 0.19 in 1990–1996 and by less than 0.01 after decimalization.
+
+3Proposition 1. Let σi and ρij denote the standard deviations and correlations of the returns, and let wi ≥ 0 be weights with ∑ 
+
+> i
+
+wi = 1. The systemic correlation is ρ• = ∑ 
+
+> i<j
+
+wij ρij ,with wij = wiwj / ∑ 
+
+> k<l
+
+wkwl, and the index correlation is ϱ⋆ = ∑ 
+
+> i
+
+wi corr( ri, R ), where the index is now the weighted average, R = ∑ 
+
+> i
+
+wiri.
+
+Theorem 1. Let w = ( w1, . . . , w n)′, Λσ = diag( σ1, . . . , σ n), and C denote the correlation matrix of (r1, . . . , r n)′, with 0 < σ i < ∞, w′w < 1, and var( R) > 0. Then, with ρw = w′Cw 
+
+and ˜R = ∑ 
+
+> i
+
+wiri/σ i,
+
+ρ• = ρw − w′w
+
+1 − w′w , ϱ⋆ = w′CΛσw
+
+√w′ΛσCΛσw , ρw − ϱ2 
+
+> ⋆
+
+= var 
+
+( ˜R − cov( ˜R,R )var( R) R
+
+)
+
+≥ 0,
+
+so that ρ• ≥ (ϱ2 
+
+> ⋆
+
+− w′w)/(1 − w′w).(i) If σ1 = · · · = σn, then ρw = ϱ2
+
+> ⋆
+
+.(ii) If ρij = r for all i̸ = j, then ρw −ϱ2 
+
+> ⋆
+
+≤ (1 −r) ∑ 
+
+> i
+
+w2 
+
+> i
+
+(1 −σi/¯σw)2, where ¯σw = ∑ 
+
+> i
+
+wiσi.
+
+The proof is in the Appendix. The first identity has the same form as the weighted version of (2), with ρw in place of B2w. The gap, ρw − ϱ2
+
+> ⋆
+
+, is the residual variance from regressing the weighted sum of the standardized returns, ˜R, on the index. It vanishes when all volatilities are equal and, by (ii), it is of order ∑ 
+
+> i
+
+w2 
+
+> i
+
+when all correlations are equal and the volatilities are bounded away from zero and infinity. However, the bound in Theorem 1 does not carry over to the sign-based measures after they are mapped to the correlation scale with (1). In Example S.1 in the Supplement, ρ(τ•) = 0 .276, which is below the bound [ρ(τ⋆)2 − 1/n ]/(1 − 1/n ) = 0 .340. 
+
+# 3 A score-driven model for the daily counts 
+
+The daily correlation measures are noisy, but their underlying population measures are persistent. This motivates filtering, which estimates the current population measure from a weighted average of past daily measures. We add a time index, t, to the quantities in Section 2, and let {F t} denote the natural filtration, such that Ft is generated by the returns up to and including day t. Let Gt = Ft−1 ∨ σ(Mt) be the σ-algebra generated by Ft−1 and Mt, such that Ft−1 ⊂ G t ⊂ F t. The systemic and index concordances on day t are τ•,t = E[ˆ τ•,t |G t]and τ⋆,t = E[ˆ τ⋆,t |G t], and Proposition 1 holds conditionally on Gt by the same argument. Let Xt denote the number of concordant pairs among the Nt = Mt(Mt − 1) /2 pairs with a nonzero product on day t, such that ˆ qt = Xt/N t = (1 + ˆ τ•,t )/2. We adopt the score-driven binomial model for the conditional mean, E[Xt|G t] = Ntqt,where qt = (1 + τ•,t )/2. The model is parametrized with the log-odds, ηt = log[ qt/(1 − qt)], which evolve according to 
+
+ηt+1 = ω + βη t + αs t, st = ˆqt − qt
+
+√qt(1 − qt) , (3) 4where st is a normalized version of the score of the binomial log-likelihood, ℓt = Xt log qt +(Nt − Xt) log(1 − qt), whose derivative with respect to ηt is Nt(ˆ qt − qt). The score-driven update is intuitive, because it raises qt after a day with more concordant pairs than expected and lowers it after a day with fewer, which is the same principle that underlies exponential smoothing. The index concordance is modeled in the same way, with X⋆,t = ∑ 
+
+> i
+
+1{ri,t Rt>0}
+
+and N⋆,t = Mt. By Proposition 1, the two filters track the first and second conditional moments of the index statistic, ˆ τ⋆,t .We estimate θ = ( ω, α, β ) by maximizing ∑ 
+
+> t
+
+ℓt(θ), with η1 fixed at the log-odds of the concordance rate in the first two months of the sample. The binomial likelihood is a quasi-likelihood, because the pairwise indicators share stocks and respond to common news, which makes Xt overdispersed relative to a binomial count. Under standard identification and stability conditions, the estimator remains consistent if the conditional mean is correctly specified, see Gourieroux et al. (1984). However, conventional (non-robust) standard errors overstate the precision. We therefore report robust standard errors, with the long-run variance of the scores estimated with the Parzen kernel and the bandwidth chosen by the plug-in rule of Andrews (1991). 
+
+# 4 Empirical illustration 
+
+We use daily returns, including dividends, for the constituents of the S&P 500 index from CRSP. The sample period is January 1990 to December 2025, which has 9,067 trading days. Index membership is determined day by day from the CRSP index constituent file, and we drop the missing returns, which are 143 of about 4.5 million stock-days. We do not center the returns, because daily medians are close to zero. Centering each return at its median within the calendar year lowers the annual sign-based measure reported below by 0.006 on average, and changes it by at most 0.02. The estimates in Table 1 show that both measures are highly persistent. The half-life of a shock to the log-odds is about 55 trading days for the systemic measure and 75 days for the index measure, and it is about 35 days for both in the sample after 2000. The overdispersion is large, as the variance of the daily concordance rate around its filtered value is about 6,600 times the binomial variance for the systemic count and about 40 times for the index count. This means that a day provides the same information as about 18 and 13 independent Bernoulli trials would, respectively, instead of Nt ≈ 120 ,000 and Mt ≈ 500 trials, which is the main reason that the robust standard errors are about 120 and 8 times larger than the conventional ones. The Supplement estimates the model with exact likelihoods for Xt,derived from models with a common correlation. These models imply an overdispersion of the magnitude found here, and their filtered series have a correlation of 0.997 with the series reported below. 5Table 1: Estimates of the score-driven model 1990–2025 2001–2025 Systemic Index Systemic Index ˆω 0.006 0.008 0.010 0.017 (0.001) (0.002) (0.002) (0.004) ˆα 0.114 0.090 0.126 0.107 (0.014) (0.012) (0.015) (0.014) ˆβ 0.988 0.991 0.980 0.981 (0.003) (0.003) (0.005) (0.005) Half-life (days) 55 75 34 37     
+
+> Note: Quasi-maximum likelihood estimates of (3) for the systemic count, Xt, and the index count,
+> X⋆,t , with η1fixed at the value implied by the first two months of each sample. Robust standard errors in parentheses, with a Parzen-kernel long-run variance and the bandwidth of Andrews (1991), between 6 and 7 days. The half-life is log(0 .5) /log ˆβ, computed from the unrounded estimates.
+
+Figure 1(a) plots the two filtered measures on the correlation scale, ρ(τ•,t ) and ρ(τ⋆,t )2.They are very close, with a correlation of 0.99, and the systemic measure is higher by 0.010 on average (0.98 and 0.009 after 2000). The two series agree partly by construction, because both come from ˆ τ⋆,t . A useful benchmark is centered jointly Gaussian returns with equal variances and common correlation r, for which ρ(τ•) = r and ρ(τ⋆)2 = r + (1 − r)/n , such that the squared index measure is slightly higher in the benchmark, whereas the systemic measure is higher in the data, which is explained in the Supplement. Both measures rise sharply in periods of market stress, and the systemic measure peaks in November 2008 (the global financial crisis), October 2011 (the European sovereign debt crisis), and March 2020 (the onset of the COVID-19 pandemic). Figure 2 plots the systemic measure with the VIX, and their correlation is 0.54 at the dates plotted. The two series are related mainly through their slow movements, because the correlation between their three-month changes is 0.64, whereas it is 0.16 for their daily changes, where the change in the filtered measure that is caused by the returns on day t is matched with the change in the VIX on day t.To assess how well the measure matches conventional correlations, Figure 1(b) compares annual estimates. For each calendar year, we use the stocks that were in the index, with a return, on every trading day of the year, and compute three quantities. The first is the sign-based measure, which applies the mapping (1) to the equal-weighted average of the pairwise estimates, ˆ τij , each computed over the days on which both returns are nonzero. The second applies (1) to each ˆ τij before averaging, and the third is the average pairwise Pearson correlation, computed from all days. The first exceeds the second by 0.005 on average and never by more than 0.01, such that it matters little whether (1) is applied 6before or after averaging. Across the 36 years, the sign-based measure has a correlation of 0.96 with the average Pearson correlation in levels and 0.94 in annual changes, which shows that the agreement cannot be ascribed to spurious correlation between two persistent series. However, the sign-based measure is higher in 33 of the years, by 0.05 on average (0.33 against 0.28; 0.38 against 0.33 after 2000), the exceptions being 2008, 2020, and 2025. A difference in this direction is expected when the correlations are constant within the year, because time-varying volatility then attenuates the Pearson correlation toward zero, unless the volatilities of the two stocks are proportional, see Hansen and Luo (2023). If the correlations are higher on days with high volatility, then the Pearson correlation gives these days more weight, which works in the opposite direction. Averaging the daily statistic (2) over each year, instead of the pairwise estimates, gives nearly the same result, with a correlation of 0.96 with the average Pearson correlation and an average difference of 0.05. Figure 1(b) labels the three crisis years, 2008, 2011, and 2020, which have the highest average Pearson correlations. In 2008 and 2011 the two measures differ by about 0.01, whereas in 2020 the sign-based measure is 0.07 below the Pearson correlation. In each of these years, a few days with large returns of the same sign account for much of the Pearson correlation. Table 2 shows that excluding the ten days with the largest absolute index returns lowers the average Pearson correlation by 0.09 to 0.14, but the sign-based measure by only about 0.03. In 2020, excluding five days reduces the difference between the two measures from 0.07 to less than 0.002. This sensitivity is expected, because the Pearson correlation has an unbounded influence function, whereas that of the sign concordance is bounded, see, e.g., Hansen and Luo (2023). Across all 36 years, excluding these ten days lowers the sign-based measure by between 0.02 and 0.04, but the Pearson correlation by up to 0.14. Thus, the sign-based measure captures the variation in the average Pearson correlation well, at a somewhat higher level, and it depends far less on a handful of days. Table 2: Annual measures with and without the days with the largest absolute index returns                         
+
+> Sign-based measure Average Pearson correlation All days Excl. 5 Excl. 10 All days Excl. 5 Excl. 10 2008 0.509 0.494 0.477 0.517 0.457 0.412 2011 0.584 0.569 0.555 0.572 0.514 0.480 2020 0.464 0.446 0.430 0.536 0.448 0.394 Note: Annual estimates as in Figure 1(b), computed from all trading days of the year and after excluding the 5 or 10 days with the largest absolute return on the equal-weighted index. The larger changes in the Pearson correlation reflect its unbounded influence function.
+
+7Figure 1: S&P 500 constituents, 1990–2025. (a) The filtered systemic and squared index measures on the correlation scale, ρ(τ•,t ) and ρ(τ⋆,t )2, from the score-driven model (3). (b) Annual sign-based measure against the average pairwise Pearson correlation, with the 45-degree line; the three years with the highest average Pearson correlation are labeled. 
+
+Figure 2: The filtered systemic correlation, ρ(τ•,t ) (left axis), and the CBOE Volatility Index, VIX (right axis, log scale), daily, January 1990 to December 2025. The correlation between the two series is 0.54 in levels and 0.64 in three-month changes. VIX values before September 2003 are back-calculated by Cboe. 
+
+# 5 Conclusion 
+
+The numbers of positive and negative stock returns each day yield the average pairwise sign concordance, a measure of systemic dependence that requires no volatility model and is 8an exact function of the daily synchronicity count. It is tied to the index concordance by a distribution-free identity, and a score-driven binomial filter with robust inference tracks both. On the correlation scale the measure follows the average Pearson correlation closely, at a level about 0.05 higher, so it is best interpreted as a sign concordance expressed on the correlation scale. The method can also be applied to intraday returns, as in Hansen and Luo (2023). Natural extensions include market-capitalization weights, comparisons with DECO-type models, and block structures, such as sectors, where the average concordance between the stocks in two different blocks, g and h, is the product of their breadths, BgBh,see Archakov and Hansen (2024) for block correlation matrices. 
+
+# Declaration of generative AI and AI-assisted technologies in the manuscript preparation process 
+
+During the preparation of this work, the authors used ChatGPT (OpenAI) and Claude (Anthropic) in order to obtain feedback on drafts, to assist with drafting and editing the text, to write and check the computer code for the empirical analysis, and to assist with deriving and verifying the results in the Supplement. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the paper. 
+
+# Acknowledgements 
+
+This paper is, in part, based on Zhengtai Zheng’s Senior Honors Thesis in Economics at UNC, “Time-varying Correlation and Portfolio Optimization in the U.S. Stock Market.” We thank Klara Peter for helpful comments. This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. 
+
+# References 
+
+Andrews, D. W. K. (1991). Heteroskedasticity and autocorrelation consistent covariance matrix estimation. Econometrica , 59:817–858. Archakov, I. and Hansen, P. R. (2024). A canonical representation of block matrices with applications to covariance and correlation matrices. Review of Economics and Statistics ,106:1099–1113. Blomqvist, N. (1950). On a measure of dependence between two random variables. Annals of Mathematical Statistics , 21:593–600. Creal, D., Koopman, S. J., and Lucas, A. (2013). Generalized autoregressive score models with applications. Journal of Applied Econometrics , 28:777–795. 9Driessen, J., Maenhout, P. J., and Vilkov, G. (2009). The price of correlation risk: Evidence from equity options. Journal of Finance , 64:1377–1406. Engle, R. and Kelly, B. (2012). Dynamic equicorrelation. Journal of Business and Economic Statistics , 30:212–228. Gourieroux, C., Monfort, A., and Trognon, A. (1984). Pseudo maximum likelihood methods: Theory. Econometrica , 52:681–700. Hansen, P. R. and Luo, Y. (2023). Robust estimation of realized correlation: New insights about intraday fluctuations in market betas. arXiv:2310.19992 , [econ.EM]. Version 2, September 2026. Hansen, P. R. and Schmidtblaicher, M. (2021). A dynamic model of vaccine compliance: How fake news undermined the Danish HPV vaccine program. Journal of Business and Economic Statistics , 39:259–271. Harmon, D., Lagi, M., de Aguiar, M. A. M., Chinellato, D. D., Braha, D., Epstein, I. R., and Bar-Yam, Y. (2015). Anticipating economic market crises using measures of collective panic. PLoS ONE , 10:e0131871. Harvey, A. C. (2013). Dynamic Models for Volatility and Heavy Tails: With Applications to Financial and Economic Time Series . Cambridge University Press, Cambridge. Krishnan, C., Petkova, R., and Ritchken, P. (2009). Correlation risk. Journal of Empirical Finance , 16:353–367. Morck, R., Yeung, B., and Yu, W. (2000). The information content of stock markets: Why do emerging markets have synchronous stock price movements? Journal of Financial Economics , 58:215–260. Pollet, J. M. and Wilson, M. (2010). Average correlation and stock market returns. Journal of Financial Economics , 96:364–380. Sheppard, W. (1898). On the geometrical treatment of the ‘Normal Curve’ of statistics, with especial reference to correlation and to the theory of error. Proceedings of the Royal Society of London , 62:170–173. White, H. (1982). Maximum Likelihood Estimation of Misspecified Models. Econometrica ,50:1–25. 10 Appendix: Proof of Theorem 1 
+
+Let w• = ∑ 
+
+> 1≤i<j ≤n
+
+wiwj . Then 
+
+ρ• = 1
+
+w•
+
+∑
+
+> i<j
+
+wiwj ρij = 12w•
+
+∑
+
+> i,j
+
+wiwj ρij − ∑
+
+> i
+
+w2
+
+> i
+
+ = 11 − w′w
+
+(ρw − w′w) ,
+
+where ρw = ∑ 
+
+> i,j
+
+wiwj ρij = w′Cw . Next, var( R) = 
+
+> n
+
+∑
+
+> i=1
+> n
+
+∑
+
+> j=1
+
+wiwj cov( ri, r j ) = w′ΛσCΛσw, 
+
+and var( ri) = σ2 
+
+> i
+
+, such that 
+
+ϱ⋆ =
+
+> n
+
+∑
+
+> i=1
+
+wi cov( ri, R )
+
+√var( R)σi
+
+= w′CΛσw
+
+√w′ΛσCΛσw .
+
+Define ˜R = ∑ni=1 wiri 
+
+> σi
+
+. Then, 
+
+|w′CΛσw| = | cov( ˜R, R )| ≤ 
+
+√
+
+var( ˜R) var( R) = 
+
+√
+
+(w′Cw )( w′ΛσCΛσw),
+
+by Cauchy–Schwarz. Squaring both sides and rearranging proves the inequality ϱ2 
+
+> ⋆
+
+≤ ρw.More precisely, var( ˜R) = ρw and cov( ˜R, R )2/ var( R) = ϱ2
+
+> ⋆
+
+, so ρw − ϱ2 
+
+> ⋆
+
+is the variance of the residual from projecting ˜R on R.In case (i), with equal volatilities, we have Λ σ = σI n and corr( ˜R, R ) = 1, which implies 
+
+ρw = ϱ2
+
+> ⋆
+
+.For (ii), the projection residual minimizes var( ˜R−aR ) over a, so ρw −ϱ2 
+
+> ⋆
+
+≤ var( ˜R−R/ ¯σw). Now ˜R − R/ ¯σw = ∑ 
+
+> i
+
+ciri/σ i with ci = wi(1 − σi/¯σw) and ∑ 
+
+> i
+
+ci = 0, so with ρij = r its variance is (1 − r) ∑ 
+
+> i
+
+c2 
+
+> i
+
++ r(∑ 
+
+> i
+
+ci)2 = (1 − r) ∑ 
+
+> i
+
+c2 
+
+> i
+
+.11 Supplement 
+
+This supplement has three parts. Section S.1 presents the example that is referred to in Section 2 of the paper. Section S.2 derives the exact distribution of the systemic count, 
+
+Xt, for models in which the signs of the returns are exchangeable, and estimates two such models. Section S.3 explains why the systemic measure is higher than the squared index measure in Figure 1(a). Theorems, equations, tables, and figures in the paper are referred to by their numbers, whereas those in this supplement have the prefix “S”. 
+
+# S.1 An example for Theorem 1 
+
+The following example shows that the inequality in Theorem 1 need not hold for the sign concordances after they are mapped to the correlation scale. 
+
+Example S.1. Let n = 500 returns be centered and jointly Gaussian with unit variances and 
+
+wi = 1 /n . The first 250 have pairwise correlation 0.9, and the remaining 250 are independent of each other and of the first group. Then ρ• = 0 .2245 and ϱ2 
+
+> ⋆
+
+= 0 .2261, which satisfy Theorem 1(i), because ( ϱ2 
+
+> ⋆
+
+− 1/n )/(1 − 1/n ) = 0 .2245. The concordances are τ• = 0 .178 and 
+
+τ⋆ = 0 .397, which satisfy Proposition 1 with M = n, because ( nτ 2 
+
+> ⋆
+
+− 1) /(n − 1) = 0 .156. On the correlation scale, however, ρ(τ•) = 0 .276 and ρ(τ⋆)2 = 0 .341, such that ρ(τ•) is below [ρ(τ⋆)2 − 1/n ]/(1 − 1/n ) = 0 .340. 
+
+# S.2 Exact likelihoods for the systemic count 
+
+The paper estimates the score-driven model (3) with a binomial quasi-likelihood. This likelihood has the correct conditional mean, but it greatly understates the variance of Xt.In this section, we derive the exact distribution of Xt for models with exchangeable signs, and we estimate (3) with two likelihoods of this type. The purpose is to examine whether the empirical results in the paper depend on the binomial quasi-likelihood, and to explain the overdispersion. 
+
+S.2.1 The distribution of the count 
+
+Conditional on Gt, there are Mt nonzero returns, of which Ut are positive and Dt = Mt − Ut
+
+are negative, and the systemic count is Xt = Nt − UtDt. The function u 7 → u(Mt − u) is symmetric about Mt/2 and strictly increasing for u ≤ Mt/2. Thus, Xt is one-to-one with the unordered pair {Ut, D t}. Let pt(u) = P(Ut = u|G t) for u = 0 , . . . , M t. It follows that 
+
+P (Xt = Nt − u(Mt − u)|G t) = 
+
+> 
+
+pt(u) + pt(Mt − u) for u < M t/2,pt(u) for u = Mt/2.
+
+(S.1) 12 The exact likelihood for Xt is therefore available whenever the distribution of the number of positive returns is available. Suppose that the signs of the Mt returns are independent conditional on a latent variable, 
+
+Pt ∈ [0 , 1], and that each return is positive with probability Pt, such that Ut|Pt ∼ Bin( Mt, P t). This is the structure that arises when the dependence between the returns is caused by a single common factor. Two returns have the same sign with probability P 2 
+
+> t
+
++ (1 − Pt)2,conditional on Pt, and E[UtDt|Pt] = Mt(Mt − 1) Pt(1 − Pt). Thus, 
+
+E[Xt|G t] = Ntqt, with qt = 1 − 2E[Pt(1 − Pt)|G t], (S.2) which is the conditional mean assumed in the paper, and this holds for any distribution of 
+
+Pt. It also follows that τ•,t = 2 qt − 1 = (1 − 2E[Pt|G t]) 2 + 4 var( Pt|G t), such that the systemic concordance is nonnegative in these models. The count is not informative about asymmetry in the distribution of Pt. If Pt is replaced by a variable that equals Pt or 1 − Pt with equal probability, then pt(u) is replaced by  
+
+> 12
+
+[pt(u) + pt(Mt − u)], and the distribution of Xt in (S.1) is unchanged. Thus, it is without loss of generality to take the distribution of Pt to be symmetric about 12 in a likelihood for 
+
+Xt.The distribution of Pt is important for the variance. From ˆ qt = 1 − UtDt/N t and 
+
+E[ˆ qt|Pt] = 1 − 2Pt(1 − Pt), we have var(ˆ qt|G t) = 4 var ( Pt(1 − Pt)|G t) + O(M −1 
+
+> t
+
+). (S.3) The leading term does not depend on the number of stocks, whereas the binomial variance, 
+
+qt(1 − qt)/N t, is of order M −2 
+
+> t
+
+. Thus, if var( Pt(1 − Pt)|G t) > 0, the overdispersion relative to the binomial distribution is of order Nt. This condition is not implied by a positive concordance. For instance, if Pt equals 14 or 34 with equal probability, then τ•,t = 14 whereas 
+
+Pt(1 − Pt) is constant, and the overdispersion is (2 Mt + 1) /5. The condition holds for the two models we consider below. When it holds, we define the variance-equivalent number of independent trials by 
+
+n∗ 
+
+> t
+
+= qt(1 − qt)4 var ( Pt(1 − Pt)|G t) , (S.4) such that the leading term in (S.3) is the variance of the average of n∗ 
+
+> t
+
+independent Bernoulli trials with success probability qt. This number does not depend on the number of stocks in the index. It depends on the distribution of Pt(1 − Pt), and it is therefore not determined by τ•,t alone. 
+
+S.2.2 Two models 
+
+We consider two distributions for Pt. Both are symmetric about 12 , which is without loss of generality for Xt, and both are fully determined by qt, such that no parameters are added 13 to the model. The first is the probit-normal model. Suppose that ri,t = σi,t (√ρtft + √1 − ρtεi,t ), where 
+
+ft and εi,t , i = 1 , . . . , M t, are independent and standard normal, and the volatilities, σi,t > 0, are arbitrary. All pairwise correlations are equal to ρt, and (1) holds for every pair, such that ρt = ρ(τ•,t ). A return is positive when εi,t > −√ρt/(1 − ρt)ft. Thus, Pt = Φ( Yt) with 
+
+Yt ∼ N (0 , λ t) and λt = ρt/(1 − ρt), where Φ denotes the standard normal distribution function, and 
+
+pt(u) = 
+
+> (
+
+Mt
+
+u 
+
+> ) ∫∞−∞
+
+Φ( y)u[1 − Φ( y)] Mt−u 1
+
+√λt
+
+ϕ 
+
+> (
+
+y
+
+√λt
+
+> )
+
+dy, (S.5) where ϕ is the standard normal density. We evaluate the integral numerically on a grid with 801 points. The second is the beta-binomial model, where Pt ∼ Beta( at, a t) and 
+
+pt(u) = 
+
+> (
+
+Mt
+
+u 
+
+> )
+
+B( u + at, M t − u + at)B( at, a t) , (S.6) with B( ·, ·) denoting the beta function. From (S.2), we have qt = ( at + 1) /(2 at + 1), such that 
+
+at = (1 − τ•,t )/(2 τ•,t ). Harmon et al. (2015) fit this distribution, with symmetric parameters, to the annual distribution of the number of stocks with positive returns. Here we relate the distribution to the sign concordance and use it as a likelihood for the score-driven model. The beta-binomial model is convenient, because the probabilities are available in closed form, and because the variance-equivalent number of trials in (S.4) simplifies to 
+
+n∗ 
+
+> t
+
+= (1 + τ•,t )(1 + 2 τ•,t )2τ 2
+
+> •,t
+
+. (S.7) For instance, τ•,t = 0 .21 gives n∗ 
+
+> t
+
+≈ 19. In both models we have pt(u) = pt(Mt − u), such that the probability in (S.1) is 2 pt(u) for u < M t/2, and both models require qt > 12 .
+
+S.2.3 Estimation and results 
+
+We keep the recursion (3) unchanged, including the binomial score, st. Thus, qt is the same function of θ and past observations as in the paper, and only the likelihood is different. We estimate θ by maximizing the exact log-likelihood, ∑ 
+
+> t
+
+log P(Xt|G t), which is given by (S.1) in combination with either (S.5) or (S.6). The sample is January 1990 to December 2025, and η1 is fixed at the same value as in the paper. The results are reported in Table S.1, next to the quasi-maximum likelihood estimates from Table 1. 14 Table S.1: Estimates with the binomial quasi-likelihood and two exact likelihoods                                               
+
+> Binomial (QML) Probit-normal Beta-binomial ˆω0.0058 0.0046 0.0045 (0.00001) [0.0014] (0.0009) [0.0012] (0.0009) [0.0011] ˆα0.1136 0.0865 0.0871 (0.0001) [0.0142] (0.0086) [0.0112] (0.0087) [0.0112] ˆβ0.9876 0.9886 0.9888 (0.00003) [0.0030] (0.0023) [0.0028] (0.0023) [0.0028] Half-life (days) 55 61 62 Log-likelihood, probit-normal −48 ,420 .7−48 ,413 .5−48 ,413 .5Log-likelihood, beta-binomial −48 ,418 .8−48 ,411 .9−48 ,411 .9Eigenvalues of A−1B4,393 0.82 0.82 8,913 1.25 1.23 14,683 1.77 1.74 log det( A−1B)27.08 0.59 0.56 Average of ρ(τ•,t )0.329 0.320 0.320 Note: Estimates of (3) for the systemic count, Xt, January 1990 to December 2025. Conventional standard errors, based on the Hessian, are in parentheses, and robust standard errors are in brackets. The two exact log-likelihoods are evaluated at the estimates in each column. The matrix Ais the negative average Hessian, and Bis the long-run variance of the scores, estimated with the Parzen kernel and the bandwidth of Andrews (1991).
+
+The estimates with the two exact likelihoods are nearly identical, and they are similar to the quasi-maximum likelihood estimates. The estimate of β is almost unchanged, whereas the estimate of α is smaller, 0.087 as opposed to 0.114, which is a difference of about two robust standard errors. The half-life increases from 55 to about 61 days. The differences have little effect on the filtered series. On the correlation scale, the filtered systemic measure from either exact likelihood has a correlation of 0.997 with the series in Figure 1(a), the average absolute difference is 0.011, and the largest difference is below 0.07. The two exact likelihoods yield filtered series that differ by at most 0.002. The exact log-likelihoods are about 7 units lower at the quasi-maximum likelihood estimates than at their maxima, and the beta-binomial log-likelihood is 1.6 units higher than the probit-normal log-likelihood, which is a small difference between two models with the same number of parameters. Thus, the empirical results in the paper do not depend on the binomial quasi-likelihood. The exact models explain the overdispersion that is reported in the paper. With the beta-binomial estimates, the average of var(ˆ qt|G t)/[qt(1 −qt)] over the sample is 1 /18 .8, where the variance is the one implied by the model. The corresponding average with (ˆ qt − qt)2 in place of the variance is 1 /18 .6. Relative to the binomial variance, the model-implied variance 15 is about 6,400 times larger on average, and the empirical variance is about 6,500 times larger. Thus, the beta-binomial model implies about 19 variance-equivalent trials per day, in agreement with (S.7), which is what we observe in the data, and the probit-normal model implies nearly the same variance. It follows that the large overdispersion is not evidence against the specification of the conditional mean, because an overdispersion of order Nt is implied by both models, see (S.3). The information matrix equality, A = B, holds for a correctly specified likelihood, see, e.g., White (1982), in which case all eigenvalues of A−1B are one. For the binomial quasi-likelihood the eigenvalues are between 4,400 and 14,700, which is the reason that the robust standard errors in Table 1 are 92 to 120 times larger than the conventional standard errors. For the two exact likelihoods the eigenvalues are between 0.82 and 1.77, and the robust standard errors are 20% to 30% larger than the conventional ones. The robust standard errors of the exact maximum likelihood estimators are also somewhat smaller than those of the quasi-maximum likelihood estimator, 0.011 as opposed to 0.014 for ˆ α.We do not claim that either of the two exact models is correctly specified. As a diagnostic, we simulated 200 samples from the estimated beta-binomial model and computed log det( A−1B) for each sample at the parameter values used in the simulation, with B
+
+estimated by the outer product of the scores. The central 95% of the simulated values are between −0.30 and 0 .33, whereas the value in the data, which is computed at the estimated parameters, is 0.57. This is not a formal test, because the parameters were not estimated in the simulated samples. However, it suggests that the beta-binomial model does not fully describe the data, albeit the deviation from the information matrix equality is small in comparison with that of the binomial quasi-likelihood. We did not simulate from the probit-normal model, but its eigenvalues are nearly the same. Two limitations of the exact models are that both have a common correlation for all pairs of stocks, and that the recursion uses the binomial score and not the score of the exact likelihood. For these reasons, robust standard errors are also appropriate for the exact likelihoods, and the binomial quasi-likelihood with robust standard errors, which is used in the paper, is a simple alternative that gives nearly the same filtered series. The number of positive returns, Ut, has more information than the count, because Xt
+
+does not distinguish between days where most returns are positive and days where most returns are negative. Under the probit-normal model, zt = Φ −1(( Ut + 12 )/(Mt + 1)) /√λt is approximately standard normal when Mt is large. In the data, zt has mean 0.03, variance 1.01, skewness −0.26, and kurtosis 3.10. The variance and kurtosis do not depend on the sign of zt, and they are close to the values implied by the model. The negative skewness shows that days with a large share of negative returns are more pronounced than days with a large share of positive returns. This asymmetry does not affect the likelihood for Xt, as explained in Section S.2.1, but it would be relevant for a model of Ut.16 S.3 The systemic and the squared index measures 
+
+The benchmark in Section 4 of the paper has centered Gaussian returns with a common correlation, r, which is the probit-normal model in Section S.2. In the benchmark, the squared index measure exceeds the systemic measure by (1 − r)/n , which is about 0.001. In Figure 1(a), the systemic measure is the higher of the two, by 0.010 on average. There are two reasons for this difference. First, the index statistic, ˆ τ⋆,t = sgn( Rt)Bt, is negative when the return on the index and the majority of the stocks have opposite signs. This occurs on 5.4% of the days in our sample. For comparison, we simulated the benchmark with Mt stocks and the correlation given by the filtered value, ρ(τ•,t ), and the index statistic is negative on 1.6% of the simulated days. The average of ˆ τ⋆,t is 0.376 in the data and 0.387 in the simulated benchmark. About half of this difference is due to the days with a negative index statistic, because the average of 
+
+|Bt| − ˆτ⋆,t is 0.006 in the data and 0.001 in the benchmark. Second, the correlation on day t need not be known given Gt. Suppose that the returns are as in the benchmark conditional on rt, and that rt ≥ 0 is random given Gt. Then 
+
+τ•,t = E[ 2 
+
+> π
+
+arcsin( rt)|G t] and τ⋆,t = E[ 2 
+
+> π
+
+arcsin( √xt)|G t] with xt = rt + (1 − rt)/n . The function arcsin( r) is convex for r ≥ 0, and arcsin( √x) is concave for x ≤ 12 . It follows by Jensen’s inequality that ρ(τ•,t ) ≥ E[rt|G t] and, when xt ≤ 12 , that ρ(τ⋆,t )2 ≤ E[xt|G t]. Thus, a random correlation raises the systemic measure and lowers the squared index measure. However, this effect is small in our data, because a random correlation also makes the tails of 
+
+zt heavier. For instance, if rt has a beta distribution with mean 0.33 and standard deviation 0.15, then the systemic measure exceeds the squared index measure by 0.013, which is similar to the difference in Figure 1(a), but the kurtosis of zt would be about 5.1. With a standard deviation of 0.05 the kurtosis is about 3.2, which is close to the value of 3.10 in the data, and the difference between the two measures is 0.000, as opposed to −0.001 when the correlation is known. 17

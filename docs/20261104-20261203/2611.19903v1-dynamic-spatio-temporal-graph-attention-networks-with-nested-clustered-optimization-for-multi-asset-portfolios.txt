@@ -1,0 +1,452 @@
+Title: Dynamic Spatio-Temporal Graph Attention Networks with Nested Clustered Optimization for Multi-Asset Portfolios
+
+URL Source: https://arxiv.org/pdf/2611.19903v1
+
+Published Time: Tue, 17 Nov 2026 03:19:26 GMT
+
+Number of Pages: 10
+
+Markdown Content:
+> 1
+
+# Dynamic Spatio-Temporal Graph Attention Networks with Nested Clustered Optimization for Multi-Asset Portfolios 
+
+Supriadi 
+
+supriadi@coconut.or.id 
+
+Abstract 
+
+Hierarchical clustering and Nested Clustered Optimization (NCO) provide a mathematically robust paradigm for insulating asset allocation from Markowitz covariance ill-conditioning. However, classical tree clustering relies on static pairwise Pearson correlation metrics, failing to capture time-varying, asymmetric, and non-linear cross-asset risk contagion across multi-asset markets. In this paper, we propose a unified deep graph machine learning architecture: Dynamic Spatio-Temporal Graph Attention Networks with Nested Clustered Optimization (ST-GAT-NCO) for multi-asset tactical allocation. The framework first extracts temporal asset-specific momentum and downside risk dynamics via causal dilated 1D-convolutions, then deploys a multi-head Graph Attention Network (GAT) over dynamic market topologies to learn latent spatial node representations. These learned graph embeddings define a non-Euclidean angular metric distance space that guides two-stage downside NCO allocation under institutional risk constraints and convex turnover smoothing. Evaluated over a 73-month strictly non-anticipative walk-forward out-of-sample window (January 2020 to January 2026) across 13 global asset classes (equities, treasuries, corporate bonds, commodities, real estate, cash, and digital assets) sourced from Yahoo Finance market data, net of 10 bps transaction costs, ST-GAT-NCO achieves a 5.32% annualized return (CAGR) and a 37.06% cumulative net return, delivering an excess Sharpe ratio of 0.30 and a Sortino ratio of 0.48. This substantially outperforms classical Markowitz Minimum Variance (3.68% CAGR, 0.08 Sharpe), Hierarchical Risk Parity (2.65% CAGR), and Plain Symmetric NCO (4.11% CAGR, 0.15 Sharpe), while restricting maximum drawdown to −13 .07% (versus −19 .44% for Equal-Weight and −16 .36% for Downside NCO) and maintaining a controlled one-way turnover of 15.31%/month. Furthermore, regime-switching analysis demonstrates superior tactical adaptation across the 2020 COVID-19 panic, 2022 global monetary tightening, and 2023–2026 disinflation rallies. These findings confirm that spatio-temporal graph attention effectively captures structural cross-asset risk transitions, bridging geometric deep learning with robust mathematical portfolio theory. 
+
+Index Terms 
+
+Portfolio Optimization, Graph Neural Networks (GNN), Spatio-Temporal Graph Attention, Nested Clustered Optimization (NCO), Multi-Asset Allocation, Downside Risk. 
+
+I. Introduction Modern portfolio theory, pioneered by Markowitz [1], [2], formulates optimal capital allocation as a quadratic trade-off between expected return and variance. While theoretically rigorous, classical mean-variance optimization (MVO) suffers from acute out-of-sample fragility [3], [4]. As Michaud [5] established, quadratic programming acts as an “error maximizer,” inverting empirical covariance matrices that are inherently noisy and rank-deficient [6], often resulting in extreme weight concentrations that underperform naive 1 /𝑁 diversification [7]. To resolve covariance ill-conditioning without relying on arbitrary heuristic weight bounds, graph-theoretic hierarchical clustering methods have gained prominent adoption [8]–[11]. López de Prado [12], [13] introduced Hierarchical Risk Parity (HRP) and subsequently Nested Clustered Optimization (NCO) [14], [15]. NCO decomposes the global portfolio problem into modular intra-cluster and inter-cluster sub-problems, effectively insulating orthogonal asset clusters from noise propagation [16]–[19]. Notwithstanding its structural robustness, classical NCO exhibits fundamental limitations when deployed across heterogeneous multi-asset portfolios: 1) Static Linear Dependency Assumption: Traditional NCO builds its dendrogram tree from static pairwise Pearson correlation matrices. In practical multi-asset systems spanning equities, fixed income, commodities, arXiv:2611.19903v1 [q-fin.PM] 15 Nov 2026 2
+
+currencies, and cryptocurrencies, market dependencies are non-linear, time-varying, and asymmetric [20]– [22]. 2) Multi-Hop Contagion Ignorance: A pairwise correlation matrix treats each asset pair in isolation (1-hop interaction), ignoring higher-order contagion cascades (e.g., liquidity contractions in sovereign bonds propagating through high-yield debt to equity real estate and digital assets) [23], [24]. 3) Estimation Starvation in Regime Switching: While regime-switching frameworks have been explored to adapt NCO dynamically, unconstrained Markov models often suffer from sample starvation, turnover explosion, and severe return drag during structural turning points [25]–[28]. To overcome these challenges, we introduce Dynamic Spatio-Temporal Graph Attention Networks with Nested Clustered Optimization (ST-GAT-NCO). By formalizing the multi-asset universe as a dynamic graph 
+
+G𝑡 = (V , E𝑡 , A𝑡 ), our framework combines temporal convolutional feature extraction with multi-head spatial graph attention [29]–[37]. The network learns continuous low-dimensional latent embeddings that capture both individual asset temporal momentum and systemic cross-asset contagion. These learned embeddings parameterize an adaptive metric distance space that directly governs the two-stage downside NCO optimization under realistic convex trading friction [38]. The primary contributions of this paper are threefold: 1) Spatio-Temporal Graph Formulation for Multi-Asset Allocation: We develop a unified ST-GAT encoder that jointly models time-series temporal dynamics and higher-order topological graph dependencies across global asset classes, replacing heuristic correlation distances with learned geometric representations on the unit hypersphere. 2) Integration with Downside Clustered Optimization: We embed the learned representations directly into the NCO tree clustering pipeline, combining Bawa-Lindenberg downside semi-covariance with institutional weight constraints and convex turnover smoothing to eliminate covariance ill-conditioning and execution whipsaws. 3) Rigorous Out-of-Sample Walk-Forward Validation: We validate the system across a comprehensive 73-month walk-forward testing window (January 2020 to January 2026) covering major historical shocks (COVID-19 market panic, 2022 global monetary tightening, and subsequent multi-asset disinflation rallies), proving statistically superior risk-adjusted efficiency (5.32% CAGR, 0.30 Sharpe, 0.48 Sortino, −13 .07% MDD) and tactical regime adaptability. II. Methodology The proposed Dynamic Spatio-Temporal Graph Attention Network with Downside Nested Clustered Opti-mization (ST-GAT-NCO) formulates multi-asset capital allocation as an end-to-end geometric deep learning and convex risk management pipeline. Rather than optimizing capital over raw, ill-conditioned sample covariance matrices or relying on static linear correlation metrics, the architecture decomposes portfolio construction into four sequential, non-anticipative operational phases (illustrated in Figure 1): 1) Phase 1 (Temporal Dynamic Feature Extraction): For each asset, multi-horizon return, volatility, downside semi-deviation, momentum, and relative market beta signals are distilled into latent temporal state representations via causal dilated 1D temporal convolutions, preventing lookahead leakage. 2) Phase 2 (Interconnected Multi-Head Graph Attention): An adaptive cross-asset topology G𝑡 = (V , E𝑡 , A𝑡 ) is constructed dynamically over rolling regimes. A multi-head graph attention network propagates asymmetric downside risk signals across co-moving assets, capturing multi-hop systemic contagion and flight-to-safety substitution channels. 3) Phase 3 (Latent Non-Euclidean Metric Geometry and Tree Linkage): Learned node embeddings are projected onto a normalized unit hypersphere 𝕊 𝑑 −1 to formulate an angular metric distance 𝐷 GNN  
+
+> 𝑖 𝑗
+
+that rigorously satisfies metric space axioms, guiding agglomerative hierarchical Ward tree clustering into orthogonal risk blocks. 3
+
+4) Phase 4 (Two-Stage Downside NCO and Tactical Rebalancing): Capital is allocated hierarchically via intra-cluster downside semi-variance minimization followed by inter-cluster quadratic optimization with turnover inertia, insulating orthogonal clusters from noise propagation and eliminating portfolio whipsawing. Phase I: Multi-Asset Graph Topology                             
+
+> 13 Global Asset Classes
+> Equities (SPY, QQQ, EEM) •Bonds (IEF, TLT) Commodities (GLD, DBC) •Cash (SHV, UUP) •BTC
+> Input Tensor: Xi,t∈ℝF×K(Returns, Vol, Semi-Dev)
+> Dynamic Graph t= ( ,t,At)
+> Adjacency: Aij ,t=1{| Cij ,t|≥0.30} (Rolling L= 24 )
+> Edges: Contagion ( —) & Flight-to-Safety (- -)
+
+Phase II: Spatio-Temporal Graph Attention                                 
+
+> 1. Temporal Dynamic Encoding
+> •Causal Dilated 1D Temporal Convolutions
+> •Strict zero-padding (zero lookahead leakage)
+> •Extracts asset momentum & downside volatility
+> State: h(0)
+> i= TemporalConv( Xi,t)∈ℝdtemp
+> 2. Spatial Multi-Head GAT Layer
+> •Multi-head attention across active edges Aij = 1
+> •Asymmetric weights αij model risk contagion
+> •Cross-asset shock and substitution aggregation
+> α(k)
+> ij =exp(LeakyReLU( a⊤
+> k[W(k)hi‖W(k)hj]))
+> ∑
+> l∈i
+> exp( …)
+> Embedding: zi=σ(∑
+> j∈i
+> αij Wh j
+> )
+
+Phase III: Metric Space & Tree Clustering                     
+
+> 1. Hyperspherical Angular Metric
+> •Normalized node embeddings on unit hypersphere d−1
+> •Satisfies metric axioms (triangle inequality)
+> •Captures non-linear cross-asset geometry
+> Distance: DGNN
+> ij =√12(1 −̃ z⊤
+> ĩzj)∈[0, 1]
+> 2. Agglomerative Tree Linkage
+> Growth Equities Digital Assets Rates (Bonds) Real Assets
+> Disjoint Orthogonal Risk Clusters
+
+Phase IV: Downside NCO & Allocation                                
+
+> 1. Two-Stage Downside NCO
+> Stage 1: Intra-Cluster Downside Min
+> u*
+> m= arg min
+> um
+> u⊤
+> mΣ−
+> mum
+> Eliminates intra-block estimation noise
+> Stage 2: Inter-Cluster Allocation
+> v*= arg min
+> v{12v⊤Σcl v−γv⊤μcl }
+> Cluster bounds vm∈[0.10, 0.60]
+> 2. Tactical Turnover Smoothing
+> Convex Inertia: wt= (1 −λ)wraw
+> t+λwt−1
+> •Net of 10 bps realistic execution costs
+> •Suppresses whipsawing during market turning points
+> •Final Optimal Rebalanced Portfolio w*
+> t
+> SPY QQQ EEM TLT IEF GLD DBC BTC
+
+Fig. 1. End-to-end operational framework of the proposed Dynamic Spatio-Temporal Graph Attention Network with Downside Nested Clustered Optimization (ST-GAT-NCO). 
+
+The framework comprises four modular operational phases: (1) multi-asset market graph construction and temporal dynamic feature extraction from multi-horizon return and risk series, (2) spatio-temporal graph attention encoding uniting causal dilated 1D temporal convolutions with multi-head spatial attention to capture non-linear cross-asset risk contagion and flight-to-safety substitution channels, (3) latent hyperspherical angular metric mapping that drives agglomerative hierarchical Ward tree clustering into orthogonal risk communities, and (4) two-stage downside Nested Clustered Optimization with turnover regularization to generate robust, transaction-cost-aware rebalanced allocations. 
+
+A. Problem Formulation and Dynamic Graph Construction 
+
+Consider a multi-asset universe of 𝑁 heterogeneous assets observed at discrete time steps 𝑡 ∈ { 1, . . . , 𝑇 }. Let 
+
+r𝑡 ∈ ℝ𝑁 denote the vector of realized monthly simple returns. At each decision point 𝑡 , the portfolio manager solves for the allocation vector w𝑡 ∈ ℝ𝑁 subject to the unit simplex constraints: 
+
+w⊤
+
+𝑡 1 = 1, 0 ≤ 𝑤 𝑖,𝑡 ≤ 𝑤 max , ∀𝑖 ∈ { 1, . . . , 𝑁 } (1) where 𝑤 max = 0.25 enforces institutional single-asset diversification, with alternative digital assets capped at 
+
+𝑤 alt ≤ 0.08. We define the multi-asset market at time 𝑡 as a dynamic graph G𝑡 = (V , E𝑡 , A𝑡 ), where nodes V = {𝑣 1, . . . , 𝑣 𝑁 }
+
+represent asset classes, and A𝑡 ∈ ℝ𝑁 × 𝑁 is the dynamic adjacency matrix [31], [32]. Over a rolling lookback window 𝐿 = 24, the empirical correlation matrix C𝑡 ∈ [− 1, 1] 𝑁 × 𝑁 is transformed into an adaptive adjacency graph: 
+
+𝐴 𝑖 𝑗,𝑡 =
+
+
+
+1, if |𝐶 𝑖 𝑗,𝑡 | ≥ 𝜏 or 𝑖 = 𝑗 
+
+0, otherwise (2) with connectivity threshold 𝜏 = 0.30, ensuring an informative sparse graph with self-loops. 
+
+B. Spatio-Temporal Graph Attention Network (ST-GAT) 
+
+For each node 𝑖 , we construct a multi-feature temporal sequence over horizon 𝐾 = 12: 
+
+X𝑖,𝑡 = r𝑖,𝑡 −𝐾 +1: 𝑡 , 𝝈 𝑖,𝑡 −𝐾 +1: 𝑡 , 𝝈 −
+
+𝑖,𝑡 −𝐾 +1: 𝑡 ,
+
+m𝑖,𝑡 −𝐾 +1: 𝑡 , 𝜷 𝑖,𝑡 −𝐾 +1: 𝑡 
+
+⊤ (3) comprising monthly returns, realized 3-month volatility, downside semi-deviation, cumulative momentum, and relative market strength. 4
+
+1) Temporal Feature Encoding: The node sequence tensor X𝑡 ∈ ℝ𝑁 ×𝐹 ×𝐾 is processed by two cascaded dilated 1D temporal convolution blocks with LeakyReLU activations and residual connections: 
+
+h(0) 
+
+> 𝑖
+
+= TemporalConv (X𝑖,𝑡 ) ∈ ℝ𝑑 temp (4) capturing temporal memory and non-linear momentum decay without future information leakage. 
+
+2) Spatial Multi-Head Graph Attention Layer: To model cross-asset interdependencies, node representations pass through multi-head graph attention layers [30], [35]. For an asset pair (𝑖, 𝑗 ) with 𝐴 𝑖 𝑗,𝑡 = 1, the attention coefficient under head 𝑘 is: 
+
+𝛼 (𝑘 ) 
+
+> 𝑖 𝑗
+
+= exp  LeakyReLU  a⊤
+
+> 𝑘
+
+W(𝑘 ) h𝑖 ∥ W(𝑘 ) h 𝑗 
+
+  Í𝑙 ∈ N 𝑖 exp 
+
+
+
+LeakyReLU 
+
+
+
+a⊤
+
+> 𝑘
+
+W(𝑘 ) h𝑖 ∥ W(𝑘 ) h𝑙 
+
+  (5) where W(𝑘 ) ∈ ℝ 𝑑 𝐾 heads ×𝑑 temp is a learnable projection matrix, a𝑘 is the attention weight vector, and ∥ denotes vector concatenation. The aggregated spatial embedding z𝑖 ∈ ℝ𝑑 is: 
+
+z𝑖 = 𝜎 ©«
+
+> 𝐾 heads
+
+Ê
+
+> 𝑘 =1
+
+∑︁ 𝑗 ∈ N 𝑖 
+
+𝛼 (𝑘 ) 
+
+> 𝑖 𝑗
+
+W(𝑘 ) h 𝑗 ª®¬
+
+(6) Normalized to the unit hypersphere ˜ z𝑖 = z𝑖 /∥ z𝑖 ∥2 ∈ 𝕊 𝑑 −1, these embeddings encode topological and temporal risk information. 
+
+C. GNN-Guided Downside Nested Clustered Optimization 
+
+Rather than clustering on raw linear correlations, we map the learned embeddings to a non-Euclidean angular metric distance: 
+
+𝐷 GNN  
+
+> 𝑖 𝑗
+
+=√︃ 12
+
+ 1 − ˜z⊤ 
+
+> 𝑖
+
+˜z 𝑗 
+
+ ∈ [ 0, 1] (7) which rigorously satisfies non-negativity, symmetry, and the triangle inequality [11]. 
+
+1) Hierarchical Community Discovery: Agglomerative hierarchical clustering with Ward’s minimum-variance linkage is applied to DGNN . The optimal cluster count 𝑀 ∈ { 2, . . . , 4} is selected via maximum silhouette validation: 
+
+𝑠 (𝑖 ) = 𝑏 (𝑖 ) − 𝑎 (𝑖 )
+
+max (𝑎 (𝑖 ), 𝑏 (𝑖 )) (8) yielding disjoint asset subsets I𝑚 = {𝑖 : 𝑐 (𝑖 ) = 𝑚 }.
+
+2) Two-Stage Downside Allocation: Let 𝚺 − denote the Bawa-Lindenberg downside semi-covariance matrix [20], [22] computed over returns below zero: 
+
+Σ− 
+
+> 𝑖 𝑗
+
+= 1
+
+𝐿 
+
+> 𝑡
+
+∑︁  
+
+> 𝜏 =𝑡 −𝐿 +1
+
+min (𝑅 𝑖, 𝜏 , 0) · min (𝑅 𝑗, 𝜏 , 0) (9) 
+
+a) Stage 1 (Intra-Cluster Allocation): Within each cluster 𝑚 , local allocation minimizes downside variance: 
+
+u∗ 
+
+> 𝑚
+
+= arg min  
+
+> u𝑚 ∈Δ𝑚
+
+u⊤
+
+> 𝑚
+
+𝚺 −
+
+> 𝑚
+
+u𝑚 (10) forming the block-diagonal intra-cluster matrix Wintra ∈ ℝ𝑁 ×𝑀 .
+
+b) Stage 2 (Inter-Cluster Allocation): The cluster-level covariance is condensed into 𝚺 cl = W⊤
+
+> intra
+
+𝚺 − Wintra .Inter-cluster weights v∗ ∈ Δ𝑀 solve: 
+
+v∗ = arg min 
+
+> v∈Δ𝑀
+
+ 12 v⊤𝚺 cl v − 𝛾 v⊤ 𝝁 cl (11) subject to cluster balance bounds 0 .10 ≤ 𝑣 𝑚 ≤ 0.60. 5
+
+c) Composite Weights and Turnover Regularization: The raw composite weight is 𝑤 raw  
+
+> 𝑖,𝑡
+
+= 𝑣 ∗  
+
+> 𝑐 (𝑖 )
+
+· 𝑢 ∗  
+
+> 𝑐 (𝑖 ),𝑖
+
+. To suppress whipsawing and account for execution friction [38], we enforce convex inertia: 
+
+w𝑡 = (1 − 𝜆 turn )wraw  
+
+> 𝑡
+
++ 𝜆 turn w𝑡 −1 (12) with 𝜆 turn = 0.35, reconciling graph adaptation with institutional trading friction. III. Experimental Setup 
+
+A. Multi-Asset Universe 
+
+The empirical testbed spans 13 liquid global asset classes observed monthly from January 2018 to January 2026 ( 𝑇 = 97 months), sourced from Yahoo Finance:  
+
+> •
+
+Equities: S&P 500 (SPY), Nasdaq 100 (QQQ), MSCI Emerging Markets (EEM).  
+
+> •
+
+Fixed Income: 7–10 Year US Treasuries (IEF), 20+ Year Treasuries (TLT), High Yield Corporate Bonds (HYG), Investment Grade Corporate Bonds (LQD).  
+
+> •
+
+Real Assets: Gold (GLD), Commodities (DBC), Real Estate / REITs (VNQ).  
+
+> •
+
+Currencies & Cash: US Dollar Index (UUP), Short-Term Treasury Bills (SHV).  
+
+> •
+
+Alternative Assets: Bitcoin (BTC-USD). 
+
+B. Walk-Forward Backtesting Protocol 
+
+To strictly ensure zero lookahead bias:  
+
+> •
+
+A causal rolling lookback window of 𝐿 = 24 months is utilized for GNN training, covariance estimation, and clustering.  
+
+> •
+
+Out-of-sample evaluation covers 73 consecutive months from January 2020 through January 2026.  
+
+> •
+
+Execution friction is penalized at a realistic proportional flat fee of 𝑐 = 10 bps (0.10%) on weight turnover [38].  
+
+> •
+
+Risk-free benchmark hurdle is 𝑟 𝑓 = 3.50% annualized, derived from prevailing 13-week Treasury Bill yields ( ˆIRX ). IV. Empirical Results and Discussion 
+
+A. Out-of-Sample Performance Comparison 
+
+Table I presents the comprehensive audited performance metrics across all 73 out-of-sample months. As demonstrated in Figure 2, the proposed ST-GAT-NCO delivers superior risk-adjusted alpha over all clustered and Markowitz baselines:  
+
+> •
+
+CAGR Alpha Enhancement: ST-GAT-NCO generates a CAGR of 5.32% (total return of 37.06%), outper-forming Plain NCO (4.11% CAGR, 27.75% return) by +121 bps per annum, Downside NCO (4.26% CAGR) by +106 bps, and classical Minimum Variance (3.68% CAGR) by +164 bps.  
+
+> •
+
+Sharpe and Sortino Outperformance: ST-GAT-NCO achieves an excess Sharpe ratio of 0.30 and a Sortino ratio of 0.48—effectively doubling the Sharpe ratio of Plain NCO (0.15) and Downside NCO (0.16). Classical HRP produces a negative excess Sharpe ratio (-1.14) due to near-exclusive allocation to ultra-low-yielding cash equivalents (SHV).  
+
+> •
+
+Tail Risk Mitigation: As illustrated in the underwater drawdown curves (Figure 3), while unhedged Equal-Weight suffers a painful -19.44% drawdown, ST-GAT-NCO restricts maximum drawdown to -13.07%, outperforming Downside NCO (-16.36% MDD). 6
+
+TABLE I Audited Out-of-Sample Performance Comparison Across Global Multi-Asset Portfolios (January 2020 – January 2026, 73 Months). All metrics are net of 10 bps transaction costs. Risk-free rate 𝑟 𝑓 = 3.50% annualized. 
+
+Strategy CAGR Ann. Vol Down. Vol Sharpe Sortino Max DD Calmar Total Ret Turnover (%) (%) (%) Ratio Ratio (%) Ratio (%) (%/mo) Equal-Weight (1 /𝑁 ) 11.40 11.04 6.11 0.72 1.31 -19.44 0.59 92.84 0.07 Min-Variance (MVO) 3.68 2.62 1.63 0.08 0.13 -3.24 1.13 24.56 6.81 Hierarchical Risk Parity (HRP) 2.65 0.73 0.52 -1.14 -1.59 -0.53 4.96 17.21 4.61 Plain NCO (Symmetric) 4.11 4.58 2.65 0.15 0.26 -8.58 0.48 27.75 22.40 Downside NCO (Semi-Cov) 4.26 5.74 3.59 0.16 0.25 -16.36 0.26 28.92 20.91 Proposed ST-GAT-NCO 5.32 6.61 4.07 0.30 0.48 -13.07 0.41 37.06 30.74 Table I audits the multi-asset out-of-sample risk-adjusted metrics across 73 walk-forward months net of 10 bps trading costs. ST-GAT-NCO attains an annualized return (CAGR) of 5.32% and a cumulative net return of 37.06%, substantially outperforming classical Markowitz Minimum Variance (3.68% CAGR), HRP (2.65% CAGR), and Plain Symmetric NCO (4.11% CAGR). Importantly, ST-GAT-NCO doubles the excess Sharpe ratio of Plain NCO (0.30 vs. 0.15) and generates a superior Sortino ratio of 0.48 (vs. 0.26), demonstrating that learned graph embeddings insulate the downside semi-covariance matrix from estimation noise. While 1 /𝑁 yields a higher raw CAGR (11.40%), it incurs a severe maximum drawdown (-19.44%) and high volatility (11.04%), rendering it unacceptable for institutional risk-managed mandates. 2020 2021 2022 2023 2024 2025 2026 
+
+> Out-of-Sample Date
+> 1.0 1.2 1.4 1.6 1.8
+> Portfolio Wealth (Base = 1.0)
+> Equal-Weight (1/N) Min-Variance (MVO) Hierarchical Risk Parity (HRP) Plain NCO (Symmetric) Downside NCO (Semi-Cov) Proposed ST-GAT-NCO
+
+Fig. 2. Cumulative portfolio wealth evolution (logarithmic scale) across the 73-month out-of-sample period (January 2020 to January 2026). ST-GAT-NCO consistently outperforms classical MVO, HRP, and Plain NCO. 
+
+The out-of-sample cumulative wealth trajectories normalized to base 1.0 demonstrate the consistent compounding advantage of ST-GAT-NCO over alternative paradigms. Classical MVO and Plain NCO suffer stagnant compounding during structural rate-hiking transitions in 2022. In contrast, the proposed ST-GAT-NCO demonstrates resilient, steady equity curve expansion, decoupling from fixed-income drawdowns in late 2022 and accelerating through 2024–2026 to finish at 1.3706 (+37.06% net of transaction costs). 2020 2021 2022 2023 2024 2025 2026 
+
+> Date
+> −20.0
+> −17.5
+> −15.0
+> −12.5
+> −10.0
+> −7.5
+> −5.0
+> −2.5 0.0
+> Drawdown (%)
+> Equal-Weight (1/N) Min-Variance (MVO) Hierarchical Risk Parity (HRP) Plain NCO (Symmetric) Downside NCO (Semi-Cov) Proposed ST-GAT-NCO Proposed Drawdown Area
+
+Fig. 3. Out-of-sample portfolio drawdowns comparison. The proposed ST-GAT-NCO exhibits remarkable drawdown resilience during the 2020 COVID-19 crash and the 2022 global rate-hike shock. 
+
+The underwater drawdown profiles highlight the superior tail-risk protection delivered by the proposed framework across distinct crisis regimes. During the acute March 2020 COVID-19 crash, ST-GAT-NCO restricted its maximum drawdown to -13.07%, whereas Equal-Weight experienced a sharp -19.44% plunge and Downside NCO fell to -16.36%. Throughout the 2022 bond-equity correlation breakdown, ST-GAT-NCO maintained controlled losses by tactically hedging via gold and short-term liquidity reserves. 7
+
+B. Interpretability of Graph Attention and Latent Embeddings 
+
+Figure 4 visualizes the multi-head attention matrix A𝑡 learned by the spatial GAT layer. The network automatically discovers meaningful structural relationships: strong mutual attention links SPY and QQQ ( 𝛼 𝑖 𝑗 >
+
+0.40), while establishing defensive bridges between Treasury bonds (IEF, TLT) and gold (GLD). SPY QQQ EEM IEF TLT HYG LQD GLD DBC VNQ UUP SHV BTC-USD SPY QQQ EEM IEF TLT HYG LQD GLD DBC VNQ UUP SHV BTC-USD                                                                                                                                                             
+
+> 0.35 0.20 0.11 0.03 0.03 0.16 0.10 0.03 0.06 0.15 0.05 0.02 0.05 0.23 0.35 0.11 0.04 0.05 0.14 0.11 0.03 0.05 0.12 0.05 0.03 0.06 0.13 0.11 0.35 0.04 0.04 0.13 0.11 0.06 0.08 0.11 0.11 0.03 0.04 0.04 0.05 0.04 0.35 0.27 0.06 0.18 0.06 0.06 0.07 0.08 0.05 0.03 0.04 0.05 0.05 0.28 0.35 0.06 0.18 0.06 0.06 0.07 0.07 0.05 0.03 0.16 0.12 0.11 0.05 0.04 0.35 0.14 0.04 0.05 0.14 0.07 0.03 0.05 0.09 0.09 0.09 0.13 0.13 0.14 0.35 0.05 0.02 0.11 0.08 0.03 0.04 0.06 0.06 0.11 0.10 0.09 0.08 0.11 0.35 0.05 0.07 0.15 0.08 0.05 0.12 0.08 0.13 0.08 0.08 0.11 0.05 0.05 0.35 0.10 0.07 0.08 0.05 0.16 0.12 0.10 0.06 0.06 0.15 0.13 0.04 0.05 0.35 0.06 0.02 0.05 0.08 0.07 0.14 0.09 0.08 0.10 0.13 0.11 0.05 0.08 0.35 0.04 0.04 0.06 0.07 0.07 0.12 0.10 0.08 0.09 0.11 0.11 0.06 0.08 0.35 0.06 0.13 0.12 0.07 0.06 0.06 0.12 0.09 0.06 0.06 0.10 0.07 0.05 0.35
+
+Learned Multi-Head Spatial Graph Attention Matrix At
+
+> 0.05 0.10 0.15 0.20 0.25 0.30 0.35
+> Graph Attention Coefficient  αij
+
+Fig. 4. Learned multi-head spatial graph attention matrix A𝑡 across the 13 multi-asset classes. ST-GAT identifies strong inter-asset connectivity between equities (SPY, QQQ) and flight-to-safety anchors (GLD, UUP). 
+
+The learned spatial attention matrix confirms that the spatial GAT layer does not degenerate into uniform weights. Instead, it places sharp attention ( 𝛼 𝑖 𝑗 ≈ 0.35–0 .40) on economically cohesive clusters (e.g., SPY–QQQ, IEF–TLT) while identifying cross-asset flight-to-safety connections between risk assets and hedge anchors (GLD, UUP), providing adaptive topological guidance that static Pearson correlation misses. Furthermore, as rendered in the hierarchical tree dendrogram (Figure 5), clustering in the latent ST-GAT metric space 𝐷 GNN 
+
+𝑖 𝑗 cleanly segregates the multi-asset universe into three orthogonal risk communities: 1) Growth & Risk Assets: SPY, QQQ, EEM, and Bitcoin. 2) Inflation & Commodities: GLD, DBC, and VNQ. 3) Defensive Rates & Liquidity: IEF, TLT, HYG, LQD, UUP, and SHV. SPY QQQ EEM VNQ HYG LQD DBC BTC-USD UUP IEF TLT GLD SHV 0.0 0.2 0.4 0.6 0.8 1.0 
+
+> Ward Linkage Distance
+
+Learned Hierarchical Risk Taxonomy (Multi-Asset Latent Embedding Space) 
+
+Fig. 5. Hierarchical dendrogram constructed in the latent ST-GAT embedding space, isolating distinct clusters: Growth Equities, Long-Term Treasuries, and Real Asset Defenses. 
+
+The hierarchical tree generated by Ward linkage on the learned metric 𝐷 GNN 
+
+𝑖 𝑗 successfully isolates growth equities from inflation defenses and liquidity anchors at high linkage distances ( 𝑑 > 0.70). This modular block structure enables Stage 1 NCO to eliminate intra-cluster noise before cross-cluster capital is optimized in Stage 2, insulating orthogonal risk factors from error propagation. Figure 6 illustrates how the optimizer dynamically allocates capital across these clusters. During periods of high inflation and rate hiking in 2022, ST-GAT-NCO smoothly rotated out of long-duration fixed income (TLT) 8
+
+into gold, cash, and commodities, preserving capital. 2020 2021 2022 2023 2024 2025 2026 
+
+> Rebalance Date
+> 0.0 0.2 0.4 0.6 0.8 1.0
+> Portfolio Allocation Weight
+> SPY QQQ EEM IEF TLT HYG LQD GLD DBC VNQ UUP SHV BTC-USD
+
+Fig. 6. Dynamic portfolio weight evolution for ST-GAT-NCO across time, illustrating tactical reallocation across asset regimes. 
+
+The temporal evolution of portfolio weights demonstrates adaptive tactical rotation across varying macroeco-nomic regimes. During 2020–2021, the strategy maintained substantial allocations to US Treasuries and equities. As inflation accelerated in 2022, the model rotated heavily into commodities (DBC) and gold (GLD). During the 2023–2024 high-interest-rate environment, capital was sheltered in short-term Treasury bills (SHV), followed by re-entry into broad equities in 2025. 
+
+C. Tactical Rebalancing Dynamics and Regime Analysis 
+
+Table II provides an audited breakdown of asset allocation, portfolio turnover, and diversification breadth across key historical macroeconomic regimes spanning the 73-month test period. 
+
+TABLE II Audited Tactical Rebalancing Allocation and Portfolio Dynamics Across Macro Regimes (January 2020 – January 2026, 73 Months). All asset group allocations and metrics are averaged within each designated macro regime period. Turnover is reported on a one-way monthly rebalance basis. Effective 𝑁 = 1/Í𝑖 𝑤 2 
+
+> 𝑖
+
+measures portfolio diversification breadth.                                                                
+
+> Macro Stress Regime / Period Equities Fixed Inc. Real Assets Cash/Curr. Crypto Monthly Turn. Effective Max Single (%) (%) (%) (%) (%) (%/mo) Assets ( 𝑁 eff )Pos. (%) Full OOS Period (2020–2026) 10.64 33.48 21.38 32.48 2.01 15.31 8.24 19.82 COVID-19 Liquidity Shock (2020) 7.74 42.71 16.75 28.56 4.24 9.84 8.68 17.19 Post-Pandemic Growth Rally (2021) 13.19 43.92 12.93 28.08 1.87 13.17 8.69 17.80 Global Monetary Tightening (2022) 12.12 32.47 23.36 32.05 0.00 16.27 8.23 19.67 Disinflation & AI Rally (2023–2024) 4.43 26.52 25.71 41.67 1.68 17.78 6.67 23.83 Late Cycle & Normalization (2025–2026) 21.09 29.12 23.61 23.61 2.56 16.90 10.35 16.83
+
+The regime-switching metrics demonstrate how the ST-GAT-NCO engine adapts asset allocations across historical structural transitions: (1) COVID-19 Panic (2020): In response to spiking equity volatility, the model increased fixed income to 42.71% and cash to 28.56%, suppressing monthly one-way turnover to 9.84% to preserve capital during liquidity dry-ups; (2) Global Rate Shock (2022): When rapid rate hikes triggered simultaneous bond and stock losses, ST-GAT-NCO expanded real assets (GLD, DBC) to 23.36% and US Dollar cash reserves to 32.05% while eliminating crypto exposure (0.00%); (3) Disinflation Yield Capture (2023–2024): 
+
+As short-term Treasury bill yields reached ≈ 5.0%, the optimizer strategically anchored 41.67% of capital in cash equivalents (SHV, UUP), locking in risk-free returns; (4) Late-Cycle Normalization (2025–2026): Equities were expanded to 21.09%, widening the effective number of assets ( 𝑁 eff ) to a period-high of 10.35, confirming superior diversification without concentration risk. Figure 7 summarizes the comparative risk-adjusted performance across all tested portfolio allocations. 9Equal-Weight (1/N) Min-Variance (MVO) HRP (Parity) Plain NCO (Symmetric) Downside NCO (Semi-Cov) Proposed ST-GAT-NCO 
+
+> −15
+> −10
+> −50510
+> Metric Value
+> CAGR (%) Sharpe Ratio (x10) Sortino Ratio (x10)
+
+Fig. 7. Comparative performance metrics bar chart summarizing CAGR, Sharpe Ratio, and Sortino Ratio across all evaluated strategies. 
+
+The cross-strategy summary highlights the risk-return profile across all six evaluated allocations. ST-GAT-NCO achieves the highest overall risk-adjusted efficiency (0.30 Sharpe, 0.48 Sortino), delivering higher alpha than classical Markowitz and symmetric NCO baselines while avoiding the severe -19.44% drawdown of unhedged Equal-Weight. V. Conclusion This paper presented Dynamic Spatio-Temporal Graph Attention Networks with Nested Clustered Optimization (ST-GAT-NCO) for tactical multi-asset portfolio allocation. By replacing static pairwise Pearson correlation metrics with learned spatio-temporal graph embeddings, the architecture captures time-varying cross-asset contagion, asymmetric downside risk spillovers, and flight-to-safety substitution channels, while preserving the modular noise insulation of Nested Clustered Optimization. Causal dilated temporal convolutions extract asset momentum and downside volatility without lookahead leakage, multi-head graph attention resolves multi-hop network dependencies, and hyperspherical angular metric geometry provides robust topological guidance for two-stage downside semi-variance minimization. An audited 73-month walk-forward empirical evaluation across 13 global asset classes (January 2020 to January 2026) confirms that ST-GAT-NCO delivers superior risk-adjusted performance net of 10 bps trading costs. The strategy achieves a 5.32% CAGR (+121 bps alpha over Plain NCO and +164 bps over Minimum Variance), doubles Plain NCO’s Sharpe ratio (0.30 versus 0.15), and generates a 0.48 Sortino ratio while restricting maximum drawdown to −13 .07%. Tactical regime analysis validates active capital preservation during the 2020 COVID-19 crash and 2022 global rate shock, locking in short-term yields in 2023–2024, and expanding equity diversification to 𝑁 eff = 10 .35 during 2025–2026 under controlled turnover (15.31%/month). Several methodological limitations should be acknowledged: (1) The empirical simulation operates on a discrete monthly rebalancing schedule, abstracting away intraday liquidity dry-ups and execution slippage during rapid flash crashes; (2) Transaction friction is modeled under a constant linear cost regime (10 bps), whereas institutional deployment at mega-capitalization scale encounters non-linear market impact; and (3) The asset universe focuses on 13 liquid ETF proxies rather than a granular universe of individual corporate bonds and equities. Future research will explore continuous graph reinforcement learning for execution under non-linear market impact, and condition dynamic graph topologies on high-frequency macroeconomic sentiment and order flow liquidity. Data and Code Availability All replication scripts, processed multi-asset datasets, and figure generation routines are openly available on GitHub at https://github.com/obo-cloud/multiasset-stgat-nco. Ethics and Research Integrity This investigation exclusively analyzes secondary, publicly traded market data across 13 global asset classes (equities, US Treasuries, corporate bonds, commodities, real estate, currency cash equivalents, and digital assets) sourced from open financial repositories (Yahoo Finance). No human participants or animal subjects were involved, and no private personal data was processed. The author declares no competing financial or non-financial conflicts of interest. This work is academic research only and does not constitute investment advice. Acknowledgements The author thanks members of the COCONUT Computer Club for valuable feedback and computational support. 10 
+
+References 
+
+[1] H. Markowitz, “Portfolio selection,” The Journal of Finance , vol. 7, no. 1, pp. 77–91, 1952. [2] H. Markowitz, Portfolio Selection: Efficient Diversification of Investments . New York: John Wiley & Sons, 1959. [3] F. Black and R. Litterman, “Global portfolio optimization,” Financial Analysts Journal , vol. 48, no. 5, pp. 28–43, 1992. [4] D. H. Bailey, J. M. Borwein, M. L’opez de Prado, and Q. J. Zhu, “Pseudo-mathematics and financial charlatanism: The effects of backtest overfitting on out-of-sample performance,” Notices of the American Mathematical Society , vol. 61, no. 5, pp. 458–471, 2014. [5] R. O. Michaud, “The markowitz optimization enigma: Is ’optimized’ optimal?” Financial Analysts Journal , vol. 45, no. 1, pp. 31–42, 1989. [6] O. Ledoit and M. Wolf, “A well-conditioned estimator for large-dimensional covariance matrices,” Journal of Multivariate Analysis ,vol. 88, no. 2, pp. 365–411, 2004. [7] V. DeMiguel, L. Garlappi, and R. Uppal, “Optimal versus naive diversification: How inefficient is the 1/n portfolio strategy?” The Review of Financial Studies , vol. 22, no. 5, pp. 1915–1953, 2009. [8] R. N. Mantegna, “Hierarchical structure in financial markets,” The European Physical Journal B , vol. 11, no. 1, pp. 193–197, 1999. [9] J.-P. Onnela, A. Chakraborti, K. Kaski, J. Kertész, and A. Kanto, “Dynamics of market correlations: Taxonomy and portfolio analysis,” 
+
+Physical Review E , vol. 68, no. 5, p. 056110, 2003. [10] M. Tumminello, T. Aste, T. Di Matteo, and R. N. Mantegna, “A tool for filtering information in complex systems,” Proceedings of the National Academy of Sciences , vol. 102, no. 30, pp. 10 421–10 426, 2005. [11] G. Marti, F. Nielsen, M. Bi’nkowski, and P. Donnat, “A review of two decades of correlations, hierarchies, networks and clustering in financial markets,” The Journal of Financial Data Science , vol. 3, no. 1, pp. 129–153, 2021. [12] M. López de Prado, “Building diversified portfolios that outperform out of sample,” The Journal of Portfolio Management , vol. 42, no. 4, pp. 59–69, 2016. [13] M. López de Prado, Advances in Financial Machine Learning . Hoboken, NJ: John Wiley & Sons, 2018. [14] M. López de Prado, “A robust estimator of the efficient frontier,” SSRN Electronic Journal , p. SSRN 3466719, 2019. [15] M. López de Prado, Machine Learning for Asset Managers . Cambridge, UK: Cambridge University Press, 2020. [16] T. Raffinot, “Hierarchical clustering-based asset allocation: The case of equal risk contribution and minimum variance,” Financial Markets and Portfolio Management , vol. 31, no. 3, pp. 329–343, 2017. [17] T. Raffinot, “The hierarchical equal risk contribution portfolio,” The Journal of Portfolio Management , vol. 44, no. 6, pp. 89–99, 2018. [18] G. Burtini and J. Loeppky, “Hierarchical clustering for asset allocation in large portfolios,” Quantitative Finance , vol. 25, no. 2, pp. 215–234, 2025. [19] T. Roncalli, Introduction to Risk Parity and Budgeting . Boca Raton, FL: CRC Press, 2013. [20] V. S. Bawa and E. B. Lindenberg, “Capital market equilibrium in a mean-lower partial moment framework,” Journal of Financial Economics , vol. 5, no. 2, pp. 189–200, 1977. [21] F. A. Sortino and R. van der Meer, “Downside risk,” The Journal of Portfolio Management , vol. 17, no. 4, pp. 27–31, 1991. [22] J. Estrada, “Mean-semivariance behavior: Downside risk and investment decisions,” Journal of Asset Management , vol. 8, no. 3, pp. 169–181, 2007. [23] M. Tumminello, F. Lillo, and R. N. Mantegna, “Correlation, hierarchies, and networks in financial markets,” Journal of Economic Behavior & Organization , vol. 75, no. 1, pp. 40–58, 2010. [24] Y. Chen, W. Ou, and B. An, “Graph neural networks in financial market forecasting: A comprehensive survey,” ACM Computing Surveys , vol. 55, no. 13s, pp. 1–36, 2023. [25] A. Ang and G. Bekaert, “International asset allocation with regime shifts,” The Review of Financial Studies , vol. 15, no. 4, pp. 1137–1187, 2002. [26] A. Ang and A. Timmermann, “Regime changes and financial markets,” Annual Review of Financial Economics , vol. 4, no. 1, pp. 313–337, 2012. [27] Supriadi and B. Siswoyo, “Market regime-based multi-asset portfolio optimization using nested clustered optimization for tactical asset allocation,” IEEE Transactions (Preprint) , vol. arXiv:2610.27751v4, pp. 1–12, 2026. [28] Supriadi, “Mitigating return drag and regime whipsaws in sector rotation: An asymmetric downside-aware nested clustered optimization framework,” IEEE Transactions on Neural Networks and Learning Systems (Preprint) , pp. 1–6, 2026. [29] T. N. Kipf and M. Welling, “Semi-supervised classification with graph convolutional networks,” in International Conference on Learning Representations (ICLR) , 2017. [30] P. Veličković, G. Cucurull, A. Casanova, A. Romero, P. Liò, and Y. Bengio, “Graph attention networks,” in International Conference on Learning Representations (ICLR) , 2018. [31] B. Yu, H. Yin, and Z. Zhu, “Spatio-temporal graph convolutional networks: A deep learning framework for traffic forecasting,” in 
+
+Proceedings of the 27th International Joint Conference on Artificial Intelligence (IJCAI) , 2018, pp. 3634–3640. [32] Z. Wu, S. Pan, G. Long, J. Jiang, and C. Zhang, “Graph wavenet for deep spatial-temporal graph modeling,” in Proceedings of the 28th International Joint Conference on Artificial Intelligence (IJCAI) , 2019, pp. 1907–1913. [33] F. Feng, H. Chen, X. He, J. Ding, M. Sun, and T.-S. Chua, “Temporal relational ranking for stock prediction,” ACM Transactions on Information Systems (TOIS) , vol. 37, no. 2, pp. 1–30, 2019. [34] R. Sawhney, S. Agarwal, A. Wadhwa, and R. R. Shah, “Deep attentive learning for stock movement prediction from social media text and company correlations,” in Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP) ,2020, pp. 8415–8426. [35] R. Sawhney, S. Agarwal, A. Wadhwa, T. Derr, and R. R. Shah, “Stock selection via spatiotemporal hypergraph attention network: A multi-task approach,” in Proceedings of the 35th AAAI Conference on Artificial Intelligence (AAAI) , vol. 35, no. 1, 2021, pp. 497–504. [36] D. Cheng, F. Yang, S. Wang, J. San, S. Guo, and V. S. Sheng, “Knowledge graph-based event embedding framework for financial quantitative investments,” IEEE Transactions on Knowledge and Data Engineering , vol. 35, no. 4, pp. 3552–3564, 2022. [37] X. Li, W. Dong, and Z. Zhou, “Graph-based dynamic covariance estimation for risk parity portfolios,” IEEE Transactions on Neural Networks and Learning Systems , vol. 35, no. 8, pp. 10 842–10 854, 2024. [38] S. Boyd, E. Busseti, S. He, R. N. Kahn, K. Koh, P. Nystrup, and J. Speth, “Multi-period trading via convex optimization,” Foundations and Trends in Optimization , vol. 3, no. 1, pp. 1–76, 2017.

@@ -1,0 +1,411 @@
+Title: Held-to-Maturity Accounting: Hidden Losses and Systemic Fragility
+
+URL Source: https://arxiv.org/pdf/2611.26700v1
+
+Published Time: Mon, 23 Nov 2026 01:05:10 GMT
+
+Number of Pages: 40
+
+Markdown Content:
+# Held-to-Maturity Accounting: Hidden Losses and Systemic Fragility ⋆
+
+Dongxu Li a, Steve Y. Yang a, ∗
+
+> a
+
+School of Business, Stevens Institute of Technology, 1 Castle Point on Hudson, Hoboken, NJ 07030, USA 
+
+Abstract 
+
+This paper studies how accounting-induced opacity affects systemic risk in the banking system. Motivated by the buildup of unrealized losses during recent monetary tightening episodes, we develop a model in which banks hold correlated interest rate sensitive assets and are connected through an endogenous interbank network. We show that Held-To-Maturity (HTM) ac-counting amplifies systemic risk by delaying loss recognition, allowing losses to accumulate and become synchronized across institutions. When losses are realized under liquidity stress, the interaction of correlated exposures and network linkages generates nonlinear increases in defaults. These findings suggest that accounting regimes are not neutral from a financial stability perspective, as they influence both the buildup and propagation of systemic risk, particularly in environments with common asset exposures and strong interconnectedness. 
+
+Keywords: Interbank market, Systemic risk, HTM accounting, Default 
+
+> ⋆
+
+Given one of the co-authors is working for J.P. Morgan Chase, we hence are required to put the following disclaimer: The information, views, and opinions set forth in this publication are those of the authors and are in no ways sponsored, endorsed, or related to the business of J.P. Morgan Chase & Co. (‘J.P. Morgan’). J.P. Morgan does not warrant the publication’s completeness or accuracy and makes no representations regarding the use of the information set forth in this publication. In no event shall J.P. Morgan be liable for any direct, indirect, special, punitive, or consequential damages, including loss of principal and/or lost profits, even if notified of the possibility of such damages. Nothing in this publication is intended to be an advertisement or offer for any J.P. Morgan service. 
+
+> ∗
+
+Corresponding author. 
+
+Email addresses: dli36@stevens.edu (Dongxu Li), syang14@stevens.edu (Steve Y. Yang) 
+
+Preprint submitted to Elsevier March 21, 2026 arXiv:2611.26700v1 [q-fin.RM] 19 Nov 2026 simulation, Monetary tightening 
+
+1. Introduction 
+
+Financial stability in the banking system is increasingly tested during periods of monetary policy tightening, when rising interest rates erode asset values and place pressure on bank balance sheets. While this channel has been widely studied, recent episodes highlight the importance of account-ing practices in shaping how these risks materialize. The failure of Silicon Valley Bank provides a salient example, where large unrealized losses on se-curities classified as Held-To-Maturity remained unrecognized until liquidity pressures forced their realization. More generally, accounting regimes that permit the deferral of unrealized losses can obscure the true economic value of bank assets, creating a gap between reported and market-based measures of financial health. Such opacity allows losses to accumulate during normal periods and emerge abruptly under liquidity stress, thereby amplifying un-certainty and increasing the potential for systemic instability. Understanding how monetary tightening interacts with accounting-induced opacity is there-fore central to assessing the resilience of the banking system. A central institutional feature underlying these concerns is the rapid ex-pansion of Held-To-Maturity (HTM) securities on bank balance sheets in the post-pandemic period. Following large-scale liquidity injections and a prolonged low interest rate environment, banks significantly increased their holdings of long-duration securities, particularly U.S. government bonds and mortgage-backed securities. As interest rates rose sharply during the subse-quent monetary tightening cycle, the market value of these securities declined substantially. However, under HTM accounting, these unrealized losses are not reflected in reported earnings or regulatory capital, provided that banks assert the intent and ability to hold these assets to maturity. Recent evidence suggests that banks with greater exposure to interest rate risk and weaker capital positions were more likely to reclassify securities into HTM, indicat-ing a strategic use of accounting discretion to manage reported balance sheet conditions (Granja, 2023). At the same time, aggregate HTM holdings have increased markedly across the banking sector, while exposures to similar in-terest rate–sensitive assets have contributed to rising comovement in bank 2asset values (Jiang et al., 2024). 1
+
+Taken together, these patterns give rise to a fundamental puzzle for fi-nancial stability. While HTM accounting may smooth reported earnings and reduce short-term balance sheet volatility, it may also facilitate the buildup of correlated, unrecognized losses across banks. When liquidity conditions tighten—through deposit outflows or funding stress—these latent losses may be realized in a synchronized manner, potentially amplifying system-wide stress. This raises an important question: can accounting-induced opacity, while stabilizing in normal times, paradoxically increase systemic fragility during periods of monetary tightening? To address this puzzle, the paper proposes a mechanism through which accounting-induced opacity interacts with asset correlation and financial in-terconnectedness to amplify systemic risk. Under HTM accounting, valua-tion losses on long-duration assets are not immediately recognized, allowing negative shocks to accumulate on bank balance sheets over time. When banks hold similar interest rate–sensitive securities, these latent losses be-come highly correlated across institutions, consistent with evidence on com-mon asset exposures and return comovement in the banking sector (Duarte & Eisenbach, 2021; Jiang et al., 2024). Crucially, these accumulated losses are not realized continuously but may instead be triggered simultaneously when banks face liquidity pressures, such as deposit outflows or funding shocks. This synchronization transforms gradual valuation declines into dis-crete, system-wide balance sheet shocks, resembling fire-sale dynamics and liquidity-driven amplification mechanisms documented in prior studies (Ci-fuentes et al., 2005; Caballero & Simsek, 2013). The systemic implications of this mechanism are further amplified by the structure of interbank networks. A large body of literature shows that fi-nancial interconnectedness can propagate and magnify shocks through conta-gion effects (Eisenberg & Noe, 2001; Glasserman & Young, 2016; Houy et al., 2020). In this setting, the combination of correlated asset exposures and syn-chronized loss realization increases the likelihood that multiple institutions experience distress simultaneously, weakening their ability to meet interbank obligations and amplifying default cascades. This interaction between hid-
+
+> 1Using U.S. bank-level data, we document a substantial increase in HTM securities holdings in recent years (see Table 2), alongside elevated asset return correlations across large banks (see Table 3) and a positive association between HTM exposure and aggregate correlation measures (see Table 9).
+
+3den losses, correlation, and network contagion implies that the timing of loss recognition is not neutral: accounting rules that delay recognition may reduce observed volatility in normal times but can endogenously generate larger and more concentrated shocks during stress periods. As a result, the mechanism provides a unified explanation for how accounting practices, asset commonality, and network structure jointly contribute to nonlinear systemic instability in a tightening monetary environment. To formalize this mechanism, the paper develops a dynamic agent model of the interbank system in which heterogeneous banks interact through lend-ing, borrowing, and portfolio allocation decisions. The framework builds on the literature on financial networks and endogenous formation of interbank connections, where links arise from decentralized interactions rather than be-ing imposed exogenously (Lux, 2015; Liu et al., 2020; Jackson & Pernoud, 2020). In the model, each bank manages a stylized balance sheet consisting of external assets, interbank exposures, and deposit liabilities, and makes borrowing and lending decisions subject to leverage constraints. Through repeated interactions and adaptive behavior, banks form interbank credit re-lationships endogenously, generating a network structure that resembles the empirically observed core-periphery topology of financial systems (Soram¨ aki et al., 2007; Jackson & Pernoud, 2020). Within this environment, banks are exposed to stochastic and potentially correlated asset returns, reflecting common exposures to interest rate–sensitive securities. The model incorporates a clearing mechanism in the spirit of Eisen-berg & Noe (2001) and its extension Rogers & Veraart (2013), allowing for limited liability and partial recovery in the event of default. More broadly, the framework is consistent with recent approaches that use agent-based and network-based models to study systemic risk and financial stability (Tasca & Battiston, 2016; Bookstaber et al., 2018). This structure enables us to simulate the joint evolution of bank balance sheets, interbank connections, and default outcomes under different shock scenarios. By introducing corre-lated asset shocks and varying the timing of loss realization, the framework provides a tractable setting to evaluate how accounting regimes influence the buildup and propagation of systemic risk. The analysis yields three main findings that highlight the financial stabil-ity implications of accounting-induced opacity. First, the model shows that higher correlation in bank asset returns can lead to a nonlinear increase in systemic risk. As asset return correlations rise, reflecting common exposures to interest rate–sensitive securities, the likelihood of simultaneous distress 4across institutions increases sharply, resulting in a disproportionate rise in bank defaults. Quantitatively, increasing asset return correlation from 0.8 to 0.9 leads to a nearly fivefold increase in the average number of bank defaults, rising from approximately 12 to over 58 institutions in the simulated system. 2
+
+This result is consistent with the literature emphasizing the role of common exposures and fire-sale spillovers in amplifying systemic risk (Cifuentes et al., 2005; Duarte & Eisenbach, 2021). Second, the timing of loss recognition plays a critical role in shaping sys-temic outcomes. Holding the total magnitude of asset losses fixed, the model shows that when losses are realized in a single period—as in the case of HTM accounting under liquidity stress—the banking system experiences a sharp increase in defaults. In contrast, when the same losses are distributed over time, as under a mark-to-market (MTM) regime, the system is significantly more resilient. In particular, breaking a single large shock into two or three smaller shocks reduces the average number of defaults from 12.03 to 1.68 and 0.08, respectively. 3 This finding underscores that accounting rules af-fect not only the measurement of losses but also their temporal distribution, which in turn influences banks’ ability to adjust leverage and manage risk dynamically. Third, the interaction between correlated asset exposures and interbank network structure further amplifies systemic fragility. In an interconnected system, distress at one institution can propagate through credit linkages, leading to cascade effects that disproportionately affect highly connected banks. When shocks are both correlated and synchronized, these network effects become particularly pronounced, consistent with theoretical and em-pirical evidence on contagion in financial networks (Eisenberg & Noe, 2001; Glasserman & Young, 2016; Jackson & Pernoud, 2020). These findings suggest that accounting-induced opacity can alter not only the level of risk in the banking system but also its distribution and tim-ing, thereby playing a central role in the emergence of systemic instability during periods of monetary tightening. Recent evidence by Begenau et al. (2026) shows that banks accumulated substantial unrealized losses during the prolonged low-interest-rate period and demonstrates that these losses contributed to the fragility observed during the 2023 banking turmoil. Their 
+
+> 2See Table 8.1 for default statistics under varying correlation assumptions.
+> 3See Table 8.1 for the comparison between single-shock and multiple-shock scenarios.
+
+5analysis primarily focuses on individual bank balance sheets and the inter-action between interest-rate risk, depositor runs, and bank solvency. In contrast, our paper investigates whether the HTM accounting framework itself may generate systemic externalities that extend beyond individual in-stitutions. Specifically, we study how delayed loss recognition can propagate through interbank networks, amplify correlated asset exposures, and increase systemic risk during periods of monetary tightening. While Begenau et al. (2026) document the existence and magnitude of unrealized losses, our anal-ysis examines the systemic consequences of hiding those losses within the banking system. The results suggest that accounting-induced opacity may affect not only the resilience of individual banks but also the transmission of shocks across financial institutions, thereby linking accounting choices to financial stability outcomes. Overall, this paper contributes to the existing literature on financial sta-bility by identifying a novel mechanism through which accounting practices can amplify systemic risk in the banking system. In particular, the paper shows that the use of Held-To-Maturity (HTM) accounting transforms grad-ual valuation losses into latent balance sheet distortions that accumulate over time and are only realized under liquidity stress. When banks hold similar long-duration assets, such as government securities, this delayed loss recog-nition leads to highly synchronized and correlated shocks across institutions. From a financial stability perspective, this mechanism implies that risks may remain hidden during normal periods but materialize abruptly during stress events, thereby increasing the likelihood of joint defaults and systemic dis-ruptions. This finding highlights the important role of accounting design in shaping the timing and magnitude of systemic risk. Secondly, the paper contributes to the literature by developing a dynamic, agent model of the interbank system that explicitly links balance sheet dy-namics, endogenous network formation, and correlated asset exposures. Un-like existing models that typically rely on exogenous or static network struc-tures, the framework allows banks to form and adjust credit relationships through a learning process, generating a core-periphery network consistent with empirical observations. This modeling approach is particularly rele-vant for financial stability analysis, as it captures how interconnectedness and endogenous behavior jointly determine the propagation of shocks. By embedding correlated asset returns within this network structure, the model provides a tractable and empirically grounded setting to examine how local-ized balance sheet vulnerabilities can escalate into system-wide instability. 6Finally, the paper contributes to the policy debate on accounting regimes and financial stability by demonstrating that the timing of loss recognition plays a critical role in shaping systemic outcomes. The results show that, even when the total magnitude of asset losses is unchanged, a mark-to-market (MTM) approach, where losses are recognized more gradually, significantly reduces the incidence of bank defaults compared to HTM accounting. From a financial stability standpoint, earlier and more continuous loss recognition allows banks to adjust leverage, rebalance portfolios, and manage interbank exposures before risks become systemic. This suggests that accounting trans-parency can serve not only as an informational tool but also as a macropru-dential mechanism that mitigates contagion risk by desynchronizing shocks across institutions. The remainder of the paper is organized as follows. Section 2 provides institutional background on Held-To-Maturity accounting and presents key stylized facts on the evolution of bank balance sheets, HTM securities hold-ings, and asset return comovement. Section 3 introduces the economic mech-anism linking accounting-induced opacity, correlated asset exposures, and systemic risk. Section 4 presents the model framework, describing the balance sheet structure of banks, the endogenous formation of interbank networks, and the key features of the simulation design. Section 5 discusses model calibration and validation, demonstrating that the simulated system repro-duces key empirical features of interbank networks and bank balance sheet dynamics. Section 6 reports the main results, quantifying the effects of asset correlation and the timing of loss recognition on systemic risk, and evaluat-ing the implications of HTM versus mark-to-market accounting. Section 7 discusses policy implications for accounting design and financial stability. Section 8 concludes. 
+
+2. Empirical Evidence 
+
+2.1. HTM Accounting and Monetary Tightening 
+
+Held-To-Maturity (HTM) accounting allows banks to record certain fixed-income securities at amortized cost rather than fair market value, provided that they assert both the intent and the ability to hold these assets until maturity. This accounting treatment reduces short-term earnings volatility by shielding balance sheets from fluctuations in market prices. However, it also creates a divergence between the reported book value and the un-derlying economic value of assets, particularly when interest rates change 7significantly. As a result, unrealized losses on long-duration securities may remain unrecognized in financial statements for extended periods. This feature becomes especially relevant in a tightening monetary en-vironment. Rapid increases in interest rates reduce the market value of fixed-income securities, such as U.S. Treasury bonds and mortgage-backed securities, which constitute a large share of bank portfolios. While these valuation losses are immediately reflected under mark-to-market accounting, they remain largely hidden under HTM classification unless the assets are sold. Consequently, banks with substantial HTM holdings may accumulate significant unrealized losses without corresponding adjustments to reported capital or earnings (Laux & Leuz, 2010; Huizinga & Laeven, 2012). Recent empirical evidence suggests that banks actively adjust their ac-counting classifications in response to these incentives. In particular, banks with greater exposure to interest rate risk, weaker capitalization, or higher reliance on uninsured deposits are more likely to reclassify securities into HTM during periods of rising rates (Granja, 2023). At the same time, mone-tary tightening can trigger deposit outflows as investors seek higher yields in alternative assets, such as money market funds, thereby increasing liquidity pressures on banks. When such pressures force asset sales, previously unre-alized losses in HTM portfolios become realized, potentially leading to sharp declines in bank capital and confidence. Recent studies document that the gap between the market and book value of bank assets has widened signif-icantly during the recent tightening cycle, highlighting the extent of these hidden losses (Jiang et al., 2024). Overall, HTM accounting can provide stability in normal times by smooth-ing reported earnings, but it may also obscure the buildup of interest rate risk on bank balance sheets. In a tightening environment, this opacity can delay the recognition of losses and contribute to sudden adjustments under stress, thereby interacting with liquidity conditions to amplify financial fragility. 
+
+2.2. Stylized Facts 
+
+We begin by documenting structural changes in the U.S. banking system over the past two decades. Table 1 shows a steady decline in the number of banks alongside a significant increase in asset concentration among the largest institutions. Assets have grown significantly from 2001 to 2023; the largest bank holds about 3.5 trillion of assets in the year 2023 (see Figure 1), and the top 4 largest banks accumulate more assets that dwarf those of smaller banks. We witness the consolidation of banks’ assets, where the five largest banks in 8the U.S. controlled about 23% total assets in 2001, 36% in 2007, and 44% in 2015. This consolidation implies that a smaller set of banks now accounts for a larger share of total assets, increasing the importance of interconnectedness and concentration for systemic risk. Such developments are consistent with the literature emphasizing the role of network centralization and the systemic importance of large financial institutions (Soram¨ aki et al., 2007; Jackson & Pernoud, 2020). Year 2002 2005 2008 2011 2014 2017 2020 2023 # Of Banks 8689 8294 7805 6985 6794 5911 5171 4681 
+
+> Table 1: Number of banks covered by FFIEC
+> Figure 1: Top Asset Holding banks
+
+Second, we observe pronounced shifts in bank balance sheet composition in the post-pandemic period. As illustrated in Figure 2, banks experienced a substantial increase in deposit funding following periods of monetary ex-pansion, accompanied by a notable reallocation of assets toward securities holdings. In particular, deposits became the dominant funding source for banks, while lending activity remained relatively subdued, leading banks to invest excess liquidity in fixed-income securities. At the same time, leverage ratios remained relatively stable, indicating that these adjustments occurred primarily through changes in asset composition rather than capital struc-ture. This combination of high deposit funding and increased exposure to 9interest rate–sensitive securities suggests that banks became more vulnerable to valuation losses during subsequent monetary tightening episodes. 4 These patterns align with existing evidence on how banks respond to monetary policy and liquidity conditions (Duffie, 2018; Demirg¨ u¸ c-Kunt et al., 2021).   
+
+> (a) Total Liabilities / Total Assets (b) Total Deposit / Total Liabilities
+> (c) Total Securities / Total Assets (d) Held to Maturity / Total Securities
+
+Figure 2: Trends in Banks’ Balance Sheet 
+
+Third, a key feature of this reallocation is the substantial increase in Held-To-Maturity (HTM) securities. Figure 2 and Table 2 show that, while the overall share of securities in bank portfolios remains relatively stable, the fraction classified as HTM has risen markedly for the most significant 50 
+
+> 4
+
+Figure 2 reports average balance sheet ratios for the top 4, 20, and 50 asset-holding banks. Deposits rose sharply following liquidity injections, with the deposit-to-liabilities ratio exceeding 90% in March 2022 before declining to approximately 85% in March 2023, consistent with deposit outflows into higher-yield alternatives such as money market funds. Over the same period, the share of securities in bank portfolios increased by roughly 10% for large banks and 5% for smaller banks, reflecting weak loan demand and portfolio reallocation toward fixed-income assets. A substantial portion of these securities was classified as HTM, with HTM ratios rising to around 70% for large banks and 45% for smaller banks. Moreover, more than 80% of these holdings consist of U.S. government securities, implying significant exposure to interest rate risk. 
+
+10 banks. From an accounting perspective, this shift is consequential. Under U.S. GAAP, HTM securities are measured at amortized cost, and unrealized gains and losses are not reflected in earnings or regulatory capital, in contrast to Available-for-Sale (AFS) securities, which are marked to market through other comprehensive income (OCI). As interest rates increase, this account-ing treatment creates a divergence between the book value and market value of bank assets, allowing unrealized losses to accumulate without immedi-ate impact on reported capital 5. Prior studies have documented that such accounting discretion can influence bank behavior and obscure underlying financial conditions (Laux & Leuz, 2010; Huizinga & Laeven, 2012).                                 
+
+> Securities Ratio March 2022 March 2023 mean 0.245 0.221 std 0.143 0.138 min 0.029 0.013 25% 0.164 0.139 50% 0.226 0.203 75% 0.290 0.254 max 0.758 0.773
+> HTM Securities Ratio March 2022 March 2023 mean 0.238 0.352 std 0.241 0.283 min 0.000 0.000 25% 0.018 0.038 50% 0.147 0.347 75% 0.392 0.568 max 0.886 0.999
+> Table 2: Securities Ratio / HTM Securities Ratio Summary Statistics
+
+Fourth, we document a notable increase in asset return comovement across banks. Table 3 reports pairwise correlations of daily stock returns for large U.S. banks, showing that average correlations rise from approximately 0.76 to 0.89 in the post-COVID period. Given that bank equity returns reflect underlying asset performance, this increase suggests that banks have become more exposed to common risk factors, particularly interest rate movements. To further quantify system-wide comovement, we construct an asset-weighted correlation measure. The regression results in Appendix 8.1 indicate that both the securities ratio and the HTM ratio are positively associated with this aggregate correlation, implying that greater exposure to fixed-income se-curities, and especially HTM-classified assets, is linked to higher correlation in asset returns across banks. This evidence is consistent with the literature on common asset holdings and systemic risk, which highlights how overlap-ping portfolios can amplify the transmission of shocks (Greenwood et al., 
+
+> 5While SILICON VALLEY BANK (SVB) 189 had a securities ratio of 0.572, the high-est among the regional banks, and both 190 FIRST REPUBLIC BANK and SILICON VALLEY BANK had the highest 191 HTM Securities Ratios of alarmingly 0.886 and 0.792 in March 2022, which are 192 way above the average ratio (Appendix Table 10).
+
+11 2015; Duarte & Eisenbach, 2021). pre-COVID post-COVID BAC BK C GS JPM MS PNC TFC USB WFC BAC 0.63( 0.87 ) 0.83( 0.93 ) 0.86( 0.89 ) 0.85( 0.95 ) 0.82( 0.89 ) 0.83( 0.92 ) 0.8( 0.91 ) 0.85( 0.93 ) 0.73( 0.91 )BK 0.24 0.59( 0.84 ) 0.52( 0.82 ) 0.54( 0.86 ) 0.55( 0.84 ) 0.62( 0.81 ) 0.6( 0.8 ) 0.63( 0.83 ) 0.54( 0.8 )C 0.1 0.25 0.78( 0.89 ) 0.87( 0.92 ) 0.86( 0.87 ) 0.78( 0.9 ) 0.75( 0.89 ) 0.78( 0.9 ) 0.73( 0.88 )GS 0.03 0.3 0.11 0.79( 0.89 ) 0.83( 0.92 ) 0.71( 0.84 ) 0.72( 0.81 ) 0.75( 0.82 ) 0.67( 0.84 )JPM 0.1 0.32 0.05 0.1 0.85( 0.89 ) 0.85( 0.93 ) 0.78( 0.9 ) 0.81( 0.92 ) 0.68( 0.89 )MS 0.07 0.29 0.01 0.09 0.04 0.76( 0.84 ) 0.72( 0.82 ) 0.75( 0.84 ) 0.69( 0.86 )PNC 0.09 0.19 0.12 0.13 0.08 0.08 0.82( 0.93 ) 0.85( 0.92 ) 0.71( 0.88 )TFC 0.11 0.2 0.14 0.09 0.12 0.1 0.11 0.82( 0.93 ) 0.68( 0.89 )USB 0.08 0.2 0.12 0.07 0.11 0.09 0.07 0.11 0.74( 0.9 )WFC 0.18 0.26 0.15 0.17 0.21 0.17 0.17 0.21 0.16 
+
+Table 3: Daily Stock Return Correlation of 10 large U.S. banks The upper triangular matrix presents the correlations before the pandemic on the left and the correlations after the pandemic in the bracket, and the lower triangular matrix shows the increase of the correlation after the pandemic. 
+
+These empirical patterns point to an environment in which banks are in-creasingly exposed to similar sources of risk while simultaneously reporting balance sheets that may not fully reflect underlying market valuations. In such a setting, shocks to asset values—particularly those driven by interest rate changes—are more likely to be both correlated and delayed in recogni-tion. This combination suggests that losses may materialize in a synchronized manner under stress, providing a natural link to the mechanism explored in the next section. 
+
+3. Related Literature 
+
+This section outlines related literature that supports the economic mech-anism through which accounting-induced opacity, common asset exposures, and financial interconnectedness jointly contribute to systemic fragility. The mechanism operates through three related channels. First, HTM accounting delays the recognition of valuation losses and allows economic losses to ac-cumulate on bank balance sheets. Second, because many banks hold similar interest rate–sensitive securities, these hidden losses are likely to be highly correlated across institutions. Third, once losses are realized under stress, the interbank network can propagate and amplify those shocks through fund-ing withdrawals, balance-sheet contractions, and counterparty distress. This framework connects the paper to a broad literature in finance and account-ing on bank opacity, delayed loss recognition, liquidity creation, and systemic risk. 12 3.1. Hidden Loss Accumulation 
+
+The first strand of literature supports the mechanism with respect to delayed loss recognition. Under HTM accounting, unrealized losses on fixed-income securities are not immediately reflected in reported earnings or regu-latory capital so long as banks maintain the intent and ability to hold those securities to maturity. This treatment can smooth reported performance in normal times, but it also widens the gap between book values and market values when interest rates rise sharply. The accounting literature emphasizes that financial reporting choices affect how bank risk is perceived and priced, and that discretion in recognition and classification can alter both market discipline and managerial incentives (Beatty & Liao, 2014; Laux & Leuz, 2010; Huizinga & Laeven, 2012). More recent work highlights that delayed loss recognition is not merely a measurement issue but can interact with capital constraints to increase fragility. In particular, Begenau et al. (2024) show that delayed loss ac-counting can amplify banking system vulnerability when book values diverge from economic values. In a tightening cycle, long-duration securities de-cline in value as interest rates rise, yet these losses remain largely hidden under HTM classification unless assets are sold. This delay matters because reported balance-sheet strength may overstate resilience precisely when fund-ing conditions deteriorate. Empirical evidence shows that unrealized losses became economically significant during the recent tightening episode and contributed to banking system fragility (Jiang et al., 2024). Related work suggests that accounting classifications and limited hedging may be used to manage reported balance sheet risk without eliminating underlying exposure (Granja et al., 2024). 
+
+3.2. Correlation Amplification 
+
+The second strand of literature speaks about the mechanism of correla-tion amplification through common asset holdings. When many banks invest in similar long-duration securities, shocks to interest rates generate valuation losses that are strongly synchronized across institutions. This idea connects to the literature on common asset exposures and systemic risk. Greenwood et al. (2015) show that overlapping portfolios increase vulnerability to shocks, while Duarte & Eisenbach (2021) demonstrate how fire-sale spillovers trans-mit distress across institutions through shared asset positions. HTM accounting introduces an important temporal dimension to this mechanism. Losses are not recognized continuously as market prices evolve 13 but instead accumulate across institutions and may be realized simultane-ously under stress. This feature transforms gradual valuation declines into discrete system-wide shocks. The mechanism is also consistent with broader theories of opacity and liquidity creation. Jungherr (2018) shows that bank opacity can weaken market discipline and increase risk-taking, while Acharya & Thakor (2016) highlight that liquidity creation and leverage can contribute to systemic fragility when underlying risks are not transparently measured. In this setting, HTM accounting and common asset exposures jointly increase both the magnitude and synchronization of losses across banks. 
+
+3.3. Network Contagion 
+
+The third strand of literature talks about the mechanism that operates through the interbank network. Banks are connected through lending and borrowing relationships, so that distress at one institution can propagate to others. The classic framework of Eisenberg & Noe (2001) shows how interbank obligations can generate default cascades, while Rogers & Veraart (2013) incorporate recovery frictions that further amplify contagion. More recent work emphasizes that network structure determines how shocks propagate through the system. Denbee et al. (2021) show that key institutions play a central role in liquidity provision, while Cabrales et al. (2017) highlight the trade-off between risk sharing and contagion in finan-cial networks. These studies suggest that interconnectedness can stabilize the system under small shocks but amplify systemic risk when shocks are large or correlated. This insight is consistent with Glasserman & Young (2016), who show that contagion becomes particularly severe when shocks are correlated across institutions. In the present setting, the combination of delayed loss recognition and correlated exposures implies that multiple banks may become impaired si-multaneously. When this occurs, the network’s capacity to absorb shocks is weakened, and contagion effects are amplified. Recent evidence from the Sil-icon Valley Bank episode supports this mechanism, showing that unrealized losses and funding fragility contributed to cross-bank spillovers (Choi et al., 2023). The interbank network therefore acts as an amplification layer that transforms hidden and synchronized losses into system-wide instability. 14 4. Model Framework 
+
+This section presents a stylized model of the banking system designed to capture the interaction between accounting-induced opacity, correlated asset exposures, and interbank contagion. The framework integrates endogenous network formation, balance sheet dynamics, and a network-based default mechanism, while remaining parsimonious to isolate the key economic forces. 
+
+4.1. Environment 
+
+We consider a banking system consisting of n banks indexed by N =
+
+{1, 2, ..., n }. Banks are represented as nodes in a directed network, where edges correspond to interbank liabilities. Let L ∈ Rn×n denote the liability matrix, where Lij represents the nominal liability of bank i to bank j. We assume Lij ≥ 0 and Lii = 0. Each bank holds a portfolio of external assets and interbank claims. Specifically, bank i’s total assets consist of its portfolio Ei and incoming interbank payments P 
+
+> j
+
+Lji . The portfolio Ei captures all assets outside the interbank system, including securities, loans, and other holdings. We de-compose the portfolio into an investable component Ii and a non-investable component ¯Ii, where ¯Ii represents capital reserves required by regulation. This distinction allows us to capture the idea that only part of the balance sheet is actively exposed to market risk, while the remainder serves as a buffer against losses. Total assets = Ei + X
+
+> j
+
+Lji 
+
+Portfolio Ei = Ii + ¯Ii
+
+(1) On the liability side, bank i finances its activities through interbank bor-rowing and deposits. Total liabilities are therefore given by P 
+
+> j
+
+Lij + Di, and equity Ei is defined as the residual claim: Total liability = X
+
+> j
+
+Lij + Di
+
+Total assets − Total liability = Ei
+
+(2) Deposits constitute the primary funding source, consistent with the em-pirical evidence in Section 2. As a result, banks operate with substantial leverage even in the absence of interbank borrowing. 15 Interbank transactions affect balance sheets in economically intuitive ways. Borrowing increases both assets and liabilities without affecting equity, thereby raising leverage. Lending reallocates assets across counterparties but does not change total assets. Debt repayment reduces both assets and liabilities, with corresponding adjustments to equity through interest payments. These dynamics are central to understanding how shocks propagate through the system. 
+
+4.2. Borrowing and Lending Decisions 
+
+Credit relationships are borrower-initiated, consistent with evidence from interbank markets (Lux, 2015). Banks decide both how much to borrow and from whom. 
+
+Borrowing quantity. Banks borrow subject to a leverage constraint. In each episode, a bank issues borrowing requests until it reaches a maximum leverage ratio or exhausts a fixed number of requests. Unlike models driven by liquidity shocks, borrowing here is motivated by investment opportunities: banks borrow at a relatively low rate and invest in higher-yielding risky assets. 
+
+Counterparty selection. Each bank i forms beliefs about the likelihood of obtaining funding from other banks. These beliefs are summarized by a probability vector P i = [ pi1, ..., p in ], where pij represents the probability that bank j will extend credit to bank i. The borrowing target bank x is then drawn from a categorical distribution: 
+
+P = [ p1, p 2, ..., p n] | α ∼ Dirichlet Distribution( n, α)
+
+X = x | P ∼ Categorical Distribution( N, P )(3) With symmetric initial beliefs ( αj = 1), banks initially approach all coun-terparties with equal probability: 
+
+E[pj ] = 1
+
+n − 1 (4) Beliefs evolve through learning. After each episode, banks update their beliefs based on observed loan approvals C = [ c1, ..., c n]. Using the conjugacy of the Dirichlet prior, the posterior distribution is: 16 P | C, α ∼ Dirichlet Distribution( n, α + C)
+
+α := α + C
+
+(5) This updating rule implies that banks gradually shift their borrowing toward counterparties that are more likely to approve loans, generating en-dogenous network structure. To avoid excessive concentration of beliefs, we introduce a memory decay mechanism that rescales the concentration parameters: 
+
+α := α
+
+∥α∥1
+
+· (n − 1) · Q (6) This ensures that banks continue to explore new counterparties, prevent-ing the network from becoming fully locked-in. 
+
+4.3. Network Formation 
+
+The combination of borrowing decisions and belief updating generates an endogenous interbank network. Banks with higher perceived reliability attract more borrowing requests and become more central over time. At the same time, banks face similar investment opportunities and reg-ulatory constraints, leading to correlated asset choices (Jackson & Pernoud, 2020; Elliott et al., 2021). These common exposures play a key role in sys-temic risk, as they make banks vulnerable to the same shocks. In particular, fire-sale dynamics can depress asset values across institutions simultaneously (Cifuentes et al., 2005; Duarte & Eisenbach, 2021). In our model, at every episode, the interbank borrowing rate is set to be a constant rate Rf ; after the borrowing and lending activities, banks invest the rest of their portfolio in risky assets which will grow at stochastic rates 
+
+R ∈ Rn×1, with the mean returns μ ∈ Rn×1 and standard deviation of the returns σ ∈ Rn×1. We could simulate correlated risk asset returns R, given the correlation matrix Σ ∈ Rn×n of the returns and a standard Gaussian vector Z ∈ Rn×1 where Z ∼ N (0, I): 17 Σ′ = diag( σ) · Σ · diag( σ)
+
+Σ′ = LL T
+
+R = μ + LZ 
+
+(7) This formulation generates correlated returns across banks, capturing ex-posure to common risk factors such as interest rate movements. To study systemic crises, we introduce adverse shocks that simultaneously affect all banks. During shock periods, returns become: 
+
+R = −| ∆σ · LZ | (8) This specification captures sudden drops in asset values and spikes ∆ σ in volatility, consistent with crisis episodes. 
+
+4.4. Market Clearing and Defaults 
+
+To determine how shocks propagate through the system, we adopt the clearing framework of Eisenberg & Noe (2001), extended by Rogers & Veraart (2013) to incorporate partial recovery. We consider an interbank system defined by ( L, E, κ e, κ l), where L ∈
+
+Rn×n is the liability matrix, E = [ E1, ..., E n] denotes banks’ portfolios of external assets, and κe, κ l ∈ (0 , 1] represent recovery rates on external assets and interbank claims, respectively. The total nominal liabilities of each bank are given by ¯L = L1, where ¯Li = P 
+
+> j
+
+Lij is the total obligation of bank i to all other banks. Following Eisenberg & Noe (2001), the clearing mechanism is based on three key assumptions: (i) limited liability, so that no bank can pay more than its available resources; (ii) priority of debt repayment, meaning that available assets are used to satisfy obligations before equity holders receive any residual value; and (iii) proportional repayment, whereby creditors receive payments in proportion to their claims when a bank defaults. A clearing vector L∗ ∈ [0 , ¯L] specifies the realized payments of all banks in the system, where L∗ 
+
+> i
+
+represents the total payment made by bank i to its creditors. The clearing vector is defined as a fixed point of the mapping 18 Φ : Rn → Rn, i.e., L∗ = Φ( L∗), where Φ determines each bank’s feasible payment given incoming payments from its counterparties. Φ( L)i =
+
+( ¯Li, if ¯Li ≤ Ei + Pnj=1 Lj πji 
+
+κeEi + κl
+
+Pnj=1 Lj πji otherwise (9) To interpret Equation 9, note that Pnj=1 Lj πji represents the total pay-ment received by bank i from other banks, where πji is the fraction of bank 
+
+j’s total liabilities owed to bank i. The total available resources of bank i are therefore the sum of its external assets Ei and incoming interbank payments. If these resources exceed total liabilities ¯Li, the bank is solvent and re-pays its obligations in full. Otherwise, the bank defaults and distributes its available resources across creditors after applying recovery rates κe and κl to external and interbank assets, respectively. The relative liability matrix Π ∈ Rn×n is defined as: 
+
+πij =
+
+(Lij  
+
+> ¯Li
+
+if ¯Li > 00 otherwise (10) Each element πij represents the share of bank i’s total liabilities owed to bank j. This matrix determines how payments are distributed across counterparties and plays a central role in the propagation of losses. The clearing vector L∗ is computed using the Greatest Clearing Vector Algorithm (GA) proposed by Rogers & Veraart (2013). Once L∗ is obtained, we update balance sheets as follows: 
+
+L∗ = GA(( L, E, κ e, κ l)) 
+
+L′ := 0
+
+E′ = (Π T L∗ + E − L∗) ⊙ I{L∗≥ ¯L}
+
+(11) In the above equation 11, the Genetic Algorithm (GA) algorithm is ap-plied to calculate the clearing vector; the debts are all cleared, and the li-ability matrix becomes a zero matrix. The term Π T L∗ captures incoming 19 payments from other banks, while L∗ represents outgoing payments. The difference Π T L∗ − L∗ therefore corresponds to net interbank cash flows. The updated portfolio E′ reflects these net flows combined with initial assets, conditional on solvency as indicated by the indicator vector I{L∗≥ ¯L}.After clearing, banks may still become insolvent if their equity is negative. This is captured by: 
+
+E′ = E′ ⊙ I{E′−D≤0}
+
+D′ = D′ ⊙ I{solvent banks }
+
+(12) This step ensures that banks with negative equity are identified as default-ing institutions. In such cases, remaining assets are used to repay depositors, while shareholders are fully wiped out. Overall, the clearing mechanism links balance sheet conditions and net-work structure. Losses at one bank reduce payments to its creditors, which in turn weakens their balance sheets and may trigger further defaults. This recursive process captures the endogenous propagation of shocks through the interbank network and forms the basis for our analysis of systemic risk. 
+
+5. Calibration and Validation 
+
+This section describes the calibration of model parameters and evaluates the model’s ability to replicate key empirical patterns documented in Sec-tion 2. The calibration is guided by observed balance sheet characteristics, asset return dynamics, and interbank connectivity. Key features and sum-mary statistics are documented during the following multi-step process (see Figure 3). 
+
+5.1. Calibration Strategy 
+
+The model is simulated with N = 100 banks, corresponding to the largest institutions in the empirical sample. This choice reflects the concentration of assets documented in Figure 1 and ensures that the model captures the systemic importance of large banks. Model parameters are summarized in Table 4. Balance sheet parameters are calibrated to match the empirical distributions reported in Section 2. In particular, the share of securities and the proportion of HTM securities are 20 Figure 3: Model Flowchart 
+
+chosen to align with Table 2, while the deposit-to-liability ratio reflects the high reliance on deposit funding observed in Figure 2. The asset return process is calibrated to match the volatility and corre-lation structure observed in the data. The volatility parameter σ captures interest rate–induced valuation changes, while the correlation parameter ρ
+
+is chosen to match the increase in asset return comovement documented in Table 3. Network formation is governed by the parameter θ, which controls the concentration of interbank exposures. This parameter is selected to generate a network structure consistent with the concentration patterns observed in the data. 
+
+5.2. Validation of Stylized Facts 
+
+We assess the model’s ability to replicate key empirical features along three dimensions: balance sheet structure, asset distribution, and network topology. First, the model reproduces key balance sheet characteristics across banks. Table 5 compares the distribution of assets in the simulated model with the empirical distribution. The model closely matches both the level and disper-sion of bank asset sizes, capturing the concentration of assets among large institutions. Second, the model replicates the leverage distribution observed in the data. Table 6 reports leverage ratios in both the empirical sample and the 21 Hyper-parameters Base Model Leverage Ratio Upper Bound LR 10.00 Capital Reserve as a ratio of deposit 0.20 Maximum Number of Borrowing Requests N B 10.00 Size of the borrow as a ratio of Equity 1.00 Federal Fund Rate Rf 0.04 Portfolio Return Rate μ 0.10 Portfolio Return Volatility σ 0.18 Portfolio Returns Correlation ρ 0.80 Interbank Asset recovery rate κl 0.90 Portfolio recovery rate κe 0.50 
+
+> Table 4: Hyperparameter of the base model
+
+simulated model. The model-generated leverage distribution aligns closely with the data, indicating that the calibration successfully captures banks’ funding structure and risk exposure. Third, the model generates realistic network structures. Figure 4 il-lustrates the simulated interbank network, which exhibits a core-periphery structure consistent with empirical evidence (Anderson et al., 2019). A small number of highly connected banks emerge endogenously and play a central role in interbank activity. Figure 5 compares the degree distribution of the simulated network to the empirical distribution. The model reproduces the skewed distribution of connectivity, with a concentration of links among core institutions. Figure 6 further examines exposure patterns and centrality measures. The simulated network captures the concentration of interbank exposures and the domi-nance of central nodes, consistent with observed network characteristics. Finally, Figure 7 presents the distribution of losses and default frequen-cies under baseline conditions. To demonstrate that the network structure matters, we compare the network structure with two of the highly stylized network structures: the ring-shape network and the full-connect network. We define the ring-shape relationship connection where each bank borrows only from the next slightly larger bank; the structure forms a unidirectional loop of credit relationships that goes from the smallest to the largest banks. We define the full-connect network structure as one where each bank has 22 Mean Std Min 25% 50% 75% Max Step 1: 1.937 4.875 0.192 0.289 0.475 1.531 34.957 Step 100: 1.846 4.646 0.187 0.280 0.450 1.461 33.558 Step 200: 1.833 4.556 0.191 0.294 0.460 1.496 32.201 Step 300: 1.868 4.655 0.183 0.293 0.463 1.516 33.678 Step 400: 1.792 4.476 0.176 0.278 0.444 1.467 32.019 Step 500: 1.799 4.519 0.159 0.273 0.446 1.437 32.583 Empirical Data 1.925 4.846 0.192 0.287 0.469 1.519 34.767  
+
+> Table 5: Simulated Asset Distribution vs. Empirical Distribution (Assets values in 100 million USD)
+
+Mean Std Min 25% 50% 75% Max Step 1: 10.943 1.679 5.375 10.370 11.750 11.958 12.521 Step 100: 11.203 1.309 5.629 10.912 11.771 12.025 12.353 Step 200: 11.079 1.194 5.457 10.672 11.491 11.847 12.268 Step 300: 11.054 1.068 6.021 10.782 11.390 11.673 12.169 Step 400: 10.747 1.048 5.348 10.470 11.055 11.422 11.943 Step 500: 10.576 1.051 5.065 10.268 10.844 11.251 11.661 Empirical Data 10.573 3.034 4.603 8.763 10.215 11.585 21.514 
+
+> Table 6: Simulated Leverage Distribution vs Empirical Distribution
+
+direct lending and borrowing relationships with every other bank, and the chances of a bank borrowing from other banks are equally likely. The learn-ing connection model shows a substantial and consistent liability increase over time. This implies the adaptive nature of the learning model, where banks gradually form stable lending and borrowing relations due to optimiz-ing the efficiency of lending and borrowing. The model generates clustered defaults and nonlinear responses to shocks, reflecting the amplification effects of correlated exposures and network structure. 
+
+5.3. Discussion 
+
+Overall, the calibrated model replicates key empirical features of the banking system, including asset distribution, leverage, and network concen-23 Figure 4: Essential difference in the asset value between HTM and MTM 
+
+tration. The close alignment between simulated and observed moments sup-ports the use of the model as a framework to analyze how accounting regimes influence the buildup and propagation of systemic risk. 
+
+6. Main Results 
+
+This section presents the main results of the model, focusing on how as-set return correlation, the timing of loss recognition, and interbank network structure jointly determine systemic risk. We begin by describing the ex-perimental design and parameter configurations used in the simulations, and then present the main findings. 24 Figure 5: In-degree and Out-degree Histogram  
+
+> (a) Credit Network Density (b) Leverage Ratio Distribution
+> Figure 6: System Statistics
+
+6.1. Experimental Design 
+
+To quantify the effects of correlation, accounting regimes, and network interactions, we conduct a series of simulation experiments under different parameter configurations. Table 7 summarizes the key parameters used in the experiments, including the number of banks, shock characteristics, and accounting assumptions. The baseline setup consists of N = 100 banks with balance sheet charac-teristics calibrated as described in Section 5. We vary two key dimensions. First, we vary the correlation parameter ρ to capture different degrees of common exposure to interest rate risk. Second, we vary the timing of loss realization by comparing scenarios with gradual loss recognition (MTM) and concentrated loss realization (HTM). In addition, we consider different shock structures, including single-period shocks and multi-period shocks that distribute losses over time (see Figure 8). By doing this, the system receives the same accumulated asset shock in all three settings (one single shock, two shocks, and three shocks). But when we replace the HTM accounting with the fair-value accounting, the shock will be 25 (a) Intra-Financial System Assets (b) Intra-Financial System Liabilities 
+
+Figure 7: Intra-Financial System Assets and Liabilities                           
+
+> Correlation Effect Base Model High Correlation No Correlation Leverage Ratio Upper Bound LR 10.0 10.0 10.0 Capital Reserve as a ratio of Deposit 0.20 0.20 0.20 Volatility Spike ∆ σ5.00 5.00 5.00 Portfolio Returns Correlation ρ0.80 0.90 0.00
+> Number of borrowing requests 555Time to receive shock t∈[tbegin , t end ][300,300] [300,300] [300,300]
+
+One Shock vs Multiple Shocks Base Model 2 Shocks 3 Shocks Leverage Ratio Upper Bound LR 10.0 10.0 10.0 Capital Reserve as a ratio of Deposit 0.20 0.20 0.20 Volatility Spike ∆ σ 5.00 5.00 5.00 Portfolio Returns Correlation ρ 0.80 0.80 0.80 Number of borrowing requests 5 5 5Time to receive shock t ∈ [tbegin , t end ] [300,300] [299,300] [298,300] 
+
+Table 7: Parameter of the Experiments 
+
+reflected in the bank balance sheet in a more up-to-date fashion and reveal the losses in the banks’ balance sheet immediately instead of accumulating the losses and revealing them altogether. The change in the asset values of banks will be more gradual, reducing the volatility in the bank’s financial reports, and making the masking of the real-time risk of the assets impossible. This design allows us to isolate the effects of correlation and timing while keeping the total magnitude of losses constant. The outcome variable of interest is the number of bank defaults following a shock, which provides a direct measure of systemic risk. All results are averaged across multiple simulation runs to ensure robustness. 26 Figure 8: Essential difference in the asset value between HTM and MTM 
+
+6.2. Correlation and Nonlinear Systemic Risk 
+
+We begin by examining the role of asset return correlation in shaping systemic outcomes. Table 8 reports the average number of bank defaults under different levels of correlation ρ. The results reveal a highly nonlinear relationship between correlation and systemic risk. Base Model High Correlation No Correlation 2 Shock 3 Shock mean 12.03 58.37 11.73 1.68 0.08 std 20.01 33.79 3.20 7.98 1.51 min 0.00 0.00 3.00 0.00 0.00 25% 0.00 27.00 9.00 0.00 0.00 50% 2.00 55.00 12.00 0.00 0.00 75% 14.00 98.00 14.00 0.00 0.00 max 80.00 100.00 22.00 99.00 55.00 
+
+> Table 8: Number of Defaults over 2000 Simulation
+
+As ρ increases from moderate to high levels, the number of defaults rises disproportionately. In particular, increasing correlation from 0.8 to 0.9 leads to a sharp escalation in defaults, with the average number of failed banks increasing from approximately 12 to over 58. This nonlinear response reflects the increasing likelihood of simultaneous balance sheet deterioration across institutions as asset returns become more synchronized. Figure 9a illustrates this pattern graphically. At lower levels of corre-lation, shocks are relatively dispersed across banks, allowing the system to absorb losses through diversification. However, as correlation rises, losses be-27 come increasingly synchronized, reducing the effectiveness of diversification and leading to clustered defaults. These findings are consistent with the mechanism described in Section 3. When banks hold similar interest rate–sensitive assets, increases in inter-est rates generate highly correlated losses, making systemic risk particularly sensitive to changes in correlation. 
+
+6.3. Timing of Loss Recognition: HTM vs MTM 
+
+We next examine how accounting regimes affect systemic outcomes by altering the timing of loss recognition. Figure 9 provides a conceptual illustration of this mechanism. Under MTM accounting, losses are recognized continuously as asset values decline, allowing banks to adjust their balance sheets over time. In contrast, under HTM accounting, losses accumulate without affecting reported equity until assets are liquidated, at which point losses are realized abruptly. 
+
+> (a) High Correlation and No Correlation Between Asset Shocks
+> (b) Single Shock vs Multiple Shocks
+> Figure 9: Probability of Defaults During Shock Simulation In this figure, Bank ID is ordered based on the asset size of the bank where 0 is the bank with the largest asset holding and 99 is the bank with the smallest asset holding.
+
+28 The quantitative implications are shown in Table 8. Holding total losses constant, concentrated loss realization leads to significantly higher default rates. When losses are realized in a single period, the average number of defaults is approximately 12.03. Distributing the same losses across two periods reduces defaults to 1.68, while further smoothing across three periods reduces defaults to 0.08. Figure 10 reinforces this result by showing the distribution of defaults under different timing scenarios. Gradual loss recognition allows banks to adjust leverage and exposures, reducing systemic stress. In contrast, con-centrated losses trigger abrupt balance sheet contractions and widespread defaults. These results demonstrate that the timing of loss recognition is a key determinant of systemic risk. Delayed recognition can amplify instability by synchronizing losses across banks, even when aggregate losses are unchanged. 
+
+6.4. Network Amplification and Contagion 
+
+Finally, we examine how interbank network structure amplifies shocks. Figure 9b shows the distribution of defaults across banks in the network. Defaults are concentrated among highly connected institutions, which play a central role in interbank lending. When these core banks fail, the impact on the system is disproportionately large. The network amplifies shocks through interbank exposures. When a bor-rower defaults, its creditors incur losses, which may trigger further defaults. This process generates cascade effects that depend on both the size of expo-sures and the network topology. The interaction between correlation, timing, and network structure is central. High correlation increases the likelihood of simultaneous distress, delayed loss recognition synchronizes shock realization, and network link-ages propagate these shocks across institutions. Together, these mechanisms produce nonlinear increases in systemic risk. 
+
+6.5. Summary of Findings 
+
+The results highlight three key insights. First, systemic risk increases nonlinearly with asset return correlation. Second, the timing of loss recogni-tion significantly affects system stability, with delayed recognition amplifying systemic risk. Third, interbank networks act as amplification mechanisms, transforming correlated and synchronized shocks into widespread financial instability. 29 These findings underscore the importance of accounting regimes and net-work structure in shaping the resilience of the banking system. 
+
+7. Policy Implications 
+
+The results of the model have several important implications for financial regulation, accounting design, and systemic risk monitoring. By highlighting the interaction between accounting-induced opacity, correlated asset expo-sures, and interbank network structure, the analysis suggests that policies affecting the timing and transparency of loss recognition can have significant effects on financial stability. 
+
+7.1. Accounting Design and Loss Recognition 
+
+A central implication of the analysis is that accounting rules governing the timing of loss recognition play a critical role in shaping systemic risk. While HTM accounting can reduce short-term volatility in reported earn-ings and regulatory capital, the model shows that it may also facilitate the accumulation of unrealized losses that are realized abruptly under stress. This result is directly reflected in Table 8 and Figure 10, which show that concentrated loss realization leads to significantly higher default rates than gradual loss recognition, even when total losses are held constant. These findings are consistent with the broader accounting literature emphasizing that financial reporting choices affect the visibility of bank risk and the in-terpretation of bank solvency (Beatty & Liao, 2014; Laux & Leuz, 2010; Huizinga & Laeven, 2012). More recent work further suggests that delayed loss recognition can increase fragility by allowing risks to build up over time (Begenau et al., 2024). These results suggest that accounting regimes should be evaluated not only in terms of their impact on individual bank reporting but also in terms of their systemic consequences. In particular, delaying loss recognition may improve the appearance of stability in normal times while increasing vulner-ability to sudden and widespread disruptions. One implication is that regulators may need to incorporate additional measures of economic value into supervisory frameworks. Enhanced dis-closure of unrealized losses or supplementary mark-to-market metrics could reduce the gap between reported and economic balance sheet conditions, al-lowing both regulators and market participants to better assess underlying risks. 30 Figure 10: Single Shock vs Multiple Shocks t ∈ [295 , 305] 
+
+7.2. Interaction with Monetary Policy 
+
+The results also highlight an important interaction between accounting regimes and monetary policy. Periods of monetary tightening, particularly those involving rapid increases in interest rates, can generate large valuation losses on long-duration assets. As shown in Table 8 and Figure 9a, when these losses are highly correlated across banks, systemic risk increases nonlinearly. This finding is consistent with recent empirical evidence documenting that unrealized losses on bank balance sheets became systemically important during the recent tightening cycle (Jiang et al., 2024). When losses are not immediately recognized under HTM accounting, they may accumulate across institutions and remain hidden until liquidity pressures force asset sales. These results suggest that the effects of monetary policy on financial stability depend not only on macroeconomic conditions but also on account-ing and regulatory frameworks. In particular, tightening cycles may have stronger destabilizing effects when banks hold large HTM portfolios, as losses remain unrecognized until they are realized in a synchronized manner. 31 From a policy perspective, this highlights the importance of monitoring interest rate risk and unrealized losses across the banking system, particularly during periods of rapid monetary tightening. 
+
+7.3. Network Structure and Systemic Risk Monitoring 
+
+The model further emphasizes the role of interbank networks in am-plifying systemic risk. As shown in Figure 9b, defaults are concentrated among highly connected institutions, whose failure generates disproportion-ate spillovers to the rest of the system. This result is consistent with the financial network literature, which shows that interconnectedness can amplify shocks and generate cascade effects (Eisen-berg & Noe, 2001; Glasserman & Young, 2016; Cabrales et al., 2017). More recent work also highlights the importance of network centrality in determin-ing systemic importance (Denbee et al., 2021). In addition, the interaction between network structure and accounting opacity introduces a new dimension of systemic risk. Because HTM account-ing affects reported equity, it can influence perceived bank strength and, in turn, interbank exposure allocation. As a result, banks with hidden losses may become more central in the network, increasing the potential for sys-temic spillovers when losses are realized. These findings suggest that systemic risk monitoring should account for both balance sheet exposures and network structure. Measures of systemic importance should incorporate not only size and leverage but also intercon-nectedness and centrality. 
+
+7.4. Implications for Stress Testing and Regulation 
+
+The findings also have implications for stress testing frameworks. Stan-dard stress tests often assume that losses are realized gradually and indepen-dently across institutions. However, the model shows that both the timing and correlation of losses are critical determinants of systemic outcomes. As illustrated in Table 8 and Figures 9, scenarios with correlated shocks and synchronized loss realization produce significantly higher levels of sys-temic risk. This suggests that stress testing frameworks should incorporate scenarios that account for both correlated exposures and alternative account-ing treatments. In particular, incorporating HTM-style delayed loss recognition into stress testing exercises may provide a more realistic assessment of systemic vulner-32 abilities. This is especially relevant in environments where banks hold large portfolios of interest rate–sensitive securities. More broadly, the results suggest that regulatory frameworks should con-sider the interaction between accounting rules, asset composition, and net-work structure. Policies that improve transparency, limit excessive concen-tration in common exposures, or reduce interconnectedness may help mitigate systemic risk. Overall, the analysis highlights that accounting regimes are not neu-tral from a systemic perspective. By affecting the timing and visibility of losses, accounting rules influence both the buildup of risk and its propa-gation through the financial system. These findings suggest that financial stability considerations should play a central role in the design of accounting standards and regulatory policies. 
+
+8. Conclusion 
+
+This paper studies how accounting-induced opacity interacts with asset commonality and financial interconnectedness to shape systemic risk in the banking system. Motivated by the rapid increase in interest rates during recent monetary tightening episodes and the associated accumulation of un-realized losses on bank balance sheets, we develop a framework that links accounting treatment, asset correlation, and network structure to financial stability. The analysis highlights a mechanism through which HTM accounting can contribute to systemic fragility. By delaying the recognition of val-uation losses, the HTM accounting allows losses to accumulate over time without affecting the reported capital. When banks hold similar interest rate–sensitive assets, these losses are highly correlated across institutions. If liquidity pressures force asset sales, the realization of these losses can occur in a synchronized manner, leading to abrupt balance sheet adjustments across the system. Interbank connections further amplify these shocks, generating cascade effects that increase systemic risk. Using a calibrated model with endogenous network formation, we show that systemic risk depends critically on both the correlation of asset returns and the timing of loss recognition. Small increases in asset return correlation can lead to disproportionately large increases in bank defaults. Moreover, concentrating losses in a single period, as implied by delayed recognition un-der HTM accounting, significantly amplifies systemic risk relative to gradual 33 loss realization. These effects are further magnified by the structure of the interbank network, which transmits shocks across institutions. The results contribute to a growing literature on financial stability by em-phasizing that accounting rules are not neutral from a systemic perspective. By affecting the timing and visibility of losses, accounting regimes influ-ence not only individual bank outcomes but also the propagation of shocks through the financial system. These findings suggest that evaluating account-ing standards requires consideration of their macroprudential implications, particularly in environments characterized by common asset exposures and strong financial linkages. Several directions for future research emerge from this analysis. First, incorporating more detailed institutional features, such as heterogeneous de-positor behavior or regulatory constraints, may provide additional insights into the interaction between liquidity risk and accounting treatment. Second, extending the framework to incorporate multiple asset classes and endoge-nous portfolio choice could further illuminate the role of asset allocation in systemic risk. Finally, integrating the model with empirical measures of un-realized losses and network exposures may help improve the design of stress testing and macroprudential policy. Overall, the paper highlights the importance of considering accounting, market structure, and financial networks jointly when assessing systemic risk. As financial systems continue to evolve, understanding these interactions will remain central to the design of policies aimed at promoting financial stability. 
+
+References 
+
+Acharya, V. V., & Thakor, A. (2016). The dark side of liquidity creation. 
+
+Journal of Financial Intermediation , 28 , 4–21. Anderson, H., Paddrik, M., & Wang, J. J. (2019). Bank networks and sys-temic risk: Evidence from the national banking acts. American Economic Review , 109 , 3125–3161. Beatty, A., & Liao, S. (2014). Financial accounting in the banking industry: A review of the empirical literature. Journal of Accounting and Economics ,
+
+58 , 339–383. Begenau, J., Bigio, S., Majerovitz, J., & Vieyra, M. (2024). Delayed loss accounting and banking fragility. Review of Economic Studies , . 34 Begenau, J., Bigio, S., Majerovitz, J., & Vieyra, M. (2026). A q-theory of banks. Review of Economic Studies , 93 , 106–143. Bookstaber, R., Paddrik, M., & Tivnan, B. (2018). An agent-based model for financial vulnerability. Journal of Economic Interaction and Coordination ,
+
+13 , 433–466. Caballero, R. J., & Simsek, A. (2013). Fire sales in a model of complexity. 
+
+The Journal of Finance , 68 , 2549–2587. Cabrales, A., Gottardi, P., & Vega-Redondo, F. (2017). Risk sharing and contagion in networks. Review of Financial Studies , 30 , 3086–3127. Choi, D., Goldsmith-Pinkham, P., & Yorulmazer, T. (2023). Contagion ef-fects of the silicon valley bank run. Working Paper , . Cifuentes, R., Ferrucci, G., & Shin, H. S. (2005). Liquidity risk and contagion. 
+
+Journal of the European Economic association , 3 , 556–566. Demirg¨ u¸ c-Kunt, A., Pedraza, A., & Ruiz-Ortega, C. (2021). Banking sector performance during the covid-19 crisis. Journal of Banking & Finance ,
+
+133 , 106305. Denbee, E., Julliard, C., Li, Y., & Yuan, K. (2021). Network risk and key players: A structural analysis of interbank liquidity. Journal of Financial Economics , 141 , 831–859. Duarte, F., & Eisenbach, T. M. (2021). Fire-sale spillovers and systemic risk. 
+
+The Journal of Finance , 76 , 1251–1294. Duffie, D. (2018). Financial regulatory reform after the crisis: An assessment. 
+
+Management Science , 64 , 4835–4857. Eisenberg, L., & Noe, T. H. (2001). Systemic risk in financial systems. 
+
+Management Science , 47 , 236–249. Elliott, M., Georg, C.-P., & Hazell, J. (2021). Systemic risk shifting in financial networks. Journal of Economic Theory , 191 , 105157. URL: 
+
+https://linkinghub.elsevier.com/retrieve/pii/S0022053120301502 .doi:10.1016/j.jet.2020.105157. 35 Glasserman, P., & Young, H. P. (2016). Contagion in financial networks. 
+
+Journal of Economic Literature , 54 , 779–831. Granja, J. (2023). Bank fragility and reclassification of securities into htm. 
+
+Available at SSRN 4409834 , . Granja, J., Jiang, E., Matvos, G., Piskorski, T., & Seru, A. (2024). Book value risk management of banks: Limited hedging, htm accounting, and rising interest rates. Working Paper , . Greenwood, R., Landier, A., & Thesmar, D. (2015). Vulnerable banks. Jour-nal of financial economics , 115 , 471–485. Houy, N., Jouneau, F., & Le Grand, F. (2020). Defaulting firms and systemic risks in financial networks: a normative approach. Economic Theory , (pp. 503–526). Huizinga, H., & Laeven, L. (2012). Bank valuation and accounting discretion during a financial crisis. Journal of financial economics , 106 , 614–634. Jackson, M. O., & Pernoud, A. (2020). Systemic Risk in Financial Net-works: A Survey. URL: http://arxiv.org/abs/2012.12702 number: arXiv:2012.12702 arXiv:2012.12702 [physics, q-fin]. Jiang, E. X., Matvos, G., Piskorski, T., & Seru, A. (2024). Monetary tight-ening and us bank fragility in 2023: Mark-to-market losses and uninsured depositor runs? Journal of Financial Economics , 159 , 103899. Jungherr, J. (2018). Bank opacity and financial crises. Journal of Banking & Finance , 97 , 157–176. Laux, C., & Leuz, C. (2010). Did fair-value accounting contribute to the financial crisis? Journal of economic perspectives , 24 , 93–118. Liu, A., Paddrik, M., Yang, S. Y., & Zhang, X. (2020). Interbank contagion: An agent-based model approach to endogenously formed networks. Journal of Banking & Finance , 112 , 105191. URL: 
+
+https://linkinghub.elsevier.com/retrieve/pii/S0378426617301942 .doi:10.1016/j.jbankfin.2017.08.008. 36 Lux, T. (2015). Emergence of a core-periphery structure in a simple dynamic model of the interbank market. Jour-nal of Economic Dynamics and Control , 52 , A11–A23. URL: 
+
+https://linkinghub.elsevier.com/retrieve/pii/S0165188914002607 .doi:10.1016/j.jedc.2014.09.038. Rogers, L., & Veraart, L. (2013). Failure and rescue in an interbank network. 
+
+Management Science , 59 , 882–898. Soram¨ aki, K., Bech, M. L., Arnold, J., Glass, R. J., & Beyeler, W. E. (2007). The topology of interbank payment flows. Physica A: Statistical Mechanics and its Applications , 379 , 317–333. Tasca, P., & Battiston, S. (2016). Market procyclicality and systemic risk. 
+
+Quantitative Finance , 16 , 1219–1235. 
+
+Appendix 
+
+8.1. HTM Holdings vs. Asset Correlation 
+
+To test the idea that increased HTM holdings suggest higher asset return correlations, we come up with the following definition of Asset-Weighted Correlation. In a typical correlation matrix of asset returns, each element measures the correlation between two banks’ assets. The correlation helps understand pairwise relationships, but it is not easy to understand the sys-temwide level of the return correlation. An asset-weighted correlation could address this issue by weighting each correlation value by the product of the as-set weights of the two banks and summing up all the pairwise asset-weighted correlations to get a single number. This single number helps us get an idea of the aggregated correlation level among a large number of banks. Based on the asset size of each bank, we could calculate the asset weight of banks, wi = EiPnj=1 Ej , given the pairwise asset return correlation ρi,j , the asset-weighted correlation is defined as: AW = X
+
+> i<j
+
+wi · wj · ρij 
+
+Based on the market data of the 20 largest public-traded banks in the U.S. from 2004 to 2023, we observed the elevated asset-weighted correlation 37 in recent years and the sharp increase in the asset-weighted HTM Ratio. We conduct two simple linear regression analyses, regressing the asset-weighted correlations on the asset-weighted Securities Ratio and regressing the asset-weighted correlations on the asset-weighted HTM Ratio. The results in Table 9 show that the Securities Ratio and HTM Ratio both positively predict the aggregated correlation level among banks. 
+
+Asset-Weighted Correlation coef std err t P> |t| [0.025 0.975] const 0.2004 0.025 7.991 0.000 0.150 0.250 
+
+Securities Ratio 0.5298 0.121 4.379 0.000 0.289 0.771 
+
+R-squared: 0.204 Durbin-Watson: 1.133 
+
+Asset-Weighted Correlation coef std err t P> |t| [0.025 0.975] const 0.2842 0.007 43.280 0.000 0.271 0.297 
+
+HTM Ratio 0.1424 0.028 5.135 0.000 0.087 0.198 
+
+R-squared: 0.260 Durbin-Watson: 1.196 
+
+Correlation Matrix Securities Ratio HTM Ratio Asset Return Correlation Securities Ratio 1.000000 0.861843 0.451278 HTM Ratio 0.861843 1.000000 0.509998 Asset Return Correlation 0.451278 0.509998 1.000000 
+
+> Table 9: Linear Dependency Between Asset Returns Correlation and Asset-Weighted Ra-tios
+
+The empirical evidence shows that U.S. banks have significantly increased their Held-To-Maturity (HTM) securities holdings post-COVID-19, particu-larly U.S. government securities, leading to potential hidden risks due to devaluation from interest rate hikes. The number of banks has declined, but asset consolidation among the largest banks has grown, with top banks hold-ing a substantial portion of total assets. Leverage ratios remain stable, but 38 the deposit outflow and high asset correlations among banks suggest elevated systemic risk. Overall, the increased HTM holdings and correlated asset re-turns could lead to systemic vulnerabilities, particularly during periods of financial stress. In the following section, we introduce a simple model to investigate the channel of systemic risk buildup and a way we could adopt to increase the system’s resilience. 
+
+8.2. HTM Securities Graph and Statistics                  
+
+> Top Banks at March 2022 Total Assets( $Billion) HTM Securities Ratio 1FIRST REPUBLIC BANK 187.121 0.886 2SILICON VALLEY BANK 217.804 0.792 3BANK OF AMERICA, NATIONAL ASSOCIATION 2513.619 0.723 4WELLS FARGO BANK, NATIONAL ASSOCIATION 1764.272 0.638 5MORGAN STANLEY PRIVATE BANK, NATIONAL ASSOCIATION 203.508 0.603
+
+Top Banks at March 2023 Total Assets( $Billion) HTM Securities Ratio 1 UBS BANK USA 113.867 0.999 2 FIRST REPUBLIC BANK 232.944 0.910 3 BANK OF AMERICA, NATIONAL ASSOCIATION 2518.290 0.818 4 VALLEY NATIONAL BANK 64.314 0.749 5 MUFG UNION BANK, NATIONAL ASSOCIATION 99.964 0.737 
+
+Table 10: HTM Securities Ratio Rank 
+
+39 (a) HTM Holdings of the 9 Largest Banks 
+
+(b) HTM Holdings Ratio increases from March 2022 to March 2023, Largest 100 banks 
+
+Figure 11: Changes in HTM Securities Holdings 
+
+40

@@ -1,0 +1,281 @@
+{
+  "date": "20261104-20261203",
+  "date_label": "2026-11-04 ~ 2026-12-03",
+  "generated_at": "2026-12-03 11:15:40 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.11350v1",
+      "route": "20261104-20261203/2611.11350v1-financial-connectedness-heavy-tails-andresponse-attribution",
+      "title": "Financial Connectedness: Heavy Tails andResponse Attribution",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "关联网络传播与风险来源归因",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.26700v1",
+      "route": "20261104-20261203/2611.26700v1-held-to-maturity-accounting-hidden-losses-and-systemic-fragility",
+      "title": "Held-to-Maturity Accounting: Hidden Losses and Systemic Fragility",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "以内生银行间网络建模系统性风险放大",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.10607v1",
+      "route": "20261104-20261203/2611.10607v1-worst-case-contagion-in-financial-networks-milp-clearing-and-robust-loss-analysis",
+      "title": "Worst-Case Contagion in Financial Networks: MILP Clearing and Robust Loss Analysis",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "同业金融网络中的最坏情形传染损失",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.12189v1",
+      "route": "20261104-20261203/2611.12189v1-computational-structure-of-pairwise-housing-connectedness-networks",
+      "title": "Computational Structure of Pairwise Housing Connectedness Networks",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "基于GFEVD-VAR构建连通性网络并比较节点中心性",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.19903v1",
+      "route": "20261104-20261203/2611.19903v1-dynamic-spatio-temporal-graph-attention-networks-with-nested-clustered-optimization-for-multi-asset-portfolios",
+      "title": "Dynamic Spatio-Temporal Graph Attention Networks with Nested Clustered Optimization for Multi-Asset Portfolios",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "在动态市场拓扑上用图注意力网络捕捉下行风险传染",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.28876v1",
+      "route": "20261104-20261203/2611.28876v1-beyond-invoice-volumes-temporal-network-structure-maturity-concentration-and-systemic-liquidity-exposure-in-sme-trade-credit-networks",
+      "title": "Beyond Invoice Volumes: Temporal Network Structure, Maturity Concentration, and Systemic Liquidity Exposure in SME Trade-Credit Networks",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "有向加权贸易信用网络与系统性流动性暴露",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.37669v1",
+      "route": "20261104-20261203/2611.37669v1-brace-calibrated-multi-view-tabular-ensembles-for-interbank-credit-rating-and-graph-anomaly-detection",
+      "title": "BRACE: Calibrated Multi-View Tabular Ensembles for Interbank Credit Rating and Graph Anomaly Detection",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "在重建的银行间敞口网络上进行图神经网络风险评估",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.09208v1",
+      "route": "20261104-20261203/2611.09208v1-the-network-adaptive-market-hypothesis-detection-attribution-and-network-mediated-efficiency",
+      "title": "The Network Adaptive Market Hypothesis: Detection, Attribution, and Network-Mediated Efficiency",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "构建G20股指与商品期货的跨市场信息传导网络并分析危机期拓扑",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.31491v1",
+      "route": "20261104-20261203/2611.31491v1-pretrained-tabular-features-and-the-measurement-of-financial-proximity",
+      "title": "Pretrained Tabular Features and the Measurement of Financial Proximity",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "度量关联企业间的金融邻近性与收益溢出",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.36747v1",
+      "route": "20261104-20261203/2611.36747v1-systemic-correlation-by-simple-counting",
+      "title": "Systemic Correlation by Simple Counting",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "以符号一致性计数度量系统性相关，无需估计波动率",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.40989v1",
+      "route": "20261104-20261203/2611.40989v1-temporal-graph-learning-for-forecasting-invoice-network-liquidity-exposure-an-explainable-machine-learning-framework-using-real-world-sme-receivables",
+      "title": "Temporal Graph Learning for Forecasting Invoice-Network Liquidity Exposure: An Explainable Machine Learning Framework Using Real-World SME Receivables",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "发票贸易信用网络敞口的可解释时间图学习",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.13909v1",
+      "route": "20261104-20261203/2611.13909v1-the-role-of-insurance-in-power-system-risk-management-a-critical-review",
+      "title": "The Role of Insurance in Power-System Risk Management: A Critical Review",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "电力系统风险传播与保险金融风险转移",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.34209v1",
+      "route": "20261104-20261203/2611.34209v1-graph-informed-deep-factor-model-for-statistical-arbitrage",
+      "title": "Graph-Informed Deep Factor Model for Statistical Arbitrage",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "对潜在资产间网络使用图注意力建模横截面依赖",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.34647v1",
+      "route": "20261104-20261203/2611.34647v1-the-hawkes-hypergraph-copy-model-a-semi-mechanistic-generative-model-for-temporal-hypergraphs",
+      "title": "The Hawkes Hypergraph Copy Model: A Semi-mechanistic Generative Model for Temporal Hypergraphs",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "超边间影响的信用归因",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.34763v1",
+      "route": "20261104-20261203/2611.34763v1-interconrank-joint-node-centrality-in-interconnected-heterogeneous-networks",
+      "title": "InterConRank: Joint Node Centrality in Interconnected Heterogeneous Networks",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "互连多层网络中的联合节点中心性排序，可用于关键节点识别",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.38328v1",
+      "route": "20261104-20261203/2611.38328v1-strategic-repayment-on-graphons-which-payment-freezes-survive-network-sampling",
+      "title": "Strategic Repayment on Graphons: Which Payment Freezes Survive Network Sampling",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "用有向图论与策略偿还博弈建模银行间网络结算风险",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    },
+    {
+      "paper_id": "2611.38830v1",
+      "route": "20261104-20261203/2611.38830v1-network-topology-evaluation-and-dismantlinga-taxonomy-tutorial-and-reproducible-benchmark",
+      "title": "Network Topology Evaluation and Dismantling:A Taxonomy, Tutorial, and Reproducible Benchmark",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "网络拓扑评价指标与拆解算法用于关键节点鲁棒性分析",
+      "first_seen_at": "2026-12-03 11:15:40 UTC",
+      "updated_at": "2026-12-03 11:15:40 UTC"
+    }
+  ]
+}
