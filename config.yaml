@@ -25,3 +25,69 @@ subscriptions:
     stage: A
     diff_threshold_pct: 15
   keyword_recall_mode: or
+  intent_profiles:
+    - tag: risk-network
+      description: 复杂网络与可解释机器学习在能源—金融市场系统性风险中的应用，关注风险传染与溢出网络、关键节点识别、风险归因解释及图神经网络与网络嵌入方法。
+      enabled: true
+      paper_sources:
+        - arxiv
+      keywords:
+        - keyword: systemic risk
+          keyword_cn: 系统性风险
+          query: systemic risk measurement and propagation in interconnected financial and energy markets
+        - keyword: risk contagion
+          keyword_cn: 风险传染
+          query: risk contagion mechanisms across financial markets and energy sectors
+        - keyword: spillover networks
+          keyword_cn: 溢出网络
+          query: construction and topology evolution of risk spillover networks
+        - keyword: network topology
+          keyword_cn: 网络拓扑
+          query: topological evolution and structural properties of financial risk networks
+        - keyword: graph neural networks
+          keyword_cn: 图神经网络
+          query: graph neural networks for modeling risk contagion in interconnected markets
+        - keyword: financial networks
+          keyword_cn: 金融网络
+          query: construction and analysis of financial networks for systemic risk
+      intent_queries:
+        - query: >-
+            How are risk contagion and spillover networks constructed and how do their topologies evolve in financial
+            and energy markets?
+          query_cn: 金融与能源市场中的风险传染与溢出网络如何构建，其拓扑如何演化？
+          enabled: true
+          source: manual
+          note: ''
+        - query: Which methods identify systemically important nodes and key risk drivers in complex financial networks?
+          query_cn: 哪些方法可识别复杂金融网络中的系统重要性节点与关键风险驱动因素？
+          enabled: true
+          source: manual
+          note: ''
+        - query: How can explainable machine learning and risk attribution explain the drivers of systemic risk?
+          query_cn: 可解释机器学习与风险归因如何解释系统性风险的驱动因素？
+          enabled: true
+          source: manual
+          note: ''
+        - query: >-
+            How are graph neural networks and network embedding applied to cross market and cross border systemic risk
+            analysis?
+          query_cn: 图神经网络与网络嵌入如何应用于跨市场与跨境系统性风险分析？
+          enabled: true
+          source: manual
+          note: ''
+      updated_at: '2026-12-03T11:05:44.074Z'
+source_backends:
+  arxiv:
+    papers_table: arxiv_papers
+    use_vector_rpc: true
+    vector_rpc: match_arxiv_papers
+    vector_rpc_exact: match_arxiv_papers_exact
+    use_bm25_rpc: true
+    bm25_rpc: match_arxiv_papers_bm25
+    sync_table: arxiv_sync_status
+    sync_success_value: success
+    schema: public
+    kind: supabase
+    enabled: true
+    url: https://lyucdwgefyfbmaiopjbk.supabase.co
+    anon_key: sb_publishable_lX-oi64Uxyd7SIVv3_w2Uw_MTOojeKq
