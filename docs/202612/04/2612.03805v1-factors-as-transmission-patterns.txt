@@ -1,0 +1,2579 @@
+Factors as Transmission Patterns
+Marko Mlikota
+Geneva Graduate Institute
+This Version: 2026-12-03
+Abstract
+I analyze the determinants of factor strength in cross-sectional processes by assuming
+that bilateral links between units transmit shocks among them. This leads to a factor
+model whose factors represent linearly independent transmission patterns – columns of
+the network adjacency matrix – and whose screeplot mirrors the network’s singular-value
+profile. Strong factors correspond to hubs or chained transmissions. Sparse factors are due
+to locally influential units. Under lagged transmission, we can infer factors regardless of
+their strength by estimating the (small) set of bilateral links relevant for dynamics, even
+without using any network data. Applications to monthly output dynamics across US sec-
+tors and OECD countries yield estimated links with statistically significant relationships
+to empirical links.
+JEL codes: C32, C33, C38.
+Key words: Dynamic Factor Models, Weak Factors, Network-Vector Autoregression, Shrinkage Estimation.
+∗Correspondence: Department of International Economics, Geneva Graduate Institute (IHEID), 1202 Geneva, Switzerland.
+Email: marko.mlikota@graduateinstitute.ch. This paper is a revised version of a part of my dissertation at the University
+of Pennsylvania, and parts of it circulated in a previous, broader working paper titled “Cross-Sectional Dynamics Under
+Network Structure: Theory and Macroeconomic Applications". I am highly indebted to my advisors, Frank Diebold and
+Frank Schorfheide for their continued support and guidance. I thank Shuxiao Zhou for research assistance. For helpful
+comments and discussions I am also grateful to Xu Cheng, Marco Del Negro, Thorsten Drautzburg, Simon Freyaldenhoven,
+Wayne Gao, Domenico Giannone, Bo Honoré, Leon Huetsch, Daniel Lewis, Laura Liu, Geert Mesters, Aaron Mora, Serena Ng,
+Michael Pollmann, Giorgio Primiceri, Hélène Rey, Joao Ritto, Adrien Wicht as well as seminar and conference participants
+at Penn, 7th Lindau Meeting on Economic Sciences, SNDE Symposium 2023, Philadelphia Fed, and NBER Summer Institute
+2023 (“Forecasting & Empirical Methods"), among others. I gratefully acknowledge financial support by the Swiss National
+Science Foundation under Project Grant 10.003.235.
+arXiv:2612.03805v1  [econ.EM]  2 Dec 2026
+
+
+This Version: 2026-12-03
+1
+1
+Introduction
+Factor models are extensively used to study high-dimensional time series dynamics. Early
+studies assumed that all factors are strong (see e.g. Chamberlain and Rothschild, 1983; Bai and
+Ng, 2002; Stock and Watson, 1998; Forni and Lippi, 2001). Motivated by the absence of a clear
+separation of eigenvalues in empirical screeplots, the literature has more recently considered
+weak factors, whose weakness is either due to vanishing loadings (Kleibergen, 2009; Onatski,
+2012; Anatolyev and Mikusheva, 2022) or sparse loadings with a support that increases slower
+than 𝑛(Bailey et al., 2021; Freyaldenhoven, 2022; Uematsu and Yamagata, 2023) or both (Chudik
+and Pesaran, 2011; Bai and Ng, 2023). In the context of cross-sectional time series with a notion
+of proximity, some studies motivate weak factors with networks (see e.g. Chudik and Pesaran,
+2011; Freyaldenhoven, 2022) and relate factor strength to units’ out-degrees (Chudik and Pe-
+saran, 2013; Pesaran and Yang, 2020). I work this relation out more explicitly and generally.
+I study a cross-sectional time series by assuming that bilateral links between units transmit
+innovations among them with a lag. This assumption is inherent in dynamic spatial panel
+models (Korniotis, 2010; Lee and Yu, 2010; Elhorst, 2012) and their general-lag versions in Zhu
+et al. (2017) and Schennach (2018). I consider the Network-Vector-Autoregression (NVAR) of
+Zhu et al. (2017) that I generalize in Mlikota (2026) by separating the frequencies of network
+interactions and observations. As their ratio 𝑞∈ℕdiverges, the NVAR(𝑝, 𝑞) converges to the
+Spatial Autoregression (SAR), which assumes contemporaneous transmission.
+The NVAR maps into a factor model whose loading matrix spans the column space of the
+network adjacency matrix 𝐴. Under the canonical normalization, each factor represents a
+linearly independent transmission pattern (column in 𝐴) and aggregates lagged values of its
+representative sender and of all other nodes that transmit along that pattern. Sparse factors
+are then due to locally influential units and arise naturally in sparse real-world networks (see
+e.g. Horvath, 1998, pp. 791–792 for the production network), even without vanishing loadings,
+which Bailey et al. (2021, p. 588) say “make little empirical sense".
+Assuming stationary dynamics and abstracting from cross-sectional dependence in errors,
+I characterize the screeplot that results from a given network and derive factor strength from
+the large-𝑛asymptotics of a NVAR(𝑝, 1) process on a random graph. This reveals that strong
+factors can arise due to units with diverging out-degrees, as in Chudik and Pesaran (2013)
+and Pesaran and Yang (2020), but they can also be due to chained transmissions without a
+
+
+This Version: 2026-12-03
+2
+dominant unit. It also shows that a weak factor in Onatski’s (2012) sense can be rationalized
+by lagged innovation transmission through a Erdős-Rényi graph with constant link probability
+and vanishing link strength.
+The laggedness of network interactions in the NVAR(𝑝, 𝑞) allows us to identify all factors,
+regardless of their strength, even when allowing for weak cross-sectioonal dependence. This
+builds on the lagged-factor approaches of Peña and Box (1987) and Lam et al. (2011) and con-
+trasts with the treatment of weak factors as residuals to be averaged out (see e.g. Chudik and
+Pesaran, 2011; Bailey et al., 2021). By entertaining the possibility that network interactions un-
+fold at a higher frequency than data is observed, we can weaken – at observational frequency
+– the laggedness assumption by increasing 𝑞≥1 and identify factors while approaching con-
+temporaneous transmission as embodied in the SAR.
+I propose to estimate the NVAR with a sparse underlying network using a data-driven
+Lasso penalty without using any network data nor specifying a particular network structure.
+Basing the estimation solely on time-series dynamics is consistent with factor-model studies
+and distinguishes my approach from Barigozzi et al. (2025), who generalize the NVAR(𝑝, 1)
+of Zhu et al. (2017) by combining several observed link-types. Targeting a sparse network is
+in line with many real-world networks and with the random graphs that I show rationalize
+the empirically observed weak factors. It distinguishes my approach from Maung (2022), who
+estimates an NVAR(𝑝, 1) with a dense, low-rank network.1
+I apply the proposed approach to study monthly industrial production (IP) growth dynam-
+ics across 117 US manufacturing, mining and utilities sectors and across 34 OECD member-
+countries, applicants and partners. A forecasting exercise allows me to select a benchmark
+specification and corroborate the fit of the NVAR, which improves one-month-ahead forecasts
+relative to two variants of the factor model. The links estimated from sectoral output dynam-
+ics show a statistically significant relationship to the production network. This corroborates
+the salience of the lagged input-output conversion mechanism, which leads to sectoral output
+dynamics evolving as an NVAR (Long and Plosser, 1983; Mlikota, 2026). The links estimated
+from cross-country IP growth relate significantly to bilateral exchange rate volatility and im-
+port shares, thus pointing to likely drivers of global business cycles. By relating dynamics to
+1Where the economic network is dense, as in the international trade and interbank payment networks that
+Maung (2022, p. 4) points to, note that 𝐴contains only the links along which innovations are transmitted, which
+are arguably fewer than the links of the economic network itself.
+
+
+This Version: 2026-12-03
+3
+many bilateral links rather than a few latent factors, the NVAR explicitly estimates spillover
+and spillback effects among countries’ economic performance.
+In the NVAR, the interdependence of observations 𝑦𝑖𝑡and 𝑦𝑗,𝑡−ℎarises as the interplay of
+the temporal distance between periods 𝑡and 𝑡−ℎand the cross-sectional distance between
+units 𝑖and 𝑗encoded by the network. Under a sparse network, this relation is modeled parsi-
+moniously; the dynamic comovement among all series is rationalized by the dynamic innova-
+tion transmission along a few bilateral links among units. This is akin to the assumption that
+longer-term dynamics are driven by a set of shorter-term dynamics, which is upheld by the
+general class of VARMA(𝑝, 𝑞) models.
+By reducing the number of parameters and applying shrinkage priors, the NVAR leverages
+both approaches available for addressing the large parameter problem in the Wold represen-
+tation (Geweke, 1984). Compared to standard shrinkage methods (Litterman, 1986; Tibshirani,
+1996), it applies shrinkage to links – which in turn summarize the information in predictors at
+all lags – rather than to predictors themselves.2 Compared to reduced-rank VARs (Velu et al.,
+1986) and its antecedents (Box and Tiao, 1977; Sims, 1981; Reinsel, 1983), it finds the linear
+combination to summarize this information by relying on bilateral links among units, thus
+imposing a structure across lags and supplying the dynamics with a structural interpretation.
+(Ahrens and Bhattacharjee, 2015; Lam and Souza, 2020; de Paula et al., 2025; Krisztin and
+Piribauer, 2023) developed methods to estimate spatial- and network-econometric models in
+cases where bilateral links are unknown. The inference I develop extends these approaches to
+general lagged network effects, Yet, it nests their contemporaneous-transmission models as the
+network interaction frequency 𝑞diverges and more traditional known-network approaches
+(Manski, 1993; Lee, 2007; Bramoullé et al., 2009) as the degree of shrinkage diverges.
+Outline The rest of this paper is structured as follows. In Section 2, I provide a refresher
+on networks, outline the NVAR and motivate this process with a production economy. Sec-
+tion 3 presents the factor representation of the NVAR and investigates the origins of factor
+strength from this networked perspective. I discuss inference in Section 4, which I then apply
+in Section 5. Sections A to C accompany the theory, inference and applications, respectively.
+Section 6 concludes.
+Notation I write 𝑎∶𝑏for the set of integers {𝑎, 𝑎+ 1, ..., 𝑏}, 𝑎≤𝑏and 𝐾for a generic
+positive and finite constant. 𝑒𝑖is the 𝑖th basis vector, 𝜄𝑛is an 𝑛× 1 vector of ones, and 𝜄S
+2See De Mol et al. (2008); Barigozzi and Brownlees (2019) for Lasso-applications to (unrestricted) VAR models.
+
+
+This Version: 2026-12-03
+4
+is a vector with ones for indices in the set S and zeros elsewhere. For a symmetric 𝑛× 𝑛
+matrix 𝐵, 𝜆1(𝐵) ≥... ≥𝜆𝑛(𝐵) denote its real eigenvalues in decreasing order. For an 𝑛× 𝑛
+matrix 𝑀, its spectral radius is 𝜌(𝑀) = max𝑗|𝜆𝑗(𝑀)|, and its singular values are 𝑠1(𝑀) ≥... ≥
+𝑠𝑛(𝑀) ≥0 with 𝑠𝑗(𝑀)2 = 𝜆𝑗(𝑀𝑀′). The spectral norm is ‖𝑀‖ = 𝑠1(𝑀), the maximum absolute
+column and row sums are ‖𝑀‖1 = max𝑗∑𝑖|𝑚𝑖𝑗| and ‖𝑀‖∞= max𝑖∑𝑗|𝑚𝑖𝑗|, respectively, and
+the squared Frobenius norm is ‖𝑀‖2
+𝐹= ∑𝑖,𝑗𝑚2
+𝑖𝑗. Note that ∑𝑛
+𝑗=1 𝑠𝑗(𝑀)2 = tr(𝑀𝑀′) = ‖𝑀‖2
+𝐹.
+For symmetric matrices 𝐵and 𝐵0, the Loewner order 𝐵⪰𝐵0 means 𝐵−𝐵0 is p.s.d. For a
+vector 𝑣, ‖𝑣‖ =
+√
+∑𝑛
+𝑖=1 𝑣2
+𝑖denotes its Euclidean norm. For a sequence of random variables
+𝑋𝑛and a deterministic sequence 𝑏𝑛> 0, 𝑋𝑛= 𝑂𝑝(𝑏𝑛) means that ∀𝜖> 0, ∃𝐾< ∞s.t.
+𝑃(|𝑋𝑛| > 𝐾𝑏𝑛) ≤𝜖∀𝑛. For a set of sequences {𝑋𝑖𝑛}𝑛
+𝑖=1, 𝑋𝑖𝑛= 𝑂𝑝(𝑏𝑛) uniformly in 𝑖= 1 ∶𝑛
+means that ∀𝜖> 0, ∃𝐾< ∞s.t. max𝑖≤𝑛𝑃(|𝑋𝑖𝑛| > 𝐾𝑏𝑛) ≤𝜖∀𝑛. For a time series 𝑦𝑡, I write
+𝕍[𝑦𝑡] = Σ𝑦.
+2
+Innovation Transmission Along Bilateral Links
+Bilateral Connections Consider a cross-section indexed by 𝑖= 1 ∶𝑛and linked by bilateral
+connections {𝑎𝑖𝑗}𝑖,𝑗=1∶𝑛. These can be represented by an 𝑛×𝑛adjacency matrix 𝐴with elements
+𝑎𝑖𝑗. I consider a general network that is directed, weighted and possibly signed, such that
+𝑎𝑖𝑗∈[−1, 1] shows the sign and strength of the link from unit 𝑖to unit 𝑗, with 𝑎𝑖𝑗≠𝑎𝑗𝑖
+possibly. Bilateral links give rise to higher-order connections: a walk from 𝑖to 𝑗of length
+𝑘≥1 is ∏𝑘
+𝑠=1 𝑎𝑢𝑠,𝑢𝑠+1, with 𝑢1 = 𝑖and 𝑢𝑘+1 = 𝑗, a product of bilateral links that lead from 𝑖to
+𝑗, possibly over intermediary units. Simple matrix algebra reveals that [𝐴𝑘]𝑖𝑗sums all walks
+from 𝑖to 𝑗of length 𝑘. I refer to this quantity as the 𝑘th-order connection from 𝑖to 𝑗. In the
+following example, even though unit 3 is not directly connected to unit 1 (𝑎31 = 0), there exists
+a second-order connection via unit 2 (𝑎32𝑎21 ≠0). In a production network, unit 1 could be a
+supplier to unit 2, who in turn is a supplier to unit 3.
+𝐴=
+⎡
+⎢
+⎢
+⎢
+⎢
+⎣
+0
+0
+.1
+.7
+0
+.2
+0
+.9
+0
+⎤
+⎥
+⎥
+⎥
+⎥
+⎦
+, 𝐴2 =
+⎡
+⎢
+⎢
+⎢
+⎢
+⎣
+0
+.09
+0
+0
+.18
+.07
+.63
+0
+.18
+⎤
+⎥
+⎥
+⎥
+⎥
+⎦
+, 𝐴3 =
+⎡
+⎢
+⎢
+⎢
+⎢
+⎣
+.06
+0
+.02
+.13
+.06
+.04
+0
+.16
+.06
+⎤
+⎥
+⎥
+⎥
+⎥
+⎦
+.
+Let 𝑒𝑡= (𝑒1𝑡, ..., 𝑒𝑛𝑡)′ be a set of cross-sectional innovations, such as productivity shocks
+across sectors in a production network or belief revisions across individuals in a social net-
+work. In the following, I discuss linear processes that model how {𝑒𝑗𝑡}𝑛
+𝑗=1 transmit along bilat-
+
+
+This Version: 2026-12-03
+5
+eral links over time. Throughout, I assume that links are time-invariant and that transmission
+is uni-directional, with the convention that 𝑎𝑖𝑗transmits innovations from 𝑗to 𝑖. For this, it is
+helpful to define a few objects. The out-degree of node 𝑗𝑑𝑜𝑢𝑡
+𝑗
+= |{𝑖∶𝑎𝑖𝑗≠0}| ≤𝑛is the number
+of its receivers. The in-degree of node 𝑖𝑑𝑖𝑛
+𝑖= |{𝑗∶𝑎𝑖𝑗≠0}| ≤𝑛is the number of its senders.
+Let̄ 𝑑𝑜𝑢𝑡= max𝑗𝑑𝑜𝑢𝑡
+𝑗
+and̄ 𝑑𝑖𝑛= max𝑖𝑑𝑖𝑛
+𝑖. Similarly, let 𝑎𝑜𝑢𝑡
+𝑗
+= ∑𝑛
+𝑖=1 𝑎𝑖𝑗and 𝑎𝑖𝑛
+𝑖= ∑𝑛
+𝑗=1 𝑎𝑖𝑗, and let
+A = {(𝑖, 𝑗) ∶𝑎𝑖𝑗≠0} be the set of non-zero links in 𝐴and 𝑛𝐴= |A| = ∑𝑛
+𝑗=1 𝑑𝑜𝑢𝑡
+𝑗
+= ∑𝑛
+𝑖=1 𝑑𝑖𝑛
+𝑖
+its cardinality. With |𝑎𝑖𝑗| ≤1, we have 𝑎𝑜𝑢𝑡
+𝑗
+, 𝑎𝑖𝑛
+𝑖
+∈[−𝑛, 𝑛],̄ 𝑎𝑜𝑢𝑡= max𝑗𝑎𝑜𝑢𝑡
+𝑗
+≤‖𝐴‖1 ≤̄ 𝑑𝑜𝑢𝑡,̄
+𝑎𝑖𝑛= max𝑖𝑎𝑖𝑛
+𝑖≤‖𝐴‖∞≤̄ 𝑑𝑖𝑛, and ‖𝐴‖2
+𝐹≤𝑛𝐴. If 𝑎𝑖𝑗≥0, then̄ 𝑎𝑜𝑢𝑡= ‖𝐴‖1 and̄ 𝑎𝑖𝑛= ‖𝐴‖∞.
+Bilateral Innovation Transmission Consider a weakly stationary cross-sectional time se-
+ries 𝑦𝑡= (𝑦1𝑡, ..., 𝑦𝑛𝑡)′ with mean zero, and let 𝑒𝑡∼𝑊𝑁(0, Σ) with Σ p.d. Suppose first that
+𝑦𝑡= 𝛼𝐴𝑦𝑡−1 + 𝑒𝑡follows a VAR(1) with an autoregressive matrix that scales the network ad-
+jacency matrix 𝐴by some 𝛼∈ℝ. This process is a common building block in spatial panel
+data models (see e.g. Lee and Yu, 2010; Elhorst, 2012). Long and Plosser (1983) derive it for
+sectoral output and prices in a Real Business Cycle (RBC) production economy by assuming
+that firms can use purchased inputs for production only with a one-period delay. In their
+model, 𝐴is the production network, 𝑒𝑡is a sectoral productivity process, and 𝛼= 1. We then
+have 𝜕𝑦𝑖,𝑡+1/𝜕𝑦𝑗𝑡= 𝜕𝑦𝑖,𝑡+1/𝜕𝑒𝑗𝑡= 𝛼𝑎𝑖𝑗, and, more generally, 𝜕𝑦𝑖,𝑡+ℎ/𝜕𝑦𝑗𝑡= [𝛼ℎ𝐴ℎ]𝑖𝑗. Within
+one period, an innovation 𝑒𝑗𝑡transmits from unit 𝑗to unit 𝑖along the bilateral link 𝑎𝑖𝑗. Such
+transmissions along direct links accumulate over time: 𝑒𝑗𝑡takes two periods to reach units that
+have a second-order connection to 𝑗, three periods to transmit along third-order connections,
+etc.
+The restricted VAR(𝑝) of Zhu et al. (2017) permits a more general mapping between net-
+work connections and dynamics. Following Mlikota (2026), I state it simplified3 as
+𝑦𝑡= 𝛼1𝐴𝑦𝑡−1 + ... + 𝛼𝑝𝐴𝑦𝑡−𝑝+ 𝑒𝑡.
+(1)
+In this NVAR(𝑝, 1), 𝛼= (𝛼1, ..., 𝛼𝑝)′ ∈ℝ𝑝shows how innovation transmission is spread out over
+𝑝∈ℕperiods: if 𝑖has a first- and no higher-order connections to 𝑗, i.e. [𝐴𝑘]𝑖𝑗= 𝟏{𝑘= 1} 𝑎𝑖𝑗,
+then 𝜕𝑦𝑖,𝑡+ℎ/𝜕𝑒𝑗,𝑡= 𝛼ℎ𝑎𝑖𝑗for ℎ= 1 ∶𝑝and zero otherwise. In Mlikota (2026), I show that
+𝜕𝑦𝑖,𝑡+ℎ/𝜕𝑦𝑗𝑡is then a linear combination of connections from 𝑖to 𝑗of orders 𝑘∈𝑘∶ℎwith
+𝑘= ceil(ℎ/𝑝) (Proposition 1), and, extending Long and Plosser (1983), I derive Eq. (1) for
+3Specifically, this variant disregards covariates, does not distinguish self- and cross-links and abstracts from
+restrictions on the rows of 𝐴.
+
+
+This Version: 2026-12-03
+6
+sectoral output and prices in an RBC economy by assuming that inputs purchased in the past
+𝑝periods are imperfectly substitutable in production.
+When separating the frequency at which innovations transmit along direct links from the
+frequency at which 𝑦𝑡is observed, we can accommodate transmissions with even more gen-
+eral lag structures and approach contemporaneous transmission in the limit. Specifically, in
+Mlikota (2026), I suppose that we observe every 𝑞∈ℕperiods a latent NVAR(𝑝, 1) process
+𝑥𝜏and call the resulting observed process an NVAR(𝑝, 𝑞). Distinguishing discrete sampling
+(stock variable) and temporal aggregation (flow variable), we have
+𝑥𝜏= 𝛼1𝐴𝑥𝜏−1 + ... + 𝛼𝑝𝐴𝑥𝜏−𝑝+ 𝑒𝜏,
+𝑦𝑡=
+⎧⎪⎪⎪
+⎨⎪⎪⎪⎩
+𝑥𝑡𝑞
+if 𝑦𝑡is stock variable ,
+𝑥𝑡𝑞+ ... + 𝑥𝑡𝑞−𝑞+1
+if 𝑦𝑡is flow variable .4
+(2)
+𝑞indicates the network-interaction frequency relative to the observational frequency. Under
+𝑞= 1, both coincide, and 𝑦𝑡follows an NVAR(𝑝, 1). Under 𝑞> 1, multiple transmission rounds
+occur in a single period 𝑡and dynamics at horizon ℎmay depend on connections of order 𝑘> ℎ:
+for example, if 𝑦𝑡is a stock variable, 𝜕𝑦𝑖,𝑡+ℎ/𝜕𝑦𝑗𝑡is a linear combination of connection-orders
+𝑘∈𝑘∶ℎ𝑞, where 𝑘= ceil(ℎ𝑞/𝑝) (Proposition 2).5 As 𝑞→∞, network interactions occur
+at an ever higher frequency, and the flow-case NVAR(𝑝, 𝑞) with Σ = 𝑞−1Σ∗converges to the
+Spatial Autoregression or the Spatial Error Model – which coincide in absence of covariates
+and differ otherwise –, whereby ∑𝑝
+𝑙=1 𝛼𝑙is the spatial lag (Propositions 6 and 8).
+3
+Factors as Transmission Patterns
+The NVAR relates the dynamics of all variables in 𝑦𝑡to innovation transmission along a set
+of bilateral links. Factor models instead relate the dynamics of all variables in 𝑦𝑡to a set of
+factors, which may evolve dynamically as in a Dynamic Factor Model (DFM). They do so by
+decomposing 𝑦𝑖𝑡into a common component Λ𝑖⋅𝑓𝑡and an idiosyncratic component 𝜉𝑖𝑡, with
+𝔼[𝑓𝑡𝜉′
+𝑡] = 0:
+𝑦𝑡= Λ𝑓𝑡+ 𝜉𝑡,
+𝜉𝑡∼𝑊𝑁(0, Σ𝜉) ,
+𝑓𝑡∈ℝ𝑟, 𝑟≤𝑛.
+(3)
+4If the flow is instead observed as an average, then 𝑦𝑡= (𝑥𝑡𝑞+ ... + 𝑥𝑡𝑞−𝑞+1)/𝑞, and all results for the flow case
+in this paper apply after appropriate rescaling.
+5The analogous statement for the flow case distinguishes 𝑞different cases, depending on which high-
+frequency period 𝜏∈(𝑡𝑞−𝑞+ 1) ∶𝑡𝑞is responsible for the change in 𝑦𝑗𝑡(Proposition 3).
+
+
+This Version: 2026-12-03
+7
+The NVAR(𝑝, 1) can quite trivially be written as a factor model: given 𝑟= rank(𝐴) ≤𝑛, take
+𝑛× 𝑟and 𝑟× 𝑛full-rank matrices 𝐵and 𝐶so that 𝐴= 𝐵𝐶, and set Λ = 𝐵and 𝑓𝑡= 𝐶𝑥𝑡, with
+𝑥𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑦𝑡−𝑙. I state this result as Proposition 1 and analyze the “networked" DFM below.
+Under suitable assumptions following Pesaran (2006), Proposition 3 in Section A shows that
+a DFM can be approximated by an NVAR under large 𝑛. However, this reverse relation is not
+useful for my analysis because it cannot accommodate weak factors (as defined below).
+Proposition 1 (Factor-Model Representation of NVAR(𝑝, 1)).
+Let 𝑦𝑡evolve as in Eq. (1) with 𝑒𝑡∼𝑊𝑁(0, Σ) and 𝔼[𝑒𝑡𝑦′
+𝑡−𝑙] = 0 for 𝑙≥1. Let 𝑟= rank(𝐴), and
+take 𝑛× 𝑟and 𝑟× 𝑛full-rank matrices 𝐵and 𝐶s.t. 𝐴= 𝐵𝐶. Then we can write 𝑦𝑡as in Eq. (3)
+with Λ = 𝐵, 𝑓𝑡= 𝐶∑𝑝
+𝑙=1 𝛼𝑙𝑦𝑡−𝑙and 𝜉𝑡= 𝑒𝑡.
+The NVAR interprets factors as transmission patterns. The loading matrix Λ = 𝐵spans
+the column space of 𝐴, and a column 𝑗of 𝐴records the transmission pattern of sender-node 𝑗,
+{𝑎𝑖𝑗}𝑛
+𝑖=1. The matrix 𝐶spans the row space of 𝐴, and a row 𝑖of 𝐴records the reception pattern
+of receiver-node 𝑖, {𝑎𝑖𝑗}𝑛
+𝑗=1. By the usual factor-identification problem, this rank factorization
+is not unique; the DFM pins down the space spanned by the transmission patterns but cannot
+identify their senders. The network interpretation proposes a canonical normalization: pick
+𝑟nodes J = {𝑗1, ..., 𝑗𝑟} whose transmission patterns form a basis of col(𝐴), and set Λ = 𝐴⋅J.
+Then, 𝐶= (Λ′Λ)−1Λ′𝐴so that 𝐶⋅J = 𝐼𝑟, and 𝐴⋅𝑗= Λ𝐶⋅𝑗= ∑𝑟
+𝑘=1 𝑐𝑘𝑗𝐴⋅𝑗𝑘. Factor 𝑘aggregates
+the lagged observables 𝑦𝑗,𝑡−𝑙of all nodes 𝑗whose transmission pattern has a component along
+that of representative sender 𝑗𝑘:
+𝑓𝑘𝑡= 𝐶𝑘⋅
+𝑝
+∑
+𝑙=1
+𝛼𝑙𝑦𝑡−𝑙=
+𝑝
+∑
+𝑙=1
+𝛼𝑙(𝑦𝑗𝑘,𝑡−𝑙+ ∑
+𝑗∉J
+𝑐𝑘𝑗𝑦𝑗,𝑡−𝑙) .
+A node with 𝐴⋅𝑗= 0 has 𝐶⋅𝑗= 0 and does not enter any factor. A node with 𝐴⋅𝑗= 𝛾𝐴⋅𝑗𝑘has
+𝐶⋅𝑗= 𝛾𝑒𝑘and enters only factor 𝑓𝑘𝑡, and 𝛾is its weight in it. A node with 𝐴⋅𝑗= 𝛾1𝐴⋅𝑗𝑘+ 𝛾2𝐴⋅𝑗ℎ
+has 𝐶⋅𝑗= 𝛾1𝑒𝑘+ 𝛾2𝑒ℎ; it enters factors 𝑘and ℎwith respective weights 𝛾1 and 𝛾2 and transmits
+to the union of out-neighborhoods of the two representative senders 𝑗𝑘and 𝑗ℎwith strengths
+𝛾1𝑎𝑖,𝑗𝑘, 𝛾2𝑎𝑖,𝑗ℎor 𝛾1𝑎𝑖,𝑗𝑘+𝛾2𝑎𝑖,𝑗ℎ, depending on whether a receiving unit is reached by the former,
+by the latter, or by both.
+In the following unweighted network, node 3 transmits to all units, node 1 transmits to
+
+
+This Version: 2026-12-03
+8
+units 1 and 2, and node 2 does not transmit to any unit:
+𝐴=
+⎡
+⎢
+⎢
+⎢
+⎢
+⎣
+1
+0
+1
+1
+0
+1
+0
+0
+1
+⎤
+⎥
+⎥
+⎥
+⎥
+⎦
+,
+Λ = 𝐴⋅J =
+⎡
+⎢
+⎢
+⎢
+⎢
+⎣
+1
+1
+1
+1
+0
+1
+⎤
+⎥
+⎥
+⎥
+⎥
+⎦
+,
+𝐶=
+⎡
+⎢
+⎢
+⎣
+1
+0
+0
+0
+0
+1
+⎤
+⎥
+⎥
+⎦
+.
+Since rank(𝐴) = 2, an NVAR(𝑝, 1) results in a DFM with two factors, given by nodes 1 and 3,
+respectively: 𝑓1𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑦1,𝑡−𝑙and 𝑓2𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑦3,𝑡−𝑙. The first is sparse; only units 1 and 2
+load on it. The second is global; all units load on it. If instead 𝐴is such that node 2 shares node
+1’s transmission pattern, i.e. 𝐴⋅2 = 𝐴⋅1 = (1, 1, 0)′, then Λ is unchanged, and only the second
+column of 𝐶changes: 𝐶⋅2 = 𝐶⋅1 = (1, 0)′. Factor 1 is then the community formed by nodes 1
+and 2, and either node can serve as its representative in Λ⋅1: 𝑓1𝑡= ∑𝑝
+𝑙=1 𝛼𝑙(𝑦1,𝑡−𝑙+ 𝑦2,𝑡−𝑙).
+Remark 1 (Selecting J given 𝐴). We can select J by maximizing the squared volume spanned
+by the selected transmission patterns, det(𝐴′
+⋅J𝐴⋅J) (maximal volume principle of Goreinov et al.,
+1997). This leads to a numerically stable 𝐶. It also implies |𝑐𝑘𝑗| ≤1 ∀𝑘, 𝑗so that no node en-
+ters a factor with a larger weight than the latter’s representative sender, thus providing a precise
+notion of representativity.6 Exact maximization is combinatorial, but the strong rank-revealing
+QR factorization of Gu and Eisenstat (1996) approximates this maximum in two steps and has a
+transparent network interpretation. First, QR with column pivoting (Businger and Golub, 1965) se-
+lects nodes greedily, each step adding the node that increases the volume most: 𝑗1 = arg max𝑗‖𝐴⋅𝑗‖
+is the node with the strongest transmission pattern; 𝑗2 = arg max𝑗≠𝑗1 ‖(𝐼−𝑃𝑗1)𝐴⋅𝑗‖, with 𝑃𝑗1 =
+𝐴⋅𝑗1(𝐴′
+⋅𝑗1𝐴⋅𝑗1)−1𝐴′
+⋅𝑗1, is the node whose transmission pattern is strongest after that of 𝑗1 is partialled-
+out; and so on for 𝑟steps. Second, for a tolerance 𝑓≥1, a selected and an unselected node are
+swapped whenever the swap raises the volume by more than the factor 𝑓≥1.7 Since the volume
+ratio of a swap equals |𝑐𝑘𝑗| (see footnote), the procedure stops exactly when |𝑐𝑘𝑗| ≤𝑓for all 𝑘, 𝑗.
+𝑓= 1 maximizes the volume (locally).
+For 𝑟< 𝑛, the NVAR(𝑝, 1) belongs to the class of reduced-rank VARs. Velu et al. (1986)
+restrict the lag-polynomial in a VAR(𝑝) as Π(𝐿) = 𝐵(𝐿)𝐶(𝐿) for 𝑛× 𝑟and 𝑟× 𝑛polynomials
+𝐵(𝐿) and 𝐶(𝐿) and single out two special cases: Π𝑙= 𝐵0𝐶𝑙(cf. Box and Tiao, 1977) and Π𝑙=
+6Replacing 𝑗𝑘by 𝑗in J turns Λ into Λ𝑀, where 𝑀is 𝐼𝑟with column 𝑘replaced by 𝐶⋅𝑗. Thus, det 𝑀= 𝑐𝑘𝑗and
+the squared volume changes by the factor 𝑐2
+𝑘𝑗, implying that |𝑐𝑘𝑗| > 1 would contradict maximality. See Gu and
+Eisenstat (1996, Lemma 3.1).
+7Nodes with proportional transmission patterns are tied, and the tie can be broken by a secondary criterion
+such as the node’s self-link or size.
+
+
+This Version: 2026-12-03
+9
+𝐵𝑙𝐶0 (leading to the index model of Sims, 1981; Reinsel, 1983). The NVAR(𝑝, 1) works at the
+intersection Π𝑙= 𝐵0𝐷𝑙𝐶0, where it sets 𝐷𝑙= 𝛼𝑙𝐼𝑟. In their first special case, Velu et al. (1986)
+resolve the non-uniqueness of the factorization by setting an 𝑟× 𝑟block of 𝐵0 to 𝐼𝑟, thus
+separating 𝑟reference receivers. My above normalization sets 𝐵0 = 𝐴⋅J so that the 𝑟processes
+in 𝐶0𝑦𝑡−𝑙are interpreted as representative senders.
+The strength of node 𝑗’s transmission pattern can be quantified by the out-degree 𝑑𝑗=
+|
+{
+𝑖∶𝑎𝑖𝑗≠0
+}
+| or by the column-norm ‖𝐴⋅𝑗‖2. With Λ = 𝐴⋅J, both relate to quantities that
+are standardly discussed in the factor-model literature. The latter typically considers large 𝑛
+asymptotics, whereby the factor process – and Σ𝑓in particular – is fixed, while 𝑦𝑡,𝑛, Λ𝑛, 𝜉𝑡,𝑛
+and Σ𝜉,𝑛depend on 𝑛. Factor loadings are standardly specified as bounded (see e.g. Stock and
+Watson, 1998; Bai and Ng, 2002; Pesaran, 2006), and the errors 𝜉𝑡,𝑛can be be weakly-dependent,
+leading to an approximate factor structure as in Chamberlain and Rothschild (1983), Stock and
+Watson (1998), Forni and Lippi (2001) and Bai and Ng (2002); see Assumptions F.1 and F.2.
+Assumption F.1. Σ𝜉,𝑛is p.d. and ‖Σ𝜉,𝑛‖ ≤𝐾∀𝑛.
+Assumption F.2. max𝑖≤𝑛‖Λ𝑖⋅,𝑛‖ ≤𝐾∀𝑛.
+Writing the 𝑘th singular value of Λ𝑛as proportional to 𝑛𝛼𝑘, 𝛼𝑘∈[0, 1] denotes the strength
+of a factor, whereby 𝑠𝑘(Λ𝑛) can be replaced by the column norm ‖Λ⋅𝑘,𝑛‖2 under the principal-
+components rotation in which Λ′
+𝑛Λ𝑛is diagonal.8 The early literature (Chamberlain and Roth-
+schild, 1983; Bai and Ng, 2002) studied strong factors, i.e. factors with 𝛼𝑘= 1. More recently,
+the literature studied weak(er) factors that have 𝛼𝑘< 1 – with differing labels "semi-strong",
+"weak", "weakly influential", etc. (Chudik and Pesaran, 2011; Onatski, 2012; Lettau and Pel-
+ger, 2020; Bailey et al., 2021; Freyaldenhoven, 2022; Uematsu and Yamagata, 2023; Bai and Ng,
+2023). For a particular rotation Λ𝑛, it defines a factor to be sparse if its support |𝐺𝑘,𝑛| < 𝑛,
+𝐺𝑘= {𝑖∶Λ𝑖𝑘≠0}. A factor can be sparse yet strong, provided that its support increases at
+rate 𝑛(Moench et al., 2013; Ando and Bai, 2017; Freyaldenhoven, 2026). It can also be dense yet
+weak if its loadings vanish (Kleibergen, 2009; Onatski, 2012; Anatolyev and Mikusheva, 2022).
+Most recently, the literature has turned to studying factors that are weak due to sparsity, with
+supports increasing slower than 𝑛(Bailey et al., 2021; Freyaldenhoven, 2022; Uematsu and
+Yamagata, 2023).
+8More generally, and useful for my mapping of NVAR dynamics to factor models, linear independence of Λ𝑛’s
+columns implies that diverging column norms lead to diverging singular values.
+
+
+This Version: 2026-12-03
+10
+Regardless of the source of factor weakness, studies of the approximate factor model typi-
+cally do not analyze weak factors with 𝛼𝑘= 0, because under weak-cross-sectional depen-
+dence, a factor with bounded strength and support over some units 𝐺𝑘is observationally
+equivalent to idiosyncratic cross-correlation among those units. Instead, a minimal strength
+𝛼𝑘> 0 and large 𝑇is required to estimate a weak factor (see e.g. Onatski, 2012; Bailey et al.,
+2021; Freyaldenhoven, 2022; Bai and Ng, 2023),9 and weak factors that violate this assumption
+are instead treated as residue and averaged out under large 𝑛as in Chudik and Pesaran (2011,
+2013). Under the NVAR(𝑝, 1), due to the laggedness of network interactions, all factor realiza-
+tions 𝑓𝑡= 𝐶∑𝑝
+𝑙=1 𝛼𝑙𝑦𝑡−𝑙are predictable from the past, while innovations 𝜉𝑡= 𝑒𝑡are not. This
+allows us to identify factors regardless of their strength, as I explain in Section 4.
+The NVAR informs the weak-factor literature by giving factors a structural origin, linking
+their support and strength to the positions of representative senders in the network. Sparse
+factors then naturally arise due to the presence of locally influential units in real-world net-
+works, which tend to be sparse (see e.g. Horvath, 1998, pp. 791–792 for the production net-
+work). Factor strength then becomes a property of the network 𝐴𝑛and the time profile of
+innovation transmission 𝛼, which together determine the dynamics of 𝑦𝑡,𝑛. In the following,
+I analyze this networked origin of factor strength. Because 𝕍[𝑓𝑡] = 𝐶𝑛Σ𝑥,𝑛𝐶′
+𝑛is not fixed un-
+der my canonical normalization, I redefine factor strength directly in terms of eigenvalues of
+Σ𝑦,𝑛.10 Also, I define weak stationarity as requiring bounded variances, and I abstract from
+cross-sectional dependence among innovations 𝑒𝑡,𝑛.
+Assumption 1. det(𝐼𝑛−∑𝑝
+𝑙=1 𝛼𝑙𝑧𝑙𝐴𝑛) ≠0 for all |𝑧| ≤1 – i.e. 𝜙𝜆𝑖(𝑧) = 1 −𝜆𝑖∑𝑝
+𝑙=1 𝛼𝑙𝑧𝑙≠0 for
+all |𝑧| ≤1 and all eigenvalues 𝜆𝑖of 𝐴𝑛(Mlikota, 2026, Proposition 5) –, and max𝑖𝕍[𝑦𝑖𝑡,𝑛] < ∞.
+Assumption 2. 𝛼𝑝≠0.
+Assumption 3. Σ𝑛= 𝜎2𝐼𝑛.
+Proposition 2 characterizes the population screeplot – the eigenvalues of Σ𝑦– implied by
+the NVAR(𝑝, 1) for a fixed 𝑛. By (i), 𝑟= rank(𝐴) eigenvalues are above the noise floor 𝜎2 and
+the remaining 𝑛−𝑟equal to it. By (ii), the elevated eigenvalues follow the singular values of
+9Studies of the classical factor model can handle 𝛼𝑘= 0; see Anderson and Rubin (1956); Johnstone and Lu
+(2009); Cai et al. (2013) for frequentist and West (2003); Carvalho et al. (2008); Kaufmann and Schumacher (2017,
+2019) for Bayesian approaches.
+10Alternative normalizations would eliminate the need for this redefinition.
+For example, omitting 𝑛-
+subscripts, let 𝑆= 𝐶Σ𝑥𝐶′, take 𝐻= 𝑆1/2𝑄with 𝑄orthogonal such that 𝑄′𝑆1/2Λ′Λ𝑆1/2𝑄= 𝐷is diagonal
+with decreasing entries. Theñ Λ = Λ𝑆1/2𝑄,̃ 𝑓𝑡= 𝑄′𝑆−1/2𝐶𝑥𝑡and Σ̃𝑓= 𝐼𝑟. (Also,̃ Λ′̃Λ = 𝐷and̃ Λ̃Λ′ = 𝐴Σ𝑥𝐴′.)
+However, the loadings then do not correspond to the transmission patterns of representative senders.
+
+
+This Version: 2026-12-03
+11
+the network: up to the two scalars 𝜆𝑚𝑖𝑛(Σ𝑥) and 𝜆𝑚𝑎𝑥(Σ𝑥) that do not depend on 𝑗, the screeplot
+is the squared singular-value profile of the network, shifted up by 𝜎2.
+Proposition 2 (Screeplot of NVAR(𝑝, 1)).
+Let 𝑦𝑡evolve as in Eq. (1), and suppose Assumptions 1 to 3 hold. Let 𝑙0 be the smallest lag with
+𝛼𝑙0 ≠0, 𝑥𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑦𝑡−𝑙, and 𝑟= rank(𝐴). Then,
+(i) 𝜆𝑗(Σ𝑦) > 𝜎2 for 𝑗≤𝑟and 𝜆𝑗(Σ𝑦) = 𝜎2 for 𝑗> 𝑟,
+(ii) 𝜎2 + 𝜆𝑚𝑖𝑛(Σ𝑥)𝑠𝑗(𝐴)2 ≤𝜆𝑗(Σ𝑦) ≤𝜎2 + 𝜆𝑚𝑎𝑥(Σ𝑥)𝑠𝑗(𝐴)2 for 𝑗= 1 ∶𝑛, whereby it holds that
+𝛼2
+𝑙0𝜎2 ≤𝜆𝑚𝑖𝑛(Σ𝑥) and 𝑠𝑗(𝐴)2 ≤‖𝐴‖1‖𝐴‖∞≤̄ 𝑑𝑜𝑢𝑡̄𝑑𝑖𝑛;
+(iii) if 𝐴is symmetric, then, for every 𝑗with ‖𝛼‖1𝑠𝑗(𝐴) < 1, 𝜆𝑗(Σ𝑦) ≤𝜎2/(1 −‖𝛼‖1𝑠𝑗(𝐴))2.
+(iv) ∑𝑛
+𝑗=1(𝜆𝑗(Σ𝑦) −𝜎2) ≤𝜆𝑚𝑎𝑥(Σ𝑥)𝑛𝐴;
+(v) 𝜎2 (𝛼2
+𝑙0𝑠1(𝐴) −‖𝛼‖)
+2
++ ≤𝜆𝑚𝑎𝑥(Σ𝑥) ≤‖𝛼‖2
+1 𝜆1(Σ𝑦), where (𝑧)+ = max{𝑧, 0}.
+Chudik and Pesaran (2011) consider 𝑥𝑡= Φ𝑥𝑡−1 + 𝑢𝑡– what I call an NVAR(1, 1) – and split
+Φ into a sparse neighborhood part with bounded row norms and a dense non-neighborhood
+part with entries of order 𝑛−1 so that the process is cross-sectionally weakly dependent. In
+that environment, Chudik and Pesaran (2013) show that strong dependence can arise from
+dominant units (hubs), i.e. columns of Φ whose norm increases with 𝑛. Pesaran and Yang
+(2020) show that a strong factor can arise due to a unit whose out-degree diverges.
+A hub implies 𝑠1(𝐴𝑛) →∞, as formalized in Remark 2. Proposition 2(ii) shows that
+𝑠1(𝐴𝑛) →∞is indeed a sufficient condition for the existence of a strong factor, i.e. 𝜆1(Σ𝑦,𝑛) →
+∞, because under Assumption 2, 𝜆𝑚𝑖𝑛(Σ𝑥,𝑛) ≥𝛼2
+𝑙0𝜎2 is bounded away from zero uniformly in 𝑛.
+However, Propositions 2(ii) and 2(v) together show that 𝜆1(Σ𝑦,𝑛) →∞iff 𝜆𝑚𝑎𝑥(Σ𝑥,𝑛) →∞, both
+of which are implied by, but do not require, 𝑠1(𝐴𝑛) →∞. Thus, we can have a strong factor
+even without a dominant unit, and, in particular, even if out- and in-degrees stay bounded.
+In line with that, Remark 3 illustrates that a strong factor can result from a chained transmis-
+sion in which 𝑠1(𝐴𝑛) stays bounded and the process satisfies Assumption 1 for all 𝑛and in
+the limit.11 In contrast, Remark 4 shows that dense communities do not lead to strong factors
+under stationarity, because the latter restricts feedback in the network, and in a community,
+each member’s transmission is fed back by the other members of the community.12
+11Note that my example differs from Chudik and Pesaran (2011, p. 7), whose chain produces an exploding
+variance, which motivates their Assumption 4 that prevents this example.
+12In line with that, Remark 2 shows that stationarity restricts the hub’s self-link 𝑎𝑗𝑗.
+
+
+This Version: 2026-12-03
+12
+Remark 2 (Hub). Under the conditions of Proposition 2, supposē 𝑑𝑜𝑢𝑡
+𝑛
+= 𝑐𝑛. If all non-zero
+links of node 𝑗with maximal out-degree are |𝑎𝑖𝑗| ≥𝑎> 0, then 𝜆1(Σ𝑦) ≥𝜎2(1 + 𝛼2
+𝑙0𝑎2𝑐𝑛)
+diverges. Stationarity does not preclude this: if, for instance, 𝑗is the only node with out-links,
+then 𝐴= 𝐴⋅𝑗𝑒′
+𝑗has 𝑎𝑗𝑗as its only non-zero eigenvalue, and 𝕍[𝑦𝑖𝑡,𝑛] = 𝛾0(𝑐𝛼, 𝜎2) ∀𝑖, where
+𝛾0(𝜙, 𝜎2) is the variance of a stationary AR(𝑝) with coefficients 𝜙𝑙and innovation variance 𝜎2, so
+that Assumption 1 can hold irrespective of 𝑐and 𝑛.
+Remark 3 (Chained Transmission). Under the conditions of Proposition 2, let 𝑝= 1, and let 𝐴
+be a complete binary tree of depth 𝑚≥1: 𝑛= 2𝑚+1 −1 nodes and 𝑎𝑖𝑗= 1 if 𝑖is a child of 𝑗and
+zero otherwise (unit 1 transmits to 2 and 3, unit 2 to 4 and 5, etc.). This network has bounded
+degrees so that 𝑠1(𝐴) = √2. Yet, 𝜆1(Σ𝑦) →∞whenever 2𝛼2 ≥1, and Assumption 1 holds for
+𝛼2 ∈(1/2, 1).
+Remark 4 (Complete Community). Under the conditions of Proposition 2, let a set G of 𝑚≥2
+nodes form a complete community that is not linked to the rest of the network: 𝑎𝑖𝑗= 𝑎≠0
+if 𝑖, 𝑗∈G and zero if exactly one of 𝑖, 𝑗lies in G. The community adds exactly one eigenvalue
+𝜆𝑗(Σ𝑦) = 𝛾0(𝑎𝑚𝛼, 𝜎2) above the floor. Stationarity requires |𝑎| = 𝑂(1/𝑚) and therefore Σ𝑗(Σ𝑦) →
+𝜎2 as 𝑚→∞.
+Excluding the environments where 𝜆𝑚𝑎𝑥(Σ𝑥,𝑛) diverges while 𝑠1(𝐴𝑛) stays bounded, factor
+strength is governed by the singular values of 𝐴𝑛, which the literature (e.g. Basak and Rudelson,
+2021) characterizes for different random graphs. Remark 5 considers an Erdős-Rényi graph
+with constant link probability 𝑏and vanishing link strength 𝑎𝑛, both restricted to values under
+which the resulting process 𝑦𝑡,𝑛is stationary with probability approaching one. An NVAR(𝑝, 1)
+process on this random graph generates a single weak factor in Onatski’s (2012) sense and a
+continuum of eigenvalues that converge in probability to the floor 𝜎2 but are above it with
+probability approaching one.
+Remark 5 (Erdős-Rényi). Under the conditions of Proposition 2, let 𝑎𝑖𝑗= 𝑎𝑛with probability
+𝑏∈(0, 1) and zero otherwise, i.i.d. across 𝑖and 𝑗. As 𝑛→∞, with probability approaching
+one, stationarity requires 𝑎𝑛= 𝑂(1/𝑛). For 𝑎𝑛= 𝑐/𝑛with fixed 𝑐< 1/(‖𝛼‖1𝑏) s.t. stationarity
+holds with probability approaching one, we have (i) 𝑠1(𝐴𝑛) = 𝑐𝑏+ 𝑂𝑝(𝑛−1/2)
+𝑝→𝑐𝑏, (ii) 𝑠2(𝐴𝑛) =
+𝑂𝑝(𝑛−1/2)
+𝑝→0, and (iii) ℙ[𝑠𝑛(𝐴𝑛) > 0]
+𝑝→1, so that, by Proposition 2(ii),
+(i) ℙ[𝜆1(Σ𝑦) ≥𝜎2(1 + 𝛼2
+𝑙0𝑐2𝑏2) −𝜀] →1 for any 𝜀> 0;
+
+
+This Version: 2026-12-03
+13
+(ii) 𝜆2(Σ𝑦)
+𝑝→𝜎2 provided that 𝜆𝑚𝑎𝑥(Σ𝑥) is bounded;
+(iii) ℙ[𝜆𝑛(Σ𝑦) > 𝜎2]
+𝑝→1.
+4
+Inference on Transmission Patterns
+In this section, I discuss how to infer the transmission patterns that govern cross-sectional and
+aggregate dynamics under an NVAR(𝑝, 1). Even under a dense network 𝐴, the NVAR reduces
+dimensionality by restricting the dynamic comovement of 𝑦𝑖𝑡and 𝑦𝑗,𝑡+ℎfor any two units 𝑖, 𝑗=
+1 ∶𝑛and at all horizons ℎ≥1 to be the result of lagged transmissions of innovations along
+bilateral links. Specifically, under an NVAR(𝑝, 𝑞), observed dynamics follow a VARMA(𝑝, 𝑞∗)
+process with 𝑞∗= floor(𝑑/𝑞) and 𝑑= 𝑝(𝑞−1) or 𝑑= (𝑝+ 1)(𝑞−1) in the stock- and flow-
+case, respectively (Mlikota, 2026, Proposition 4), and relative to an unrestricted VARMA(𝑝, 𝑞∗),
+the NVAR(𝑝, 𝑞) reduces the number of parameters for any 𝑝> 1 or 𝑞> 1 from 𝑛2(𝑝+ 𝑞∗)
+to 𝑛2 + 𝑝−1. This count disregards the variance-covariance matrix of innovations Σ and
+foreshadows the normalization required to separately identify 𝛼∈ℝ𝑝and 𝐴∈ℝ𝑛×𝑛. If in
+addition 𝐴is restricted to be sparse, in line with the sparsity of real-world networks, then
+this further reduces the dimensionality of the estimation problem. The dynamic comovement
+among all units at all horizons is then rationalized by dynamic innovation transmissions along
+a small set of bilateral links.13
+The NVAR(𝑝, 1) from Eq. (1) can be written as the linear regression
+𝑦𝑖𝑡= 𝑥′
+𝑖𝑡𝛼+ 𝑒𝑖𝑡
+or
+𝑦𝑡= 𝑋𝑡𝛼+ 𝑒𝑡,
+where 𝑥𝑖𝑡is the 𝑖th row of 𝑋𝑡= 𝐴̃𝑋𝑡, with̃ 𝑋𝑡= [𝑦𝑡−1, 𝑦𝑡−2, ..., 𝑦𝑡−𝑝]. To simplify notation, I
+suppress the dependence of 𝑋𝑡on 𝐴. Compared to an unrestricted VAR(𝑝), rather than freely
+relating 𝑦𝑖𝑡to the 𝑛𝑝covariates {𝑦𝑗,𝑡−𝑙}𝑗=1∶𝑛,𝑙=1∶𝑝, the NVAR(𝑝, 1) uses the 𝑛links {𝑎𝑖𝑗}𝑗=1∶𝑛to
+compress this information into the 𝑝covariates 𝑥𝑖,𝑡−𝑙= ∑𝑛
+𝑗=1 𝑎𝑖𝑗𝑦𝑗,𝑡−𝑙, 𝑙= 1 ∶𝑝, and in turn the
+𝑝−1 free parameters in 𝛼determine the importance of different lags of 𝑥𝑖𝑡for the dynamics
+13Note that this transmission is assumed to be uni-directional – the direct link from 𝑖to 𝑗, 𝑎𝑖𝑗, transmits
+innovations from 𝑗to 𝑖– and homogeneous across unit pairs (𝑖, 𝑗) and over time.
+
+
+This Version: 2026-12-03
+14
+of 𝑦𝑖𝑡.14 Conditioning on 𝐴and Σ, we obtain the Least Squares (LS) estimator for 𝛼:̂
+𝛼|(𝐴, Σ) = [
+𝑇
+∑
+𝑡=1
+𝑋′
+𝑡Σ−1𝑋𝑡]
+−1
+[
+𝑇
+∑
+𝑡=1
+𝑋′
+𝑡Σ−1𝑦𝑡] .
+(4)
+As usual, under 𝑒𝑡∼𝑁(0, Σ), it is also the (conditional) Maximum Likelihood (ML) estima-
+tor and the posterior-mean and -mode under a Uniform prior for 𝛼|(𝐴, Σ). We can estimate Σ
+standardly bŷ Σ|(𝐴, 𝛼) =
+1
+𝑇∑𝑇
+𝑡=1 𝑒𝑡𝑒′
+𝑡. Restricting Σ = diag(𝜎2
+1, ..., 𝜎2
+𝑛), we havê 𝜎2
+𝑖|(𝑌, 𝛼, 𝐴) =
+𝑇−1 ∑𝑇
+𝑡=1 𝑒2
+𝑖𝑡. The joint ML estimator (̂𝛼,̂ Σ)|𝐴is the joint posterior mode under Uniform pri-
+ors and can be obtained by iterating on these conditional estimators until convergence (see
+Meng and Rubin, 1993). Mlikota (2026, Section 3) establishes point-identification of 𝛼|𝐴and
+consistency and asymptotic Normality of (̂𝛼,̂ Σ)|𝐴under large 𝑇asymptotics.
+The NVAR(𝑝, 1) can also be written as the linear regression
+𝑦𝑡= 𝐴𝑧𝑡+ 𝑢𝑡,
+or 𝑌= 𝑍𝐴′ + 𝑈,
+(5)
+where 𝑧𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑦𝑡−𝑙=̃ 𝑋𝑡𝛼, and the 𝑇×𝑛matrices 𝑌, 𝑍and 𝑈stack 𝑦𝑡, 𝑧𝑡and 𝑢𝑡along rows,
+respectively. To simplify notation, I suppress the dependence of 𝑧𝑡on 𝛼. In the following, let
+Σ = diag(𝜎2
+1, ..., 𝜎2
+𝑛), and suppose data on a network 𝐵with elements 𝑏𝑖𝑗is available.
+Under independent priors 𝑎𝑖𝑗∼𝑁(𝑏𝑖𝑗, 𝜆−1
+𝑎), we obtain independent Normal conditional
+posteriors for the rows 𝑎𝑖= 𝐴′
+𝑖⋅of 𝐴:
+𝑎𝑖∣(𝑌, 𝛼, Σ, 𝐵, 𝜆𝑎) ∼𝑁(̂𝑎𝑖, 𝜎2
+𝑖̄ 𝑈𝑖) ,̄
+𝑈𝑖= (𝑍′𝑍+ 𝜆𝑎𝜎2
+𝑖𝐼𝑛)
+−1 ,̂
+𝑎𝑖=̄ 𝑈𝑖(𝑍′𝑌⋅𝑖+ 𝜆𝑎𝜎2
+𝑖𝑏𝑖) .
+Their modeŝ 𝑎𝑖are the conditional optimizers of the Least Squares objective function with a
+Ridge-/L2-penalty
+𝑄𝑅
+𝑛,𝑇(𝛼, 𝐴, Σ) = 𝑇log |Σ| +
+𝑇
+∑
+𝑡=1
+(𝑦𝑡−𝐴𝑧𝑡)′ Σ−1 (𝑦𝑡−𝐴𝑧𝑡) + 𝜆𝑎
+𝑛
+∑
+𝑖,𝑗=1
+(𝑎𝑖𝑗−𝑏𝑖𝑗)2 .
+(6)
+As 𝜆𝑎→∞, we impose 𝐴= 𝐵. As 𝜆𝑎→0, we ignore 𝐵and infer 𝐴from the data alone. To
+render (𝛼, 𝐴) jointly identified, I normalize ‖𝛼‖2 = 1 and, if 𝐵= 0, I require the first non-zero
+element of 𝛼to be positive – for 𝐵≠0, the penalty distinguishes (𝛼, 𝐴) from (−𝛼, −𝐴).15
+14Even though 𝔼𝑡−1[𝑦𝑖𝑡] contains the same linear combinations of {𝑦𝑗,𝑡−𝑙}𝑗=1∶𝑛at all lags 𝑙= 1 ∶𝑝, dynam-
+ics at higher horizons ℎare driven by different linear combinations, since higher-order network connections
+accumulate over time.
+15In terms of the implied VAR coefficient-matrices Π𝑙= 𝛼𝑙𝐴, the penalty is 𝜆𝑎‖𝐴−𝐵‖2
+𝐹= ‖𝛼‖−2
+2 𝜆𝑎∑𝑝
+𝑙=1 ‖Π𝑙−
+𝛼𝑙𝐵‖2
+𝐹. Under ‖𝛼‖2 = 1, this is a Ridge-penalty with weight 𝜆𝑎that shrinks the VAR coefficients towards those of
+
+
+This Version: 2026-12-03
+15
+The conditional estimator̂ 𝛼|(𝐴, Σ) then minimizes 𝛼′𝑀𝛼−2𝛼′𝑐over the unit sphere, with
+𝑀= ∑𝑇
+𝑡=1 𝑋′
+𝑡Σ−1𝑋𝑡and 𝑐= ∑𝑇
+𝑡=1 𝑋′
+𝑡Σ−1𝑦𝑡.16 The joint minimizer of 𝑄𝑅
+𝑛,𝑇(𝛼, 𝐴, Σ) is obtained by
+iterating on̂ 𝛼|(𝐴, Σ), {̂𝜎2
+𝑖|(𝐴, 𝛼)}𝑛
+𝑖=1 and {̂𝑎𝑖|(𝛼, Σ)}𝑛
+𝑖=1 until convergence. As 𝑄𝑅
+𝑛,𝑇is not jointly
+convex in (𝛼, 𝐴), the iteration may stop at a point that is not the joint minimizer, so I run
+it from several starting values of 𝛼and keep the solution with the lowest 𝑄𝑅
+𝑛,𝑇. No domain
+restrictions on 𝐴are required because any parameter value (𝛼, 𝐴) can ex-post be rescaled to
+yield 𝑎𝑖𝑗∈[−1, 1] ∀𝑖, 𝑗, so that 𝐴can be interpreted as a network.
+Under independent priors 𝑎𝑖𝑗∼Laplace(𝑏𝑖𝑗, 𝜆−1
+𝑎), the conditional posterior of 𝐴still factor-
+izes across rows but is no longer Normal. Its modê 𝐴|(𝛼, Σ) – the Lasso estimator (Tibshirani,
+1996) – minimizes w.r.t. 𝐴the objective function with a Lasso-/L1-penalty
+𝑄𝐿
+𝑛,𝑇(𝛼, 𝐴, Σ) = 𝑇log |Σ| +
+𝑇
+∑
+𝑡=1
+(𝑦𝑡−𝐴𝑧𝑡)′ Σ−1 (𝑦𝑡−𝐴𝑧𝑡) + 2𝜆𝑎
+𝑛
+∑
+𝑖,𝑗=1
+|𝑎𝑖𝑗−𝑏𝑖𝑗| .
+(7)
+The problem has no closed-form solution:̂ 𝑎𝑖|(𝛼, Σ) minimizes ‖𝑌⋅𝑖−𝑍𝑎𝑖‖2 + 2𝜆𝑎𝜎2
+𝑖∑𝑛
+𝑗=1 |𝑎𝑖𝑗−
+𝑏𝑖𝑗|. In contrast to the Ridge-estimator above,̂ 𝐴|(𝛼, Σ) sets some links exactly equal to their
+prior means 𝑏𝑖𝑗. Under 𝐵= 0, it yields a sparse network. In this case, I normalize ‖𝛼‖1 = 1
+instead of ‖𝛼‖2 = 1, with the same sign convention as above.17 The conditional estimator of
+𝛼then minimizes 𝛼′𝑀𝛼−2𝛼′𝑐over the L1 unit sphere, which amounts to comparing 3𝑝−1
+candidate solutions, one for each sign-pattern in 𝛼. The joint minimizer of 𝑄𝐿
+𝑛,𝑇(𝛼, 𝐴, Σ) is
+again computed by iteration on conditional estimators.
+I refer to the estimators under the Ridge- and Lasso-penalty as NVAR-R and NVAR-L,
+respectively. I select 𝜆𝑎by minimizing the AIC or BIC of Zou et al. (2007, eqs. (2.15)–(2.16)),
+which trade off the fit against the degrees of freedom of the estimator, given by the number
+of links witĥ 𝑎𝑖𝑗≠𝑏𝑖𝑗for NVAR-L and the trace of̂ 𝐴for NVAR-R, in addition to the 𝑝−1 free
+parameters in 𝛼. Section B.2 defines these criteria and the variants I consider.
+an NVAR with network 𝐵and the same 𝛼, whose overall size (∑𝑝
+𝑙=1 ‖𝛼𝑙𝐵‖2
+𝐹)
+1/2 = ‖𝐵‖𝐹does not depend on 𝛼. For
+𝐵= 0, it is the standard Ridge-penalty 𝜆𝑎∑𝑝
+𝑙=1 ‖Π𝑙‖2
+𝐹on the VAR coefficients. Under other normalizations, ‖𝛼‖2
+varies with 𝛼, and therefore the weight of the penalty, 𝜆𝑎‖𝛼‖−2
+2 , and the size of the target, ‖𝛼‖2‖𝐵‖𝐹. For example,
+for 𝐵= 0 under ‖𝛼‖1 = 1, the penalty favors values of 𝛼with a large L2-norm, so that̂ 𝛼is pulled towards
+concentrating all transmission at one lag, as ‖𝛼‖2 ≤‖𝛼‖1 with equality only if 𝛼has a single non-zero element.
+16It is given bŷ 𝛼|(𝐴, Σ) = (𝑀−𝜇𝐼𝑝)
+−1 𝑐, where 𝜇≤𝜆𝑚𝑖𝑛(𝑀) is chosen such that ‖̂𝛼‖2 = 1.
+17In terms of the VAR coefficients, 2𝜆𝑎∑𝑛
+𝑖,𝑗=1 |𝑎𝑖𝑗−𝑏𝑖𝑗| = ‖𝛼‖−1
+1 2𝜆𝑎∑𝑝
+𝑙=1 ∑𝑛
+𝑖,𝑗=1 |(Π𝑙)𝑖𝑗−𝛼𝑙𝑏𝑖𝑗|. Under ‖𝛼‖1 = 1,
+this is a Lasso-penalty with weight 2𝜆𝑎that shrinks the VAR coefficients towards those of an NVAR with network
+𝐵and the same 𝛼, whose overall size ∑𝑝
+𝑙=1 ∑𝑛
+𝑖,𝑗=1 |𝛼𝑙𝑏𝑖𝑗| = ∑𝑛
+𝑖,𝑗=1 |𝑏𝑖𝑗| does not depend on 𝛼, analogously to the
+Ridge case.
+
+
+This Version: 2026-12-03
+16
+Figure 1: Screeplot of Sectoral IP Growth
+Notes: The figure shows the share of the total variance of sectoral IP growth (in %) that is accounted for by the 𝑘-th largest eigenvalue 𝜆𝑘
+of its sample covariance matrix, 100 𝜆𝑘/ ∑𝑛
+𝑗=1 𝜆𝑗, for 𝑘= 1, ..., 10. The covariance matrix is computed for the 𝑛= 117 demeaned series over
+February 1984 – December 2014, the estimation sample of the forecasting exercise.
+5
+Applications
+I use the NVAR to estimate the bilateral links that rationalize output growth dynamics across
+US sectors and OECD countries. Throughout, I use network data only to analyze my estimated
+network; in the estimation itself, I set 𝐵= 0.
+5.1
+Output-Dynamics Across US Sectors
+I take sectoral data from Mlikota (2026), where I update the data constructed in Foerster et al.
+(2011). It features monthly Industrial Production (IP) growth over January 1984 - December
+2019 across 117 US mining, utilities and manufacturing sectors provided by the Federal Reserve
+Board as well as yearly input-output tables provided by the Bureau of Economic Analysis
+(BEA).
+Fig. 1 shows the empirical screeplot of sectoral IP growth. The absence of a clear separation
+of eigenvalues points to the presence of weak factors.
+I conduct a forecasting exercise to validate the NVAR-R and NVAR-L models and the dif-
+ferent information criteria available for selecting the degree of shrinkage 𝜆𝑎. I estimate the
+models on all but the last 60 months of data, which I set apart to evaluate the forecasts. I fit
+the models only once, for the first forecasting origin, and then re-use the estimated parameters
+to update the forecasts using the expanding window. This results in 𝑇≤370 time periods and
+𝑛𝑇≈43, 000 observations (depending on the lag lengths) available to estimate 𝑛2 = 13, 689
+links. I consider 𝑝= 1 ∶4 for both NVAR models, which further reduces the number of obser-
+vations available. For comparisons, I also estimate a DFM as well as a principal-components
+
+
+This Version: 2026-12-03
+17
+Cross-Section
+Aggregate
+Figure 2: Forecasting Sectoral & Aggregate IP Growth
+Notes: The figure shows the change in the MSE of each model’s forecasts relative to the MSE of the unconditional-mean forecast (dashed line)
+at horizons of 1 to 6 months. The left panel refers to the 𝑛= 117 sectoral series, with MSEs averaged across sectors. The right panel refers
+to aggregate IP growth. For each model, the figure shows the specification with the lowest MSE at the first horizon, indicated in the legend
+by the lag length 𝑝, the number of factors 𝑟and the criterion that selects 𝜆𝑎.
+(PC) factor model (stated in the Appendix). I consider 𝑟= 1 ∶4 factors for both and fit a
+VAR(𝑝) with 𝑝= 1 ∶4 lags to forecast the factors and, in turn, the observables. In addition
+to the sectoral series, I also forecast aggregate IP growth, constructed as the output-weighted
+average of sectoral IP growth,18 for which I also consider ARMA(𝑝, 𝑞) processes with 𝑝= 0 ∶6
+and 𝑞= 0 ∶4.
+Fig. 2 shows the results. The y-axis in both plots shows the average Mean Squared Er-
+ror (MSE) across forecasting origins relative to an unconditional-mean forecast. The left plot
+considers forecasts of the sectoral series and shows the average MSE across sectors, while the
+right plot shows the MSE when forecasting aggregate IP growth. For each model – NVAR-R,
+NVAR-L, DFM and PC –, the plots show the best-performing model specification, defined as
+the one that minimizes the (average) MSE at the first horizon. Sectoral IP growth seems to be
+forecastable only at the first horizon, at which NVAR-L reduces the MSE relative to the un-
+conditional mean by about 4%, while the other three models reduce it by 1.5–2.3%. The models
+lead to larger forecasting gains for aggregate IP growth. Again NVAR-L outperforms all other
+models at the first horizon, leading to a MSE reduction of 24%, while this number is 19–21% for
+NVAR-R, DFM and PC and 14% for the best-performing ARMA process. At longer horizons,
+the NVAR models lose this advantage: the DFM beats the better of the two NVAR models by
+5–6 pp at horizons 2, 4 and 5, and the ARMA process does so by 4–7 pp at horizons 4 to 6.
+Long and Plosser (1983) derive an NVAR(1, 1) process for sectoral output and prices in an
+RBC production economy with a one-period delay in input-output conversion, which trans-
+18I use the Federal Reserve’s IP weights of December 2014, the first forecasting origin and the end of the
+estimation sample.
+
+
+This Version: 2026-12-03
+18
+Table 1: Sectoral Output Dynamics: Estimated Links & the Input-Output Network
+Regressions of̂ 𝑎𝑖𝑗on 𝑎𝐼𝑂
+𝑖𝑗
+Equivalent Regressions with Binarized Links
+Optimal-Forecast
+Model
+𝜆𝑎Halved
+Optimal-Forecast
+Model
+𝜆𝑎Halved
+AIC0, 𝑝= 1
+𝜆𝑎= 23, 𝑝= 1
+AIC0, 𝑝= 1
+𝜆𝑎= 23, 𝑝= 1
+Links
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+Constant
+0.002∗∗∗
+0.018∗∗∗
+0.004∗∗∗
+0.013∗∗∗
+0.036∗∗∗
+0.329∗∗∗
+0.050∗∗∗
+0.183∗∗∗
+(0.000)
+(0.001)
+(0.000)
+(0.001)
+(0.003)
+(0.025)
+(0.005)
+(0.017)
+IO link
+0.022∗∗∗
+0.146∗∗
+0.031∗∗∗
+0.125∗∗
+0.053∗∗∗
+0.309∗∗∗
+0.099∗∗∗
+0.333∗∗∗
+(0.008)
+(0.076)
+(0.014)
+(0.066)
+(0.012)
+(0.070)
+(0.017)
+(0.053)
+𝑁
+13572
+1527
+13572
+3733
+13572
+1527
+13572
+3733
+𝑅2
+0.001
+0.005
+0.000
+0.002
+0.002
+0.009
+0.002
+0.008
+Notes: The table reports OLS regressions of the off-diagonal links of the NVAR-L estimated for sectoral IP growth on a constant and
+the corresponding links of the input-output network. Columns 1–4 use the links themselves,̂ 𝑎𝑖𝑗and 𝑎𝐼𝑂
+𝑖𝑗. Columns 5–8 use binarized
+links,̂ 𝑏𝑖𝑗= sign(̂𝑎𝑖𝑗)𝟏
+{
+|̂𝑎𝑖𝑗| ≥0.01
+}
+and 𝟏
+{
+𝑎𝐼𝑂
+𝑖𝑗≥0.01
+}
+. In all columns,̂ 𝐴is rescaled such that max𝑖𝑗|̂𝑎𝑖𝑗| = 0.99 (before binarizing).
+Columns 1–2 and 5–6 refer to the NVAR-L that is ex-post optimal for forecasting sectoral dynamics. Columns 3–4 and 7–8 refer to an
+NVAR-L with the same 𝑝and with 𝜆𝑎cut in half. Within each pair of columns, the left regression uses all links, the right one only the
+links with |̂𝑎𝑖𝑗| ≥0.01, for whicĥ 𝑏𝑖𝑗= ±1. The parentheses show heteroskedasticity-robust (HC1) standard errors. ∗∗∗, ∗∗and ∗denote
+significance at the 5%, 10% and 15% level, respectively, based on two-sided 𝑡-tests with these standard errors and 𝑁−2 degrees of
+freedom.
+lates into an NVAR(1, 1) for output growth and inflation when coupled with a difference-
+stationary sectoral productivity process. In Mlikota (2026), I extend this to an NVAR(𝑝, 1) by
+assuming that inputs purchased in the past 𝑝periods are imperfectly substitutable in produc-
+tion. In this structural model, the 𝐴that drives sectoral dynamics is the production network
+of the US economy.
+Table 1 compares the off-diagonal links estimated by the NVAR-L to rationalize sectoral IP
+dynamics to those from the empirical input-output table from 1997, the year used in Foerster
+et al. (2011) and Mlikota (2026). The first four columns refer to the links as they are, while
+the last columns refer to binarized links. In each of those two blocks, the first two columns
+consider the links estimated by the model that optimizes sectoral forecasts, as depicted in the
+left panel of Fig. 2, once using all links, once restricting attention to non-zero estimated links,19
+while the remaining two columns reduce 𝜆𝑎to half of the value that optimizes forecasts, which
+leads to a denser network than is optimal for forecasting. Across all these specifications, the
+estimated links exhibit a statistically significant, positive relationship to the empirical produc-
+tion network, though the relationship seems rather weak, as judged by coefficients’ values and
+the 𝑅2. Cutting 𝜆𝑎in half tends to increase the coefficients. Restricting attention to non-zero
+estimated links increases 𝑅2 by a factor of four to five, though it leaves it at extremely low
+19Table A-1 confirm similar findings departing from the NVAR-L model that optimizes aggregate forecasts.
+
+
+This Version: 2026-12-03
+19
+Screeplot
+Cross-Sectional Forecasts
+Figure 3: Cross-Country IP Growth: Screeplot and Forecasts
+Notes: The left panel shows the share of the total variance of IP growth across countries (in %) that is accounted for by the 𝑘-th largest
+eigenvalue 𝜆𝑘of its sample covariance matrix, 100 𝜆𝑘/ ∑𝑛
+𝑗=1 𝜆𝑗, for 𝑘= 1, ..., 10. The covariance matrix is computed for the 𝑛= 34 demeaned
+series over February 2001 – December 2016, the estimation sample of the forecasting exercise. The right panel shows the change in the
+MSE of each model’s forecasts relative to the MSE of the unconditional-mean forecast (dashed line) at horizons of 1 to 6 months, with MSEs
+averaged across countries. For each model, it shows the specification with the lowest MSE at the first horizon, indicated in the legend by the
+lag length 𝑝, the number of factors 𝑟and the criterion that selects 𝜆𝑎.
+levels.
+5.2
+Output-Dynamics Across Countries
+Next, I investigate monthly IP growth dynamics across OECD-member countries, -applicants
+and -partners over January 2001 - December 2019.20 I obtain the seasonally adjusted series
+in levels from the IMF’s IFS database and compute month-on-month growth rates as log-
+differences. Also, I delete countries with missings, which yields a dataset with 𝑛= 34 ob-
+servations. For this shorter dataset, I set 36 months apart for forecasting evaluation. This then
+results in 𝑇≤190 and 𝑛𝑇≈6450 observations (depending on the lag lengths) available to
+estimate 𝑛2 = 1156 links.
+The left panel of Fig. 3 shows the screeplot. As for sectoral data, it again points to weak
+factors. Repeating the forecasting exercise from above, the right panel shows the models’
+forecasting performance as evidenced by the average MSE across countries and forecasting
+origins. Again the series seems to be forecastable only one month ahead. Here, NVAR-L and
+NVAR-R reduce the first-horizon MSE by 14.5% and 13.8%, respectively, compared to 4.9% for
+the DFM and 2.1% for PC.
+Table 2 regresses the links estimated by the NVAR-L based on cross-country IP growth
+dynamics on a few dyadic cross-country variables: 𝑖’s imports from 𝑗as a share of its GDP, the
+Foreign Direct Investments (FDI) from 𝑗to 𝑖relative to the latter’s GDP, the volatility of the
+exchange rate between currencies of country 𝑖and 𝑗, and a binary link that indicates whether
+20As of August 2024, this includes 45 countries. On top of 34 OECD members, there are 8 applicants (Argentina,
+Brazil, Bulgaria, Croatia, Indonesia, Peru, Romania and Thailand) and 3 partners (China, India, South Africa).
+
+
+This Version: 2026-12-03
+20
+Table 2: Cross-Country Output Dynamics: Estimated & Empirical Links
+Regressions of̂ 𝑎𝑖𝑗on Empirical Links
+Equivalent Regressions with Binarized Links
+Optimal-Forecast
+Model
+𝜆𝑎Halved
+Optimal-Forecast
+Model
+𝜆𝑎Halved
+AIC, 𝑝= 3
+𝜆𝑎= 2, 𝑝= 3
+AIC, 𝑝= 3
+𝜆𝑎= 2, 𝑝= 3
+Links
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+Constant
+0.017∗∗∗
+0.037∗∗∗
+0.013∗∗∗
+0.021∗∗∗
+0.178∗∗∗
+0.344∗∗∗
+0.148∗∗∗
+0.219∗∗∗
+(0.004)
+(0.008)
+(0.005)
+(0.007)
+(0.032)
+(0.062)
+(0.037)
+(0.056)
+IM-Share
+0.284∗∗
+0.700∗∗∗
+0.410∗∗∗
+0.699∗∗∗
+−0.034
+0.022
+0.030
+0.064
+(0.146)
+(0.279)
+(0.160)
+(0.244)
+(0.052)
+(0.110)
+(0.063)
+(0.091)
+FDI
+−0.006
+0.002
+0.210
+0.203
+0.116
+0.221
+0.048
+0.044
+(0.036)
+(0.079)
+(0.147)
+(0.147)
+(0.118)
+(0.203)
+(0.150)
+(0.190)
+FX vol.
+0.135∗∗∗
+0.168∗∗∗
+0.123∗∗∗
+0.139∗∗∗
+0.119∗∗∗
+0.170∗∗∗
+0.074
+0.081
+(0.053)
+(0.078)
+(0.055)
+(0.071)
+(0.048)
+(0.086)
+(0.057)
+(0.080)
+Peg
+−0.005
+−0.015
+−0.004
+−0.009
+−0.050
+−0.128
+−0.004
+−0.028
+(0.007)
+(0.013)
+(0.008)
+(0.011)
+(0.054)
+(0.101)
+(0.063)
+(0.088)
+𝑁
+1122
+590
+1122
+792
+1122
+590
+1122
+792
+𝑅2
+0.011
+0.024
+0.016
+0.023
+0.010
+0.016
+0.002
+0.002
+Notes: The table reports OLS regressions of the off-diagonal links of the NVAR-L estimated for cross-country IP growth on a constant
+and the corresponding links of four networks: 𝑖’s imports from 𝑗relative to 𝑖’s GDP (IM-Share), FDI from 𝑗to 𝑖relative to 𝑖’s GDP
+(FDI), the volatility of their bilateral exchange rate (FX vol.), and a dummy indicating whether this volatility is below 1% (Peg).
+Columns 1–4 use the links themselves. Columns 5–8 use binarized links:̂ 𝑏𝑖𝑗= sign(̂𝑎𝑖𝑗)𝟏
+{
+|̂𝑎𝑖𝑗| ≥0.01
+}
+, and each network link is
+replaced by its sign if it is at least 0.01 in absolute value and by zero otherwise, except that FX vol. is replaced by 𝟏{FX vol. ≥0.05}. In
+all columns,̂ 𝐴is rescaled such that max𝑖𝑗|̂𝑎𝑖𝑗| = 0.99 (before binarizing). Columns 1–2 and 5–6 refer to the NVAR-L that is ex-post
+optimal for forecasting cross-country dynamics. Columns 3–4 and 7–8 refer to an NVAR-L with the same 𝑝and 𝜆𝑎cut in half. Within
+each pair of columns, the left regression uses all links, the right one only the links with |̂𝑎𝑖𝑗| ≥0.01, for whicĥ 𝑏𝑖𝑗= ±1. The
+parentheses show heteroskedasticity-robust (HC1) standard errors. ∗∗∗, ∗∗and ∗denote significance at the 5%, 10% and 15% level,
+respectively, based on two-sided 𝑡-tests with these standard errors and 𝑁−5 degrees of freedom.
+the exchange rate volatility is below 1% (“peg-dummy"). As in Table 1, the columns distin-
+guish regression specifications that use (non-)binarized and/or non-zero links and consider
+the optimal-forecast model vs a half-𝜆𝑎variant. In most of these specifications, the estimated
+network shows a statistically significant, positive relation to exchange rate volatility. The non-
+binarized links also show a statistically significant, positive relation to import shares. As in
+Table 1, the 𝑅2 is generally low, though it increases when restricting attention to non-zero
+estimated links. The optimal-forecast model already features a very low 𝜆𝑎= 5.8. Cutting it
+in half does not alter the non-binarized-link regressions much, while it deteriorates the fit of
+the regressions that use binarized links.
+6
+Conclusion
+In this paper, I rationalize the strength and type of factors behind cross-sectional processes
+by assuming that dynamics are generated by innovation transmission along bilateral links
+
+
+This Version: 2026-12-03
+21
+among cross-sectional units. Under lagged transmissions, I show how we can estimate factors
+regardless of their strength by estimating the links relevant for dynamics.
+More work is needed to explore the extent to which the NVAR can improve upon the
+performance of alternative dimensionality-reduction techniques. Its application to very high-
+dimensional processes would benefit from refinements of the crude shrinkage priors that I
+consider in this paper.
+References
+Ahrens, A. and A. Bhattacharjee (2015): “Two-Step Lasso Estimation of the Spatial Weights
+Matrix,” Econometrics, 3, 128–155.
+Anatolyev, S. and A. Mikusheva (2022): “Factor models with many assets: Strong factors,
+weak factors, and the two-pass procedure,” Journal of Econometrics, 229, 103–126.
+Anderson, T. W. and H. Rubin (1956): “Statistical Inference in Factor Analysis,” in Proceedings
+of the Third Berkeley Symposium on Mathematical Statistics and Probability, ed. by J. Neyman,
+Berkeley: University of California Press, vol. 5, 111–150.
+Ando, T. and J. Bai (2017): “Clustering Huge Number of Financial Time Series: A Panel Data
+Approach With High-Dimensional Predictors and Factor Structures,” Journal of the Ameri-
+can Statistical Association, 112, 1182–1198.
+Bai, J. and S. Ng (2002): “Determining the Number of Factors in Approximate Factor Models,”
+Econometrica, 70, 191–221.
+——— (2023): “Approximate factor models with weaker loadings,” Journal of Econometrics, 235,
+1893–1916.
+Bailey, N., G. Kapetanios, and M. H. Pesaran (2021): “Measurement of factor strength:
+Theory and practice,” Journal of Applied Econometrics, 36, 587–613.
+Barigozzi, M. and C. Brownlees (2019): “NETS: Network Estimation for Time Series,” Jour-
+nal of Applied Econometrics, 34, 347–364.
+Barigozzi, M., G. Cavaliere, and G. Moramarco (2025): “Factor Network Autoregressions,”
+Journal of Business & Economic Statistics, 1–14.
+Basak, A. and M. Rudelson (2021): “Sharp transition of the invertibility of the adjacency
+matrices of sparse random graphs,” Probability Theory and Related Fields, 180, 233–308.
+Bańbura, M. and M. Modugno (2014): “Maximum Likelihood Estimation of Factor Models
+on Datasets with Arbitrary Pattern of Missing Data,” Journal of Applied Econometrics, 29,
+133–160.
+Box, G. E. P. and G. C. Tiao (1977): “A canonical analysis of multiple time series,” Biometrika,
+64, 355–365.
+Bramoullé, Y., H. Djebbari, and B. Fortin (2009): “Identification of peer effects through
+social networks,” Journal of Econometrics, 150, 41–55.
+Businger, P. and G. H. Golub (1965): “Linear least squares solutions by householder trans-
+formations,” Numerische Mathematik, 7, 269–276.
+
+
+This Version: 2026-12-03
+22
+Cai, T. T., Z. Ma, and Y. Wu (2013): “Sparse PCA: Optimal rates and adaptive estimation,” The
+Annals of Statistics, 41, 3074–3110.
+Carvalho, C. M., J. Chang, J. E. Lucas, J. R. Nevins, Q. Wang, and M. West (2008): “High-
+Dimensional Sparse Factor Modeling: Applications in Gene Expression Genomics,” Journal
+of the American Statistical Association, 103, 1438–1456.
+Cesa-Bianchi, A. and A. Ferrero (2021): “The transmission of Keynesian supply shocks,”
+Manuscript, Bank of England.
+Chamberlain, G. and M. Rothschild (1983): “Arbitrage, Factor Structure, and Mean-
+Variance Analysis on Large Asset Markets,” Econometrica, 51, 1281–1304.
+Chudik, A. and M. H. Pesaran (2011): “Infinite-dimensional VARs and factor models,” Journal
+of Econometrics, 163, 4–22.
+——— (2013): “Econometric analysis of high dimensional VARs featuring a dominant unit,”
+Econometric Reviews, 32, 592–649.
+Chudik, A., M. H. Pesaran, and E. Tosetti (2011): “Weak and strong cross-section depen-
+dence and estimation of large panels,” The Econometrics Journal, 14, C45–C90.
+De Mol, C., D. Giannone, and L. Reichlin (2008): “Forecasting using a large number of
+predictors: Is Bayesian shrinkage a valid alternative to principal components?” Journal of
+Econometrics, 146, 318–328.
+de Paula, A., I. Rasul, and P. C. L. Souza (2025): “Identifying Network Ties from Panel Data:
+Theory and an Application to Tax Competition,” Review of Economic Studies, 92, 2691–2729.
+Efron, B., T. Hastie, I. Johnstone, and R. Tibshirani (2004): “Least angle regression,” The
+Annals of Statistics, 32, 407–499.
+Elhorst, J. P. (2012): “Dynamic spatial panels: models, methods, and inferences,” Journal of
+Geographical Systems, 14, 5–28.
+Foerster, A. T., P.-D. G. Sarte, and M. W. Watson (2011): “Sectoral versus Aggregate Shocks:
+A Structural Factor Analysis of Industrial Production,” Journal of Political Economy, 119, 1–
+38.
+Forni, M. and M. Lippi (2001): “The Generalized Dynamic Factor Model: Representation The-
+ory,” Econometric Theory, 17, 1113–1141.
+Freyaldenhoven, S. (2022): “Factor models with local factors — Determining the number of
+relevant factors,” Journal of Econometrics, 229, 80–102.
+——— (2026): “Identification through sparsity in factor models: The l1-rotation criterion,”
+Quantitative Economics, 17, 461–496.
+Friedman, J., T. Hastie, and R. Tibshirani (2010): “Regularization Paths for Generalized
+Linear Models via Coordinate Descent,” Journal of Statistical Software, 33, 1–22.
+Geweke, J. (1984): “Inference and causality in economic time series models,” in Handbook of
+Econometrics, ed. by Z. Griliches and M. D. Intriligator, Elsevier, vol. 2, 1101–1144.
+Geweke, J. and G. Zhou (1996): “Measuring the Pricing Error of the Arbitrage Pricing Theory,”
+Review of Financial Studies, 9, 557–587.
+Goreinov, S., E. Tyrtyshnikov, and N. Zamarashkin (1997): “A theory of pseudoskeleton
+approximations,” Linear Algebra and its Applications, 261, 1–21.
+
+
+This Version: 2026-12-03
+23
+Gu, M. and S. C. Eisenstat (1996): “Efficient Algorithms for Computing a Strong Rank-
+Revealing QR Factorization,” SIAM Journal on Scientific Computing, 17, 848–869.
+Hastie, T., R. Tibshirani, and M. Wainwright (2015): Statistical Learning with Sparsity: The
+Lasso and Generalizations, no. 143 in Monographs on Statistics and Applied Probability, Boca
+Raton: CRC Press.
+Horn, R. A. and C. R. Johnson (2013): Matrix Analysis, Cambridge: Cambridge University
+Press, 2 ed.
+Horvath, M. (1998): “Cyclicality and Sectoral Linkages: Aggregate Fluctuations from Inde-
+pendent Sectoral Shocks,” Review of Economic Dynamics, 1, 781–808.
+Hurvich, C. M. and C.-L. Tsai (1989): “Regression and time series model selection in small
+samples,” Biometrika, 76, 297–307.
+Johnstone, I. M. and A. Y. Lu (2009): “On Consistency and Sparsity for Principal Components
+Analysis in High Dimensions,” Journal of the American Statistical Association, 104, 682–693.
+Kaufmann, S. and C. Schumacher (2017): “Identifying relevant and irrelevant variables in
+sparse factor models,” Journal of Applied Econometrics, 32, 1123–1144.
+——— (2019): “Bayesian estimation of sparse dynamic factor models with order-independent
+and ex-post mode identification,” Journal of Econometrics, 210, 116–134.
+Kleibergen, F. (2009): “Tests of risk premia in linear factor models,” Journal of Econometrics,
+149, 149–173.
+Korniotis, G. M. (2010): “Estimating Panel Models With Internal and External Habit Forma-
+tion,” Journal of Business & Economic Statistics, 28, 145–158.
+Krisztin, T. and P. Piribauer (2023): “A Bayesian approach for the estimation of weight
+matrices in spatial autoregressive models,” Spatial Economic Analysis, 18, 44–63.
+Lam, C. and P. C. Souza (2020): “Estimation and Selection of Spatial Weight Matrix in a Spatial
+Lag Model,” Journal of Business & Economic Statistics, 38, 693–710.
+Lam, C., Q. Yao, and N. Bathia (2011): “Estimation of latent factors for high-dimensional time
+series,” Biometrika, 98, 901–918.
+Lee, L.-f. (2007): “Identification and estimation of econometric models with group interactions,
+contextual factors and fixed effects,” Journal of Econometrics, 140, 333–374.
+Lee, L.-f. and J. Yu (2010): “Estimation of Spatial Panels,” Foundations and Trends in Economet-
+rics, 4, 1–164.
+Lettau, M. and M. Pelger (2020): “Estimating latent asset-pricing factors,” Journal of Econo-
+metrics, 218, 1–31.
+Litterman, R. B. (1986): “Forecasting with Bayesian Vector Autoregressions: Five Years of
+Experience,” Journal of Business & Economic Statistics, 4, 25–38.
+Long, Jr., J. B. and C. I. Plosser (1983): “Real Business Cycles,” Journal of Political Economy,
+91, 39–69.
+Manski, C. F. (1993): “Identification of Endogenous Social Effects: The Reflection Problem,”
+The Review of Economic Studies, 60, 531.
+Maung, K. (2022): “Large Network Autoregressions with Unknown Adjacency Matrix,”
+Manuscript, University of Rochester.
+
+
+This Version: 2026-12-03
+24
+Meng, X.-L. and D. B. Rubin (1993): “Maximum Likelihood Estimation via the ECM Algo-
+rithm: A General Framework,” Biometrika, 80, 267–278.
+Mlikota, M. (2026): “Dynamic Innovation Transmission Through Networks: Theory, Large
+T-Inference, and Business Cycles by Lagged Input-Output Conversion,” arXiv:2211.13610.
+Moench, E., S. Ng, and S. Potter (2013): “Dynamic Hierarchical Factor Models,” The Review
+of Economics and Statistics, 95, 1811–1817.
+Onatski, A. (2012): “Asymptotics of the principal components estimator of large factor models
+with weakly influential factors,” Journal of Econometrics, 168, 244–258.
+Pesaran, M. H. (2006): “Estimation and Inference in Large Heterogeneous Panels with a Mul-
+tifactor Error Structure,” Econometrica, 74, 967–1012.
+Pesaran, M. H., T. Schuermann, and S. M. Weiner (2004): “Modeling Regional Interdepen-
+dencies Using a Global Error-Correcting Macroeconometric Model,” Journal of Business &
+Economic Statistics, 22, 129–162.
+Pesaran, M. H. and C. F. Yang (2020): “Econometric analysis of production networks with
+dominant units,” Journal of Econometrics, 219, 507–541.
+Peña, D. and G. E. P. Box (1987): “Identifying a Simplifying Structure in Time Series,” Journal
+of the American Statistical Association, 82, 836–843.
+Reinsel, G. (1983): “Some results on multivariate autoregressive index models,” Biometrika,
+70, 145–156.
+Schennach, S. M. (2018): “Long Memory via Networking,” Econometrica, 86, 2221–2248.
+Sims, C. A. (1981): “An Autoregressive Index Model for the U.S., 1948-1975,” in Large-Scale
+Macro-Econometric Models, Amsterdam: North-Holland, 283–327.
+Stock, J. H. and M. W. Watson (1998): “Diffusion Indexes,” NBER Working Paper No. 6702.
+——— (2002): “Forecasting Using Principal Components From a Large Number of Predictors,”
+Journal of the American Statistical Association, 97, 1167–1179.
+Tibshirani, R. (1996): “Regression Shrinkage and Selection Via the Lasso,” Journal of the Royal
+Statistical Society Series B: Statistical Methodology, 58, 267–288.
+Tibshirani, R., J. Bien, J. Friedman, T. Hastie, N. Simon, J. Taylor, and R. J. Tibshirani
+(2012): “Strong Rules for Discarding Predictors in Lasso-Type Problems,” Journal of the Royal
+Statistical Society Series B: Statistical Methodology, 74, 245–266.
+Uematsu, Y. and T. Yamagata (2023): “Estimation of Sparsity-Induced Weak Factor Models,”
+Journal of Business & Economic Statistics, 41, 213–227.
+Velu, R. P., G. C. Reinsel, and D. W. Wichern (1986): “Reduced rank models for multiple
+time series,” Biometrika, 73, 105–118.
+West, M. (2003): “Bayesian Factor Regression Models in the “Large p, Small n” Paradigm,” in
+Bayesian Statistics 7, ed. by J. M. Bernardo, M. J. Bayarri, J. O. Berger, A. P. Dawid, D. Heck-
+erman, A. F. M. Smith, and M. West, Oxford: Oxford University Press, 723–732.
+Zhu, X., R. Pan, G. Li, Y. Liu, and H. Wang (2017): “Network vector autoregression,” The
+Annals of Statistics, 45, 1096–1123.
+Zou, H., T. Hastie, and R. Tibshirani (2007): “On the “degrees of freedom” of the lasso,” The
+Annals of Statistics, 35, 2173–2192.
+
+
+This Version: 2026-12-03
+25
+A
+NVAR: Properties
+A.1
+NVAR to DFM
+Proof of Proposition 1: Given 𝑟= rank(𝐴), we can find 𝑛× 𝑟and 𝑟× 𝑛full-rank matrices 𝐵
+and 𝐶s.t. 𝐴= 𝐵𝐶. In turn, the NVAR(𝑝, 1) from Eq. (1) can be trivially written as Eq. (3). ■
+Remark 6 (NVAR Specification Testing). Proposition 1 shows that under an NVAR(𝑝, 1), col(Λ) =
+col(𝐴) must hold. Thus, it proposes a test to determine whether a cross-sectional series 𝑦𝑡indeed
+follows an NVAR(𝑝, 1) for a given, observed 𝐴: first estimate a DFM (e.g. by principal components),
+then regress each loading column on the columns of 𝐴and investigate the fit.
+Lemma 1 (Stationarity of NVAR(𝑝, 1)). Let 𝑦𝑡evolve as in Eq. (1) with 𝑒𝑡∼𝑊𝑁(0, Σ) and
+𝔼[𝑒𝑡𝑦′
+𝑡−𝑙] = 0 for 𝑙≥1.
+(i) If 𝛼≠0, then ‖𝛼‖1 𝜌(𝐴) < 1 implies stationarity.
+(ii) If 𝛼𝑝≠0, then stationarity implies |𝜆𝑖| < 1/|𝛼𝑝| for all eigenvalues 𝜆𝑖of 𝐴.
+Proof of Lemma 1:
+Write 𝛼(𝑧) = ∑𝑝
+𝑙=1 𝛼𝑙𝑧𝑙. The process 𝑦𝑡is stationary if and only if
+det(𝐼𝑛−𝛼(𝑧)𝐴) = ∏𝑛
+𝑖=1(1 −𝛼(𝑧)𝜆𝑖) ≠0 for all complex 𝑧with |𝑧| ≤1.
+(i) It suffices that |𝛼(𝑧)𝜆𝑖| < 1 for all 𝑖and all |𝑧| ≤1. For |𝑧| ≤1, |𝛼(𝑧)| ≤∑𝑝
+𝑙=1 |𝛼𝑙| |𝑧|𝑙≤‖𝛼‖1,
+and |𝜆𝑖| ≤𝜌(𝐴), so that |𝛼(𝑧)𝜆𝑖| ≤‖𝛼‖1 𝜌(𝐴) < 1.
+(ii) We have 𝑔𝑖(𝑧) = 1 −𝜆𝑖𝛼(𝑧) ≠0 for all |𝑧| ≤1 and all 𝑖. Fix 𝑖. If 𝜆𝑖= 0 there is nothing
+to prove. Otherwise 𝑔𝑖is a polynomial of degree 𝑝with leading coefficient −𝜆𝑖𝛼𝑝≠0, and
+𝑔𝑖(0) = 1. Write 𝑔𝑖(𝑧) = −𝜆𝑖𝛼𝑝∏𝑝
+𝑘=1(𝑧−𝑧𝑘) with roots 𝑧1, … , 𝑧𝑝. Evaluating at 𝑧= 0 gives
+1 = −𝜆𝑖𝛼𝑝(−1)𝑝∏𝑝
+𝑘=1 𝑧𝑘, so that ∏𝑝
+𝑘=1 |𝑧𝑘| = (|𝜆𝑖| |𝛼𝑝|)−1. By the root condition, |𝑧𝑘| > 1 for
+every 𝑘, hence ∏𝑘|𝑧𝑘| > 1 and |𝜆𝑖| |𝛼𝑝| < 1. ■
+Lemma 2. Let 𝐵, 𝐵0 and 𝐸be symmetric 𝑛× 𝑛matrices. It holds that
+(i) 𝐵⪰𝐵0 ⇒𝜆𝑗(𝐵) ≥𝜆𝑗(𝐵0) ∀𝑗.
+(ii) 𝜆𝑗(𝐵0 + 𝐸) ≤𝜆𝑗(𝐵0) + 𝜆1(𝐸) ∀𝑗.
+Proof: Horn and Johnson (2013, Corollaries 4.3.12 and 4.3.15). Note that they order eigenval-
+ues increasingly. ■
+Lemma 2(i) says that adding a positive semidefinite matrix can only raise every eigenvalue.
+Lemma 2(ii) says that it raises none of them by more than its own largest eigenvalue.
+
+
+This Version: 2026-12-03
+26
+Lemma 3. Let 𝐴be an 𝑛× 𝑛matrix. It holds that
+(i) ‖𝐴‖2 ≤‖𝐴‖1‖𝐴‖∞.
+(ii) if 𝐴≥0, then 𝜌(𝐴) ≥min𝑖∑𝑛
+𝑗=1 𝑎𝑖𝑗.
+Proof: Horn and Johnson (2013, Problem 5.6.P21, Theorem 8.1.22). ■
+Proof of Propositions 2(i) and 2(ii): Write 𝑦𝑡= 𝐴𝑥𝑡+ 𝑒𝑡for 𝑥𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑦𝑡−𝑙, and define
+Ω = 𝐴Σ𝑥𝐴′. By stationarity, we have Σ𝑦= Ω + Σ. We can write
+Ω = 𝑄diag(𝜇1, ..., 𝜇𝑛)𝑄′ ,
+𝜇1 ≥... ≥𝜇𝑛≥0 ,
+𝑄′𝑄= 𝐼𝑛,
+where 𝜇𝑗= 𝜆𝑗(Ω), 𝑗= 1 ∶𝑛are the eigenvalues of Ω. Then Σ𝑦= 𝑄(diag(𝜇) + 𝜎2𝐼𝑛)𝑄′, so that
+𝜆𝑗(Σ𝑦) = 𝜎2 + 𝜇𝑗, 𝑗= 1 ∶𝑛.
+I now characterize 𝜇. First, note that Σ𝑥is p.d. To see this, let 𝑙0 be the smallest lag with 𝛼𝑙0 ≠
+0 and split 𝑥𝑡= 𝛼𝑙0𝑒𝑡−𝑙0 + (𝛼𝑙0𝐴𝑥𝑡−𝑙0 + ∑𝑙>𝑙0 𝛼𝑙𝑦𝑡−𝑙). The bracket depends only on 𝑒𝑡−𝑙0−1, 𝑒𝑡−𝑙0−2,
+etc., so it is uncorrelated with 𝑒𝑡−𝑙0 and therefore Σ𝑥= 𝛼2
+𝑙0Σ + 𝕍[bracket] ⪰𝛼2
+𝑙0𝜎2𝐼𝑛≻0. Note
+that this implies 𝜆𝑚𝑖𝑛(Σ𝑥) ≥𝛼2
+𝑙0𝜎2 by Lemma 2(i). Second, writing Ω = (𝐴Σ1/2
+𝑥)(𝐴Σ1/2
+𝑥)′ with
+Σ1/2
+𝑥
+non-singular, the rank of Ω equals the rank of 𝐴Σ1/2
+𝑥, which equals rank(𝐴) = 𝑟. A p.s.d.
+matrix of rank 𝑟has exactly 𝑟positive and 𝑛−𝑟zero eigenvalues. Thus, 𝜇1, ..., 𝜇𝑟> 0 and
+𝜇𝑟+1, ..., 𝜇𝑛= 0, so that 𝜆𝑗(Σ𝑦) > 𝜎2 for 𝑗≤𝑟and 𝜆𝑗(Σ𝑦) = 𝜎2 for 𝑗> 𝑟.
+We have 𝜆𝑚𝑖𝑛(Σ𝑥)𝐼𝑛⪯Σ𝑥⪯𝜆𝑚𝑎𝑥(Σ𝑥)𝐼𝑛. Pre- and post-multiplying by 𝐴and 𝐴′, respectively,
+yields 𝜆𝑚𝑖𝑛(Σ𝑥)𝐴𝐴′ ⪯Ω ⪯𝜆𝑚𝑎𝑥(Σ𝑥)𝐴𝐴′. Applying Lemma 2(i) to both relations and using
+𝜆𝑗(𝐴𝐴′) = 𝑠𝑗(𝐴)2 yields the displayed equation in Proposition 2(ii).
+With |𝑎𝑖𝑗| ≤1, ‖𝐴‖1 ≤̄ 𝑑𝑜𝑢𝑡and ‖𝐴‖∞≤̄ 𝑑𝑖𝑛. Then, by Lemma 3(i), we have 𝑠1(𝐴)2 ≤̄ 𝑑𝑜𝑢𝑡̄𝑑𝑖𝑛.
+■
+Proof of Proposition 2(iv): Squared singular values add up to the squared Frobenius norm,
+which is bounded by the number of links: ∑𝑛
+𝑗=1 𝑠𝑗(𝐴)2 = ‖𝐴‖2
+𝐹≤𝑛𝐴. Summing the upper bound
+in Proposition 2(ii) over 𝑗therefore gives the statement. ■
+Proof of Proposition 2(v):
+By stationarity, 𝑦𝑡permits the VMA(∞)-representation 𝑦𝑡=
+∑ℎ≥0 Ψℎ𝑒𝑡−ℎwith Ψ0 = 𝐼𝑛and ∑ℎ≥0 ‖Ψℎ‖2 < ∞. Write 𝛼(𝐿) = ∑𝑝
+𝑙=1 𝛼𝑙𝐿𝑙, so that 𝑥𝑡= 𝛼(𝐿)𝑦𝑡, and
+definẽ 𝑥𝑡= 𝛼(𝐿)𝑥𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑥𝑡−𝑙and 𝜖𝑡= 𝛼(𝐿)𝑒𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑒𝑡−𝑙. Substituting 𝑦𝑡−𝑙= 𝐴𝑥𝑡−𝑙+ 𝑒𝑡−𝑙
+into the definition of 𝑥𝑡yields
+𝑥𝑡=
+𝑝
+∑
+𝑙=1
+𝛼𝑙(𝐴𝑥𝑡−𝑙+ 𝑒𝑡−𝑙) = 𝐴̃𝑥𝑡+ 𝜖𝑡,
+(A.1)
+
+
+This Version: 2026-12-03
+27
+with 𝕍[𝜖𝑡] = ‖𝛼‖2𝜎2𝐼𝑛because 𝑒𝑡∼𝑊𝑁(0, 𝜎2𝐼𝑛).
+From the VMA-representation of 𝑦𝑡,
+𝑥𝑡=
+𝑝
+∑
+𝑙=1
+𝛼𝑙∑
+ℎ≥0
+Ψℎ𝑒𝑡−𝑙−ℎ= ∑
+𝑘≥0
+Ξ𝑘𝑒𝑡−𝑘,
+Ξ𝑘=
+min{𝑘,𝑝}
+∑
+𝑙=1
+𝛼𝑙Ψ𝑘−𝑙.
+Since 𝛼𝑙= 0 for 𝑙< 𝑙0, a term 𝛼𝑙Ψ𝑘−𝑙is non-zero only if 𝑙≥𝑙0, which requires 𝑘≥𝑙0. Hence
+Ξ𝑘= 0 for 𝑘< 𝑙0, and for 𝑘= 𝑙0 the only admissible index is 𝑙= 𝑙0, so that Ξ𝑙0 = 𝛼𝑙0Ψ0 = 𝛼𝑙0𝐼𝑛.
+Thus, the most recent shock in 𝑥𝑡is 𝑒𝑡−𝑙0, entering with coefficient 𝛼𝑙0𝐼𝑛. Applying 𝛼(𝐿) once
+more,̃
+𝑥𝑡=
+𝑝
+∑
+𝑙=1
+𝛼𝑙∑
+𝑘≥0
+Ξ𝑘𝑒𝑡−𝑙−𝑘= ∑
+𝑚≥0
+Θ𝑚𝑒𝑡−𝑚,
+Θ𝑚=
+min{𝑚,𝑝}
+∑
+𝑙=1
+𝛼𝑙Ξ𝑚−𝑙.
+A term 𝛼𝑙Ξ𝑚−𝑙is non-zero only if 𝑙≥𝑙0 and 𝑚−𝑙≥𝑙0, hence only if 𝑚≥2𝑙0, and for 𝑚= 2𝑙0
+the only admissible index is 𝑙= 𝑙0, so that Θ2𝑙0 = 𝛼𝑙0Ξ𝑙0 = 𝛼2
+𝑙0𝐼𝑛. Thereforẽ
+𝑥𝑡= 𝛼2
+𝑙0 𝑒𝑡−2𝑙0 + ∑
+𝑚>2𝑙0
+Θ𝑚𝑒𝑡−𝑚.
+Thus, the most recent shock iñ 𝑥𝑡is 𝑒𝑡−2𝑙0, with coefficient 𝛼2
+𝑙0𝐼𝑛. The two summands are un-
+correlated since 𝑒𝑡is WN, so that
+𝕍[̃𝑥𝑡] = 𝛼4
+𝑙0𝜎2𝐼𝑛+ 𝜎2 ∑
+𝑚>2𝑙0
+Θ𝑚Θ′
+𝑚⪰𝛼4
+𝑙0𝜎2𝐼𝑛,
+(A.2)
+and, therefore, 𝕍[𝑢′̃𝑥𝑡] ≥𝛼4
+𝑙0𝜎2 for every unit vector 𝑢.
+Now I derive the lower bound. If 𝐴= 0, then 𝑠1(𝐴) = 0 and there is nothing to prove.
+Otherwise, let 𝑣and 𝑢be unit left and right singular vectors of 𝐴associated with 𝑠1(𝐴), so that
+𝐴′𝑣= 𝑠1(𝐴)𝑢. Pre-multiplying Eq. (A.1) by 𝑣′ gives
+𝑣′𝑥𝑡= (𝐴′𝑣)′̃𝑥𝑡+ 𝑣′𝜖𝑡= 𝑠1(𝐴) 𝑢′̃𝑥𝑡+ 𝑣′𝜖𝑡.
+For zero-mean random variables 𝑋and 𝑌with finite variances, the triangle inequality in 𝐿2
+gives sd(𝑋+ 𝑌) ≥sd(𝑋) −sd(𝑌) regardless of their correlation. With 𝑋= 𝑠1(𝐴)𝑢′̃𝑥𝑡and
+𝑌= 𝑣′𝜖𝑡, Eq. (A.2) and 𝕍[𝑣′𝜖𝑡] = ‖𝛼‖2𝜎2 yield
+sd(𝑣′𝑥𝑡) ≥𝑠1(𝐴) 𝛼2
+𝑙0 𝜎−‖𝛼‖ 𝜎.
+If the right-hand side is non-negative, squaring gives 𝕍[𝑣′𝑥𝑡] ≥𝜎2(𝛼2
+𝑙0𝑠1(𝐴) −‖𝛼‖)2, and the
+
+
+This Version: 2026-12-03
+28
+bound then follows from 𝜆𝑚𝑎𝑥(Σ𝑥) = max‖𝑤‖=1 𝑤′Σ𝑥𝑤≥𝑣′Σ𝑥𝑣= 𝕍[𝑣′𝑥𝑡]. Otherwise, the bound
+is zero and trivially true.
+To get the upper bound, fix a unit vector 𝑤. By stationarity, 𝕍[𝑤′𝑦𝑡−𝑙] = 𝑤′Σ𝑦𝑤for every
+𝑙, so Minkowski’s inequality gives
+sd(𝑤′𝑥𝑡) = sd(
+𝑝
+∑
+𝑙=1
+𝛼𝑙𝑤′𝑦𝑡−𝑙) ≤
+𝑝
+∑
+𝑙=1
+|𝛼𝑙| sd(𝑤′𝑦𝑡−𝑙) = ‖𝛼‖1
+√
+𝑤′Σ𝑦𝑤≤‖𝛼‖1
+√
+𝜆1(Σ𝑦) .
+Squaring and maximizing over 𝑤gives 𝜆𝑚𝑎𝑥(Σ𝑥) ≤‖𝛼‖2
+1𝜆1(Σ𝑦). ■
+Proof of Proposition 2(iii): Write 𝐴= 𝑄𝐷𝑄′ with 𝐷= diag(𝑑1, ..., 𝑑𝑛) and 𝑄orthogonal,
+so that 𝑠𝑗(𝐴) = |𝑑|(𝑗), the 𝑗th largest of |𝑑1|, ..., |𝑑𝑛|. Left-multiplying Eq. (1) by 𝑄′ yields̃ 𝑦𝑡=
+∑𝑝
+𝑙=1 𝛼𝑙𝐷̃𝑦𝑡−𝑙+̃ 𝑒𝑡for̃ 𝑦𝑡= 𝑄′𝑦𝑡and̃ 𝑒𝑡= 𝑄′𝑒𝑡∼𝑊𝑁(0, 𝜎2𝐼𝑛), i.e. the 𝑛uncoupled scalar
+AR(𝑝) processes̃ 𝑦𝑘𝑡= 𝑑𝑘∑𝑝
+𝑙=1 𝛼𝑙̃𝑦𝑘,𝑡−𝑙+̃ 𝑒𝑘𝑡, 𝑘= 1 ∶𝑛. By stationarity,̃ 𝑦𝑘𝑡= ∑ℎ≥0 𝜓ℎ(𝑑𝑘)̃𝑒𝑘,𝑡−ℎ,
+where 𝜓0(𝜇) = 1 and 𝜓ℎ(𝜇) = 𝜇∑min{ℎ,𝑝}
+𝑙=1
+𝛼𝑙𝜓ℎ−𝑙(𝜇) for ℎ≥1. Sincẽ 𝑦𝑘𝑡depends only on {̃𝑒𝑘𝑠}𝑠≤𝑡
+and thẽ 𝑒𝑘𝑡are uncorrelated across 𝑘, Σ̃𝑦= 𝑄′Σ𝑦𝑄is diagonal with entries 𝜎2𝛾0(𝑑𝑘), where
+𝛾0(𝜇) = ∑ℎ≥0 𝜓ℎ(𝜇)2, so that 𝜆𝑗(Σ𝑦) is the 𝑗th largest of 𝜎2𝛾0(𝑑1), ..., 𝜎2𝛾0(𝑑𝑛).
+Next, I bound 𝛾0(𝜇). By the recursion, 𝜓ℎ(𝜇) = 0 for 0 < ℎ< 𝑙0 and 𝜓𝑙0(𝜇) = 𝜇𝛼𝑙0, so
+that 𝛾0(𝜇) ≥𝜓0(𝜇)2 + 𝜓𝑙0(𝜇)2 = 1 + 𝛼2
+𝑙0𝜇2. If |𝜇| ‖𝛼‖1 < 1, let 𝑆𝐻= ∑𝐻
+ℎ=0 |𝜓ℎ(𝜇)|. The recursion
+gives |𝜓ℎ(𝜇)| ≤|𝜇| ∑min{ℎ,𝑝}
+𝑙=1
+|𝛼𝑙| |𝜓ℎ−𝑙(𝜇)| for ℎ≥1, and summing over ℎ= 1 ∶𝐻yields 𝑆𝐻−1 ≤
+|𝜇| ‖𝛼‖1 𝑆𝐻, i.e. 𝑆𝐻≤(1−|𝜇| ‖𝛼‖1)−1 for every 𝐻. Hence 𝛾0(𝜇) ≤( ∑ℎ≥0 |𝜓ℎ(𝜇)|)
+2 ≤(1−|𝜇| ‖𝛼‖1)−2.
+Finally, let 𝑓𝐿(𝑠) = 1 + 𝛼2
+𝑙0𝑠2, and let 𝑓𝑈(𝑠) = (1 −‖𝛼‖1𝑠)−2 if ‖𝛼‖1𝑠< 1 and 𝑓𝑈(𝑠) = ∞
+otherwise. Both are non-decreasing on 𝑠≥0, and 𝑓𝐿(|𝑑𝑘|) ≤𝛾0(𝑑𝑘) ≤𝑓𝑈(|𝑑𝑘|) for all 𝑘. For a
+non-decreasing 𝑓, the 𝑗th largest of 𝑓(|𝑑1|), ..., 𝑓(|𝑑𝑛|) is 𝑓(|𝑑|(𝑗)) = 𝑓(𝑠𝑗(𝐴)), and if 𝑔𝑘≤𝑓𝑘for
+all 𝑘, then the 𝑗th largest of the 𝑔𝑘is at most the 𝑗th largest of the 𝑓𝑘. Therefore, 𝜎2𝑓𝐿(𝑠𝑗(𝐴)) ≤
+𝜆𝑗(Σ𝑦) ≤𝜎2𝑓𝑈(𝑠𝑗(𝐴)) for 𝑗= 1 ∶𝑛, which is the statement. For 𝑝= 1, 𝜓ℎ(𝜇) = (𝛼𝜇)ℎand
+𝛾0(𝜇) = 1/(1 −𝛼2𝜇2), so that in fact 𝜆𝑗(Σ𝑦) = 𝜎2/(1 −𝛼2𝑠𝑗(𝐴)2). ■
+Proof of Remark 2: Because 𝑠1(𝐴) = max‖𝑣‖=1 ‖𝐴𝑣‖ ≥‖𝐴𝑒𝑗‖ ∀𝑗, 𝑠1(𝐴) is at least the norm
+of any column: 𝑠1(𝐴) ≥max𝑗‖𝐴⋅𝑗‖. We then have 𝑠1(𝐴)2 ≥𝑎2𝑐𝑛, and the statement on 𝜆1(Σ𝑦)
+follows by the lower bound in Proposition 2(ii).
+We have 𝑦𝑖𝑡= 𝑐𝑥𝑗𝑡+ 𝑒𝑖𝑡with 𝑥𝑗𝑡= ∑𝑝
+𝑙=1 𝛼𝑙𝑦𝑗,𝑡−𝑙for every 𝑖including the hub 𝑗. Thus,
+𝕍[𝑦𝑖𝑡] = 𝛾0(𝑐𝛼, 𝜎2). ■
+Proof of Remark 3:
+We havē 𝑑𝑜𝑢𝑡= 2,̄ 𝑑𝑖𝑛= 1 and 𝑠1(𝐴)2 = ‖𝐴‖2 = 2 because 𝐴′𝐴=
+diag(𝑑𝑜𝑢𝑡
+1 , ..., 𝑑𝑜𝑢𝑡
+𝑛). Also, 𝐴𝑚+1 = 0 since there are no walks of length ≥𝑚+ 1. Then (𝛼𝐴)𝑚+1 =
+
+
+This Version: 2026-12-03
+29
+0 so that every eigenvalue 𝜆of 𝛼𝐴satisfies 𝜆𝑚+1 = 0. Therefore, 𝜌(𝛼𝐴) = 0. Also, 𝑦𝑡=
+∑𝑚
+ℎ=0 𝛼ℎ𝐴ℎ𝑒𝑡−ℎand Σ𝑦= 𝜎2 ∑𝑚
+ℎ=0 𝛼2ℎ𝐴ℎ(𝐴′)ℎ. Let 𝑑𝑖∈{0, ..., 𝑚} be the depth of node 𝑖. For
+𝑑𝑖> 0, if ℎ≤𝑑𝑖, row 𝑖of 𝐴ℎhas a single entry 1 in th ecolumn of 𝑖’s ancestor ℎlevels up, and
+zero otherwise. Thus, (𝐴ℎ(𝐴′)ℎ)𝑖𝑖= 𝟏{ℎ≤𝑑𝑖}, and
+𝕍[𝑦𝑖𝑡] = 𝜎2
+𝑑𝑖
+∑
+ℎ=0
+𝛼2ℎ=
+⎧⎪⎪⎪
+⎨⎪⎪⎪⎩
+𝜎2 1−𝛼2(𝑑𝑖+1)
+1−𝛼2
+if 𝛼2 ≠1
+𝜎2(𝑑𝑖+ 1)
+if 𝛼2 = 1
+.
+Node 𝑖accumulates the shocks of the 𝑑𝑖ancestors on its unique path to the root, one per period
+of delay. For |𝛼| < 1, 𝕍[𝑦𝑖𝑡] < 𝜎2/(1 −𝛼2) for all 𝑖and all 𝑛so that Assumption 1 holds.
+Define the unit vector 𝑣with 𝑣𝑖= 2−𝑚/2 if 𝑖is a leaf and zero otherwise. A leaf is a node
+with no children and therefore out-degree zero. In this tree, the leaves are the 2𝑚nodes at
+depth 𝑚, i.e. the nodes indexed by 2𝑚, ..., 2𝑚+1 −1. For 0 ≤ℎ≤𝑚, the vector (𝐴′)ℎ𝑣is non-zero
+only on the 2𝑚−ℎnodes at depth 𝑚−ℎ. Each such node has 2ℎdescendants at depth 𝑚, so its
+corresponding entry equals 2ℎ2−𝑚/2. Thus, ‖(𝐴′)ℎ𝑣‖2
+2 = 2ℎ. Then,
+𝜆1(Σ𝑦) ≥𝑣′Σ𝑦𝑣= 𝜎2
+𝑚
+∑
+ℎ=0
+𝛼2ℎ‖(𝐴′)ℎ𝑣‖2
+2 = 𝜎2
+𝑚
+∑
+ℎ=0
+(2𝛼2)ℎ,
+which is ≥𝜎2(𝑚+ 1) →∞if 2𝛼2 ≥1. ■
+In fact, one can show that 𝜆1(Σ𝑦) = 𝜎2 ∑𝑚
+ℎ=0(2𝛼2)ℎ, and the derivation illustrates the reason
+behind its divergence. For ℎ≤𝑑𝑖, let ancℎ(𝑖) be the ancestor of 𝑖that is ℎlevels up, with
+anc0(𝑖) = 𝑖and anc𝑑𝑖(𝑖) = 1. For two nodes 𝑖and 𝑘at the same depth, 𝑔(𝑖, 𝑘) = min{ℎ∶
+ancℎ(𝑖) = ancℎ(𝑘)} shows how many levels up is their closest common ancestor. Note that
+ancℎ(𝑖) = ancℎ(𝑘) iff ℎ≥𝑔(𝑖, 𝑘). We have (𝐴ℎ)𝑖𝑙= 𝟏{{} ℎ≤𝑑𝑖, 𝑙= ancℎ(𝑖)} and [𝐴ℎ(𝐴′)ℎ]𝑖𝑘=
+∑𝑛
+𝑙=1(𝐴ℎ)𝑖𝑙(𝐴ℎ)𝑘𝑙= 𝟏{{} ℎ≤min(𝑑𝑖, 𝑑𝑘), ancℎ(𝑖) = ancℎ(𝑘)}. Thus, for two units at the same
+depth, Cov(𝑦𝑖𝑡, 𝑦𝑘𝑡) = 𝜎2 ∑𝑑
+ℎ=𝑔(𝑖,𝑘) 𝛼2ℎ, and zero otherwise. Intuitively, two units comove only
+because of the shocks contributed by their shared ancestors. Since nodes are ordered by depth,
+Σ𝑦is block-diagonal: Σ𝑦= blockdiag{Σ(0), Σ(1), ..., Σ(𝑚)}. Let 𝐷𝑑be the set of nodes at depth 𝑑.
+Then |{𝑘∈𝐷𝑑∶𝑔(𝑖, 𝑘) ≤ℎ}| = 2ℎis the number of depth-𝑑denscendants of ancℎ(𝑖). Fix a
+block 𝑑and a node 𝑖∈𝐷𝑑. Its row sum is
+𝑟𝑑= ∑
+𝑘∈𝐷𝑑
+Cov(𝑦𝑖𝑡, 𝑦𝑘𝑡) = 𝜎2 ∑
+𝑘∈𝐷𝑑
+𝑑
+∑
+ℎ=𝑔(𝑖,𝑘)
+𝛼2ℎ= 𝜎2
+𝑑
+∑
+ℎ=0
+𝛼2ℎ|{𝑘∈𝐷𝑑∶𝑔(𝑖, 𝑘) ≤ℎ}| = 𝜎2
+𝑑
+∑
+ℎ=0
+(2𝛼2)ℎ.
+For a symmetric matrix Σ(𝑑) with non-negative entries and constant row-sum 𝑟𝑑, 𝜆1(Σ(𝑑)) = 𝑟𝑑.
+
+
+This Version: 2026-12-03
+30
+The eigenvalues of a block-diagonal matrix are those of its blocks, so 𝜆1(Σ𝑦) = max𝑑𝜆1(Σ(𝑑)) =
+𝑟𝑚= 𝜎2 ∑𝑚
+ℎ=0(2𝛼2)ℎ.
+Proof of Remark 4:
+The block 𝐴G = 𝑎𝜄𝑚𝜄′
+𝑚has rank one. The singular value of a rank-
+one matrix 𝑢𝑣⊤is ‖𝑢‖2‖𝑣‖2. Since ‖𝜄𝑚‖2 = √𝑚, 𝑠1(𝐴G) = |𝑎|𝑚. Because 𝐴𝜄G = 𝑎𝑚𝜄G, 𝑎𝑚is an
+eigenvalue of 𝐴with eigenvector 𝜄G.
+By Lemma 1(ii), stationarity requires |𝜆𝑖| < 1/|𝛼𝑝| for all eigenvalues 𝜆𝑖of 𝐴. Thus, |𝑎|𝑚<
+1/|𝛼𝑝|, i.e. 𝑠1(𝐴G) is bounded and |𝑎| = 𝑂(1/𝑚).
+For an orthogonal 𝑄= [𝜄G/√𝑚, 𝑄⟂], the coordinates 𝑄′
+⟂𝑦G,𝑡= 𝑄′
+⟂𝑒G,𝑡are WN with vari-
+ance 𝜎2𝐼𝑚−1, whilẽ 𝑦𝑡= 𝜄′
+𝑚𝑦G,𝑡/√𝑚follows the AR(𝑝)̃ 𝑦𝑡= 𝑎𝑚∑𝑝
+𝑙=1 𝛼𝑙̃𝑦𝑡−𝑙+ 𝜄′
+G𝑒G,𝑡/√𝑚. Note
+that Σ𝑦is block-diagonal between G and its complement, and becausẽ 𝑦𝑡and 𝑄′
+⟂𝑦G,𝑡are un-
+correlated at all leads and lags, the community adds exactly one eigenvalue above the floor,
+𝜆𝑗(Σ𝑦) = 𝛾0(𝑎𝑚𝛼, 𝜎2), and 𝑚−1 eigenvalues equal to 𝜎2, where 𝛾0(𝜇𝛼, 𝜎2) ≥𝜎2 is the
+variance of a stationary AR(𝑝) with coefficients 𝜇𝛼𝑙and innovation variance 𝜎2; for 𝑝= 1,
+𝜎2𝛾0(𝑎𝑚; 𝛼) = 𝜎2/(1 −𝛼2(𝑎𝑚)2). ■
+Remark 7 (Chained Transmission II). Under the conditions of Proposition 2, let 𝑝= 1, 𝑛≥2,
+and let 𝐴be the directed chain 𝑎𝑖+1,𝑖= 1 for 𝑖= 1 ∶𝑛−1 with all other entries zero. This sparse
+network has bounded degrees so that 𝑠1(𝐴) = 1. Whenever |𝛼| ≥1, it still produces a strong factor
+(𝜆1(Σ𝑦) →∞), but 𝕍[𝑦𝑛𝑡] then diverges, thus violating Assumption 1.
+Proof of Remark 7: By construction, 𝐴𝑒𝑖= 𝑒𝑖+1 if 𝑖< 𝑛and zero otherwise, i.e. the columns
+of 𝐴are 𝑒2, ..., 𝑒𝑛, 0. Thus, 𝐴′𝐴= diag(1, ..., 1, 0) and so 𝑠1(𝐴) = 1.
+Repeated application shifts each basis vector forward: 𝐴𝑘𝑒𝑖= 𝑒𝑖+𝑘if 𝑖+ 𝑘≤𝑛and zero
+otherwise. Thus, 𝐴𝑛𝑒𝑖= 0 for every 𝑖, which implies 𝐴𝑛= 0. Since (𝛼𝐴)𝑛= 0, every eigenvalue
+𝜆of 𝛼𝐴satisfies 𝜆𝑛= 0. Therefore, 𝜌(𝛼𝐴) = 0, and 𝑦𝑡is stationary for every 𝑛and every 𝛼∈ℝ.
+Iterating on 𝑦𝑖𝑡= 𝛼𝑦𝑖−1,𝑡−1 + 𝑒𝑖𝑡from 𝑦1𝑡= 𝑒1𝑡gives 𝑦𝑖𝑡= ∑𝑖−1
+𝑘=0 𝛼𝑘𝑒𝑖−𝑘,𝑡−𝑘. Since distinct
+units never carry the same shock at the same date, Σ𝑦is diagonal with 𝕍[𝑦𝑖𝑡] = 𝜎2 ∑𝑖−1
+𝑘=0 𝛼2𝑘,
+and
+𝜆1(Σ𝑦) = 𝕍[𝑦𝑛𝑡] = 𝜎2
+𝑛−1
+∑
+𝑘=0
+𝛼2𝑘=
+⎧⎪⎪⎪⎪⎪⎪
+⎨⎪⎪⎪⎪⎪⎪⎩
+𝜎2 1 −𝛼2𝑛
+1 −𝛼2
+≤
+𝜎2
+1 −𝛼2
+if |𝛼| < 1 ,
+𝑛𝜎2
+if |𝛼| = 1 ,
+𝜎2 𝛼2𝑛−1
+𝛼2 −1
+if |𝛼| > 1 .
+■
+
+
+This Version: 2026-12-03
+31
+Proof of Remark 5: Since any realization 𝐴≥0, we have 𝜌(𝐴) ≥min𝑖∑𝑛
+𝑗=1 𝑎𝑖𝑗= 𝑎min𝑖𝑑𝑖𝑛
+𝑖
+by Lemma 3(ii). By Lemma 1(ii), stationarity requires |𝜆𝑖| < 1/|𝛼𝑝| for all eigenvalues 𝜆𝑖of 𝐴.
+Hence, on any realized 𝐴, 𝑎< (|𝛼𝑝| min𝑖𝑑𝑖𝑛
+𝑖)−1.
+We have 𝑑𝑖𝑛
+𝑖
+∼𝐵𝑖𝑛(𝑛, 𝑏) with 𝔼[𝑑𝑖𝑛
+𝑖] = 𝑛𝑏. Let 𝐸𝑛= ⋂𝑛
+𝑖=1{𝑑𝑖𝑛
+𝑖
+≥𝑛𝑏/2} be the event that
+no in-degree falls below half its mean and 𝐸𝐶
+𝑛its complement. By the union bound and the
+Chernoff lower tail ℙ[𝑋≤𝔼𝑋/2] ≤exp {−𝔼𝑋/8} for a binomial 𝑋, ℙ[𝐸𝐶
+𝑛] ≤∑𝑛
+𝑖=1 ℙ[𝑑𝑖𝑛
+𝑖
+<
+𝑛𝑏/2] ≤𝑛exp {−𝑛𝑏/8}. Thus, ℙ[𝐸𝑛] tends to one as 𝑛→∞. On 𝐸𝑛, we have 𝑎< 2/(|𝛼𝑝|𝑏𝑛).
+So, with probability tending to one, stationarity requires 𝑎= 𝑂(1/𝑛).
+Now let 𝑎𝑛= 𝑐/𝑛. The bounds on 𝑐to ensure stationarity follow from Lemma 1(i). Write
+𝐴𝑛= (𝑐/𝑛)𝐵𝑛, where 𝐵𝑛has independent 𝐵𝑒(𝑏) entries. Write 𝐴𝑛= (𝑐𝑏/𝑛)𝐽𝑛+(𝑐/𝑛)(𝐵𝑛−𝑏𝐽𝑛),
+where 𝐽𝑛is the matrix of ones, and suppose 𝑏≤1/2. By Basak and Rudelson (2021, Theorem
+1.16), ‖𝐵𝑛−𝑏𝐽𝑛‖ = 𝑂(√𝑛).21 Since 𝑠1(𝐵𝑛) = ‖𝐵𝑛‖ and ‖𝑏𝐽𝑛‖ = 𝑛𝑏, the triangle inequality yields
+|𝑠1(𝐵𝑛) −𝑛𝑏| ≤‖𝐵𝑛−𝑏𝐽𝑛‖ = 𝑂(√𝑛) and therefore 𝑠1(𝐴𝑛) = 𝑐/𝑛𝑠1(𝐵𝑛) = 𝑐𝑏+ 𝑂(𝑛−1/2)
+𝑝→𝑐𝑏.
+By Basak and Rudelson (2021, Remark 1.17), 𝑠2(𝐵𝑛) = 𝑂(
+√
+𝑛𝑏). Thus, 𝑠2(𝐴𝑛) = 𝑐/𝑛𝑠2(𝐵𝑛) =
+𝑂(𝑛−1/2)
+𝑝→0. For 𝑏> 1/2, proceed with the complementary Bernoulli matrix 𝐵𝑛−𝑏𝐽𝑛=
+−[(𝐽𝑛−𝐵𝑛) −(1 −𝑏)𝐽𝑛] to reach the same conclusions. Finally, by Basak and Rudelson (2021,
+Theorem 1.1 and Remark 1.2), 𝐵𝑛has full rank with probability approaching one. Thus, the
+same holds for 𝐴𝑛= (𝑐/𝑛)𝐵𝑛at any finite 𝑛, and so all singular values of 𝐴𝑛are non-zero with
+probability approaching one. Given these results for the singular values of 𝐴𝑛, the statements
+about eigenvalues of Σ𝑦follow by Proposition 2(ii). ■
+A.2
+DFM to NVAR
+As established by Pesaran (2006) and subsequently applied repeatedly in the literature (see
+e.g. Chudik and Pesaran, 2011; Cesa-Bianchi and Ferrero, 2021), for large 𝑛, factors can be
+approximated as linear combinations of observations using appropriate weights. Following
+Chudik and Pesaran (2011), I apply this technique to lagged rather than contemporaneous
+observations. Assumption W.1 requires weights to be granular so that no finite set of units
+retains non-negligible weight in the limit. It is stated in the Euclidean form of Pesaran et al.
+(2004, Section 7, condition 2).22 Assumption W.2 is the rank condition of Pesaran (2006, Eq.
+21For a fixed 𝑏≤1/2, their condition 𝑏≥𝑐0 log 𝑛/𝑛holds for 𝑛sufficiently large.
+22Pesaran (2006) instead imposes 𝑤𝑘
+𝑖,𝑛= 𝑂(𝑛−1) uniformly in 𝑖and ∑𝑛
+𝑖=1 |𝑤𝑘
+𝑖,𝑛| ≤𝐾, which imply Assump-
+tion W.1 with ‖𝑤𝑘
+𝑛‖2 ≤max𝑖|𝑤𝑘
+𝑖,𝑛| ∑𝑖|𝑤𝑘
+𝑖,𝑛| = 𝑂(𝑛−1) (see his footnote 5) and hence the rate 𝑅𝑖𝑡,𝑛= 𝑂𝑝(𝑛−1/2).
+The same granularity assumption as mine is made in Chudik et al. (2011). Assumption W.1 is weaker because it
+
+
+This Version: 2026-12-03
+32
+(21)), stated for the square matrix 𝑊𝑛Λ𝑛and strengthened by a bound on the inverse that is
+uniform in 𝑛. It implies that the rows of 𝑊𝑛are linearly independent, since 𝑟= rank(𝑊𝑛Λ𝑛) ≤
+rank(𝑊𝑛) ≤𝑟.
+Assumption W.1. 𝑊𝑛= [𝑤1
+𝑛, ..., 𝑤𝑟
+𝑛]′ with ‖𝑤𝑘
+𝑛‖ →0 as 𝑛→∞for 𝑘= 1 ∶𝑟.
+Assumption W.2. 𝑊𝑛Λ𝑛is full-rank with ‖(𝑊𝑛Λ𝑛)−1‖ ≤𝐾for all 𝑛.
+Lemma 4 shows that such weights exist iff 𝜆𝑚𝑖𝑛(Λ′
+𝑛Λ𝑛) →∞. Thus, my NVAR-representation
+of a DFM in Proposition 3 does not admit weak factors, i.e. a factor 𝑘with ‖Λ⋅𝑘‖2 ≤𝐾.
+Lemma 4. Let Λ𝑛be 𝑛× 𝑟. There exist 𝑟× 𝑛matrices 𝑊𝑛= [𝑤1
+𝑛, … , 𝑤𝑟
+𝑛]′ satisfying Assump-
+tions W.1 and W.2 iff 𝜆𝑚𝑖𝑛(Λ′
+𝑛Λ𝑛) →∞, in which case 𝑊𝑛= (Λ′
+𝑛Λ𝑛)−1Λ′
+𝑛is one such choice.
+Proof: Let 𝑊𝑛satisfy Assumptions W.1 and W.2, and let 𝑣∈ℝ𝑟with ‖𝑣‖ = 1. Assumption W.2
+gives ‖𝑊𝑛Λ𝑛𝑣‖ ≥1/‖(𝑊𝑛Λ𝑛)−1‖ ≥1/𝐾, and ‖𝑊𝑛Λ𝑛𝑣‖ ≤‖𝑊𝑛‖ ‖Λ𝑛𝑣‖ ≤‖𝑊𝑛‖𝐹‖Λ𝑛𝑣‖ with ‖𝑊𝑛‖2
+𝐹=
+∑𝑟
+𝑘=1 ‖𝑤𝑘
+𝑛‖2 →0 by W.1. Hence
+𝜆𝑚𝑖𝑛(Λ′
+𝑛Λ𝑛) = min
+‖𝑣‖=1 ‖Λ𝑛𝑣‖2 ≥
+1
+𝐾2 ‖𝑊𝑛‖2
+𝐹
+→∞.
+Conversely, let 𝜆𝑚𝑖𝑛(Λ′
+𝑛Λ𝑛) →∞and consider 𝑊𝑛= (Λ′
+𝑛Λ𝑛)−1Λ′
+𝑛. Then 𝑊𝑛Λ𝑛= 𝐼𝑟, so
+Assumption W.2 holds with 𝐾= 1. Also, ‖𝑤𝑘
+𝑛‖2 = [(Λ′
+𝑛Λ𝑛)−1]𝑘𝑘≤1/𝜆𝑚𝑖𝑛(Λ′
+𝑛Λ𝑛) →0, so
+Assumption W.1 holds. ■
+To represent the DFM as an NVAR(𝑝, 1), I also assume that the factors 𝑓𝑡themselves follow
+an NVAR(𝑝, 1) process. This is less restrictive than it may seem: for 𝑝= 1, it means 𝑓𝑡∼
+VAR(1), while under 𝑟= 1 it states that 𝑓𝑡∼AR(𝑝).
+Assumption F.3. 𝑓𝑡= ∑𝑝
+𝑙=1 𝜙𝑙Φ𝑓𝑡−𝑙+𝜂𝑡with Φ full-rank and 𝜂𝑡∼𝑊𝑁(0, Σ𝜂) uncorrelated with
+𝜉𝑠,𝑛for all 𝑡, 𝑠.
+Proposition 3 (NVAR(𝑝, 1)-Representation of DFM).
+Let 𝑦𝑡,𝑛evolve as in Eq. (3), assume Assumptions F.1 to F.3 hold, and let 𝑊𝑛be an 𝑟× 𝑛matrix
+that satisfies Assumptions W.1 and W.2. Then, for every 𝑛,
+𝑦𝑡,𝑛=
+𝑝
+∑
+𝑙=1
+𝜙𝑙𝐴𝑛𝑦𝑡−𝑙,𝑛+ 𝑢𝑡,𝑛−𝑅𝑡,𝑛,
+𝐴𝑛= Λ𝑛Φ(𝑊𝑛Λ𝑛)−1𝑊𝑛,
+𝑅𝑡,𝑛=
+𝑝
+∑
+𝑙=1
+𝜙𝑙𝐴𝑛𝜉𝑡−𝑙,𝑛,
+permits any rate, e.g. averages over groups of √𝑛units.
+Pesaran (2006) also assumes the normalization ∑𝑛
+𝑖=1 𝑤𝑘
+𝑖,𝑛= 1.
+This is not needed here because 𝐴𝑛=
+Λ𝑛Φ(𝑊𝑛Λ𝑛)−1𝑊𝑛is invariant to 𝑊𝑛↦𝐺𝑊𝑛for any nonsingular 𝑟× 𝑟matrix 𝐺, so that 𝐴𝑛depends on 𝑊𝑛
+only through the space spanned by its rows and any rescaling of the weights is immaterial.
+
+
+This Version: 2026-12-03
+33
+with 𝑢𝑡,𝑛= Λ𝑛𝜂𝑡+ 𝜉𝑡,𝑛∼𝑊𝑁(0, Λ𝑛Σ𝜂Λ′
+𝑛+ Σ𝜉,𝑛) and rank(𝐴𝑛) = 𝑟. As 𝑛→∞, we can write
+𝑦𝑡,𝑛as in Eq. (1) with 𝛼𝑙= 𝜙𝑙, 𝑙= 1 ∶𝑝up to a remainder 𝑅𝑖𝑡,𝑛= 𝑂𝑝(max𝑘‖𝑤𝑘
+𝑛‖) uniformly in
+𝑖= 1 ∶𝑛, which is 𝑅𝑖𝑡,𝑛= 𝑂𝑝(𝑛−1/2) if ‖𝑤𝑘
+𝑛‖ = 𝑂(𝑛−1/2) for 𝑘= 1 ∶𝑟.23
+Proof of Proposition 3:
+Let̄ 𝜉𝑡,𝑛≡𝑊𝑛𝜉𝑡,𝑛∈ℝ𝑟be the vector of weighted averages̄ 𝜉𝑘
+𝑡,𝑛=
+∑𝑛
+𝑖=1 𝑤𝑘
+𝑖,𝑛𝜉𝑖𝑡,𝑛, 𝑘= 1 ∶𝑟. Left-multiplying Eq. (3) by 𝑊𝑛and using Assumption W.2 yields
+𝑓𝑡= (𝑊𝑛Λ𝑛)−1𝑊𝑛𝑦𝑡,𝑛−(𝑊𝑛Λ𝑛)−1̄𝜉𝑡,𝑛.
+(A.3)
+Under Assumption F.3, 𝑦𝑡,𝑛= Λ𝑛(∑𝑝
+𝑙=1 𝜙𝑙Φ𝑓𝑡−𝑙+ 𝜂𝑡) + 𝜉𝑡,𝑛. Inserting Eq. (A.3) for 𝑓𝑡−𝑙, we get
+𝑦𝑡,𝑛=
+𝑝
+∑
+𝑙=1
+𝜙𝑙𝐴𝑛𝑦𝑡−𝑙,𝑛+ 𝑢𝑡,𝑛−𝑅𝑡,𝑛,
+𝐴𝑛= Λ𝑛Φ(𝑊𝑛Λ𝑛)−1𝑊𝑛,
+𝑅𝑡,𝑛= Λ𝑛Φ(𝑊𝑛Λ𝑛)−1
+𝑝
+∑
+𝑙=1
+𝜙𝑙̄𝜉𝑡−𝑙,𝑛=
+𝑝
+∑
+𝑙=1
+𝜙𝑙𝐴𝑛𝜉𝑡−𝑙,𝑛
+where 𝑢𝑡,𝑛= Λ𝑛𝜂𝑡+ 𝜉𝑡,𝑛. Since 𝜂𝑡and 𝜉𝑡,𝑛are WN and mutually uncorrelated at all leads and
+lags, 𝑢𝑡,𝑛∼𝑊𝑁(0, Λ𝑛Σ𝜂Λ′
+𝑛+ Σ𝜉,𝑛). By Assumption W.2, Λ𝑛has full column rank and 𝑊𝑛full
+row rank, and Φ has full rank by Assumption F.3, so that rank(𝐴𝑛) = rank(Φ) = 𝑟.
+It remains to show that 𝑅𝑡,𝑛vanishes as 𝑛→∞. Note that 𝔼[̄𝜉𝑡,𝑛] = 0. Under Assump-
+tion F.1 and Assumption W.1,
+𝔼‖̄𝜉𝑡,𝑛‖2 = tr(𝑊𝑛Σ𝜉,𝑛𝑊′
+𝑛) ≤‖Σ𝜉,𝑛‖
+𝑟
+∑
+𝑘=1
+‖𝑤𝑘
+𝑛‖2 ≤𝐾
+𝑟
+∑
+𝑘=1
+‖𝑤𝑘
+𝑛‖2 →0 ,
+so that̄ 𝜉𝑡,𝑛
+𝑞.𝑚.
+→0, as in Chudik and Pesaran (2011, Remark 1 and Eq. (31)). By Eq. (A.3),
+this is the usual approximation of 𝑓𝑡by the cross-section averages (𝑊𝑛Λ𝑛)−1𝑊𝑛𝑦𝑡,𝑛. For the
+NVAR representation, the approximation error must remain negligible after being passed
+through the loadings of every unit. Write the 𝑖th element of 𝑅𝑡,𝑛as 𝑅𝑖𝑡,𝑛= 𝑐′
+𝑖,𝑛𝑣𝑡,𝑛with 𝑐′
+𝑖,𝑛≡
+Λ𝑖⋅,𝑛Φ(𝑊𝑛Λ𝑛)−1 ∈ℝ1×𝑟and 𝑣𝑡,𝑛≡∑𝑝
+𝑙=1 𝜙𝑙̄𝜉𝑡−𝑙,𝑛. By Assumption F.2 and Assumption W.2, ‖𝑐𝑖,𝑛‖ ≤
+‖Λ𝑖⋅,𝑛‖ ‖Φ‖ ‖(𝑊𝑛Λ𝑛)−1‖ ≤𝐾for all 𝑖and 𝑛. Becausē 𝜉𝑡,𝑛is WN, 𝔼‖𝑣𝑡,𝑛‖2 = ∑𝑝
+𝑙=1 𝜙2
+𝑙𝔼‖̄𝜉𝑡−𝑙,𝑛‖2 ≤
+𝐾∑𝑟
+𝑘=1 ‖𝑤𝑘
+𝑛‖2. Hence, by the Cauchy–Schwarz inequality,
+max
+𝑖≤𝑛𝔼[𝑅2
+𝑖𝑡,𝑛] ≤max
+𝑖≤𝑛‖𝑐𝑖,𝑛‖2 𝔼‖𝑣𝑡,𝑛‖2 ≤𝐾
+𝑟
+∑
+𝑘=1
+‖𝑤𝑘
+𝑛‖2 →0 ,
+so that 𝑅𝑖𝑡,𝑛
+𝑞.𝑚.
+→0 and, by Chebyshev’s inequality, 𝑅𝑖𝑡,𝑛= 𝑂𝑝(max𝑘‖𝑤𝑘
+𝑛‖),24 both uniformly in
+23Because the factor representation is not unique, we can re-scale 𝐴𝑛and 𝜙to ensure 𝑎𝑖𝑗,𝑛∈[−1, 1].
+24Let 𝑏𝑛= max𝑘‖𝑤𝑘
+𝑛‖ so that ∑𝑘‖𝑤𝑘
+𝑛‖2 ≤𝑟𝑏2
+𝑛. Then, since 𝔼[𝑅𝑖𝑡,𝑛] = 0, Chebyshev’s inequality gives ℙ[|𝑅𝑖𝑡,𝑛| >
+𝑀𝑏𝑛] ≤𝔼[𝑅2
+𝑖𝑡,𝑛]/(𝑀2𝑏2
+𝑛) which is ≤𝐾𝑟/𝑀2 by the above.
+
+
+This Version: 2026-12-03
+34
+𝑖= 1 ∶𝑛. ■
+As stated above, Proposition 3 can only accommodate strong factors, i.e. factors 𝑘with
+‖Λ⋅𝑘‖2 →∞. With bounded loadings (Assumption F.2), this means that factors’ support cannot
+vanish with 𝑛, i.e. factors 𝑓𝑘𝑡with |𝐺𝑘,𝑛| →∞. Intuitively, if only finitely many units load on
+a factor, this factor cannot be recovered by averaging those units’ observables because their
+idiosyncratic noise does not wash out (see Chudik et al., 2011, Remark 3.2).25 Under factors
+with |𝐺𝑘,𝑛| →∞, sparse factors (|𝐺𝑘,𝑛| < 𝑛) are admitted when their supports grow (and do
+not become asymptotically collinear). Choosing weights as group averages then still offers a
+networked interpretation of the DFM. Suppose Λ𝑛∈{0, 1}𝑛×𝑟and take 𝑤𝑘
+𝑛= 𝜄𝐺𝑘,𝑛/|𝐺𝑘,𝑛| so that
+‖𝑤𝑘
+𝑛‖2 = 1/|𝐺𝑘,𝑛|, 𝑤𝑘′
+𝑛Λ⋅𝑘,𝑛= 1 and the remainder rate 𝑂𝑝(max𝑘‖𝑤𝑘
+𝑛‖) = 𝑂𝑝((min𝑘|𝐺𝑘,𝑛|)−1/2)
+is governed by the weakest factor. If factor supports {𝐺𝑘,𝑛}𝑟
+𝑘=1 are disjoint, then 𝑊𝑛Λ𝑛= 𝐼𝑟
+and 𝐴𝑛= Λ𝑛Φ𝑊𝑛gives 𝑎𝑖𝑗,𝑛= Φ𝑘𝑛(𝑖),𝑘𝑛(𝑗)/|𝐺𝑘𝑛(𝑗),𝑛|.26 The implied 𝐴𝑛is a stochastic-block-
+type network whose communities are defined by factor supports, where 𝑘𝑛(𝑖) denotes the
+community of node 𝑖. Every node in community 𝑘transmits innovations to every node in
+group 𝑘′ with strength Φ𝑘′,𝑘/|𝐺𝑘,𝑛|, and Φ is the block-level adjacency matrix that summarizes
+the aggregated transmission strengths among communities.
+Remark 8 (Networked Factor-Errors). Under an NVAR(𝑝, 1), the factor innovations in the rep-
+resentation of Proposition 1 are 𝜂𝑡= 𝐶∑𝑝
+𝑙=1 𝛼𝑙𝑒𝑡−𝑙, i.e. the 𝑘-th common shock aggregates the
+lagged idiosyncratic shocks 𝑒𝑗,𝑡−𝑙of all nodes 𝑗with weights 𝛼𝑙𝑐𝑘𝑗; under the canonical normal-
+ization Λ = 𝐴⋅J, 𝑐𝑘𝑗is the coordinate of node 𝑗’s transmission pattern along that of represen-
+tative sender 𝑗𝑘. They are WN only for 𝑝= 1, and they are correlated with 𝜉𝑡−1, ..., 𝜉𝑡−𝑝since
+Cov(𝜂𝑡, 𝜉𝑡−𝑙) = 𝛼𝑙𝐶Σ, so that this DFM lies outside the class of Assumption F.3.
+25Formally, let Λ𝑛∈{0, 1}𝑛×𝑟and suppose a factor 𝑘has bounded support |𝐺𝑘,𝑛| ≤𝑚< 𝑛. Then, for every row 𝑘′
+of 𝑊𝑛Λ𝑛, |𝑤𝑘′′
+𝑛Λ⋅𝑘,𝑛| = | ∑𝑖∈𝐺𝑘,𝑛𝑤𝑘′
+𝑖,𝑛| ≤√𝑚‖𝑤𝑘′
+𝑛‖ →0 under Assumption W.1, so that ‖(𝑊𝑛Λ𝑛)−1‖ ≥1/‖𝑊𝑛Λ⋅𝑘,𝑛‖ →
+∞, meaning that no granular 𝑊𝑛can satisfy Assumption W.2 in that case.
+26Note that this presumes that every unit belongs to some 𝐺𝑘,𝑛. If some unit 𝑖does not, then 𝐴𝑖⋅,𝑛= 0.
+
+
+This Version: 2026-12-03
+35
+B
+NVAR: Identification & Inference
+B.1
+Posterior Derivations
+𝛼|𝐀, 𝚺The (conditional) likelihood under an NVAR(𝑝, 1) with 𝑒𝑡∼𝑁(0, Σ) is
+𝑝(𝑌1∶𝑛,1∶𝑇|𝛼, 𝐴, Σ, 𝑌1∶𝑛,−𝑝+1∶0) =
+𝑇
+∏
+𝑡=1
+𝑝(𝑦𝑡|𝜃, 𝑦𝑡−𝑝∶𝑡−1) =
+𝑇
+∏
+𝑡=1
+(2𝜋)−𝑛/2|Σ|−1/2 exp
+{
+−1
+2𝑒′
+𝑡Σ−1𝑒𝑡
+}
+= (2𝜋)−𝑛𝑇/2|Σ|−𝑇/2 exp
+{
+−1
+2
+𝑇
+∑
+𝑡=1
+𝑒′
+𝑡Σ−1𝑒𝑡
+}
+,
+where 𝑒𝑡= 𝑦𝑡−∑𝑝
+𝑙=1 𝛼𝑙𝐴𝑦𝑡−𝑙= 𝑦𝑡−𝑋𝑡𝛼. I write it in short as 𝑝(𝑌|𝛼, 𝐴, Σ). Under a Uniform
+prior for 𝛼, 𝑝(𝛼) ∝𝑐, we get the conditional posterior
+𝑝(𝛼|𝑌, 𝐴, Σ) ∝𝑝(𝑌|𝛼, Σ)𝑝(𝛼) ∝exp
+{
+−1
+2
+{
+𝛼′
+[
+𝑇
+∑
+𝑡=1
+𝑋′
+𝑡Σ−1𝑋𝑡] 𝛼−2𝛼′
+[
+𝑇
+∑
+𝑡=1
+𝑋′
+𝑡Σ−1𝑦𝑡]
+}}
+,
+which shows that
+𝛼∣(𝑌, 𝐴, Σ) ∼𝑁(̂𝛼,̄ 𝑉𝛼) ,
+with̄
+𝑉𝛼= [
+𝑇
+∑
+𝑡=1
+𝑋′
+𝑡Σ−1𝑋𝑡]
+−1
+,̂
+𝛼=̄ 𝑉𝛼[
+𝑇
+∑
+𝑡=1
+𝑋′
+𝑡Σ−1𝑦𝑡] .
+𝚺|𝛼, 𝐀Under a uniform prior for Σ, we get
+𝑝(Σ|𝑌, 𝛼, 𝐴) ∝𝑝(𝑌|𝛼, Σ) ∝|Σ|−𝑇/2 exp
+{
+−1
+2
+𝑇
+∑
+𝑡=1
+𝑒′
+𝑡Σ−1𝑒𝑡
+}
+= |Σ|−𝑇/2 exp
+{
+−1
+2 tr [Σ−1𝐸′𝐸]
+}
+,
+where 𝐸is 𝑇× 𝑛and stacks 𝑒𝑡along rows. This shows that
+Σ ∣(𝑌, 𝛼, 𝐴) ∼𝐼𝑊(̄𝑆,̄ 𝑣) ,̄
+𝑆= 𝐸′𝐸,̄
+𝑣= 𝑇−𝑛−1 ,
+whose mode iŝ Σ = 𝐸′𝐸/𝑇. Under Σ = diag(𝜎2
+1, ..., 𝜎2
+𝑛), flat priors on 𝜎2
+𝑖lead to conditional
+posteriors 𝜎2
+𝑖∣(𝑌, 𝛼, 𝐴) ∼𝐼𝐺(𝑇/2 −1, 𝑒′
+𝑖𝑒𝑖/2), 𝑖= 1 ∶𝑛, whose modes arê 𝜎2
+𝑖= 𝑇−1𝑒′
+𝑖𝑒𝑖.
+𝐀|𝛼, 𝚺under Normal Prior Let 𝑎𝑖= 𝐴′
+𝑖⋅and 𝑏𝑖= 𝐵′
+𝑖⋅denote the 𝑖th rows of 𝐴and 𝐵, written
+as column vectors, and let 𝑌⋅𝑖denote the 𝑖th column of 𝑌. Under Σ = diag(𝜎2
+1, ..., 𝜎2
+𝑛) and
+independent priors 𝑎𝑖𝑗∼𝑁(𝑏𝑖𝑗, 𝜆−1
+𝑎), both the likelihood and the prior factorize across the
+rows of 𝐴:
+𝑇
+∑
+𝑡=1
+(𝑦𝑡−𝐴𝑧𝑡)′ Σ−1 (𝑦𝑡−𝐴𝑧𝑡) =
+𝑛
+∑
+𝑖=1
+𝜎−2
+𝑖‖𝑌⋅𝑖−𝑍𝑎𝑖‖2
+and
+𝑛
+∑
+𝑖,𝑗=1
+(𝑎𝑖𝑗−𝑏𝑖𝑗)2 =
+𝑛
+∑
+𝑖=1
+‖𝑎𝑖−𝑏𝑖‖2 .
+
+
+This Version: 2026-12-03
+36
+Hence,
+𝑝(𝐴|𝑌, 𝛼, Σ, 𝐵, 𝜆𝑎) ∝𝑝(𝑌|𝛼, 𝐴, Σ)𝑝(𝐴|𝐵, 𝜆𝑎) ∝
+𝑛
+∏
+𝑖=1
+exp
+{
+−1
+2 [𝜎−2
+𝑖‖𝑌⋅𝑖−𝑍𝑎𝑖‖2 + 𝜆𝑎‖𝑎𝑖−𝑏𝑖‖2]
+}
+∝
+𝑛
+∏
+𝑖=1
+exp
+{
+−1
+2𝜎−2
+𝑖
+[𝑎′
+𝑖(𝑍′𝑍+ 𝜆𝑎𝜎2
+𝑖𝐼𝑛) 𝑎𝑖−2𝑎′
+𝑖(𝑍′𝑌⋅𝑖+ 𝜆𝑎𝜎2
+𝑖𝑏𝑖)]
+}
+.
+Thus, the rows 𝑎𝑖of 𝐴are conditionally independent, with
+𝑎𝑖∣(𝑌, 𝛼, Σ, 𝐵, 𝜆𝑎) ∼𝑁(̂𝑎𝑖, 𝜎2
+𝑖̄ 𝑈𝑖) ,̄
+𝑈𝑖= (𝑍′𝑍+ 𝜆𝑎𝜎2
+𝑖𝐼𝑛)
+−1 ,̂
+𝑎𝑖=̄ 𝑈𝑖(𝑍′𝑌⋅𝑖+ 𝜆𝑎𝜎2
+𝑖𝑏𝑖) .
+Under Σ = 𝜎2𝐼𝑛, we havē 𝑈𝑖=̄ 𝑈𝐴= (𝑍′𝑍+ 𝜆𝑎𝜎2𝐼𝑛)
+−1 for all 𝑖, and this reduces to the matrix-
+variate Normal 𝐴∣(𝑌, 𝛼, Σ, 𝐵, 𝜆𝑎) ∼𝑀𝑁(̂𝐴, 𝜎2𝐼𝑛,̄ 𝑈𝐴) witĥ 𝐴′ =̄ 𝑈𝐴(𝑍′𝑌+ 𝜆𝑎𝜎2𝐵′).27 Its
+mean and mode,̂ 𝐴with rowŝ 𝑎′
+𝑖, minimizes 𝑄𝑅
+𝑛,𝑇(𝛼, 𝐴, Σ) over 𝐴given (𝛼, Σ).
+Under the normalization ‖𝛼‖2 = 1 and a Uniform prior, 𝑝(𝛼|𝑌, 𝐴, Σ) is the kernel of 𝑁(̂𝛼,̄ 𝑉𝛼)
+restricted to the unit sphere. Its mode is̃ 𝛼= (𝑀−𝜇𝐼𝑝)
+−1 𝑐, with 𝑀=̄ 𝑉−1
+𝛼, 𝑐= ∑𝑇
+𝑡=1 𝑋′
+𝑡Σ−1𝑦𝑡
+and 𝜇≤𝜆𝑚𝑖𝑛(𝑀) such that ‖̃𝛼‖2 = 1. To see this, note that 𝑁= 𝑀−𝜇𝐼𝑝is p.s.d. and 𝑁̃𝛼= 𝑐.
+Hence, for any 𝛼with ‖𝛼‖2 = 1, using 𝛼′𝛼=̃ 𝛼′̃𝛼,
+(𝛼′𝑀𝛼−2𝑐′𝛼) −(̃𝛼′𝑀̃𝛼−2𝑐′̃𝛼) = (𝛼−̃ 𝛼)′𝑁(𝛼−̃ 𝛼) ≥0 .
+Under Uniform priors for 𝛼and 𝜎2
+1, ..., 𝜎2
+𝑛, the joint posterior of (𝛼, 𝐴, Σ) is
+𝑝(𝛼, 𝐴, Σ|𝑌, 𝐵, 𝜆𝑎) ∝𝑝(𝑌|𝛼, 𝐴, Σ)𝑝(𝐴|𝐵, 𝜆𝑎)
+∝|Σ|−𝑇/2 exp
+{
+−1
+2
+𝑇
+∑
+𝑡=1
+(𝑦𝑡−𝐴𝑧𝑡)′ Σ−1 (𝑦𝑡−𝐴𝑧𝑡)
+}
+exp
+{
+−1
+2𝜆𝑎
+𝑛
+∑
+𝑖,𝑗=1
+(𝑎𝑖𝑗−𝑏𝑖𝑗)2
+}
+.
+Since −2 log 𝑝(𝛼, 𝐴, Σ|𝑌, 𝐵, 𝜆𝑎) = 𝑄𝑅
+𝑛,𝑇(𝛼, 𝐴, Σ) + 𝑐𝑜𝑛𝑠𝑡, the joint posterior mode minimizes
+𝑄𝑅
+𝑛,𝑇.
+𝐀|𝛼, 𝚺under Laplace Prior Under Σ = diag(𝜎2
+1, ..., 𝜎2
+𝑛) and independent priors 𝑎𝑖𝑗∼Laplace(𝑏𝑖𝑗, 𝜆−1
+𝑎)
+with density 𝑝(𝑎𝑖𝑗|𝑏𝑖𝑗, 𝜆𝑎) = 𝜆𝑎
+2 exp
+{
+−𝜆𝑎|𝑎𝑖𝑗−𝑏𝑖𝑗|
+}
+, the conditional posterior of 𝐴again fac-
+torizes across rows. Writing 𝑑𝑖= 𝑎𝑖−𝑏𝑖, 𝑟𝑖= 𝑍′(𝑌⋅𝑖−𝑍𝑏𝑖), 𝜅𝑖= 𝜆𝑎𝜎2
+𝑖and ‖𝑣‖1 = ∑𝑗|𝑣𝑗| for a
+27For a general Σ, 𝑣𝑒𝑐(𝐴′)
+∣
+(𝑌, 𝛼, Σ, 𝐵, 𝜆𝑎)
+∼
+𝑁(̄𝑉[(Σ−1 ⊗𝑍′)𝑣𝑒𝑐(𝑌) + 𝜆𝑎𝑣𝑒𝑐(𝐵′)] ,̄ 𝑉) with̄ 𝑉
+=
+(Σ−1 ⊗𝑍′𝑍+ 𝜆𝑎𝐼𝑛2)
+−1. This yields a matrix-variate Normal distribution for 𝐴only if Σ ∝𝐼𝑛because only then is̄
+𝑉−1 a Kronecker product.
+
+
+This Version: 2026-12-03
+37
+vector 𝑣, we get
+𝑝(𝐴|𝑌, 𝛼, Σ, 𝐵, 𝜆𝑎) ∝
+𝑛
+∏
+𝑖=1
+exp
+{
+−1
+2𝜎−2
+𝑖‖𝑌⋅𝑖−𝑍𝑎𝑖‖2 −𝜆𝑎‖𝑎𝑖−𝑏𝑖‖1
+}
+∝
+𝑛
+∏
+𝑖=1
+exp
+{
+−1
+2𝜎−2
+𝑖
+[𝑑′
+𝑖𝑍′𝑍𝑑𝑖−2𝑟′
+𝑖𝑑𝑖+ 2𝜅𝑖‖𝑑𝑖‖1]
+}
+.
+On each orthant {𝑑𝑖∶sign(𝑑𝑖) = 𝑠}, 𝑠∈{−1, 1}𝑛, the penalty is linear, ‖𝑑𝑖‖1 = 𝑠′𝑑𝑖. Hence, if 𝑍′𝑍
+is non-singular, the conditional posterior of 𝑎𝑖is, on each orthant and up to an orthant-specific
+constant, the density of 𝑁(𝑏𝑖+ (𝑍′𝑍)−1(𝑟𝑖−𝜅𝑖𝑠), 𝜎2
+𝑖(𝑍′𝑍)−1). Its mode, the Lasso estimator̂
+𝑎𝑖= 𝑏𝑖+̂ 𝑑𝑖, minimizes the convex function 𝑑′𝑍′𝑍𝑑−2𝑟′
+𝑖𝑑+ 2𝜅𝑖‖𝑑‖1, uniquely if 𝑍′𝑍is non-
+singular. It is characterized by the Karush-Kuhn-Tucker conditions (Hastie et al., 2015, eqs.
+(5.60)–(5.61), p. 121): with 𝑔= 𝑟𝑖−𝑍′𝑍̂𝑑𝑖,
+𝑔𝑗= 𝜅𝑖sign(̂𝑑𝑖𝑗)
+if̂ 𝑑𝑖𝑗≠0 ,
+|𝑔𝑗| ≤𝜅𝑖
+if̂ 𝑑𝑖𝑗= 0 .
+Hence, given the set S = {𝑗∶̂ 𝑑𝑖𝑗≠0} of links that deviate from 𝐵and the signs 𝑠= sign(̂𝑑𝑖S)
+of these deviations,̂
+𝑑𝑖S = ((𝑍′𝑍)SS)
+−1 (𝑟𝑖S −𝜅𝑖𝑠)
+and̂
+𝑑𝑖𝑗= 0 for 𝑗∉S ,
+which is the form of the Lasso solution between two knots of the LARS path (Efron et al., 2004,
+eq. (3.1), p. 416). I find (S, 𝑠) by coordinate descent (Friedman et al., 2010, Sections 2.1–2.2), it-
+erating over 𝑗= 1 ∶𝑛on the conditional modeŝ 𝑑𝑖𝑗|𝑑𝑖,−𝑗= soft (𝑟𝑖𝑗−∑𝑘≠𝑗(𝑍′𝑍)𝑗𝑘𝑑𝑖𝑘, 𝜅𝑖) /(𝑍′𝑍)𝑗𝑗,
+with soft(𝑥, 𝜅) = sign(𝑥) max {|𝑥| −𝜅, 0}, and computê 𝑑𝑖from the closed form above, accept-
+ing it once it satisfies the Karush-Kuhn-Tucker conditions, as in the working-set approach of
+Tibshirani et al. (2012, Section 7).
+Under the normalization ‖𝛼‖1 = 1 and a Uniform prior on the L1 unit sphere, the mode
+of 𝑝(𝛼|𝑌, 𝐴, Σ) minimizes 𝛼′𝑀𝛼−2𝑐′𝛼over {𝛼∶‖𝛼‖1 = 1}, with 𝑀= ∑𝑇
+𝑡=1 𝑋′
+𝑡Σ−1𝑋𝑡and 𝑐=
+∑𝑇
+𝑡=1 𝑋′
+𝑡Σ−1𝑦𝑡. This set is the union of the faces 𝐹S,𝑠= {𝛼∶𝛼𝑙= 0 for 𝑙∉S, 𝑠𝑙𝛼𝑙> 0 for 𝑙∈S, 𝑠′𝛼S = 1},
+one for each non-empty S ⊆{1, ..., 𝑝} and 𝑠∈{−1, 1}|S|, each of which is open in its affine hull.
+The minimizer is therefore a stationary point of the quadratic on the affine hull of one face,
+i.e. it solves
+⎡
+⎢
+⎢
+⎣
+2𝑀SS
+𝑠
+𝑠′
+0
+⎤
+⎥
+⎥
+⎦
+⎡
+⎢
+⎢
+⎣
+𝛼S
+𝜈
+⎤
+⎥
+⎥
+⎦
+=
+⎡
+⎢
+⎢
+⎣
+2𝑐S
+1
+⎤
+⎥
+⎥
+⎦
+
+
+This Version: 2026-12-03
+38
+for some (S, 𝑠), where 𝜈is a Lagrange multiplier. Solving this system for all 3𝑝−1 pairs (S, 𝑠),
+discarding the solutions that lie outside their face, and selecting the one with the lowest value
+of 𝛼′𝑀𝛼−2𝑐′𝛼yields the mode.
+Under Uniform priors for 𝛼and 𝜎2
+1, ..., 𝜎2
+𝑛, −2 log 𝑝(𝛼, 𝐴, Σ|𝑌, 𝐵, 𝜆𝑎) = 𝑄𝐿
+𝑛,𝑇(𝛼, 𝐴, Σ)+𝑐𝑜𝑛𝑠𝑡,
+so that the joint posterior mode minimizes 𝑄𝐿
+𝑛,𝑇.
+B.2
+Model Selection
+For a given 𝜆𝑎, let 𝑆𝑆𝑅𝑖(𝜆𝑎) = ∑𝑇
+𝑡=1̂ 𝑒2
+𝑖𝑡denote the sum of squared residuals of unit 𝑖at the
+estimate (̂𝛼,̂ 𝐴,̂ Σ) under 𝜆𝑎, and let 𝑁= 𝑛𝑇. I select 𝜆𝑎by minimizing one of the following
+criteria.28
+AIC/BIC Following Zou et al. (2007, eqs. (2.15)–(2.16)),
+𝐼𝐶(𝜆𝑎) = 1
+𝑁
+𝑛
+∑
+𝑖=1
+𝑆𝑆𝑅𝑖(𝜆𝑎)̄
+𝜎2
+𝑖
++ 𝑤𝑁
+𝑁𝑑𝑓(𝜆𝑎) ,
+with 𝑤𝑁= 2 (AIC) or 𝑤𝑁= log 𝑁(BIC), and̄ 𝜎2
+𝑖= 𝑆𝑆𝑅𝑖(0)/𝑇, the ML estimate of 𝜎2
+𝑖without
+penalty, held fixed across 𝜆𝑎. For NVAR-L, 𝑑𝑓(𝜆𝑎) is the number of links witĥ 𝑎𝑖𝑗≠𝑏𝑖𝑗(Theo-
+rem 1) plus 𝑝−1 (if̂ 𝐴≠0). For NVAR-R, it is the trace of the hat-matrix of the Ridge-step (eq.
+(1.2)) plus 𝑝−1, 𝑑𝑓(𝜆𝑎) = ∑𝑛
+𝑖=1 ∑𝑛
+𝑘=1 𝛿𝑘/(𝛿𝑘+𝜆𝑎̂𝜎2
+𝑖)+𝑝−1, where 𝛿1, ..., 𝛿𝑛are the eigenvalues
+of 𝑍′𝑍. The AIC tends to select the model that predicts best, the BIC the true sparse model (p.
+2182).
+AICdf/BICdf These are as above but usē 𝜎2
+𝑖= 𝑆𝑆𝑅𝑖(0)/(𝑇−𝑑𝑓(0)/𝑛), the variance of the
+unpenalized fit corrected for its degrees of freedom, as recommended by Efron et al. (2004, p.
+423). It avoids a problem with AIC/BIC if 𝑛is small relative to 𝑇; then 𝑆𝑆𝑅𝑖(0)/𝑇understates
+𝜎2
+𝑖, which lowers the effective weight on 𝑑𝑓(𝜆𝑎) and leads to too little shrinkage.
+AIC0/BIC0 These are as above but takē 𝜎2
+𝑖to be the variance under 𝐴= 𝐵, the limit as
+𝜆𝑎→∞. For 𝐵= 0, we havē 𝜎2
+𝑖= 𝑇−1 ∑𝑇
+𝑡=1 𝑦2
+𝑖𝑡. Since nothing is fitted, this avoids the
+downward bias of 𝑆𝑆𝑅𝑖(0)/𝑇, but it overstates 𝜎2
+𝑖for predictable series, which leads to more
+shrinkage.
+28Each criterion is minimized along a decreasing grid of 𝜆𝑎, with each estimate initialized at the previous one,
+followed by a refinement between the best grid points. For NVAR-L, the minimizer lies at a value of 𝜆𝑎at which
+the set of links witĥ 𝑎𝑖𝑗≠𝑏𝑖𝑗changes (Zou et al., 2007, Theorem 3).
+
+
+This Version: 2026-12-03
+39
+AICc This is the AIC of Hurvich and Tsai (1989), applied equation by equation and summed,
+𝐴𝐼𝐶𝑐(𝜆𝑎) = 1
+𝑁
+𝑛
+∑
+𝑖=1 [𝑇log (𝑆𝑆𝑅𝑖(𝜆𝑎)/𝑇) + 𝑇
+𝑇+ 𝑘𝑖
+𝑇−𝑘𝑖−2] ,
+where 𝑘𝑖= 𝑑𝑓𝑖(𝜆𝑎) + (𝑝−1)/𝑛and 𝑑𝑓𝑖(𝜆𝑎) is the contribution of row 𝑖to 𝑑𝑓(𝜆𝑎). It corrects
+the small-sample bias of the AIC when the number of parameters per equation is not small
+relative to 𝑇.
+C
+Application Details
+C.1
+Factor Model Estimation
+Dynamic Factor Model (DFM) The DFM relates the demeaned data 𝑦𝑡(𝑛× 1) to 𝑟latent
+factors 𝑓𝑡that follow a VAR(𝑝):
+𝑦𝑡= Λ𝑓𝑡+ 𝜉𝑡,
+𝜉𝑡∼𝑁(0, Σ𝜉) ,
+Σ𝜉= diag(𝜎2
+𝜉,1, ..., 𝜎2
+𝜉,𝑛) ,
+𝑓𝑡= Φ1𝑓𝑡−1 + ... + Φ𝑝𝑓𝑡−𝑝+ 𝜂𝑡,
+𝜂𝑡∼𝑁(0, 𝐼𝑟) .
+The factors are normalized by 𝕍[𝜂𝑡] = 𝐼𝑟and by restricting the first 𝑟rows of Λ to be lower-
+triangular with positive diagonal elements. This adapts the normalization of the static factor
+model in Geweke and Zhou (1996, eqs. (3) and (21)), who impose 𝕍[𝑓𝑡] = 𝐼𝑟instead. I estimate
+(Λ, Φ1, ..., Φ𝑝, Σ𝜉) by maximum likelihood, evaluating the exact Gaussian likelihood with the
+Kalman filter, initialized at the stationary distribution of the factors. The likelihood is max-
+imized numerically from several starting values around the principal-components estimates,
+using EM iterations (Bańbura and Modugno, 2014, eqs. (5)–(7), p. 137) followed by a quasi-
+Newton method (L-BFGS) with the analytic score. Forecasts arê 𝑦𝑇+ℎ=̂ Λ̂𝑓𝑇+ℎ|𝑇, wherê 𝑓𝑇+ℎ|𝑇
+iterates the estimated factor VAR forward from the Kalman-filtered factors at the forecast ori-
+gin; at later origins, the parameters are kept and only the factors are filtered anew.
+Principal Components (PC) Factor Model The PC factor model has the same structure as
+the DFM,
+𝑦𝑡= Λ𝑓𝑡+ 𝜉𝑡,
+𝑓𝑡= Φ1𝑓𝑡−1 + ... + Φ𝑝𝑓𝑡−𝑝+ 𝜂𝑡,
+but estimates the factors by the principal components of the standardized data (Stock and
+Watson, 2002) rather than treating them as latent states. With 𝐷= diag(𝑑1, ..., 𝑑𝑛), 𝑑𝑖=
+(𝑇−1 ∑𝑇
+𝑡=1 𝑦2
+𝑖𝑡)
+1/2, and̃ 𝑦𝑡= 𝐷−1𝑦𝑡, let 𝑉(𝑛×𝑟) collect the orthonormal eigenvectors of 𝑇−1 ∑𝑇
+𝑡=1̃ 𝑦𝑡̃𝑦′
+𝑡
+
+
+This Version: 2026-12-03
+40
+Table A-1: Aggregate Output Dynamics: Estimated Links & the Input-Output Network
+Regression of̂ 𝑎𝑖𝑗on 𝑎𝑖𝑗
+Regression of 𝟏
+{̂
+𝑎𝑖𝑗≥0.01
+}
+on 𝟏
+{
+𝑎𝑖𝑗≥0.01
+}
+Optimal-Forecast
+Model
+𝜆𝑎Halved
+Optimal-Forecast
+Model
+𝜆𝑎Halved
+AICdf, 𝑝= 3
+𝜆𝑎= 12, 𝑝= 3
+AICdf, 𝑝= 3
+𝜆𝑎= 12, 𝑝= 3
+Links
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+all̂
+𝑎𝑖𝑗≠0
+Constant
+0.004∗∗∗
+0.014∗∗∗
+0.005∗∗∗
+0.011∗∗∗
+0.050∗∗∗
+0.197∗∗∗
+0.051∗∗∗
+0.111∗∗∗
+(0.000)
+(0.001)
+(0.000)
+(0.001)
+(0.004)
+(0.017)
+(0.006)
+(0.013)
+IO link
+0.031∗∗∗
+0.130∗∗∗
+0.034
+0.064
+0.094∗∗∗
+0.333∗∗∗
+0.116∗∗∗
+0.251∗∗∗
+(0.013)
+(0.063)
+(0.024)
+(0.051)
+(0.017)
+(0.055)
+(0.022)
+(0.046)
+𝑁
+13572
+3467
+13572
+6267
+13572
+3467
+13572
+6267
+𝑅2
+0.000
+0.002
+0.000
+0.000
+0.002
+0.008
+0.002
+0.004
+Notes: The table reports OLS regressions of the off-diagonal links of the NVAR-L estimated for sectoral IP growth on a constant and the
+corresponding links of the input-output network. Columns 1–4 use the links themselves,̂ 𝑎𝑖𝑗and 𝑎𝐼𝑂
+𝑖𝑗. Columns 5–8 use binarized links,̂
+𝑏𝑖𝑗= sign(̂𝑎𝑖𝑗)𝟏
+{
+|̂𝑎𝑖𝑗| ≥0.01
+}
+and 𝟏
+{
+𝑎𝐼𝑂
+𝑖𝑗≥0.01
+}
+. In all columns,̂ 𝐴is rescaled such that max𝑖𝑗|̂𝑎𝑖𝑗| = 0.99, in columns 5–8 before
+binarizing. Columns 1–2 and 5–6 refer to the NVAR-L that is ex-post optimal for forecasting aggregate IP growth, with 𝜆𝑎selected by
+the criterion and the lag length 𝑝shown in the third header row. Columns 3–4 and 7–8 refer to an NVAR-L with 𝜆𝑎set to half of that
+value and with the same 𝑝. Within each pair of columns, the left regression uses all links, the right one only the links with |̂𝑎𝑖𝑗| ≥0.01,
+for whicĥ 𝑏𝑖𝑗= ±1. The parentheses show heteroskedasticity-robust (HC1) standard errors. ∗∗∗, ∗∗and ∗denote significance at the 5%,
+10% and 15% level, respectively, based on two-sided 𝑡-tests with these standard errors and 𝑁−2 degrees of freedom.
+that belong to its 𝑟largest eigenvalues. The estimated factors arê 𝑓𝑡= 𝑉′̃𝑦𝑡and the loadings
+in the units of 𝑦𝑡arê Λ = 𝐷𝑉. I estimate the VAR(𝑝) for̂ 𝑓𝑡by OLS without intercept and
+forecast̂ 𝑦𝑇+ℎ=̂ Λ̂𝑓𝑇+ℎ|𝑇, wherê 𝑓𝑇+ℎ|𝑇iterates the estimated VAR forward from̂ 𝑓𝑇, ...,̂ 𝑓𝑇−𝑝+1;
+at later origins, 𝐷, 𝑉and the VAR coefficients are kept and only the factorŝ 𝑓𝑡= 𝑉′𝐷−1𝑦𝑡are
+computed on the longer sample.
+C.2
+Results

@@ -1,0 +1,2668 @@
+Targeting Interventions for Volatility Reduction in
+Network Systems—Part II: Correlated Shocks
+Leonardo Cianfanelli, Luca Damonte, Giacomo Como, and Fabio Fagnani
+Abstract—We study intervention design problems for optimal
+volatility reduction in linear network equilibrium models driven
+by correlated exogenous shocks. A planner attenuates the shocks
+at the nodes under a quadratic budget constraint, in order to
+minimize a quadratic measure of the equilibrium fluctuations,
+either for a known shock covariance matrix or against an
+adversary that selects the covariance matrix after observing
+the intervention. On a star network, we show analytically that
+interventions designed for idiosyncratic shocks can be arbitrarily
+worse than optimal when the adversary is allowed to correlate the
+shocks. For both problems, under suitable positivity assumptions,
+we prove that the optimal intervention is unique, continuous,
+and non-decreasing in the available budget, and that the set
+of nodes receiving a nontrivial intervention grows through a
+finite sequence of budget thresholds. Above the largest threshold,
+the intervention is proportional to a network centrality that
+we characterize explicitly. Below it, we obtain a closed-form
+parametrization of the solution in the robust problem and a
+differential characterization in the non-robust one, both leading
+to algorithms that compute the solution for every budget. Finally,
+we show that, unlike the idiosyncratic case, optimal interventions
+are no longer of water-filling type.
+Index Terms—System volatility, shock propagation, systemic
+risk, network interventions, volatility reduction.
+I. INTRODUCTION
+Volatility reduction is a relevant problem in several network
+systems. In the first part of our work [2], to which the reader
+is referred for an extensive introduction and literature review
+on the subject, we have studied optimal intervention policies
+in linear network equilibrium models subject to exogenous
+idiosyncratic shocks. However, shock correlations are unavoid-
+able in many applications, including the opinion-formation and
+production-network models analyzed in [2]; ignoring them
+may lead to highly suboptimal solutions. For instance, in
+opinion dynamics, shocks may model the effect of messages
+coming from media to which agents with similar inclina-
+tions will react similarly. In economics, shocks in demand
+are naturally correlated, for instance across goods that are
+complementary to one another.
+In this paper, we undertake a fundamental analysis of linear
+network equilibrium models subject to exogenous shocks,
+possibly exhibiting correlations, and we then design optimal
+Some of the results in the paper appeared in preliminary form in [1].
+L. Cianfanelli and G. Como are with the Department of Mathematical
+Sciences “G.L. Lagrange,” Politecnico di Torino, 10129 Torino, Italy (e-
+mail: leonardo.cianfanelli; giacomo.como@polito.it). G. Como is also with
+the Department of Automatic Control, Lund University, 22100 Lund, Sweden.
+L. Damonte is with Liceo Scientifico “Michelangelo”, Cagliari, Italy (e-
+mail: lucadamo1993@gmail.com). F. Fagnani was with the Department of
+Mathematical Sciences “G.L. Lagrange,” Politecnico di Torino, 10129 Torino,
+Italy. He passed away in 2026.
+intervention policies to minimize the system volatility, the
+expected value of a quadratic function of the network equi-
+librium which may represent different objectives, e.g., the
+total variance, or the variance of the weighted average. As
+in [2], we study both a known-covariance problem, in which
+the shock covariance matrix K is given, as well as a robust
+problem, in which an adversary selects the shock covariance
+matrix K after observing the intervention, subject to weighted
+variance constraints. Unlike in [2], the adversary may choose
+correlations as well as variances.
+Our first contribution is a motivating example on a star
+network, for which the robust problem can be solved in closed
+form both when the adversary is restricted to idiosyncratic
+shocks and when it can correlate them. The example shows
+that the intervention designed under the assumption of idiosyn-
+cratic shocks can be largely suboptimal, by a factor that grows
+unbounded with the size of the network, when the shocks are
+in fact correlated.
+Our second contribution is a complete characterization of
+the solutions of both problems. We show that, as in the
+idiosyncratic case, the optimal intervention is unique, continu-
+ous, and non-decreasing in the budget, and that the set of active
+nodes, i.e., the nodes receiving a non-trivial intervention,
+grows along a finite sequence of budget thresholds. Above
+the largest threshold all nodes are active and the optimal
+intervention is proportional to a vector that plays the role
+of a centrality measure: in the robust problem, this vector
+is available in closed form and, in the unweighted case, it
+reduces to the square root of the degrees in the network
+with weight matrix M ′QM, where M is the input-output
+matrix determining how an input affects the equilibrium value;
+in the non-robust problem, it is the unique solution of a
+non-linear system involving the Hadamard product of K
+and M ′QM. Below the largest threshold, the two problems
+behave differently. In the robust case, we obtain the optimal
+intervention in closed form for every set of active nodes, as
+a function of a scalar parameter, which yields an algorithm
+computing exactly the whole curve of optimal interventions
+in at most n iterations. In the non-robust case, a closed-form
+solution is not available; nevertheless, we derive a differential
+equation describing how the solution varies with the Lagrange
+multiplier of the budget constraint for a fixed set of active
+nodes, which leads to an algorithm computing the curve of
+optimal interventions numerically.
+Our third contribution concerns the structure of the so-
+lutions. With idiosyncratic shocks, a single scalar per node
+determines both the order in which nodes become active as
+the budget grows and the size of their intervention, so that
+arXiv:2612.02154v1  [cs.GT]  1 Dec 2026
+
+
+2
+the solutions are of water-filling type [2]. We show that this
+property is lost with correlated shocks. The nodes activated
+first are determined by a different centrality measure than
+the one governing the high-budget regime: the degree in the
+network with weight matrix K ◦M ′QM for the non-robust
+problem, and the eigenvector centrality in the network with
+weight matrix M ′QM for the robust one. Moreover, the
+solution has to be recomputed whenever a node leaves the
+active set. We illustrate these facts with two minimal examples.
+The results also clarify how the two problems relate to their
+idiosyncratic counterparts. The non-robust volatility reduction
+problem reduces to the formulation in [2] when the covariance
+matrix K is diagonal. Restricting the robust adversary to
+diagonal covariance matrices likewise recovers the idiosyn-
+cratic robust volatility reduction problem. Under the positivity
+assumptions used here, however, the adversary’s optimal co-
+variance matrix has positive off-diagonal entries; consequently,
+the optimal intervention generally differs substantially from
+the one of the robust volatility reduction with idiosyncratic
+shocks.
+The non-robust problem studied here is a generalization of
+the one in [2], which is recovered when K is diagonal. In
+contrast, for the robust problem is not: while restricting the
+adversary to diagonal K would recover the idiosyncratic robust
+problem, with the full covariance set, positive correlations are
+optimal, so the resulting intervention generally differs from
+the idiosyncratic one.
+From a methodological viewpoint, both problems are cast
+into a common class of convex optimization problems over a
+compact set, whose structure we analyze through a Lagrangian
+approach that may be of independent interest. We emphasize
+that, although for every fixed budget the problems may be
+solved by standard convex optimization methods, our results
+characterize the whole family of solutions parametrized by the
+budget, revealing their structure and allowing for their exact
+or numerical computation at once.
+The analysis requires some assumptions that were not
+needed in [2]. For the non-robust problem, we assume that
+the matrix K ◦M ′QM is positive definite and entrywise
+non-negative, which holds, for instance, when the interaction
+matrix is non-negative and irreducible and the shocks are
+non-negatively correlated. For the robust problem, we assume
+that Q is completely positive and that the network propagates
+every component of the Q-volatility to every node, a condition
+satisfied whenever the interaction matrix is non-negative and
+irreducible, but which may hold also in the presence of some
+negative interactions.
+Some of the results of this paper were presented in prelim-
+inary form in [1], where the non-robust problem was studied
+for Q = I, and the suboptimality of idiosyncratic designs was
+shown numerically. With respect to [1], this paper considers a
+general matrix Q, introduces and solves the robust problem
+with correlated shocks, provides the analytical example on
+the star network and the comparison between the centrality
+measures, and contains all proofs.
+The rest of the paper is organized as follows. Section II
+introduces the model, the two optimization problems, and the
+motivating example. Section III presents the main results and
+discusses the structure of the optimal interventions through
+examples. Section IV contains the proofs, and Section V
+concludes the paper.
+Notational conventions: For a vector a in Rn, we denote by
+[a] in Rn×n the diagonal matrix with diagonal entries [a]ii =
+ai for i = 1, 2, . . . , n, and, given m in R, we denote by am
+the vector in Rn with entries (am)i = (ai)m. The matrix of
+all ones and the matrix of all zeros whose row and column
+indices range over A and C are denoted by 1A×C and 0A×C,
+respectively. We shall sometimes omit the indices if they may
+be deduced from the context. The transpose of a matrix A is
+denoted by A′. The spectral radius of a square matrix A is
+denoted by ρ(A). A square matrix A is referred to as Schur
+stable if ρ(A) < 1. Given a finite set V = {1, . . . , n}, two
+subsets A, B ⊆V, and a matrix M in RV×V, we let MA
+denote the submatrix consisting of the columns of M with
+indices in A and MA×B denote the submatrix consisting of
+the block of M with row-indices in A ⊆V and column-
+indices in B ⊆V. Given a set A ⊆V, its complementary
+set is denoted CA = V \ A. The set of symmetric positive
+semidefinite matrices is denoted as S+.
+II. MODEL AND PROBLEM SETTING
+In this section we introduce the linear network equilibrium
+and formulate the volatility reduction intervention problems.
+A. Linear network equilibrium model
+As in [2], we study the linear network equilibrium
+x = Ax + u + [z]−1w ,
+(1)
+where the vector x in Rn collects the equilibrium values of the
+n nodes, the matrix A in Rn×n encodes how the nodes affect
+each other, and u in Rn is a deterministic input. The random
+vector w models the exogenous shocks hitting the nodes, while
+the vector z ≥1, referred to as intervention, attenuates their
+effect, so that node i is hit by the shock wi/zi. Throughout, A
+is assumed to be Schur stable, which makes I −A invertible
+and ensures that (1) admits a unique solution. Following [2],
+we call A the interaction matrix and M = (I −A)−1 the
+input-output matrix. The network equilibrium then satisfies
+x = (I −A)−1(u + [z]−1w) = M(u + [z]−1w) .
+(2)
+We assume that the shocks have zero mean and finite second
+moments, i.e.,
+E[wi] = 0 ,
+E[w2
+i ] < +∞,
+i = 1, 2, . . . , n .
+(3)
+We denote by K = E[ww′] their covariance matrix. While
+the first part of this work [2] was restricted to idiosyncratic
+shocks, i.e., uncorrelated shocks with variances Kii = σ2
+i ≥0,
+no restriction is made here on the correlation structure of w.
+B. Q-volatility
+For a symmetric positive semidefinite matrix Q in Rn×n,
+the Q-volatility of the equilibrium (1) under the intervention
+z is the weighted measure of its fluctuations
+ΦQ(z) = E [(x −E[x])′Q(x −E[x])] .
+(4)
+
+
+3
+To rule out trivial cases, we assume that Q̸ = 0.
+Under an intervention z, the covariance of the attenuated
+shock [z]−1w becomes [z]−1K[z]−1. Hence, it follows from
+[2, Proposition 1] that the Q-volatility can be characterized as
+ΦQ(z) = tr(W[z]−1K[z]−1) = (z−1)′Ωz−1 ,
+(5)
+where the symmetric matrix Ωin Rn×n is defined as the
+Hadamard product between K and the matrix W := M ′QM,
+that is,
+Ωij = KijWij
+∀i, j = 1, . . . , n.
+(6)
+Note that, due to the symmetry of K, it holds
+ΦQ(1) = tr(WK) =
+X
+i,j
+KijWij .
+C. Optimal volatility reduction
+In this section, we consider a planner who can attenuate the
+shocks hitting the nodes and aims to minimize the Q-volatility
+(4). Setting zi ≥1 attenuates node i’s shock by the factor 1/zi
+and incurs a cost α2
+i z2
+i , where the weight αi > 0 is given. The
+total intervention cost cannot exceed the available budget β,
+i.e.,
+n
+X
+i=1
+α2
+i z2
+i ≤β .
+(7)
+Since z ≥1, this constraint can be satisfied if and only if
+β ≥βmin := Pn
+i=1 α2
+i , which we assume from now on. The
+set of admissible interventions is then
+Zβ = {z ∈Rn
++ | z ≥1,
+n
+X
+i=1
+α2
+i z2
+i ≤β} ,
+(8)
+and the optimal volatility reduction problem reads
+min
+z ∈Zβ
+ΦQ(z) .
+(9)
+D. Robust volatility reduction
+In many applications, the covariance of the shocks is not
+known to the planner. We therefore also study a worst-
+case version of the problem, in which K is selected by an
+adversary among the covariance matrices whose weighted
+variances satisfy Pn
+i=1 η2
+i Kii ≤1 for given positive weights
+ηi, i = 1, 2, . . . , n. Denoting the set of such matrices by
+S+
+η =
+
+K ∈S+ |
+n
+X
+i=1
+η2
+i Kii ≤1
+	
+,
+(10)
+the planner solves the min-max problem
+min
+z ∈Zβ
+max
+K ∈S+
+η
+ΦQ(z, K) ,
+(11)
+where ΦQ(z, K) is the Q-volatility (4) obtained with interven-
+tion z and covariance matrix K. The dependence on K is made
+explicit here to stress that the covariance matrix is a decision
+of the adversary rather than fixed in advance. The order of the
+two optimizations reflects the timing of the interaction: the
+planner commits to z first, and the adversary, after observing
+z, selects the most harmful covariance matrix. Defining the
+worst-case Q-volatility
+¯ΦQ(z) =
+max
+K ∈S+
+η
+ΦQ(z, K) ,
+(12)
+problem (11) can be equivalently written as
+min
+z ∈Zβ
+¯ΦQ(z) .
+(13)
+E. A motivating example
+Before presenting our results, we show on a simple network
+that neglecting correlations can be very costly: an intervention
+designed for idiosyncratic shocks may perform poorly when
+the shocks are in fact correlated.
+Example 1: Consider a star network with interaction matrix
+as in [2, eq. (22)], with υ = τ ∈(0, 1). Node 1 is the hub
+of the star, while each of the other n −1 nodes, which we
+call spokes, interacts with the hub only. Assume that αi = 1
+and ηi = 1, for i = 1, 2, . . . , n. We now compute the solution
+of the robust volatility reduction problem (11) with Q = I
+and the Q-volatility under the optimal robust intervention. A
+similar analysis was performed in [1] for the non-robust case.
+We first consider the case where K is constrained to be
+diagonal, i.e., the adversary is not allowed to correlate the
+nodes’ shocks, which was analyzed in [2]. In this case, for
+low budget β the hub is the only node to target, followed,
+when β is large enough, by all spokes. As shown in [2], the
+transition where all nodes become protected occurs at
+β0
+id = n −1 + π2
+1/π2
+ℓ,
+where πi represents the Q-target centrality of node i, defined
+as the square root of the i-th diagonal element of matrix W =
+M ′QM and computed in [2]. Let zid(β) denote the optimal
+robust protection vector as a function of the budget β for the
+case of idiosyncratic shocks. The optimal Q-volatility is
+¯Φid
+Q(zid(β)) =
+
+
+
+π2
+1
+β−n+1
+if β < β0
+id
+π2
+1+(n−1)π2
+ℓ
+β
+if β ≥β0
+id .
+We now consider the robust volatility reduction problem
+in case of correlated shocks (11) and let zsp(β) denote its
+solution (the explicit characterization of the solutions of such
+problem will be provided in the next section). Also in this
+case the hub is the first node to target, followed by all spokes
+when the budget is sufficiently large, as in the idiosyncratic
+case. The transition occurs at
+β0
+sp = n −1 +
+ ˆhn
+τ π1
+ˆsnτ πℓ
+!2
+,
+where θ = 1 −τ 2 and
+ˆhn
+τ =
+r
+1 +
+nτ
+(n −1)τ 2 + 1
+ˆsn
+τ =
+s
+(n −1)(1 + τ)(1 +
+τ
+n−1)
+1 +
+τ 2
+n−1 + (n −2)θ2
+.
+
+
+4
+0.6
+0.7
+0.8
+0.9
+τ
+0
+50
+100
+150
+200
+250
+ˆδ
+n = 101 + 1
+n = 102 + 1
+n = 103 + 1
+Fig. 1. Ratio δ versus τ in [0.6, 1) in the robust problem of Example 1, for
+n = 11 (dotted), n = 102 + 1 (dashed), and n = 103 + 1 (dash-dotted).
+The resulting optimal Q-volatility is
+¯Φsp
+Q (zsp(β)) =
+
+
+
+ρ
+
+MM ′ −
+β−n
+β−n+1M1M ′
+1
+
+if β < β0
+sp
+(ˆhn
+τ π1)2+(n−1)(ˆsn
+τ πℓ)2
+β
+if β ≥β0
+sp .
+First notice that β0
+sp ≤β0
+id if and only if ˆhn
+τ ≤ˆsn
+τ . Consider
+now the index
+δ(β) =
+¯Φsp
+Q (zid(β))
+¯Φsp
+Q (zsp(β)) ,
+i.e., the factor by which the worst-case Q-volatility increases
+if the planner adopts zid instead of zsp in the presence of
+correlated shocks. We now want to study the behavior of δ
+when τ grows to one or n grows to infinity. Consider the case
+β0
+sp ≤β0
+id, which occurs if τ is sufficiently close to 1 and n
+is sufficiently large. Then, setting r = πℓ/π1, we obtain
+δ(β) =
+
+
+
+
+
+
+
+
+
+
+
+1
+if β < β0
+sp
+β
+ρ(MM ′−
+β−n
+β−n+1 M1M ′
+1)
+(ˆhn
+τ π1)2+(n−1)(ˆsn
+τ πℓ)2
+if β0
+sp ≤β < β0
+id
+(1+(n−1)r2)ρ(MM ′−(1−r2)M1M ′
+1)
+π2
+ℓ((ˆhn
+τ )2+(n−1)(ˆsn
+τ r)2)
+if β ≥β0
+id .
+We now assume β ≥β0
+id ≥β0
+sp, i.e., all nodes are targeted
+under both zid and zsp. In this regime, δ(β) is independent
+of β, and we simply write δ. We get
+lim
+n→+∞δ = (τ 2 + θ2)(1 + θ2)
+θ2(1 + τ)2
+,
+lim
+τ→1−δ =
+n2
+4(n −1) .
+Figure 1 plots δ against τ ∈[0.6, 1) for stars with n = 11,
+102+1, and 103+1 nodes. We highlight that the figure depicts
+how much smaller ¯Φsp
+Q (zsp(β)) is compared to ¯Φsp
+Q (zid(β))
+when β > β0
+id, showing that the solution that considers
+correlations (i.e. zsp(β)) may be up to 250 times better than
+the solution that considers idiosyncratic shocks (i.e. zid(β)).
+III. MAIN RESULTS
+In this section we provide our main results, characterizing
+the solutions of problems (9) and (11) and comparing them
+with those provided in [2] for the analogous problems with
+idiosyncratic shocks. We shall first provide the solution of
+the robust volatility reduction problem, since in this case
+we are able to provide the explicit parametrized solution for
+every budget β ≥βmin. For the non-robust case, we shall
+characterize the structure of the solution, provide the explicit
+solution for large budget, and propose an algorithm to find the
+parametrized solution for every budget β ≥βmin.
+A. Robust volatility reduction
+In this section, we shall provide the solution of the robust
+volatility reduction problem (11). The next preliminary result
+characterizes the function ¯ΦQ(z) defined in (12), representing
+the worst-case Q-volatility with intervention z.
+Lemma 1: The following facts hold true:
+(i) ¯ΦQ(z) = ρ
+ [z]−1[η]−1M ′QM[η]−1[z]−1
+;
+(ii) Any K = [η]−1uu′[η]−1 where u is an eigenvector
+of [z]−1[η]−1M ′QM[η]−1[z]−1 relative to its maximal
+eigenvalue, such that u′u
+=
+1, is a maximizer of
+ΦQ(z, K).
+Proof
+For K ∈S+
+η , [η]K[η] is a positive semidefinite
+symmetric matrix with trace bounded above by 1 due to (10).
+We can consider its spectral decomposition
+[η]K[η] =
+n
+X
+h=1
+λhuhu′
+h ,
+where 0 ≤λ1 ≤. . . λn are the eigenvalues of [η]K[η] with
+corresponding eigenvector uh such that u′
+huh = 1. Moreover,
+P
+h λh ≤1. Using (5) we get
+ΦQ(z, K)
+=
+tr(W[z]−1K[z]−1)
+=
+P
+h λh tr(W[z]−1[η]−1uhu′
+h[η]−1[z]−1)
+=
+P
+h λhu′
+h[z]−1[η]−1W[η]−1[z]−1uh
+≤
+ρ([z]−1[η]−1W[η]−1[z]−1) ,
+where the inequality is an equality if and only if P
+h λh =
+1 and λh̸
+=
+0 implies that uh is an eigenvector of
+[z]−1[η]−1W[η]−1[z]−1 relative to its maximal eigenvalue.
+This proves both results.
+We now introduce two assumptions and illustrate sufficient
+conditions for them to hold.
+Assumption 1: The matrix Q is completely positive, namely,
+it can be written in the form Q = ξ′ξ for some matrix ξ in
+Rm×n
++
+that does not have zero rows.
+The assumption that ξ has no zero rows is without loss
+of generality. Indeed, if ξ in Rm×n
++
+has some zero rows, we
+can define the matrix ˆξ in R ˆm×n with ˆm < m obtained by
+removing those rows, satisfying Q = ξ′ξ = ˆξ′ ˆξ.
+Remark 1: Completely positive matrices appear in various
+branches of pure and applied mathematics [3] ranging from
+combinatorics to statistics. In dimension n ≥5, they form a
+proper convex subcone of the positive semidefinite matrices
+that are also entrywise non-negative (in the literature some-
+times named doubly non-negative). The parameter m cannot in
+principle be confined to be (less than or equal to) n. However,
+all our examples will be such. Two basic examples satisfy
+Assumption 1: the diagonal matrices Q = [δ] for a vector δ
+in Rn such that δi ≥0 for all i, with ξ being the diagonal
+matrix with δ1/2 on the diagonal, whose rows corresponding
+
+
+5
+to indices i for which δi = 0 are deleted; the rank-1 matrices
+Q = γγ′ where γ ≥0 in Rn, with ξ = γ′ being a non-zero
+row vector.
+Assumption 2: The matrix Q admits a decomposition Q =
+ξ′ξ as in Assumption 1 such that ξM is entrywise positive or,
+equivalently, H := ξM[η]−1 in Rm×n is entrywise positive.
+The next result provides sufficient conditions under which
+Assumption 2 holds.
+Proposition 1: Let A be irreducible and non-negative, and
+let Q satisfy Assumption 1. Then, H satisfies Assumption 2.
+Proof
+Since A is Schur-stable and irreducible M
+=
+P∞
+k=0 Ak is entrywise positive. Since ξ is non-negative and
+has no zero rows, (ξM)ij = P
+k ξikMkj > 0 for every i, j.
+Since η is positive, also H is positive.
+Assumption 2 may hold also when A has negative entries,
+as illustrated in the next example.
+Example 2: Consider the network with n = 3 nodes and
+interaction matrix
+A =
+
+
+
+0
+1
+2
+1
+2
+1
+2
+0
+−c
+1
+2
+−c
+0
+
+
+,
+c > 0 ,
+in which nodes 2 and 3 interact negatively with each other
+and positively with node 1. The matrix A is Schur stable
+for c < 1/2, and a direct computation shows that M is
+entrywise positive if and only if c < 1/4: in this case, the
+negative direct effect between nodes 2 and 3 is dominated by
+the positive indirect effect through node 1. Hence, for every
+c < 1/4, Assumption 2 holds for every matrix Q satisfying
+Assumption 1, although A is not entrywise non-negative.
+To formally establish the main result of this section, given
+a matrix Q satisfying Assumption 1 and such that H satisfies
+Assumption 2, it will prove useful defining the vector
+¯ω = ([α]−1H′Hα)
+1
+2 ∈Rn
+++ .
+(14)
+Note that, although the decomposition Q = ξ′ξ may not be
+unique, the matrix H′H and, consequently, the vector ¯ω, are
+always unique, since
+H′H = [η]−1M ′ξ′ξM[η]−1 = [η]−1M ′QM[η]−1 .
+Remark
+2:
+Lemma
+1
+does
+not
+require
+any
+addi-
+tional assumption on A and Q. However, if Q satis-
+fies Assumption 1 and H satisfies Assumption 2, then
+[z]−1[η]−1M ′QM[η]−1[z]−1
+=
+[z]−1H′H[z]−1
+is
+an
+entrywise-positive matrix and its dominant eigenvector u is
+always positive due to Perron–Frobenius theorem. Hence, the
+optimal covariance matrix K = [η]−1uu′[η]−1 designed by
+the adversary is unique and has all positive entries. This is
+in contrast with the optimal choice of the adversary when
+the shocks are constrained to be idiosyncratic: as shown
+in [2, Lemma 2], in such a case, it is always optimal for
+the adversary to concentrate all its effort on the nodes that
+maximize a certain centrality measure.
+The following technical result will prove useful to charac-
+terize the solution of the robust intervention problem.
+Lemma 2: Consider a Schur stable interaction matrix A and
+a matrix Q satisfying Assumption 1 and such that Assumption
+2 holds true. Then, ¯ΦQ(z) is differentiable and
+∂
+∂zi
+¯ΦQ(z) = −2(H′
+iv(z))2z−3
+i
+< 0
+(15)
+for every i in V and z in Rn
+++, where v(z) is the positive
+eigenvector with 2-norm equal one of H[z]−2H′, associated
+to the dominant eigenvalue ¯ΦQ(z), and Hi is the i-th column
+of H.
+Proof
+The proof is provided in Section IV-B.
+Note that, although H and v(z) depend on the choice of
+the decomposition Q = ξ′ξ, the right-hand side of (15) does
+not, since it is the derivative of ¯ΦQ(z), which by Lemma 1(i)
+depends on Q only.
+Theorem 1: Consider a Schur stable interaction matrix
+A and a matrix Q satisfying Assumption 1 and such that
+Assumption 2 holds true. Then, given two positive vectors
+α and η in Rn, the optimal solution of the robust Q-volatility
+reduction problem (11) is unique and continuous for every
+β ≥βmin. Let z∗(β) in Rn denote such solution and let
+Aβ = {i ∈V : z∗
+i (β) > 1}
+denote the set of active nodes under the optimal protection
+vector z∗(β). Then:
+(i) if β ≥β0 =
+max
+i=1,2,...,n
+∥[α]¯ω∥2
+2
+¯ω2
+i
+, then
+z∗(β) =
+¯ω
+∥[α]¯ω∥2
+p
+β .
+(16)
+(ii) z∗(β) is non-decreasing in β componentwise;
+(iii) there exists a finite sequence of points
+β0 > β1 > · · · > βs = βmin
+and subsets V ⊋A0 ⊋A1 ⊋· · · ⊋As−1 such that
+Aβ =
+ V
+if β > β0
+Ak if βk+1 < β ≤βk, k = 0, . . . , s −1 ;
+(iv) For β in (βmin, β0], let A = Aβ ⊊V be the optimal set
+of active nodes and C = CAβ be its complementary set, and
+let αA and αC be the restriction of α on A and C, respectively.
+Then, the optimal intervention is
+z∗(β) = (¯ω∗A(¯ζ−1(β)), 1C) ,
+where ¯ω∗A : (ρ(HCH′
+C), +∞) →RA
++ is defined by
+¯ω∗A(µ) = [αA]−1
+2 (H′
+A(µI −HCH′
+C)−1HAαA)
+1
+2 ,
+(17)
+and ¯ζ : (ρ(HCH′
+C), +∞) →(βC
+min, +∞) is a decreasing
+function defined by
+¯ζ(µ) = βC
+min + (αA)′H′
+A(µI −HCH′
+C)−1HAαA,
+(18)
+with βC
+min = P
+i∈C α2
+i .
+Proof
+The proof is deferred to Section IV-E.
+Theorem 1 states that, when β > β0, all nodes are protected
+proportionally to ¯ω. As β decreases, the set of active nodes
+decreases monotonically and, for every set of active nodes, the
+solution may be found by item (iv). In particular, (17) gives
+
+
+6
+the optimal intervention parametrized by µ for a given set
+of active nodes, while (18) determines the associated budget
+¯ζ(µ). Based on this theorem, we provide an algorithm to find
+the exact parametrized solution z∗(β) for every β ≥βmin.
+1) Algorithm: Compute
+β0 =
+max
+i=1,2,...,n
+∥[α]¯ω∥2
+2
+¯ω2
+i
+,
+and set
+z∗(β) =
+¯ω
+||[α]¯ω||2
+p
+β ,
+∀β ≥β0 .
+Then, set A0 = Aβ0. From there on, for every k = 0, . . . , s−1,
+set Ck = V \Ak, compute ¯ω∗Ak(µ) for every µ > ρ(HCkH′
+Ck)
+by (17), and set
+¯µk = sup{µ > ρ(HCkH′
+Ck) | ¯ω∗Ak
+i
+(µ) > 1 ∀i ∈Ak} ,
+µk =
+(
+µ : ¯ω∗Ak(µ) = ¯ω∗Ak−1(¯µk−1)|Ak
+if k > 0
+µ : ¯ω∗Ak(µ) = z∗(β0)|Ak
+if k = 0 ;
+set
+z∗(¯ζ(µ)) = (¯ω∗Ak(µ), 1Ck) ,
+∀µ ∈(µk, ¯µk] ,
+corresponding to z∗(β) in the interval [βk+1, βk), since
+¯ζ(µk) = βk and ¯ζ(¯µk) = βk+1 by construction; then, update
+the set of active nodes
+Ak+1 = {i ∈Ak : ¯ω∗Ak
+i
+(¯µk) > 1} .
+The algorithm terminates after returning the solution in the
+interval [βs, βs−1), with βs = βmin, thus returning the optimal
+protection vector z∗(β) for every β ≥βmin.
+B. Optimal volatility reduction
+In this section, we shall provide the solution of the optimal
+volatility reduction problem (9) under the following standing
+assumption on the matrix Ωdefined in (6).
+Assumption 3: The matrix Ωin Rn×n is positive definite
+and entrywise non-negative.
+Assumption 3 has two fundamental consequences on the
+properties of the Q-volatility, which will be formally estab-
+lished in Lemma 4. First, ΦQ(z) is strictly convex, ensuring
+the uniqueness of the solution of the optimal volatility re-
+duction problem formalized in this section. Second, ΦQ(z) is
+decreasing in every entry of the intervention z, ensuring that
+larger protection vectors yield smaller Q-volatility.
+The next result, whose proof is deferred to the Appendix,
+provides sufficient conditions for Ωto satisfy Assumption 3.
+Proposition 2: Let A be irreducible and assume that
+(i) K, A, Q are entrywise non-negative.
+(ii) One of the following two conditions holds:
+(a) K is positive definite, Q is positive semidefinite;
+(b) K is positive semidefinite and Kii > 0 for all i, Q is
+positive definite.
+Then, Ωsatisfies Assumption 3.
+Proof
+See the Appendix.
+Remark 3: Under the assumption that the matrix A is
+non-negative and irreducible, there are two important cases
+satisfying the assumptions of Proposition 2 and that deserve
+to be highlighted. The first one is when Q = [δ] for some
+positive vector δ leading to a Q-volatility that represents an
+aggregate weighted variance of the equilibrium vector x (see
+formula (8) in [2]). In such a case, Proposition 2 implies that
+any shock w with arbitrary non-negative correlations and that
+is active on every node (i.e., Kii = E[w2
+i ] > 0 for all i) leads
+to an Ωthat satisfies the key Assumption 3. If in addition K is
+positive definite, then δ is allowed to admit also zero entries.
+The second case is when Q = γγ′ for some γ ∈Rn
++ which
+instead leads to a Q-volatility that represents the variance of
+an equilibrium aggregate (see formula (9) in [2]). In this case,
+Proposition 2 implies that any shock w with arbitrary non-
+negative correlations and a full rank correlation matrix leads
+again to an Ωthat satisfies the key Assumption 3.
+To characterize the solutions of (9), we denote by ˆω in Rn
+the positive vector that solves the non-linear system
+[α]2ˆω = [ˆω]−2Ωˆω−1 .
+(19)
+Under Assumption 3 such vector is unique, as established by
+the next result.
+Lemma 3: Let Assumption 3 hold true. Then, given a
+positive vector α in Rn, there exists a unique positive ˆω in
+Rn that satisfies (19).
+Proof
+The proof is deferred to Section IV-D.
+As shown in detail in Section IV-D, the uniqueness of ˆω
+follows from the fact that ˆω is the unique minimizer of the
+strictly convex function ω 7→ΦQ(ω) + P
+i α2
+i ω2
+i on Rn
+++.
+The following result extends the one presented in [1] for
+Q = I.
+Theorem 2: Let Assumption 3 hold true. Then, given a
+positive vector α in Rn, the solution of the optimal volatility
+reduction problem (9) is unique and continuous for every
+β ≥βmin. Let z∗(β) in Rn denote such solution and let
+Aβ = {i ∈V : z∗
+i (β) > 1} ,
+denote the set of active nodes under the optimal protection
+vector z∗(β). Then:
+(i) if β ≥β0 =
+max
+i=1,2,...,n
+∥[α]ˆω∥2
+2
+ˆω2
+i
+, then
+z∗(β) =
+ˆω
+||[α]ˆω||2
+p
+β ;
+(20)
+(ii) z∗(β) is non-decreasing in β componentwise;
+(iii) there exists a finite sequence of points
+β0 > β1 > · · · > βs = βmin
+and subsets V ⊋A0 ⊋A1 ⊋· · · ⊋As−1 such that
+Aβ =
+ V
+if β > β0
+Ak if βk+1 < β ≤βk, k = 0, . . . , s −1 ;
+(iv) For β in (βmin, β0], let A = Aβ ⊊V be the optimal set
+of active nodes and C = CAβ be its complementary set, and
+let αA and αC be the restriction of α on A and C, respectively.
+Then, the optimal intervention vector is
+z∗(β) = (ˆω∗A(ˆζ−1(β)), 1C) ,
+
+
+7
+where ˆω∗A : R++ →RA
++ is defined by ˆω∗A(λ) = y(λ), where
+y is the unique solution of the non-linear system
+λ[αA]2y(λ) = [y(λ)]−2(ΩA×Ay−1(λ) + ΩA×C1) ,
+(21)
+and ˆζ : R++ →R++ is a decreasing function defined by
+ˆζ(λ) = βC
+min +
+X
+i∈A
+α2
+i (ˆω∗A
+i
+(λ))2 ,
+with βC
+min = P
+i∈C α2
+i . Moreover,
+dy(λ)
+dλ
+= −(3λ)−1 I + ¯U A
+λ (y(λ))
+−1y(λ) < 0 ,
+(22)
+with ¯U A
+λ : RA
+++ →RA×A
++
+defined by
+¯U A
+λ (ω) = (3λ)−1[αA]−2[ω]−2ΩA×A[ω]−2 .
+(23)
+Proof
+The proof is deferred to Section IV-D.
+In contrast with the robust volatility reduction problem, an
+explicit solution for the optimal volatility reduction problem
+is not available unless β ≥β0. Nonetheless, for lower budget,
+we are given a differential equation describing how ˆω∗A(λ)
+varies with λ given the set of active nodes A. This allows us
+to define an algorithm to find the parametrized solution z∗(β)
+for every β ≥βmin.
+1) Algorithm: Find ˆω satisfying (19). Then, compute
+β0 =
+max
+i=1,2,...,n
+∥[α]ˆω∥2
+2
+ˆω2
+i
+and set
+z∗(β) =
+ˆω
+||[α]ˆω||2
+p
+β ,
+∀β ≥β0 .
+Then, set A0 = Aβ0. From there on, for every k = 0, . . . , s−1,
+set Ck = V \ Ak, and, using (21), for an arbitrary i in Ak,
+determine
+λk = α−2
+i (z∗
+i (βk))−3 Ωi×Ak(z∗(βk)|Ak)−1 + Ωi×Ck1Ck
+
+;
+then, find numerically by (22) the solution
+ˆω∗Ak(λ) ,
+∀λ ≥λk ,
+with boundary condition
+ˆω∗Ak(λk) =
+(
+ˆω∗Ak−1(¯λk−1)|Ak
+if k > 0
+z∗(β0)|Ak
+if k = 0 ,
+define
+¯λk = sup{λ > λk | ˆω∗Ak
+i
+(λ) > 1 ∀i ∈Ak} ,
+and let
+z∗(ˆζ(λ)) = (ˆω∗Ak(λ), 1Ck) ,
+∀λ ∈(λk, ¯λk] ,
+corresponding to z∗(β) in the interval [βk+1, βk) since
+ˆζ(λk) = βk and ˆζ(¯λk) = βk+1 by construction; then, update
+the set of active nodes
+Ak+1 = {i ∈Ak : ˆω∗Ak
+i
+(¯λk) > 1} .
+The algorithm terminates after returning the solution in the
+interval [βs, βs−1), with βs = βmin, thus returning the optimal
+protection vector z∗(β) for every β ≥βmin.
+C. Comments on the optimal interventions
+In our companion paper [2], it was demonstrated that when
+the shocks impacting the network are idiosyncratic, the Q-
+target centrality π (defined as πi =
+p
+(M ′QM)ii) provides a
+sufficient statistic for addressing both the Q-volatility problem
+and its robust variant. In particular, the solutions are always
+unique and of water-filling type. Specifically, the optimal pro-
+tection vector is monotone in the budget β: if β is larger than
+a threshold β0, the system planner should allocate resources
+across all nodes proportionally to a quantity that considers the
+centrality measure π, as well as the cost of unitary intervention
+of the nodes and the variance of the nodes’ shocks; as β
+decreases, the set of active nodes (i.e., nodes i with zi > 1)
+decreases monotonically. Theorem 1 and Theorem 2 show that
+the solutions of the two problems in case of correlated shocks
+are still unique, continuous and monotone. As in the case of
+idiosyncratic shocks, for both problems the solution for high
+budget allocates the intervention proportionally to a centrality
+measure. However, in contrast with the idiosyncratic case, two
+different notions of centrality measure are needed to determine
+the solution with high budget of the two problems. Further-
+more, such centrality measures alone no longer determine the
+optimal intervention when some nodes are non-active, and the
+solution must be iteratively recomputed whenever the set of
+active nodes varies as the budget decreases. This implies that
+in the presence of correlations the solutions are no longer of
+water-filling type, as explained in the following sections and
+confirmed by the following examples.
+1) Optimal volatility reduction: Theorem 2 generalizes [2,
+Theorem 1] to non-diagonal covariance matrices K. Indeed, if
+K is diagonal, ˆωi =
+p
+πiσi/αi, with πi =
+p
+(M ′QM)ii and
+σ2
+i = Kii, i.e., ˆω reduces to the vector ω defined in [2]. Hence,
+the solution of the optimal volatility reduction problem (9)
+provided in Theorem 2(i) when β ≥β0 reduces to the solution
+provided in [2, Theorem 1] in case of idiosyncratic shocks.
+Furthermore, Ωis diagonal if K is diagonal, thus implying
+that in case of idiosyncratic shocks ˆω∗A(λ) ∝ˆω|A for every
+A ⊂V. This shows that in such a case ˆω is sufficient to rank
+all nodes and to characterize the parametrized solution z∗(β)
+for every β ≥βmin, consistently with our previous findings.
+In contrast, the quantity ˆω, which describes the optimal
+allocation when the budget is large, is insufficient to rank the
+nodes in presence of correlated shocks and the solution of
+the problem is no longer of water-filling type. For simplicity,
+assume now that αi = 1 for every i = 1, . . . , n. It follows
+from (5) that ∂ΦQ(1)/∂zi = −2 P
+j Ωij, hence, the first
+nodes to be activated are the ones with largest degree on
+the undirected network with weight matrix Ω. On the other
+hand, for sufficiently large budget, all nodes are protected
+proportionally to ˆω defined in (19). The two quantities in
+general differ, hence the nodes that are activated first as
+the budget increases from βmin may differ from those with
+highest protection in the large budget regime, implying that
+the optimal intervention is no longer of water-filling type. This
+fact will be illustrated by Example 3.
+2) Robust volatility reduction: In contrast with the optimal
+volatility reduction problem, the robust volatility reduction
+
+
+8
+problem with correlated shocks is not a generalization of the
+analogous problem with idiosyncratic shocks studied in [2].
+Indeed, as observed in Remark 2, for the adversary it is always
+optimal to introduce positive correlations among shocks. When
+the budget is large, i.e., β > β0, the intervention is distributed
+across all nodes proportionally to ¯ωi. Assume for simplicity
+that αi = ηi = 1 for every node i. In such a case,
+¯ω2 = H′H1 = M ′ξ′ξM1 = M ′QM1 = W1 ,
+namely, the intervention is proportional to the square root of
+the degree of the undirected network with weight matrix W.
+On the other hand, when the budget is increased from βmin,
+the first nodes to be activated can be found as follows. Since
+the planner aims to minimize ¯ΦQ(z), the first nodes to be
+activated coincide by Lemma 2 with nodes i that maximize
+(H′
+iv)2, where v is the dominant eigenvector with 2-norm
+equal one of the positive matrix HH′. It then follows from
+Perron–Frobenius theorem that v is strictly positive, hence
+the first nodes i must maximize H′
+iv. Now, note that, since
+HH′v = ¯ΦQ(1)v, then
+WH′v = H′HH′v = ¯ΦQ(1)H′v .
+Hence, H′v is a positive eigenvector of W, and, by Perron–
+Frobenius theorem, it is the dominant eigenvector of W,
+corresponding to eigenvalue ¯ΦQ(1). This proves that the first
+nodes to be activated are those with maximal eigenvector
+centrality on the network described by the weight matrix W.
+In general, nodes with larger eigenvector centrality do not
+coincide with nodes with highest degree, showing that the
+solutions of the robust volatility reduction problem are not
+of water-filling type in general. This fact will be illustrated in
+the following Example 4.
+D. Examples
+The following examples analyze the structure of the solu-
+tions, showing that the water-filling type solution is generally
+lost in the presence of correlated shocks.
+Example 3: Consider the complete undirected network with
+n = 4 nodes and interaction matrix A = (11′ −I)/6, and
+let Q = 11′, i.e., the system planner aims at reducing the
+variance of the aggregate equilibrium 1′x. Since A is regular,
+M ′1 = 2 1, and hence W = M ′QM = 4 11′, so that
+Ω= K ◦W = 4K. In other words, the network treats all
+nodes symmetrically, and the optimal intervention is entirely
+determined by the shocks’ covariance matrix, which we set to
+K =
+
+
+
+
+23
+0
+0
+0
+0
+16
+2.5
+2.5
+0
+2.5
+1
+0
+0
+2.5
+0
+1
+
+
+
+.
+That is, node 1 is hit by a large idiosyncratic shock, whereas
+the shock on node 2 is slightly smaller but positively correlated
+with the small shocks on nodes 3 and 4. Since K is positive
+definite and entrywise non-negative, Proposition 2(ii)(a) en-
+sures that Assumption 3 holds true, so that Theorem 2 applies.
+We let αi = 1 for every i. Table I reports, for every node, the
+degree (Ω1)i on the network with weight matrix Ω, the entry
+TABLE I
+DEGREE IN ΩAND ENTRIES OF ˆω FOR EXAMPLE 3.
+node i
+1
+2
+3
+4
+(Ω1)i
+92
+84
+14
+14
+ˆωi
+3.10
+3.16
+1.76
+1.76
+TABLE II
+ENTRIES OF ¯ω AND EIGENVECTOR CENTRALITY IN W FOR EXAMPLE 4.
+node i
+1
+2
+3
+4
+5
+¯ωi
+2.27
+1.67
+2.45
+1.22
+1.22
+ui
+0.67
+0.32
+0.63
+0.16
+0.16
+ˆωi of the solution of (19). For sufficiently high budget the
+optimal intervention is proportional to ˆω by Theorem 2(i), so
+that node 2 receives the largest intervention. However, the first
+node to be targeted as β exceeds βmin = 4 is node 1, which
+maximizes the degree over the network with weight matrix Ω.
+Example 4: Consider the simple network with n = 5 nodes
+and interaction matrix
+A = 1
+4
+
+
+
+
+
+
+0
+1
+0
+0
+0
+1
+0
+1
+0
+0
+0
+1
+0
+1
+1
+0
+0
+1
+0
+0
+0
+0
+1
+0
+0
+
+
+
+
+
+
+.
+Assume that αi
+= ηi
+= 1 for every i, and let Q =
+[(3, 0, 2, 0, 0)], i.e., the system planner is concerned with the
+volatility of nodes 1 and 3 only. A is non-negative and
+irreducible and Q satisfies Assumption 1 with
+ξ =
+ √
+3
+0
+0
+0
+0
+0
+0
+√
+2
+0
+0
+
+,
+so that Assumption 2 is satisfied due to Proposition 1 and
+Theorem 1 applies. Table II reports, for every node, the entry
+¯ωi =
+p
+(W1)i, i.e., the square root of its degree on the
+network with weight matrix W = M ′QM, and the entry ui
+of the normalized dominant eigenvector of W. For sufficiently
+high budget, the optimal intervention is proportional to ¯ω by
+Theorem 1(i), so that the hub, which has the largest degree
+in W, is the most protected node. However, the first node
+to be targeted as β exceeds βmin = 5 is node 1, which
+maximizes the eigenvector centrality ui. This example shows
+that, in contrast with the case of idiosyncratic shocks studied
+in [2], a single centrality measure does not determine the order
+in which nodes are targeted, and hence the optimal robust
+intervention does not have a water-filling structure.
+IV. PROOFS
+In this section we develop the proofs of Theorem 1 and
+Theorem 2. The outline of the proofs is the following. We first
+show in Section IV-A-IV-B that, under suitable assumptions,
+both the optimal volatility reduction problem (9) and the robust
+volatility reduction problem (11) consist of the minimization
+on a compact convex set of a strictly convex differentiable
+function with some additional common properties (Lemma 4-
+5). We then analyze the properties of this class of optimization
+problems in Section IV-C. In particular, Proposition 3 provides
+
+
+9
+the solution zA(β) of the optimization problem as a function
+of budget β for a given set of active (i.e., nodes i with zi > 1)
+nodes A. Proposition 4 states that, if zA(β) is continuous
+and non-decreasing in β for every set A, then the solution of
+the optimization problems are globally continuous and non-
+decreasing in β. As a consequence, Corollary 1 determines
+the structure of the solutions of this class of problems. It is
+then left to prove that, for a given set of active nodes A, the
+solutions of (9) and (11) are continuous and non-decreasing
+in the budget, so that Corollary 1 applies. This is the subject
+of Sections IV-D-IV-E, which conclude the proof.
+A. Properties of the optimal volatility reduction problem
+In this section we analyze the properties of the optimal
+volatility reduction problem (9) under Assumption 3.
+Lemma 4: Let Assumption 3 hold true. Then, the Q-
+volatility ΦQ(z) defined in (5) satisfies the following prop-
+erties:
+(i) ΦQ(z) is strictly convex;
+(ii) there exists b > 0 such that ΦQ(z) ≤b∥z−1∥2
+2 for every
+z in Rn
+++;
+(iii) limz→∂Rn
++ ΦQ(z) = +∞;
+(iv) ΦQ(z) is differentiable and
+∂
+∂zi
+ΦQ(z) = −2z−2
+i
+n
+X
+j=1
+Ωijz−1
+j
+< 0
+(24)
+for every i in V and z in Rn
+++.
+Proof
+By (5), ΦQ(z) = (z−1)′Ωz−1, with Ωpositive
+definite by Assumption 3. This implies that f(w) = w′Ωw
+is strictly convex in w. Since ΦQ(z) = f(z−1), z →z−1
+is strictly convex and the gradient of f is positive entrywise,
+we deduce that ΦQ(z) is strictly convex, proving item (i).
+Note that λmin∥z−1∥2
+2 ≤(z−1)′Ωz−1 ≤λmax∥z−1∥2
+2, where
+λmin, λmax denote the smallest and the largest eigenvalue of
+Ω, strictly positive due to the fact that Ωis positive definite.
+The left-hand inequality proves (iii) and the right-hand one
+proves (ii). The differentiability follows since ΦQ(z) is the
+composition of differentiable functions, the expression of the
+derivative follows from explicit computation, while its sign
+follows from the fact that z is positive and that Ωis non-
+negative entrywise and positive definite by Assumption 3,
+hence in particular it cannot have a row full of zeros. These
+facts prove item (iv).
+B. Properties of the robust volatility reduction problem
+In this section we analyze the properties of the robust
+volatility reduction problem (11). The next result gathers some
+important facts about the function ¯ΦQ defined in (12) under
+Assumptions 1-2.
+Lemma 5: Consider a Schur stable interaction matrix A and
+a matrix Q satisfying Assumption 1 and such that Assumption
+2 holds true. Then:
+(i) ¯ΦQ(z) = ρ(H[z]−2H′);
+(ii) ¯ΦQ(z) is a simple eigenvalue of H[z]−2H′;
+(iii) ¯ΦQ(z) is strictly convex in z;
+(iv) there exists b > 0 such that ¯ΦQ(z) ≤b∥z−1∥2
+2 for every
+z in Rn
+++ ;
+(v) limz→∂Rn
++ ¯ΦQ(z) = +∞;
+(vi) for every i in V and z in Rn
+++
+∂
+∂zi
+¯ΦQ(z) ≤−c z−3
+i
+,
+c = 2 h2 ,
+h = min
+k,j Hkj > 0 .
+Proof
+(i) The result follows from the property that non-zero
+eigenvalues of the product of two matrices are invariant with
+respect to the order of the factors. Hence, using Q = ξ′ξ and
+the definition of H = ξM[η]−1
+ρ
+ [z]−1[η]−1M ′QM[η]−1[z]−1
+=
+ρ
+ [z]−1H′H[z]−1
+=
+ρ
+ H[z]−2H′
+.
+To address the remaining items, we introduce the function
+f : Rn
++ →R+ given by
+f(x) := ρ (H[x]H′) .
+(25)
+Notice that ¯ΦQ(z) = f(z−2).
+We now prove some properties of f.
+1) For every y in Rm, the function x 7→∥H[x]H′y∥2
+is the 2-norm of a linear function of x and thus is
+convex. Hence, f can be represented as the max of convex
+functions by
+f(x) =
+max
+y∈Rm:∥y∥2=1 ∥H[x]H′y∥2
+and is therefore convex.
+2) f(x) is a simple eigenvalue of H[x]H′ for x̸ = 0. This
+follows by Perron–Frobenius theorem and from the fact
+that H[x]H′ is irreducible. In particular, the irreducibility
+follows from the fact that H is entrywise positive by
+Assumption 2, hence
+(H[x]H′)ij =
+n
+X
+k=1
+HikxkHjk > 0 ,
+∀x̸ = 0 .
+(26)
+3) If we put
+b =
+max
+x : ||x||1=1 f(x) ,
+homogeneity of f implies that f(x) = ||x||1f(
+x
+||x||1 ) for
+x̸ = 0, yielding f(x) ≤b||x||1, with b > 0 due to (26).
+4) For every i, j = 1, . . . , m and k = 1, . . . , n,
+xk →+∞
+=⇒
+(H[x]H′)ij →+∞.
+This follows from (26) and from the fact that H is
+entrywise positive.
+We notice that item 2) yields item (ii), item 3) yields item
+(iv), item 4) yields item (v).
+We now prove the strict convexity of ¯ΦQ(z) (item (iii)). Fix
+z1̸ = z2 in Rn
+++ and λ ∈(0, 1). Since the function x 7→x−2
+is strictly convex on R+, it holds
+(λz1 + (1 −λ)z2)−2 ≤λz−2
+1
++ (1 −λ)z−2
+2
+(27)
+componentwise, with the inequality being strict in at least one
+component since z1̸ = z2. We now compute as follows
+¯ΦQ(λz1 + (1 −λ)z2)
+=
+f((λz1 + (1 −λ)z2)−2)
+<
+f(λz−2
+1
++ (1 −λ)z−2
+2 )
+≤
+λf(z−2
+1 ) + (1 −λ)f(z−2
+2 )
+=
+λ¯ΦQ(z1) + (1 −λ)¯ΦQ(z2) ,
+
+
+10
+where in the first inequality we have used (27) and the strict
+monotonicity of f with respect to every component (see the
+proof of Lemma 2)) and in the second inequality the convexity
+of f (item 1) above). This ends the proof.
+We finally prove item (vi). By Assumption 2, H is entrywise
+positive, so that h = mink,j Hkj > 0. Moreover, for every z
+in Rn
+++, the matrix H[z]−2H′ is entrywise positive. Hence,
+by the Perron–Frobenius theorem, its dominant eigenvector is
+entrywise positive up to its sign. Since the right-hand side of
+(15) depends on v(z) only through (H′
+iv(z))2, we can choose
+v(z) > 0 without loss of generality. Then, for every i in V,
+H′
+iv(z) =
+m
+X
+k=1
+Hki vk(z) ≥h
+m
+X
+k=1
+vk(z)
+= h ∥v(z)∥1 ≥h ∥v(z)∥2 = h ,
+where the last inequality follows from ∥x∥1 ≥∥x∥2 for every
+x in Rm, and the final equality from ∥v(z)∥2 = 1. Plugging
+this bound into (15) (Lemma 2), we get
+∂
+∂zi
+¯ΦQ(z) = −2 (H′
+iv(z))2 z−3
+i
+≤−2 h2 z−3
+i
+,
+which proves item (vi).
+Proof
+(of Lemma 2) A standard application of the Implicit
+function theorem (see Theorem 7.5 in [4]) yields that f
+defined in (25) is of class C∞, together with the correspond-
+ing normalized eigenvector v(x). Differentiating the relation
+H[x]H′v(x) = f(x)v(x) with respect to xi and then pre-
+multiplying by the row vector v′(x), we obtain
+v′HiH′
+iv + v′H[x]H′ ∂v
+∂xi
+= ∂f
+∂xi
+v′v + fv′ ∂v
+∂xi
+This yields ∂f/∂xi = (H′
+iv(x))2 > 0. Strict positivity
+is a consequence of H[x]H′ being irreducible, so that the
+dominant eigenvector v(x) is strictly positive by Perron–
+Frobenius theorem, and of the fact that Hi is a column of
+a strictly positive matrix. This implies the statement.
+C. Convex optimization and Lagrangian techniques
+As established by Lemmas 4-5, under certain assumptions
+the two optimization problems (9) and (11) lead us to
+min
+z ∈Zβ
+F(z) ,
+(28)
+that is the minimization on the compact convex set Zβ of
+a differentiable strictly convex function F : Rn
+++ →R+
+satisfying
+F(z) ≤b∥z−1∥2
+2,
+∀z ∈Rn
+++
+(29)
+for a constant b > 0, and such that there exists a constant
+c > 0 such that
+∂F(z)
+∂zi
+≤−cz−3
+i
+,
+∀i ∈V, ∀z ∈Rn
+++ ,
+(30)
+lim
+z→∂Rn
++
+F(z) = +∞.
+(31)
+We define z∗(β) to be the unique solution of (28).
+In this section, we make a fundamental study of this class
+of problems, giving insight on the shape of the solution z∗(β)
+and particularly its dependence on the parameter β. This
+analysis will prove instrumental for the proof of Theorem 1
+and Theorem 2. It turns out that, as β varies, the solution
+exhibits saturation effects, that is, z∗
+i (β) = 1 for some nodes i
+(corresponding to null intervention). One of our main results
+will be to show that, in both cases, z∗(β) is non-decreasing
+in β so that the set of nodes on which the intervention is null
+is non-increasing in β and eventually, for β above a certain
+threshold, all nodes will receive a non-null intervention.
+As a number of results will be proven for the generic
+problem on F : Rn
+++ →R on the compact convex set Zβ, we
+now set some general notation. Given β, we let
+Aβ = {i ∈V | z∗
+i (β) > 1},
+Cβ = {i ∈V | z∗
+i (β) = 1} ,
+denote the set of active and non-active nodes under the optimal
+intervention z∗(β) as a function of β.
+It will be convenient to define a family of related “relaxed”
+optimization problems. Given A ⊆V, we define ZA
+β as
+ZA
+β = {z ∈Rn
+++ | zi = 1 ∀i /∈A,
+X
+i
+α2
+i z2
+i ≤β} .
+(32)
+We then consider the auxiliary minimization problems
+min
+z ∈ZA
+β
+F(z) .
+(33)
+Problem (33) differs from the original problem (28) in two
+aspects: on the one hand, (33) imposes that nodes in CA =
+V \ A are non-active; on the other hand, for all nodes in A
+the planner is allowed to set an intervention below 1.
+Note that the domain ZA
+β
+is still convex but no longer
+compact. However, since when any of the variables zi ap-
+proach 0 the target functional grows unbounded, we have that
+the minimum exists and is unique: we call it zA(β). The
+next result will characterize such solutions and prove that
+zAβ(β) = z∗(β), namely, the solution zAβ(β) of (33) with
+A = Aβ and budget β coincides with the solution z∗(β) of
+(28).
+The minimum in (33) can be characterized as a Lagrangian
+stationary point. It is sufficient to introduce the active variables
+vector ω = z|A and define F A : RA
+++ →R by F A(ω) =
+F((ω, 1CA)), where we assume without loss of generality that
+the nodes are ordered in such a way that the first nodes belong
+to A and the last nodes belong to CA. We also define the
+constraint function
+GA
+β (ω) =
+X
+i∈A
+α2
+i ω2
+i +
+X
+i∈CA
+α2
+i −β =
+X
+i∈A
+α2
+i ω2
+i + βCA
+min −β
+and
+WA
+β = {ω ∈RA
+++ | GA
+β (ω) ≤0},
+∂WA
+β = {ω ∈RA
+++ | GA
+β (ω) = 0} .
+(34)
+WA
+β represents the set of feasible protection vectors subject
+to the budget constraint, provided that zi = 1 for all nodes i
+in CA. Consider now the Lagrangian LA : RA
+++ × R++ →R
+associated with F A:
+LA(ω, λ) = F A(ω) + λGA
+β (ω) .
+(35)
+
+
+11
+Proposition 3: Let ∅̸ = A ⊆V and assume that β > βCA
+min =
+P
+i∈CA α2
+i . Then:
+(i) there exists a function ω∗A : R++ →RA
+++ such that,
+for every λ > 0, ω∗A(λ) is the unique minimizer
+of LA(ω, λ) and the unique solution of the equation
+∇ωLA(ω, λ) = 0;
+(ii) ω∗A is continuous and, for every i in A,
+lim
+λ→0+ ω∗A
+i
+(λ) = +∞,
+lim
+λ→+∞ω∗A
+i
+(λ) = 0 ;
+(iii) there exists a unique λ = γ(β) such that
+GA
+β (ω∗A(γ(β))) = 0 ;
+(iv) the unique solution of the optimization problem (33) is
+zA(β) = (ω∗A(γ(β)), 1CA) ;
+(36)
+(v) z∗(β) = zAβ(β) for every β > βmin.
+Proof
+(i) The fact that β > βCA
+min ensures that the set of
+feasible interventions WA
+β is non-empty. Since, by assumption,
+F A is strictly convex, LA(ω, λ) is strictly convex in ω for
+every λ > 0. Since, as F A, LA(ω, λ) grows unbounded when
+any of the components of ω approach the value 0, and since, as
+GA
+β , LA(ω, λ) grows unbounded when any of the components
+of ω grows unbounded, LA(ω, λ) has a unique minimum for
+ω ∈RA
+++ for every λ > 0. This yields the existence of a
+function ω∗A : R++ →RA
+++ such that ω∗A(λ) is the unique
+minimum point of LA and satisfies
+∇ωLA(ω∗A(λ), λ) = 0 .
+(ii) Note that
+F A(ω∗A(λ)) + λGA
+β (ω∗A(λ)) = LA(ω∗A(λ), λ) ,
+LA(ω∗A(λ), λ) = min
+ω∈RA
+++
+LA(ω, λ) ≤
+min
+ω∈∂WA
+β
+LA(ω, λ)
+=
+min
+ω∈∂WA
+β
+F A(ω) =: κ ,
+where κ is finite and independent of λ, since ∂WA
+β is non-
+empty because A̸ = ∅and β > βCA
+min. Using F A ≥0 and the
+definition of GA
+β , this inequality yields
+X
+i∈A
+α2
+i
+ ω∗A
+i
+(λ)
+2 ≤κ
+λ + β −βCA
+min ,
+F A(ω∗A(λ)) ≤κ + λ
+ β −βCA
+min
+
+.
+Hence, for every 0 < λ−< λ+, the first inequality implies
+that ω∗A(λ) is bounded for λ ∈[λ−, λ+], while the second
+one, together with (31), implies that ω∗A(λ) is also bounded
+away from the boundary ∂RA
++ for λ ∈[λ−, λ+]. We now prove
+continuity. Let λn be a sequence in R++ such that λn →˜λ ∈
+R++, so that λn ∈[λ−, λ+] for every n, for some 0 < λ−<
+λ+. Previous considerations imply that, up to passing to a sub-
+sequence, we can assume that ω∗A(λn) →˜ω when n →+∞
+for some ˜ω in RA
+++. We now want to prove that ˜ω = ω∗A(˜λ).
+Continuity of LA implies that LA(ω∗A(λn), λn) →LA(˜ω, ˜λ).
+If, by contradiction, ˜ω̸
+=
+ω∗A(˜λ) we would have that
+LA(˜ω, ˜λ) > LA(ω∗A(˜λ), ˜λ). By continuity, if n is sufficiently
+large, we also have LA(ω∗A(λn), λn) > LA(ω∗A(˜λ), λn),
+contradicting the optimality of ω∗A(λn). Since this argument
+applies to every subsequence of ω∗A(λn), every subsequence
+admits a further subsequence converging to ω∗A(˜λ), so that the
+whole sequence ω∗A(λn) converges to ω∗A(˜λ), which proves
+continuity.
+We now prove the first limit relation in (ii). By item (i),
+∇ωLA(ω∗A(λ), λ) = 0, i.e., for every i ∈A,
+2λα2
+i ω∗A
+i
+(λ) = −∂F
+∂zi
+ (ω∗A(λ), 1CA)
+
+≥c
+ ω∗A
+i
+(λ)
+−3 ,
+where the inequality follows from (30). Hence,
+ω∗A
+i
+(λ) ≥
+
+c
+2α2
+i λ
+ 1
+4 λ→0+
+−→+∞.
+To prove the second limit relation in (ii), note that, for λ ≥1,
+F A(λ−1
+4 1A) = F(λ−1
+4 1A, 1CA) ≤F(λ−1
+4 1V)
+≤b∥(λ−1
+4 1V)−1∥2
+2 = nbλ
+1
+2 ,
+(37)
+where the first inequality follows from the monotonicity of F
+and the second one from (29). Observe now that
+λGA
+β (ω∗A(λ)) ≤λGA
+β (ω∗A(λ)) + F A(ω∗A(λ))
+= LA(ω∗A(λ), λ) ≤LA(λ−1
+4 1A, λ)
+= F A(λ−1
+4 1A) + λGA
+β (λ−1
+4 1A) .
+(38)
+Moreover,
+λGA
+β (λ−1
+4 1A) = λ
+1
+2 X
+i∈A
+α2
+i + λ(βCA
+min −β) ,
+λGA
+β (ω∗A(λ)) = λ
+X
+i∈A
+α2
+i (ω∗A
+i
+(λ))2 + λ(βCA
+min −β) .
+Plugging the latter two equations and (37) into (38), we get
+X
+i∈A
+α2
+i (ω∗A
+i
+(λ))2 ≤λ−1
+2 X
+i∈A
+α2
+i + λ−1F A(λ−1
+4 1)
+≤λ−1
+2   X
+i∈A
+α2
+i + nb
+ λ→+∞
+−→
+0 .
+This proves the second limit relation.
+(iii)-(iv) By item (ii), the function GA
+β (ω∗A(λ)) is continu-
+ous in λ and satisfies
+lim
+λ→0+ GA
+β (ω∗A(λ)) = +∞,
+lim
+λ→+∞GA
+β (ω∗A(λ)) = βCA
+min −β < 0 .
+This yields existence in (iii). We now prove item (iv) and
+uniqueness in (iii). Let λ > 0 be such that GA
+β (ω∗A(λ)) = 0,
+so that ω∗A(λ) ∈WA
+β . For every ω in WA
+β , we have GA
+β (ω) ≤
+0, and hence
+F A(ω) ≥F A(ω) + λGA
+β (ω) = LA(ω, λ)
+≥LA(ω∗A(λ), λ) = F A(ω∗A(λ)) .
+Hence, ω∗A(λ) is a minimizer of F A over WA
+β . Since F A
+is strictly convex and WA
+β
+is convex, such a minimizer is
+unique. Through the identification of WA
+β with ZA
+β given by
+ω 7→(ω, 1CA), this proves item (iv). Assume now by contra-
+diction that there exist λ1̸ = λ2 such that GA
+β (ω∗A(λ1)) =
+GA
+β (ω∗A(λ2)) = 0. By the argument above, ω∗A(λ1) and
+
+
+12
+ω∗A(λ2) are both the unique minimizer of F A over WA
+β , so
+that ω∗A(λ1) = ω∗A(λ2) =: ˜ω. Subtracting the stationarity
+conditions ∇ωLA(˜ω, λ1) = 0 and ∇ωLA(˜ω, λ2) = 0, we get
+(λ1 −λ2)∇GA
+β (˜ω) = 2(λ1 −λ2)[αA]2˜ω = 0 ,
+which is impossible since [αA]2˜ω is a positive vector. This
+proves uniqueness in (iii).
+(v) Fix β > βmin, let A = Aβ and C = Cβ = V \ A. Note
+that A̸ = ∅, since otherwise z∗(β) = 1, the budget constraint
+would not be active, and, by (30), increasing any component
+of z∗(β) would decrease F, contradicting optimality. Hence,
+items (i)–(iv) apply to A. We first show that z∗(β) is a min-
+imizer of (33). By definition of Aβ, we have that z∗
+i (β) = 1
+for every i ∈C, so that z∗(β) ∈ZA
+β . Assume by contradiction
+that there exists ˆz ∈ZA
+β such that F(ˆz) < F(z∗(β)), and, for
+t ∈(0, 1], let zt = (1 −t) z∗(β) + t ˆz. Since ZA
+β is convex,
+zt ∈ZA
+β for every t ∈(0, 1], i.e., (zt)i = 1 for every i ∈C and
+P
+i α2
+i (z2
+t )i ≤β. Moreover, since z∗
+i (β) > 1 for every i ∈A
+and A is finite, there exists ¯t ∈(0, 1] such that (zt)i > 1 for
+every i ∈A and t ∈(0, ¯t ]. Hence, zt ≥1, so that zt ∈Zβ
+for every t ∈(0, ¯t ]. On the other hand, by convexity of F,
+F(zt) ≤(1 −t)F(z∗(β)) + tF(ˆz) < F(z∗(β)) ,
+t ∈(0, ¯t ] ,
+which contradicts the optimality of z∗(β) for (28). Therefore,
+z∗(β) is a minimizer of F over ZA
+β . Since, by item (iv), the
+optimization problem (33) admits the unique solution zA(β),
+we conclude that z∗(β) = zAβ(β).
+As will be proved in the next two sections, a crucial property
+valid in both cases under study, i.e., F = ΦQ or F = ¯ΦQ,
+is that, for every choice of A ⊆V, the minimizer zA(β)
+is non-decreasing in β, componentwise. We now show that,
+if the solution zA(β) for a fixed set of active nodes A is
+monotone, the monotonicity is inherited by the solution of the
+original optimization problem over Zβ. Furthermore, z∗(β) is
+continuous.
+Proposition 4: Assume that, for every choice of A ⊆V,
+the minimizer zA(β) is non-decreasing in β componentwise.
+Then, the function z∗(β) is continuous and non-decreasing in
+β, componentwise.
+Proof
+We start with continuity. Fix β ≥βmin and consider a
+sequence βk →β (with βk ≥βmin). Since z∗(βk) belongs to
+a compact set for βk in a bounded interval, it is sufficient to
+show that, for every sequence βk →β such that z∗(βk) →¯z,
+we have ¯z = z∗(β). Note that ¯z ∈Zβ, since the constraints
+defining Zβk are closed and βk →β. Consider now any
+sequence ¯zk ∈Zβk such that ¯zk →z∗(β) for k →+∞.
+Since F(z) is continuous, we have that F(z∗(βk)) →F(¯z)
+and F(¯zk) →F(z∗(β)). Since ¯zk ∈Zβk, it follows that
+F(z∗(βk)) ≤F(¯zk) for every k. Hence, taking the limit
+as k →+∞, we get F(¯z) ≤F(z∗(β)) and thus F(¯z) =
+F(z∗(β)), since z∗(β) is the optimum. Since F(z) is strictly
+convex, it follows that ¯z = z∗(β). This proves continuity.
+We now prove monotonicity. We first show that, for every
+¯β ≥βmin, there exists δ > 0 such that Aβ is constant on
+(¯β, ¯β + δ) and, if ¯β > βmin, on (¯β −δ, ¯β). We consider the
+right neighborhood, the left one being analogous. Let s =
+lim supβ↓¯β |Aβ| and let δ > 0 be such that |Aβ| ≤s for
+every β ∈(¯β, ¯β + δ). Fix β1 ∈(¯β, ¯β + δ) with |Aβ1| = s, let
+A = Aβ1, and consider the set E = {β ∈[β1, ¯β + δ) : Aβ =
+A}, which contains β1. The set E is open in [β1, ¯β + δ): if
+β ∈E, by continuity of z∗we have A ⊆Aβ′ for β′ close
+to β, and |Aβ′| ≤s = |A| yields Aβ′ = A. The set E is
+also closed in [β1, ¯β + δ): if E ∋βk →β, then z∗(βk) =
+zA(βk) by Proposition 3(v), so that, by the monotonicity of
+zA, z∗
+i (βk) ≥z∗
+i (β1) > 1 for every i ∈A; by continuity,
+z∗
+i (β) > 1 for every i ∈A, i.e., A ⊆Aβ, and hence Aβ = A
+as before. By connectedness, E = [β1, ¯β + δ). Since β1 can
+be chosen arbitrarily close to ¯β, Aβ is constant on (¯β, ¯β + δ).
+It follows that, on each of the intervals (¯β −δ, ¯β) and
+(¯β, ¯β+δ), z∗(β) = zA(β) for some fixed A, so that z∗is non-
+decreasing there and, by continuity, on [¯β −δ, ¯β + δ]. Hence,
+z∗is locally non-decreasing at every point and, by a standard
+compactness argument, non-decreasing on [βmin, +∞).
+Using the above result, we can give a complete description
+of the optimal solution z∗(β) of (28). This is the content of
+the following result that follows directly from Proposition 4.
+Corollary 1: Assume that, for every choice of A ⊆V,
+the minimizer zA(β) is non-decreasing in β, componentwise.
+Then, there exists a finite sequence of points
+β0 > β1 > · · · > βs = βmin
+and subsets V ⊋A0 ⊋A1 ⊋· · · ⊋As−1 such that
+Aβ =
+ V
+if β > β0
+Ak
+if βk+1 < β ≤βk, k = 0, . . . , s −1 ,
+z∗(β) =
+ zV(β)
+if β > β0
+zAk(β)
+if βk+1 < β ≤βk, k = 0, . . . , s −1.
+Proof
+We first show that
+lim
+β→+∞γ(β) = 0 .
+(39)
+To prove this, observe that, by Proposition 3(iii) and by
+definition of GV
+β , there must exist a node i in V such that
+lim
+β→+∞ω∗V
+i (γ(β)) = +∞.
+(40)
+Since ω∗V(λ) is continuous by Proposition 3(ii), this implies
+(39), which yields by Proposition 3(ii) that (40) holds true
+for every i in V. Hence, for sufficiently large β, the solution
+zV(β) = ω∗V(γ(β)) of (33) with A = V is above 1 in
+every component and is therefore feasible for the original
+minimization problem (28), since it belongs to Zβ. Hence,
+because of the strict convexity of the problem, Aβ = V and
+z∗(β) = zV(β) by Proposition 3(v) for sufficiently large β.
+The existence of a sequence of points βk where at least
+an active node becomes inactive follows immediately from
+the fact that z∗(βmin) = 1 and from the monotonicity of the
+optimal solution z∗(β), which follows from the assumption
+that zA(β) is monotone for every subset A ⊆V and from
+Proposition 4.
+The optimal protection vector z∗(β) has the following
+structure. Above the threshold β0, z∗(β) coincides with the
+solution of problem (33) with A = V. At β = β0 one or more
+components saturate at their lower bound 1 and for an interval
+
+
+13
+of values (β1, β0] all remaining components remain strictly
+above the corresponding lower bound and the optimum z∗(β)
+coincides with the solution of problem (33) with A = Aβ0.
+At β = β1 more components will saturate and will remain
+stable in an interval (β2, β1], and so on, until all components
+are saturated at βmin.
+D. Proof of Theorem 2
+This section is devoted to the proof of Theorem 2. We start
+by proving Lemma 3, which is instrumental for the proof of
+the theorem.
+Proof
+(of Lemma 3). Proposition 3(i) implies that the La-
+grangian function LV(ω, λ) (35) with F = ΦQ is strictly
+convex and admits a unique minimum point ωV(λ) in RV
+++
+for every λ > 0. We now note that ˆω satisfies (19) if and only
+if it is a minimum point of LV(ω, 1), hence ˆω = ωV(1). Since
+ωV(1) is positive and unique, the statement is proved.
+Proof (of Theorem 2). Existence and uniqueness of the opti-
+mal protection vector z∗(β) follow from the strict convexity of
+ΦQ (Lemma 4(i)) and from compactness and convexity of the
+domain Zβ. By Lemma 4, ΦQ is strictly convex and satisfies
+(29)-(31) (in particular, since Ωis entrywise non-negative, it
+follows from Lemma 4(iv) that ∂ΦQ(z)/∂zi ≤−2 Ωii z−3
+i
+,
+so that (30) is satisfied with c = 2 mini Ωii > 0), hence the
+results of Section IV-C apply. We now analyze the shape of
+the optimal solution zA(β) for an arbitrary A ⊆V and prove
+its monotonicity in β, in order to apply Proposition 4 and
+Corollary 1. To this end, we analyze further the minimum
+ω∗A(λ) of the Lagrangian LA(ω, λ). We set C = V \ A, so
+that the target function may be represented by
+ΦA
+Q(ω) = (ω−1)′ΩA×A(ω−1) + 2(ω−1)′ΩA×C1 + 1′ΩC×C1
+It
+follows
+from
+Proposition
+3(iii)-(iv)
+that
+zA(β)
+=
+(ω∗A(λ), 1C) for the unique λ = γ(β) > 0 such that
+GA
+β (ω∗A(λ)) = 0. From Proposition 3(i), ω∗A(λ) satisfies
+the stationarity condition
+∇ωLA(ω∗A(λ), λ) = 0 .
+(41)
+For compactness of notation, we set ω∗(λ) = ω∗A(λ), U =
+ΩA×A and T = ΩA×C. We now compute the gradient of the
+Lagrangian as follows:
+∇ωLA(ω, λ) = −2[ω]−2  Uω−1 + T1
+
++ 2λ[αA]2ω.
+(42)
+From (41) and (42), we obtain the implicit representation of
+ω∗(λ)
+λ[αA]2ω∗(λ) = [ω∗(λ)]−2  U(ω∗(λ))−1 + T1C
+
+,
+(43)
+where λ = γ(β) is derived by imposing GA
+β (ω∗(λ)) = 0,
+hence in particular β = βC
+min + P
+i∈A α2
+i (ω∗
+i (λ))2. This
+equation and (43) show that β = ˆζ(λ), hence ˆζ is invertible
+with ˆζ−1 = γ. Moreover, if A = Aβ is the optimal set of
+active nodes, then z∗(β) = zA(β) by Proposition 3(v).
+We now aim to characterize dω∗(λ)/dλ. Let H(ω, λ) in
+RA×A denote the Hessian of LA(ω, λ) with respect to ω,
+with entries (H(ω, λ))ij = ∂ωi∂ωjLA(ω, λ). Differentiating
+the identity (41) with respect to λ, we obtain
+0 = d
+dλ∇ωLA(ω∗(λ), λ)
+= H(ω∗(λ), λ) d
+dλω∗(λ) + ∂
+∂λ∇ωLA(ω∗(λ), λ) .
+(44)
+Since the Hessian matrix reads
+H(ω, λ) = 2[ω]−2U[ω]−2 + 2λ[αA]2+
++ 4[[ω]−3(Uω−1 + T1)] ,
+(45)
+plugging (43) into (45) we obtain
+H(ω∗(λ), λ) = 2[ω∗(λ)]−2U[ω∗(λ)]−2 + 6λ[αA]2 .
+(46)
+Differentiating (42) and evaluating it in (ω∗(λ), λ), we get
+∂
+∂λ∇ωLA(ω∗(λ), λ) = 2[αA]2ω∗(λ) .
+(47)
+Note that U is positive definite by Assumption 3. Hence, the
+Hessian matrix H(ω∗(λ), λ) is the sum of two positive definite
+matrices and therefore it is positive definite and in particular
+invertible. We can then invert (44) and obtain
+d
+dλω∗(λ) = −(H(ω∗, λ))−1 ∂
+∂λ∇ωLA(ω∗, λ)
+= −([ω∗]−2U[ω∗]−2 + 3λ[αA]2)−1[αA]2ω∗,
+where the second equivalence follows from (46) and (47).
+Using the definition of ˆU A
+λ given in (23), this expression reads
+d
+dλω∗(λ) = −(3λ)−1 I + ¯U A
+λ ω∗(λ)
+−1ω∗(λ) ,
+(48)
+proving the equality in (22).
+We now have to prove that such derivative is negative. To
+this end, we show that ¯U A
+λ (ω∗(λ)) is Schur stable, so that
+(I + ¯U A
+λ (ω∗(λ)))−1 in (48) can be expressed as a geometric
+sum. For compactness of notation, we shall use from now on
+the symbol ¯U to refer to ¯U A
+λ (ω∗(λ)). Then,
+¯Uω∗(λ) = (3λ)−1[αA]−2[ω∗(λ)]−2U(ω∗(λ))−1
+= (3λ)−1[αA]−2  λ[αA]2ω∗(λ) −[ω∗(λ)]−2T1
+
+≤(3λ)−1[αA]−2  λ[αA]2ω∗(λ)
+
+≤3−1ω∗(λ) ,
+where the second equality comes from (43) and the first
+inequality from the fact that T is entrywise non-negative
+by Assumption 3. Since ω∗(λ) has all components strictly
+positive, it follows from standard results of Perron–Frobenius
+theory [5, Corollary 8.1.29] that ρ( ¯U) ≤1/3. Note that, for
+every k ≥0,
+( ¯U k −¯U k+1)ω∗(λ) = ¯U k ω∗(λ) −¯Uω∗(λ)
+
+= ¯U k ω∗(λ) −(3λ)−1[αA]−2[ω∗(λ)]−2U[ω∗(λ)]−2ω∗(λ)
+
+= ¯U k ω∗(λ) −(3λ)−1[αA]−2(λ[αA]2ω∗(λ) −[ω∗(λ)]−2T1)
+
+= ¯U k2
+3ω∗(λ) + (3λ)−1[αA]−2[ω∗(λ)]−2T1
+
+≥2
+3
+¯U kω∗(λ) > 0 ,
+where the second equality follows from the definition of ¯U, the
+third one from (43) and the first inequality from the fact that
+
+
+14
+T and ¯U are entrywise non-negative by Assumption 3. The
+last inequality follows from the fact that ω∗> 0 and from the
+fact that ¯U is entrywise non-negative and has positive diagonal
+elements, since Ωii > 0 for every i. Since
+(I + ¯U)−1ω∗(λ) =
+X
+k even
+( ¯U k −¯U k+1)ω∗(λ) > 0 ,
+it follows from (48) that dω∗(λ)/dλ < 0.The proof of item
+(iv) is concluded by noticing that ˆζ(λ) is decreasing since
+ω∗(λ) is decreasing.
+We now prove the monotonicity of zA(β) in order to
+apply Proposition 4 and Corollary 1. To this end, note that
+the composite function ω∗A(ˆζ−1(β)) is strictly increasing,
+componentwise, as it is the composition of two decreasing
+functions. Therefore, zA(β) = (ω∗A(ˆζ−1(β)), 1C) is non-
+decreasing componentwise.
+The continuity and monotonicity of the solution (item (ii)
+of the theorem) are proved by the monotonicity of zA(β) and
+Proposition 4. Item (iii) is proved by Corollary 1.
+We are left with proving item (i). Proposition 3(iii)-(iv)-
+(v) implies that, for every β such that Aβ = V, z∗(β) =
+zV(β) = ω∗V(λ) for the unique λ = γ(β) > 0 such that
+GV
+β (ω∗V(λ)) = 0. We now aim to find ω∗V(λ) and the set of
+β such that Aβ = V. To this end, we use Proposition 3(i) and
+find the unique stationary point of the Lagrangian function
+LV(ω, λ) defined in (35) with F = ΦQ. The gradient of the
+Lagrangian is
+∇ωLV(ω, λ) = −2[ω]−2Ωω−1 + 2λ[α]2ω .
+(49)
+We first show that the minimizer of the Lagrangian has the
+shape
+ω∗V(λ) = λ−1
+4 ω∗V(1) .
+(50)
+Note that, as observed in the proof of Lemma 3, ˆω = ω∗V(1).
+Relation (50) is proved by a direct check, plugging it in (49)
+and obtaining that
+∇ωLV(λ−1
+4 ˆω, λ) = −2λ
+3
+4 [ˆω]−2Ωˆω−1 + 2λ[α]2λ−1
+4 ˆω
+= λ
+3
+4  −2[ˆω]−2Ωˆω−1 + 2[α]2ˆω
+
+= λ
+3
+4 ∇ωLV(ˆω, 1) = 0 .
+Eq. (50) and Proposition 3(v) imply that, for every β such that
+Aβ = V, z∗(β) is proportional to ˆω, with the proportionality
+constant determined by the budget constraint GV
+β (z∗(β)) = 0,
+which implies (20). Finally, note that zV(β) ≥1 if and only
+if β ≥β0, thus implying that z∗(β) = zV(β) if and only if
+β ≥β0. This concludes the proof of item (i).
+E. Proof of Theorem 1
+This section provides the proof of Theorem 1.
+Proof
+(of Theorem 1). Existence and uniqueness of the
+optimal protection vector z∗(β) follow from Lemma 1(i),
+from the strict convexity of ¯ΦQ (Lemma 5(iii)) and from
+compactness and convexity of the domain Zβ.
+By Lemma 5, ¯ΦQ is strictly convex and satisfies (29), (30)
+with c = 2 mink,j H2
+kj, and (31), hence the results of Section
+IV-C apply. We now analyze the shape of the optimal solution
+zA(β) for an arbitrary A ⊆V and prove its monotonicity
+in β, in order to apply Proposition 4 and Corollary 1. We
+let C = CA and consider the split H = (HA, HC), where
+HA and HC are the submatrices consisting of the columns
+of H with indices, respectively, in A and in C. It follows
+from Proposition 3(iii)-(iv) that zA(β) = (ω∗A(λ), 1C) for
+the unique λ = γ(β) > 0 such that GA
+β (ω∗A(λ)) = 0.
+From Proposition 3(i), ω∗A(λ) is the unique stationary point
+of the Lagrangian function LA(ω, λ) (35) with F = ¯ΦQ. For
+convenience of notation, we set ω∗(λ) = ω∗A(λ) and omit the
+dependence on λ when unnecessary. It follows from Lemma
+2 that the stationary point ω∗(λ) of the Lagrangian LA(ω, λ)
+satisfies
+[ω∗(λ)]−3(H′
+A¯v(ω∗(λ)))2 = λ[αA]2ω∗(λ) ,
+(51)
+where we let ¯v(ω) = v(ω, 1C). Equivalently,
+ω∗(λ) = λ−1
+4 [αA]−1/2(H′
+A¯v(ω∗(λ)))
+1
+2 .
+(52)
+From Lemma 5(ii) and by letting ¯ΦA
+Q(ω∗) = ¯ΦQ((ω∗, 1)) we
+get that
+ HA HC
+ [ω∗]−2
+0
+0
+I
+ H′
+A
+H′
+C
+
+¯v(ω∗) = ¯ΦA
+Q(ω∗)¯v(ω∗) ,
+or, equivalently,
+(HA[ω∗(λ)]−2H′
+A+HCH′
+C)¯v(ω∗(λ)) = ¯ΦA
+Q(ω∗(λ))¯v(ω∗(λ)).
+Plugging (52) into this equation, we then get
+¯ΦA
+Q(ω∗(λ))¯v(ω∗(λ)) −HCH′
+C¯v(ω∗(λ)) = λ
+1
+2 HAαA . (53)
+Since HA[ω∗(λ)]−2H′
+A is entrywise positive (because H is
+entrywise positive by Assumption 2 and A̸ = ∅) and HCH′
+C
+is entrywise non-negative, by the Perron–Frobenius theorem
+ρ(HCH′
+C) < ρ(HA[ω∗(λ)]−2H′
+A + HCH′
+C) = ¯ΦA
+Q(ω∗(λ)) ,
+hence ¯ΦA
+Q(ω∗(λ))I −HCH′
+C is invertible and
+¯v(ω∗(λ)) = λ
+1
+2 (¯ΦA
+Q(ω∗(λ))I −HCH′
+C)−1HAαA .
+(54)
+By letting
+˜µ(λ) = ¯ΦA
+Q(ω∗(λ)) > ρ(HCH′
+C) ,
+∀λ > 0 ,
+(55)
+and plugging (54) into (52), we obtain that the optimum has
+the form
+ω∗(λ) = [αA]−1
+2 (H′
+A(˜µ(λ)I −HCH′
+C)−1HAαA)
+1
+2 ,
+(56)
+where the inverse matrix exists for every λ > 0 because of
+(55). We now impose that GA
+β (ω∗(λ)) = 0, that is,
+γ−1(λ) = β = βC
+min + 1′[αA]2ω∗(λ)2
+= βC
+min + (αA)′H′
+A(˜µ(λ)I −HCH′
+C)−1HAαA ,
+where the first equivalence follows from Proposition 3(iii).
+Since both the protection vector ω∗(λ) and the budget γ−1(λ)
+depend on λ via ˜µ(λ), we parametrize them in a new variable
+µ. To this end, we define for every µ > ρ(HCH′
+C)
+¯ζ(µ) = βC
+min + (αA)′H′
+A(µI −HCH′
+C)−1HAαA,
+¯ω∗A(µ) = [αA]−1
+2 (H′
+A(µI −HCH′
+C)−1HAαA)
+1
+2 .
+
+
+15
+Note that both functions are strictly decreasing, since
+(µI −HCH′
+C)−1 = 1
+µ
+
+I −HCH′
+C
+µ
+−1
+=
++∞
+X
+j=0
+(HCH′
+C)j
+µj+1
+(57)
+and since H is entrywise positive by Assumption 2. Thus,
+in particular ¯ζ is also invertible. Hence, using Proposition
+3 we get that, for budget β > βC
+min, the optimum has the
+form zA(β) = (¯ω∗A(¯ζ−1(β)), 1C). Moreover, if A = Aβ
+is the optimal set of active nodes, then z∗(β) = zA(β) by
+Proposition 3(v). This proves item (iv).
+We now prove the monotonicity of zA(β) for every A ⊆V.
+This follows from the fact that ¯ω∗A(¯ζ−1(β)) is the com-
+position of decreasing functions and is therefore increasing.
+Thus, zA(β) = (¯ω∗A(¯ζ−1(β)), 1C) is non-decreasing, hence
+Proposition 4 and Corollary 1 apply.
+The continuity and monotonicity of the solution (item (ii)
+of the theorem) are proved by the monotonicity of zA(β) and
+Proposition 4. Item (iii) of the theorem is proved by Corollary
+1.
+We are left with proving item (i). Proposition 3(iii)-(iv)-(v)
+implies that, for every β such that Aβ = V,
+z∗(β) = zV(β) = ω∗V(λ) ,
+(58)
+for the unique λ = γ(β) > 0 such that GV
+β (ω∗V(λ)) = 0. We
+now aim to find ω∗V(λ) and the set of β such that Aβ = V. To
+this end, we use Proposition 3(i) and find the unique stationary
+point of the Lagrangian function LV(ω, λ) defined in (35) with
+F = ¯ΦQ. It follows from Lemma 2 that the stationary point
+ω∗V of the Lagrangian LV(ω, λ) can be rewritten as
+[ω∗V(λ)]−3(H′v(ω∗V(λ)))2 = λ[α]2ω∗V(λ) .
+Hence,
+ω∗V(λ) = λ−1
+4 [α]−1/2(H′v(ω∗V(λ)))
+1
+2 .
+(59)
+Substituting it in the eigenvector equality (see Lemma 5(ii))
+H[ω∗V(λ)]−2H′v(ω∗V(λ)) = ¯ΦQ(ω∗V(λ))v(ω∗V(λ)) ,
+we obtain
+¯ΦQ(ω∗V)v(ω∗V) = λ
+1
+2 H[α][H′v(ω∗V)]−1H′v(ω∗V)
+= λ
+1
+2 Hα .
+Since the two-norm of v(ω∗V(λ)) is by definition equal to
+one (cf. Lemma 2), this yields v(ω∗V(λ)) = Hα/||Hα||2.
+Therefore, it follows from (59) that the unique stationary point
+of the Lagrangian is
+ω∗V(λ) = λ−1
+4 ∥Hα∥
+−1
+2
+2
+[α]−1
+2 (H′Hα)
+1
+2 .
+(60)
+Imposing that GV
+β (ω∗V(λ)) = 0, we obtain
+β = 1′[α]2(ω∗V(λ))2 = λ−1
+2 ∥Hα∥−1
+2 α′H′Hα ,
+hence λ−1
+4 = β
+1
+2 ∥Hα∥
+1
+2
+2 (α′H′Hα)−1
+2 . Plugging this expres-
+sion into (60) and using (58), we finally get
+zV(β) = ω∗V(λ) = β
+1
+2 (α′H′Hα)−1
+2 ([α]−1H′Hα)
+1
+2
+=
+¯ω
+∥[α]¯ω∥2
+p
+β ,
+where the last equality follows from the fact that
+α′H′Hα = 1′[α]2[α]−1H′Hα = 1′[α]2¯ω2 = ∥[α]¯ω∥2
+2 .
+Finally, note that zV(β) ≥1 if and only if β ≥β0, thus
+implying that z∗(β) = zV(β) if and only if β ≥β0. This
+concludes the proof.
+V. CONCLUSION
+We have studied the design of optimal interventions for
+volatility reduction in linear network equilibrium models sub-
+ject to correlated shocks, both when the shock covariance
+matrix is known and when it is chosen by an adversary that
+observes the intervention. We have shown that correlations
+substantially change the problem: interventions designed for
+idiosyncratic shocks may perform very poorly and the optimal
+interventions lose the water-filling structure found in [2].
+Nonetheless, some key features survive: the optimal interven-
+tion is unique, continuous and monotone in the budget, its
+support changes at finitely many budget levels, and, for large
+budgets, it is proportional to a suitable centrality measure.
+Moreover, the whole curve of optimal interventions can be
+computed exactly in the robust problem and numerically in
+the non-robust one. Both results rely on a general analysis
+of a class of convex problems whose solutions are monotone
+in the budget, which may prove useful in other intervention
+problems.
+Several questions remain open. First, the non-robust analysis
+relies on the non-negativity of the matrix K ◦M ′QM, which
+rules out some relevant applications, such as games with
+strategic substitutes and opinion dynamics with antagonistic
+interactions; whether monotonicity in the budget persists with-
+out this assumption is an interesting question. Second, the
+robust problem considered here gives full freedom to the ad-
+versary; intermediate settings, in which the planner has partial
+information on the covariance structure, would bridge the two
+problems studied in this paper. In our model, the budget of
+the adversary only constrains the variances of the shocks, so
+that correlations come at no cost; penalizing correlations as
+well would lead to a different, and possibly more realistic,
+adversarial model. Finally, extending the analysis to dynamic
+models, where shocks propagate over time rather than through
+a static equilibrium, is a natural direction for future research.
+REFERENCES
+[1] L.
+Cianfanelli,
+G.
+Como,
+L.
+Damonte,
+and
+F.
+Fagnani,
+“Tar-
+geting
+interventions
+for
+volatility
+reduction
+in
+quadratic
+network
+games,”
+2026,
+accepted
+at
+65th
+IEEE
+Conference
+on
+Decision
+and
+Control.
+Available
+at:
+https://drive.google.com/file/d/1hHCCv
+tzslaPoO0KGdtw8AGzz15ScgaA/view?usp=drive link.
+[2] L. Damonte, L. Cianfanelli, G. Como, and F. Fagnani, “Targeting inter-
+ventions for volatility reduction in network systems-part i: Idiosyncratic
+shocks,” arXiv preprint arXiv:2610.33230, 2026.
+[3] A. Berman, “Complete positivity,” Linear Algebra and its Applications,
+vol. 107, pp. 57–63, 1988.
+[4] J. R. Magnus and H. Neudecker, Matrix differential calculus with appli-
+cations in statistics and econometrics.
+John Wiley & Sons, 2019.
+[5] R. A. Horn and C. R. Johnson, Matrix analysis.
+Cambridge university
+press, 2012.
+
+
+16
+APPENDIX
+We start by establishing a technical result.
+Lemma 6: Consider two symmetric matrices S, T in Rn×n
+and their Hadamard product P in Rn×n, with entries Pij =
+SijTij for every i, j = 1, . . . , n. If one of S and T is positive
+definite and the other is positive semidefinite with positive
+diagonal entries, then P is positive definite.
+Proof
+We prove the statement under the assumption that T
+is positive definite and S is positive semidefinite with positive
+diagonal. The opposite case follows from the commutativity
+of the Hadamard product. Given a vector a̸ = 0 in Rn, we
+have
+a′Pa
+=
+tr (S[a]T[a])
+=
+tr (S[a]T 1/2T 1/2[a])
+=
+tr (T 1/2[a]S[a]T 1/2) ,
+(61)
+where the first identity follows from
+a′(S ◦T)a =
+X
+i,j
+aiSijTjiaj = tr ([a]S[a]T) ,
+T 1/2 is the unique symmetric positive definite matrix such
+that T = T 1/2T 1/2, and the last equivalence follows from
+the cyclic property of the trace of product of matrices. Now,
+note that T 1/2[a]S[a]T 1/2 is positive semidefinite, hence its
+trace is non-negative, and in particular equals 0 if and only if
+T 1/2[a]S[a]T 1/2 = 0. Since T 1/2 is invertible, it follows that
+T 1/2[a]S[a]T 1/2 = 0 if and only if [a]S[a] = 0. However,
+since S has positive diagonal elements and a̸ = 0, there exists
+at least one index i such that ([a]S[a])ii = a2
+i Sii > 0. This
+yields a′Pa > 0 for every vector a̸ = 0 and therefore proves
+the fact that P is positive definite.
+In fact, requiring that one of S and T is symmetric is
+sufficient for the statement, but we shall apply the result
+to the case of two symmetric matrices. We can now prove
+Proposition 2.
+Proof
+(of Proposition 2) The fact that Ωis entrywise non-
+negative follows from (i) and from the fact that A is non-
+negative and irreducible, which ensures that all elements of
+M are positive. It remains to prove that Ωis positive definite.
+Notice that K and W = M ′QM are symmetric, and that W
+is positive semidefinite since Q is so.
+(a) Since Q̸ = 0 is entrywise non-negative and M is
+entrywise positive, Wii = P
+j,k MjiQjkMki > 0 for every
+i = 1, . . . , n. Hence, W is positive semidefinite with positive
+diagonal entries, and K is positive definite, so that Ω= K◦W
+is positive definite by Lemma 6.
+(b) Since M is invertible and Q is positive definite, for
+every x̸ = 0 we have x′Wx = (Mx)′Q(Mx) > 0, i.e., W is
+positive definite. Since K is positive semidefinite with positive
+diagonal entries, Ωis positive definite by Lemma 6.
+Leonardo Cianfanelli received the B.Sc. in Physics
+and Astrophysics in 2014 from Universit`a
+di
+Firenze, Italy, the M.S. in Physics of Complex Sys-
+tems in 2017 from Universit`a di Torino, Italy, and
+the PhD in Pure and Applied Mathematics in 2022
+from Politecnico di Torino, Italy. He is currently a
+Research Assistant at the Department of Mathemat-
+ical Sciences, Politecnico di Torino, Italy. He was a
+Visiting Student at the Laboratory for Information
+and Decision Systems, Massachusetts Institute of
+Technology, in 2018–2020. His research focuses on
+control in network systems, with application to epidemics, transportation, and
+social and productive networks.
+Luca Damonte received the M.Sc. degree in Mathe-
+matical Engineering in 2018 and the Ph.D. degree in
+Pure and Applied Mathematics in 2023, both from
+Politecnico di Torino, Italy. He was then a Post-
+Doctoral Fellow at the Department of Economics
+and Finance of Luiss University, Rome, Italy. He is
+currently a high school teacher at Liceo Scientifico
+“Michelangelo”, Cagliari, Italy. His research inter-
+ests lie at the interface between network systems,
+optimization, and game theory, with a focus on
+targeted intervention problems in socio-economic
+networks.
+Giacomo Como (M’12) is a Professor at the De-
+partment of Mathematical Sciences, Politecnico di
+Torino, Italy. He is also a Senior Lecturer at the
+Automatic Control Department, Lund University,
+Sweden. He received the B.Sc., M.S., and Ph.D. de-
+grees in Applied Mathematics from Politecnico di
+Torino, Italy, in 2002, 2004, and 2008, respectively.
+He was a Visiting Assistant in Research at Yale
+University in 2006–2007 and a Postdoctoral Asso-
+ciate at the Laboratory for Information and Decision
+Systems, Massachusetts Institute of Technology in
+2008–2011. Prof. Como currently serves as Senior Editor for the IEEE Trans-
+actions on Control of Network Systems, as Associate Editor for Automatica,
+and as the chair of the IEEE-CSS Technical Committee on Networks and
+Communications. He served as Associate Editor for the IEEE Transactions on
+Network Science and Engineering (2015-2021) and for the IEEE Transactions
+on Control of Network Systems (2016-2022). He was the IPC chair of the
+IFAC Workshop NecSys’15 and a semiplenary speaker at the International
+Symposium MTNS’16. He is recipient of the 2015 George S.
+Axelby
+Outstanding Paper Award. His research interests are in dynamics, information,
+and control in network systems, with applications to infrastructure, social, and
+economic networks.
+
+
+17
+Fabio Fagnani received the Laurea degree in Math-
+ematics from the University of Pisa and the Scuola
+Normale Superiore, Pisa, Italy, in 1986. He received
+the PhD degree in Mathematics from the University
+of Groningen, Groningen, The Netherlands, in 1991.
+From 1991 to 1998, he was an Assistant Professor
+at the Scuola Normale Superiore. In 1997, he was
+a Visiting Professor at the Massachusetts Institute
+of Technology. Since 1998, he has been with the
+Politecnico of Torino. From 2006 to 2012, he acted
+as Coordinator of the PhD program in Mathematics
+for Engineering Sciences at Politecnico di Torino. From 2012 to 2019, he
+served as the Head of the Department of Mathematical Sciences, Politecnico
+di Torino. His current research focuses on network systems, inferential
+distributed algorithms, and opinion dynamics. He is an Associate Editor of
+the IEEE Transactions on Automatic Control and served in the same role for
+the IEEE Transactions on Network Science and Engineering and the IEEE
+Transactions on Control of Network Systems.

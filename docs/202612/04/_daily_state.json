@@ -1,0 +1,57 @@
+{
+  "date": "20261204",
+  "date_label": "",
+  "generated_at": "2026-12-04 10:42:31 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.02154v1",
+      "route": "202612/04/2612.02154v1-targeting-interventions-for-volatility-reduction-in-network-systems---part-ii-correlated-shocks",
+      "title": "Targeting Interventions for Volatility Reduction in Network Systems---Part II: Correlated Shocks",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "网络冲击传播与波动削减的最优干预设计",
+      "first_seen_at": "2026-12-04 10:42:31 UTC",
+      "updated_at": "2026-12-04 10:42:31 UTC"
+    },
+    {
+      "paper_id": "2612.03692v1",
+      "route": "202612/04/2612.03692v1-a-multilayer-network-analytics-framework-for-assessing-structural-vulnerability-in-supply-chains",
+      "title": "A Multilayer Network Analytics Framework for Assessing Structural Vulnerability in Supply Chains",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "多层网络框架沿跨层路径度量结构脆弱性",
+      "first_seen_at": "2026-12-04 10:42:31 UTC",
+      "updated_at": "2026-12-04 10:42:31 UTC"
+    },
+    {
+      "paper_id": "2612.03805v1",
+      "route": "202612/04/2612.03805v1-factors-as-transmission-patterns",
+      "title": "Factors as Transmission Patterns",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "双边网络连边传导冲击的因子模型，枢纽节点对应强因子",
+      "first_seen_at": "2026-12-04 10:42:31 UTC",
+      "updated_at": "2026-12-04 10:42:31 UTC"
+    }
+  ]
+}

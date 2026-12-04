@@ -1,0 +1,54 @@
+{
+  "label": "2026-12-04",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T10:42:34",
+  "count": 3,
+  "papers": [
+    {
+      "paper_id": "202612/04/2612.02154v1-targeting-interventions-for-volatility-reduction-in-network-systems---part-ii-correlated-shocks",
+      "section": "quick",
+      "title_en": "Targeting Interventions for Volatility Reduction in Network Systems---Part II: Correlated Shocks",
+      "authors": "Leonardo Cianfanelli, Luca Damonte, Giacomo Como, Fabio Fagnani",
+      "date": "2026-12-01",
+      "pdf": "https://arxiv.org/pdf/2612.02154v1",
+      "score": "6.0",
+      "evidence": "网络冲击传播与波动削减的最优干预设计",
+      "tldr": "针对网络系统在相关外生冲击下的波动控制问题，作者构建线性网络均衡模型，将节点冲击衰减表述为二次预算约束下的优化问题，并区分已知冲击协方差与对抗者选择协方差两种设定。在星形网络上证明，按独立冲击设计的干预在对抗性相关冲击下可能任意劣于最优方案。作者进一步在适当正性假设下证明最优干预存在且唯一，为稳健的网络风险干预提供理论支撑。",
+      "tags": "query:risk-network",
+      "abstract_en": "We study intervention design problems for optimal volatility reduction in linear network equilibrium models driven by correlated exogenous shocks. A planner attenuates the shocks at the nodes under a quadratic budget constraint, in order to minimize a quadratic measure of the equilibrium fluctuations, either for a known shock covariance matrix or against an adversary that selects the covariance matrix after observing the intervention. On a star network, we show analytically that interventions designed for idiosyncratic shocks can be arbitrarily worse than optimal when the adversary is allowed to correlate the shocks. For both problems, under suitable positivity assumptions, we prove that the optimal intervention is unique, continuous, and non-decreasing in the available budget, and that the set of nodes receiving a nontrivial intervention grows through a finite sequence of budget thresholds. Above the largest threshold, the intervention is proportional to a network centrality that we characterize explicitly. Below it, we obtain a closed-form parametrization of the solution in the robust problem and a differential characterization in the non-robust one, both leading to algorithms that compute the solution for every budget. Finally, we show that, unlike the idiosyncratic case, optimal interventions are no longer of water-filling type.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202612/04/2612.03692v1-a-multilayer-network-analytics-framework-for-assessing-structural-vulnerability-in-supply-chains",
+      "section": "quick",
+      "title_en": "A Multilayer Network Analytics Framework for Assessing Structural Vulnerability in Supply Chains",
+      "authors": "Ge Zheng, Guangya Hao, Alexandra Brintrup",
+      "date": "2026-12-02",
+      "pdf": "https://arxiv.org/pdf/2612.03692v1",
+      "score": "6.0",
+      "evidence": "多层网络框架沿跨层路径度量结构脆弱性",
+      "tldr": "传统供应链分析仅用企业间买卖关系建网，忽略产品与地理位置，从而低估风险。作者提出以产品、企业、地点为核心层的多层网络表示，并给出层设计规则，沿跨层依赖路径定义五类结构脆弱性指标并汇总为系统级指标。应用于全球新冠疫苗供应链显示该框架能刻画更全面的暴露与集中风险。该工作为跨市场风险传染研究提供了可迁移的网络分析工具。",
+      "tags": "query:risk-network",
+      "abstract_en": "Supply network analysis usually represents a supply chain as a network of firms linked by buyer--supplier relationships. This view leaves out the products that firms trade and locations where they operate, and thus underestimates risk. We propose a multilayer network representation in which products, firms and locations form the core layers, and a layer design rule decides when a further entity, such as a manufacturing facility, should become a layer of its own. We then define five structural vulnerability measures along dependency pathways that cross network layers, that relate to exposure and concentration, and combine them into system-level indicators. We apply the framework to the global COVID-19 vaccine supply chain, built from institutional datasets and public documents with large language model-assisted extraction. We show that the framework is able to expose supplier and manufacturer concentration with different patterns emerging across countries. Our findings highlight that firm-level network analysis is too simplistic and does not capture upstream exposure, and especially among countries with distinct vaccine portfolios. We conclude that firm-centric analysis is incomplete for assessing structural vulnerability and can be misleading, and show how the framework can be configured for analysing other sectors.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202612/04/2612.03805v1-factors-as-transmission-patterns",
+      "section": "quick",
+      "title_en": "Factors as Transmission Patterns",
+      "authors": "Marko Mlikota",
+      "date": "2026-12-02",
+      "pdf": "https://arxiv.org/pdf/2612.03805v1",
+      "score": "6.0",
+      "evidence": "双边网络连边传导冲击的因子模型，枢纽节点对应强因子",
+      "tldr": "因子强度由何决定缺乏网络视角的解释。作者假设单元间双边连边传导冲击，构建因子模型，使因子对应网络邻接矩阵中线性无关的传导模式，并可由滞后传导在无网络数据下推断连边。应用于美国部门与OECD国家产出动态，估计出显著的连边关系。研究把因子强度与网络枢纽和链式传导联系起来，为冲击传导与关键节点识别提供新框架。",
+      "tags": "query:risk-network",
+      "abstract_en": "I analyze the determinants of factor strength in cross-sectional processes by assuming that bilateral links between units transmit shocks among them. This leads to a factor model whose factors represent linearly independent transmission patterns -- columns of the network adjacency matrix -- and whose screeplot mirrors the network's singular-value profile. Strong factors correspond to hubs or chained transmissions. Sparse factors are due to locally influential units. Under lagged transmission, we can infer factors regardless of their strength by estimating the (small) set of bilateral links relevant for dynamics, even without using any network data. Applications to monthly output dynamics across US sectors and OECD countries yield estimated links with statistically significant relationships to empirical links.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}

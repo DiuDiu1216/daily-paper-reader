@@ -1,0 +1,142 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-04T10:41:55.812027+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 3,
+    "quick_skim_target": 11,
+    "quick_selected": 3
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.02154v1",
+      "source": "arxiv",
+      "title": "Targeting Interventions for Volatility Reduction in Network Systems---Part II: Correlated Shocks",
+      "abstract": "We study intervention design problems for optimal volatility reduction in linear network equilibrium models driven by correlated exogenous shocks. A planner attenuates the shocks at the nodes under a quadratic budget constraint, in order to minimize a quadratic measure of the equilibrium fluctuations, either for a known shock covariance matrix or against an adversary that selects the covariance matrix after observing the intervention. On a star network, we show analytically that interventions designed for idiosyncratic shocks can be arbitrarily worse than optimal when the adversary is allowed to correlate the shocks. For both problems, under suitable positivity assumptions, we prove that the optimal intervention is unique, continuous, and non-decreasing in the available budget, and that the set of nodes receiving a nontrivial intervention grows through a finite sequence of budget thresholds. Above the largest threshold, the intervention is proportional to a network centrality that we characterize explicitly. Below it, we obtain a closed-form parametrization of the solution in the robust problem and a differential characterization in the non-robust one, both leading to algorithms that compute the solution for every budget. Finally, we show that, unlike the idiosyncratic case, optimal interventions are no longer of water-filling type.",
+      "authors": [
+        "Leonardo Cianfanelli",
+        "Luca Damonte",
+        "Giacomo Como",
+        "Fabio Fagnani"
+      ],
+      "primary_category": "cs.GT",
+      "categories": [
+        "cs.GT"
+      ],
+      "published": "2026-12-01T16:24:26+00:00",
+      "link": "https://arxiv.org/pdf/2612.02154v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "network shock propagation and optimal intervention for volatility reduction",
+      "llm_evidence_cn": "网络冲击传播与波动削减的最优干预设计",
+      "llm_evidence": "网络冲击传播与波动削减的最优干预设计",
+      "canonical_evidence": "网络冲击传播与波动削减的最优干预设计",
+      "llm_tldr_en": "The paper models volatility reduction in linear network equilibria with correlated shocks and shows analytically that idiosyncratic-shock interventions can be arbitrarily suboptimal against adversarial correlation.",
+      "llm_tldr_cn": "针对网络系统在相关外生冲击下的波动控制问题，作者构建线性网络均衡模型，将节点冲击衰减表述为二次预算约束下的优化问题，并区分已知冲击协方差与对抗者选择协方差两种设定。在星形网络上证明，按独立冲击设计的干预在对抗性相关冲击下可能任意劣于最优方案。作者进一步在适当正性假设下证明最优干预存在且唯一，为稳健的网络风险干预提供理论支撑。",
+      "llm_tldr": "针对网络系统在相关外生冲击下的波动控制问题，作者构建线性网络均衡模型，将节点冲击衰减表述为二次预算约束下的优化问题，并区分已知冲击协方差与对抗者选择协方差两种设定。在星形网络上证明，按独立冲击设计的干预在对抗性相关冲击下可能任意劣于最优方案。作者进一步在适当正性假设下证明最优干预存在且唯一，为稳健的网络风险干预提供理论支撑。",
+      "llm_title_zh": "网络系统波动削减的干预目标选择——第二部分：相关冲击",
+      "llm_motivation_cn": "现实网络系统面临相关外生冲击，按独立冲击设计的干预方案在冲击相关时可能严重失效，缺乏理论刻画。",
+      "llm_method_cn": "在线性网络均衡模型下建模节点冲击衰减的二次预算优化问题，分别研究已知协方差与对抗性协方差两种情形。",
+      "llm_result_cn": "在星形网络上证明独立冲击下的最优干预在对抗相关冲击时可任意劣化，并在正性假设下证明最优干预唯一。",
+      "llm_conclusion_cn": "为网络系统中考虑冲击相关性的稳健干预设计提供了理论依据与最优性条件。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "systemic risk measurement and propagation in interconnected financial and energy markets",
+      "matched_requirement_id": "req-1",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2612.03692v1",
+      "source": "arxiv",
+      "title": "A Multilayer Network Analytics Framework for Assessing Structural Vulnerability in Supply Chains",
+      "abstract": "Supply network analysis usually represents a supply chain as a network of firms linked by buyer--supplier relationships. This view leaves out the products that firms trade and locations where they operate, and thus underestimates risk. We propose a multilayer network representation in which products, firms and locations form the core layers, and a layer design rule decides when a further entity, such as a manufacturing facility, should become a layer of its own. We then define five structural vulnerability measures along dependency pathways that cross network layers, that relate to exposure and concentration, and combine them into system-level indicators. We apply the framework to the global COVID-19 vaccine supply chain, built from institutional datasets and public documents with large language model-assisted extraction. We show that the framework is able to expose supplier and manufacturer concentration with different patterns emerging across countries. Our findings highlight that firm-level network analysis is too simplistic and does not capture upstream exposure, and especially among countries with distinct vaccine portfolios. We conclude that firm-centric analysis is incomplete for assessing structural vulnerability and can be misleading, and show how the framework can be configured for analysing other sectors.",
+      "authors": [
+        "Ge Zheng",
+        "Guangya Hao",
+        "Alexandra Brintrup"
+      ],
+      "primary_category": "cs.SI",
+      "categories": [
+        "cs.SI"
+      ],
+      "published": "2026-12-02T12:01:08+00:00",
+      "link": "https://arxiv.org/pdf/2612.03692v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "multilayer network framework measuring structural vulnerability along cross-layer pathways",
+      "llm_evidence_cn": "多层网络框架沿跨层路径度量结构脆弱性",
+      "llm_evidence": "多层网络框架沿跨层路径度量结构脆弱性",
+      "canonical_evidence": "多层网络框架沿跨层路径度量结构脆弱性",
+      "llm_tldr_en": "A multilayer network framework models products, firms and locations to measure supply chain structural vulnerability beyond buyer-supplier links.",
+      "llm_tldr_cn": "传统供应链分析仅用企业间买卖关系建网，忽略产品与地理位置，从而低估风险。作者提出以产品、企业、地点为核心层的多层网络表示，并给出层设计规则，沿跨层依赖路径定义五类结构脆弱性指标并汇总为系统级指标。应用于全球新冠疫苗供应链显示该框架能刻画更全面的暴露与集中风险。该工作为跨市场风险传染研究提供了可迁移的网络分析工具。",
+      "llm_tldr": "传统供应链分析仅用企业间买卖关系建网，忽略产品与地理位置，从而低估风险。作者提出以产品、企业、地点为核心层的多层网络表示，并给出层设计规则，沿跨层依赖路径定义五类结构脆弱性指标并汇总为系统级指标。应用于全球新冠疫苗供应链显示该框架能刻画更全面的暴露与集中风险。该工作为跨市场风险传染研究提供了可迁移的网络分析工具。",
+      "llm_title_zh": "用于评估供应链结构脆弱性的多层网络分析框架",
+      "llm_motivation_cn": "仅以企业买卖关系建网会忽略产品与地点信息，从而低估供应链风险。",
+      "llm_method_cn": "构建产品—企业—地点多层网络，并沿跨层依赖路径定义五类结构脆弱性指标。",
+      "llm_result_cn": "在全球新冠疫苗供应链上的应用显示该框架可更全面刻画暴露与集中风险。",
+      "llm_conclusion_cn": "多层网络分析能提升供应链等系统性风险的识别与度量能力。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "construction and analysis of financial networks for systemic risk",
+      "matched_requirement_id": "req-6",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2612.03805v1",
+      "source": "arxiv",
+      "title": "Factors as Transmission Patterns",
+      "abstract": "I analyze the determinants of factor strength in cross-sectional processes by assuming that bilateral links between units transmit shocks among them. This leads to a factor model whose factors represent linearly independent transmission patterns -- columns of the network adjacency matrix -- and whose screeplot mirrors the network's singular-value profile. Strong factors correspond to hubs or chained transmissions. Sparse factors are due to locally influential units. Under lagged transmission, we can infer factors regardless of their strength by estimating the (small) set of bilateral links relevant for dynamics, even without using any network data. Applications to monthly output dynamics across US sectors and OECD countries yield estimated links with statistically significant relationships to empirical links.",
+      "authors": [
+        "Marko Mlikota"
+      ],
+      "primary_category": "econ.EM",
+      "categories": [
+        "econ.EM"
+      ],
+      "published": "2026-12-02T13:16:54+00:00",
+      "link": "https://arxiv.org/pdf/2612.03805v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "factor model where bilateral network links transmit shocks; hubs correspond to strong factors",
+      "llm_evidence_cn": "双边网络连边传导冲击的因子模型，枢纽节点对应强因子",
+      "llm_evidence": "双边网络连边传导冲击的因子模型，枢纽节点对应强因子",
+      "canonical_evidence": "双边网络连边传导冲击的因子模型，枢纽节点对应强因子",
+      "llm_tldr_en": "Assuming bilateral links transmit shocks, the paper derives a factor model whose factors are transmission patterns in the network adjacency matrix, linking strong factors to hubs and chained transmissions.",
+      "llm_tldr_cn": "因子强度由何决定缺乏网络视角的解释。作者假设单元间双边连边传导冲击，构建因子模型，使因子对应网络邻接矩阵中线性无关的传导模式，并可由滞后传导在无网络数据下推断连边。应用于美国部门与OECD国家产出动态，估计出显著的连边关系。研究把因子强度与网络枢纽和链式传导联系起来，为冲击传导与关键节点识别提供新框架。",
+      "llm_tldr": "因子强度由何决定缺乏网络视角的解释。作者假设单元间双边连边传导冲击，构建因子模型，使因子对应网络邻接矩阵中线性无关的传导模式，并可由滞后传导在无网络数据下推断连边。应用于美国部门与OECD国家产出动态，估计出显著的连边关系。研究把因子强度与网络枢纽和链式传导联系起来，为冲击传导与关键节点识别提供新框架。",
+      "llm_title_zh": "作为传导模式的因子",
+      "llm_motivation_cn": "因子强度的决定因素缺乏网络视角的解释，难以识别冲击传导结构。",
+      "llm_method_cn": "假设双边连边传导冲击，构建因子即网络邻接矩阵传导模式的因子模型并估计连边。",
+      "llm_result_cn": "在美国部门与OECD国家产出数据中估计出统计显著的连边关系。",
+      "llm_conclusion_cn": "研究将因子强度与网络枢纽及链式传导相联系，为冲击传导分析提供新框架。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "construction and topology evolution of risk spillover networks",
+      "matched_requirement_id": "req-3",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}
