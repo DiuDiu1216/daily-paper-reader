@@ -1,0 +1,41 @@
+{
+  "date": "20261205",
+  "date_label": "",
+  "generated_at": "2026-12-05 02:02:11 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.41622v1",
+      "route": "202612/05/2611.41622v1-the-pairing-bias-pricing-and-liquidity-distortions-in-graph-structured-markets",
+      "title": "The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "图结构市场关联中的风险传导",
+      "first_seen_at": "2026-12-05 02:02:11 UTC",
+      "updated_at": "2026-12-05 02:02:11 UTC"
+    },
+    {
+      "paper_id": "2612.02147v1",
+      "route": "202612/05/2612.02147v1-logic-gate-graph-neural-networks-with-exact-count-preserving-rules",
+      "title": "Logic Gate Graph Neural Networks with Exact Count-Preserving Rules",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "可自解释图神经网络与精确逻辑规则解释",
+      "first_seen_at": "2026-12-05 02:02:11 UTC",
+      "updated_at": "2026-12-05 02:02:11 UTC"
+    }
+  ]
+}

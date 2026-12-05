@@ -1,0 +1,104 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-05T02:01:54.899326+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 2,
+    "quick_skim_target": 11,
+    "quick_selected": 2
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2611.41622v1",
+      "source": "arxiv",
+      "title": "The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets",
+      "abstract": "Unlike stock markets, where every asset is quoted in the local currency, on-chain AMM markets are graph-structured. A token can be paired with any other token, and its USD price is derived through intermediate tokens (its hubs, such as ETH). Market-data platforms and traders still rely on standard metrics such as market cap, which ignore how tokens are paired and thus distort measured value and risk. We call this distortion the pairing bias, which takes three forms. (1) Risk import: a token imports its hub's volatility. (2) Exit sharing: tokens that share a hub compete for its liquidity when sold. (3) Value backflow: buying a token raises its hub's price. Issuers and platforms, who choose the pairings, can exploit these biases. We quantify the pairing bias on Ethereum, Base and BSC. On Ethereum, 76.3% of float market cap outside ETH, BTC and stablecoins is priced through a non-USD hub, and ETH's price accounts for 77.1% of the daily variation in the market cap of ETH-paired tokens. When a hub's holders sell alongside its paired tokens, shared exits cut the tokens' proceeds by up to a further 44.3%. On two platform hubs priced on chain, purchases of their paired tokens came with rises in the hubs' prices. We propose topology-aware valuation, which bounds realizable value and reports hub exposures.",
+      "authors": [
+        "Weilin Li",
+        "Jiahua Xu"
+      ],
+      "primary_category": "q-fin.TR",
+      "categories": [
+        "q-fin.TR",
+        "cs.CE",
+        "q-fin.PR"
+      ],
+      "published": "2026-11-30T16:55:52+00:00",
+      "link": "https://arxiv.org/pdf/2611.41622v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "risk propagation through graph-structured market linkages",
+      "llm_evidence_cn": "图结构市场关联中的风险传导",
+      "llm_evidence": "图结构市场关联中的风险传导",
+      "canonical_evidence": "图结构市场关联中的风险传导",
+      "llm_tldr_en": "Shows that graph-structured AMM token markets create a pairing bias with three channels, namely risk import from hub tokens, exit sharing of hub liquidity, and value backflow, distorting conventional market cap and risk metrics.",
+      "llm_tldr_cn": "链上自动做市市场价格通过代币配对图间接形成，而市值等传统指标忽略配对结构，导致价值与风险度量失真。本文提出配对偏差概念，刻画风险输入、退出共享与价值回流三条渠道，并量化其对定价和流动性的影响。分析表明代币会经枢纽代币引入波动率，共享枢纽的代币在抛售时争夺流动性，提示需按网络结构重新度量市场风险。",
+      "llm_tldr": "链上自动做市市场价格通过代币配对图间接形成，而市值等传统指标忽略配对结构，导致价值与风险度量失真。本文提出配对偏差概念，刻画风险输入、退出共享与价值回流三条渠道，并量化其对定价和流动性的影响。分析表明代币会经枢纽代币引入波动率，共享枢纽的代币在抛售时争夺流动性，提示需按网络结构重新度量市场风险。",
+      "llm_title_zh": "配对偏差：图结构市场中的定价与流动性扭曲",
+      "llm_motivation_cn": "链上AMM市场价格通过代币配对图间接形成，传统市值等指标忽略配对结构，导致价值与风险度量失真。",
+      "llm_method_cn": "提出配对偏差概念，刻画风险输入、退出共享与价值回流三种机制，并量化其对定价与流动性的影响。",
+      "llm_result_cn": "分析显示代币经枢纽代币输入波动率，共享枢纽的代币在抛售时相互争夺流动性。",
+      "llm_conclusion_cn": "揭示图结构市场中的网络化风险传导，提示需按配对结构重新度量风险。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "construction and analysis of financial networks for systemic risk",
+      "matched_requirement_id": "req-6",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2612.02147v1",
+      "source": "arxiv",
+      "title": "Logic Gate Graph Neural Networks with Exact Count-Preserving Rules",
+      "abstract": "Many Graph Neural Network (GNN) explainers select influential subgraphs for local predictions, but do not show which patterns the GNN uses across a class. Logic-based explanations address this with logical rules over combinations of subgraph patterns (motifs). However, these rules act as surrogates to the trained GNN and can disagree with the model. Self-explainable logic GNNs, such as LogiX-GIN, train continuous units and binarize them afterward, so their rules likewise describe a network that can predict differently from the trained continuous network. We propose a Logic Gate Graph Neural Network (LGGNN) that uses discrete logic gates during training and inference. The trained network can be translated into exact circuit rules, with node-threshold bits expressible in graded modal logic for binary node features. Across seven graph classification datasets, LGGNN beats the compared self-explainable GNNs on average, achieving a mean test accuracy of 87.16%, above GIN's 86.74%. To summarize the circuit rules, we also fit shorter motif rules by tracing class votes to subgraphs. These motif rules agree with the model's predictions on 71.24%-100.00% of test graphs and achieve higher overall mean fidelity than the baselines.",
+      "authors": [
+        "Dehn Xu",
+        "Tim Katzke",
+        "Emmanuel Müller"
+      ],
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.LO"
+      ],
+      "published": "2026-12-01T16:20:53+00:00",
+      "link": "https://arxiv.org/pdf/2612.02147v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "self-explainable graph neural network with exact logic rules for explanation",
+      "llm_evidence_cn": "可自解释图神经网络与精确逻辑规则解释",
+      "llm_evidence": "可自解释图神经网络与精确逻辑规则解释",
+      "canonical_evidence": "可自解释图神经网络与精确逻辑规则解释",
+      "llm_tldr_en": "Introduces a Logic Gate GNN trained with discrete gates so the model translates into exact, count-preserving circuit rules, eliminating surrogate-explanation mismatch in graph learning.",
+      "llm_tldr_cn": "现有图神经网络解释方法多选取局部子图，逻辑规则仅是替代模型，可能与训练网络预测不一致。作者提出逻辑门图神经网络，在训练与推理中使用离散逻辑门，使网络可精确翻译为保持计数的电路规则。由此得到的解释与模型本身完全一致，消除了替代模型偏差。该工作为需要可信解释的风险归因等应用提供了严格一致的图学习解释工具。",
+      "llm_tldr": "现有图神经网络解释方法多选取局部子图，逻辑规则仅是替代模型，可能与训练网络预测不一致。作者提出逻辑门图神经网络，在训练与推理中使用离散逻辑门，使网络可精确翻译为保持计数的电路规则。由此得到的解释与模型本身完全一致，消除了替代模型偏差。该工作为需要可信解释的风险归因等应用提供了严格一致的图学习解释工具。",
+      "llm_title_zh": "具有精确保持计数规则的逻辑门图神经网络",
+      "llm_motivation_cn": "现有GNN解释器只选局部子图且逻辑规则仅为替代模型，可能与真实网络预测不一致。",
+      "llm_method_cn": "提出在训练与推理中使用离散逻辑门的逻辑门图神经网络，可精确翻译为保持计数的电路规则。",
+      "llm_result_cn": "训练后的网络可转化为与模型完全一致的精确逻辑规则，避免替代模型与连续网络之间的偏差。",
+      "llm_conclusion_cn": "为可解释图学习提供与模型严格一致的规则解释，可用于风险归因等需可信解释的场景。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "How can explainable machine learning and risk attribution explain the drivers of systemic risk?",
+      "matched_requirement_id": "req-9",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}

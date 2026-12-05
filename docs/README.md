@@ -48,17 +48,17 @@
 <section class="dpr-home-dashboard-card dpr-home-report-card">
   <div class="dpr-home-dashboard-header">
     <div>
-      <span class="dpr-home-dashboard-kicker">2026-12-04</span>
+      <span class="dpr-home-dashboard-kicker">2026-12-05</span>
       <h3 class="dpr-home-dashboard-title">今日汇总</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">共 3 篇</strong>
+    <strong class="dpr-home-dashboard-count">共 2 篇</strong>
   </div>
   <dl class="dpr-home-dashboard-stats">
     <div class="dpr-home-dashboard-stat"><dt>累计更新</dt><dd>1 次</dd></div>
     <div class="dpr-home-dashboard-stat"><dt>精读</dt><dd>0</dd></div>
-    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>3</dd></div>
+    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>2</dd></div>
   </dl>
-  <p class="dpr-home-dashboard-body">最近更新：2026-12-04 10:42:31 UTC<br>状态：成功</p>
+  <p class="dpr-home-dashboard-body">最近更新：2026-12-05 02:02:11 UTC<br>状态：成功</p>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-brief-card">
   <div class="dpr-home-dashboard-header">
@@ -69,9 +69,9 @@
     <strong class="dpr-home-dashboard-count">AI</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<p>今天速读了 3 篇网络与系统风险方向论文，暂无精读，三篇评分均为 6.0/10，属于值得了解但不必优先深挖的层级。</p>
-<p>其中较值得一看的是《A Multilayer Network Analytics Framework for Assessing Structural Vulnerability in Supply Chains》提出的供应链多层网络脆弱性评估框架，以及《Factors as Transmission Patterns》把因子视作传导模式的视角；前者偏应用诊断，后者偏方法思路。</p>
-<p>普通读者可先翻这两篇的摘要与框架图，判断是否与自己的场景（供应链风控或因子研究）相关，再决定是否回补精读；另一篇关于相关冲击下的网络波动干预可暂缓。</p>
+<p>今日共生成 2 篇推荐（精读 0 篇，速读 2 篇）</p>
+<p>速读：《The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets》（6.0/10）, 《Logic Gate Graph Neural Networks with Exact Count-Preserving Rules》（6.0/10）</p>
+<p>这些结果覆盖了当下较热的方向，建议先看精读区论文的关键问题与方法。</p>
   </div>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-deep-card">
@@ -93,12 +93,12 @@
       <span class="dpr-home-dashboard-kicker">今日累计</span>
       <h3 class="dpr-home-dashboard-title">速读推荐</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">3 篇</strong>
+    <strong class="dpr-home-dashboard-count">2 篇</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="Targeting Interventions for Volatility Reduction in Network Systems---Part II: Correlated Shocks">Targeting Interventions for Volatility Reduction in Network Systems---Part II: Correlated Shocks</span></li><li><span class="dpr-home-dashboard-paper-title" title="A Multilayer Network Analytics Framework for Assessing Structural Vulnerability in Supply Chains">A Multilayer Network Analytics Framework for Assessing Structural Vulnerability in Supply Chains</span></li><li><span class="dpr-home-dashboard-paper-title" title="Factors as Transmission Patterns">Factors as Transmission Patterns</span></li></ul>
+<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets">The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets</span></li><li><span class="dpr-home-dashboard-paper-title" title="Logic Gate Graph Neural Networks with Exact Count-Preserving Rules">Logic Gate Graph Neural Networks with Exact Count-Preserving Rules</span></li></ul>
   </div>
-  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">risk-network <strong>3</strong></span></div>
+  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">risk-network <strong>2</strong></span></div>
 </section>
 </div>
 

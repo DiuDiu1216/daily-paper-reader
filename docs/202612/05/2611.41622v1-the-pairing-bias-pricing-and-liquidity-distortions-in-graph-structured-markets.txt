@@ -1,0 +1,1577 @@
+The Pairing Bias: Pricing and Liquidity Distortions in
+Graph-Structured Markets
+Weilin Li
+University College London
+London, United Kingdom
+weilin.li.24@ucl.ac.uk
+Jiahua Xu
+University College London
+London, United Kingdom
+jiahua.xu@ucl.ac.uk
+Abstract
+Unlike stock markets, where every asset is quoted in the local
+currency, on-chain AMM markets are graph-structured. A token
+can be paired with any other token, and its USD price is derived
+through intermediate tokens (its hubs, such as ETH). Market-data
+platforms and traders still rely on standard metrics such as market
+cap, which ignore how tokens are paired and thus distort measured
+value and risk. We call this distortion the pairing bias, which takes
+three forms. (1) Risk import: a token imports its hub’s volatility.
+(2) Exit sharing: tokens that share a hub compete for its liquidity
+when sold. (3) Value backflow: buying a token raises its hub’s price.
+Issuers and platforms, who choose the pairings, can exploit these
+biases. We quantify the pairing bias on Ethereum, Base and BSC.
+On Ethereum, 76.3% of float market cap outside ETH, BTC and
+stablecoins is priced through a non-USD hub, and ETH’s price
+accounts for 77.1% of the daily variation in the market cap of ETH-
+paired tokens. When a hub’s holders sell alongside its paired tokens,
+shared exits cut the tokens’ proceeds by up to a further 44.3%. On
+two platform hubs priced on chain, purchases of their paired tokens
+came with rises in the hubs’ prices. We propose topology-aware
+valuation, which bounds realizable value and reports hub exposures.
+CCS Concepts
+• Information systems →Digital cash; Data mining; • Applied
+computing →Economics.
+Keywords
+Decentralized finance (DeFi), Automated market makers, Valuation,
+Market structure
+1
+Introduction
+Cryptocurrency traders read the market through a few numbers
+that Web platforms and wallets publish, such as each token’s price,
+market cap and liquidity. CoinMarketCap and CoinGecko rank to-
+kens by market cap and show their USD prices [12, 14]. CoinGecko
+also reports the summed market cap of each token ecosystem [13]
+(Figure 1). These standard metrics come from traditional finance,
+and each multiplies an asset’s USD price by a quantity and sums
+over assets. They presume a star market, a topology in which every
+asset trades directly against USD in a separate order book, as in the
+US stock market. Trading one asset will not affect another, so each
+price reflects only its own market and values can be added up.
+By comparison, on-chain automated market maker (AMM) mar-
+kets have a graph-structured topology. Anyone can pair any two
+tokens, and a token’s USD price is the product of the prices along its
+route to USD, which can pass through several intermediate tokens
+Virtuals Protocol
+Ecosystem
+17 Oct
+24 Oct
+95
+100
+105
+USD price (start = 100)
+VIRTUAL
+AIXBT
+GAME
+LUNA
+Market caps
+AIXBT
+$19.06M
+GAME
+$4.06M
+LUNA
+$3.77M
+VIRTUAL
+$414.63M
+$
+USD
+USDT
+USDC
+ETH
+Binance / USDT
+$248K (−2% bids)
+Uniswap / USDC
+$772K pool liquidity
+Aerodrome / ETH
+$2.17M pool liquidity
+Figure 1: CoinGecko reports one market cap for the Virtuals
+ecosystem, but the ecosystem’s tokens are priced through
+VIRTUAL. Their prices move with VIRTUAL’s, and the total
+market cap exit to USD through a few VIRTUAL markets.
+(hubs) such as ETH, BNB or VIRTUAL (Figure 1). On Ethereum, out-
+side ETH, BTC and stablecoins, 76.3% of float market cap is priced
+through at least one non-USD hub, and 56.3% sits in tokens paired
+with at least two different tokens. A token’s price and value then
+depend on more than its own market. Standard metrics, which read
+each token in isolation, therefore misread them, and we call these
+misreadings the pairing bias. This paper asks where the pairing bias
+comes from, how large it is, and how to correct it.
+The pairing bias takes three forms (Figure 2). First, a token’s
+USD price moves with every hub on its route, so its holders bear the
+hubs’ price risk. Standard metrics cannot separate these hub-driven
+moves from those driven by trading in the token itself, and we
+call this
+risk import. Second, the tokens paired with a hub, its
+leaves, reach USD through the hub’s markets, which the hub’s own
+holders also use. When they sell together, they compete for this
+exit, and each realizes less. Standard metrics add up market caps
+and liquidity (Figure 1) as if each token had its own exit, and we
+call this
+exit sharing. Third, buying a token also buys every hub
+on its route, so demand for the token lifts its hubs’ prices. Summed
+market caps count this demand twice, once in the token and once
+in its hubs. We call this
+value backflow.
+The pairing bias arises in any graph-structured market, including
+foreign exchange [18, 27]. Japanese stocks reported in USD are
+priced through the yen, a stable and deep hub, so the bias is mild.
+On-chain hubs such as ETH and VIRTUAL are far more volatile and
+shallower, and sit in a more complex topology. The pairing bias also
+differs from illiquidity, which inflates market caps [33] and would in
+arXiv:2611.41622v1  [q-fin.TR]  30 Nov 2026
+
+
+Weilin Li and Jiahua Xu
+a star market too. Illiquidity comes from a token’s own thin market
+and is corrected token by token with a haircut. The pairing bias
+comes from its hubs’ markets, so a token with a deep pool against
+its hub still imports the hub’s risk, shares its exit and lifts its price.
+The pairing bias matters because these metrics decide how tokens
+are ranked, listed and traded. It can also be exploited, as issuers and
+platforms choose the pairings. We make three contributions.
+(1) A framework for the pairing bias. We introduce the pairing
+bias and formalize it in a graph model of on-chain markets
+(Sections 3 and 4). We decompose a token’s price into the con-
+tributions of its hubs, bound the realizable value of tokens
+sharing an exit, and derive how a hub’s price responds to de-
+mand for the tokens it prices. We also show that an issuer can
+inflate market cap without bound, using little external capital,
+by manipulating the pairing of its tokens.
+(2) Empirical measurement of the pairing bias. We measure
+the pairing bias on Ethereum, Base and BSC (Section 6). ETH’s
+price accounts for 77.1% of the daily variation in the total market
+cap of ETH’s leaves on Ethereum. When a hub’s holders sell 1%
+of its float alongside its leaves, the leaves lose up to a further
+44.3% of their standalone proceeds. On two platform hubs priced
+on chain, net leaf purchases worth 0.01% of the hub’s supply in
+an hour came with a 0.68–0.75% rise in the hub’s price.
+(3) Topology-aware valuation. We propose metrics that keep
+the inputs of the standard metrics but account for the topology
+(Section 5). An exposure vector reports how much of a token’s
+value passes through each hub, which shows the risk it imports.
+We also propose generalized flow valuation (GFV), which values
+a token set by a partial liquidation, solved as a convex routing
+problem. A simulated sale bounds it from below and the capac-
+ity of the shared exits bounds it from above. For value backflow,
+we recommend that platforms disclose what share of a hub’s
+pooled supply sits in its leaves’ pools (Section 7).
+2
+Background
+DEX and Route. Unlike a centralized exchange (CEX), which matches
+orders in an off-chain order book, a decentralized exchange (DEX)
+settles every trade on chain and lets anyone create a market for
+any pair of tokens. The most common DEX design is the AMM,
+or constant-function market maker (CFMM), where a pool holds
+reserves of two or more tokens and prices every trade by a formula
+of its reserves [5, 41]. Examples are Uniswap v2, v3, v4 and the
+stableswap pools of Curve. Each trade moves the reserves along a
+convex curve, so a larger trade gets a worse average price. A trade
+between two tokens without a common pool follows a route of
+pools through intermediate tokens. Prices follow the same routes.
+A token is quoted in the token it is paired with, its hub, and its USD
+price is synthesized along the route. For example, a token 𝑖quoted
+in hub ℎis priced at 𝑝𝑖→USD = 𝑝𝑖→ℎ𝑝ℎ→USD, its local rate times the
+hub’s USD price. A route can pass through several intermediate
+hubs. Routers search over routes and split a trade across pools.
+Finding the best route is a separate problem [6].
+Platforms and tokenized stocks. On Base, the token-launch plat-
+form Virtuals quotes its agent tokens in VIRTUAL, and Zora quotes
+creator coins in ZORA and content coins in their creator’s coin [39,
+43]. Some platforms also let creators quote in a tokenized stock, a
+token whose issuer mints and redeems it for authorized parties to
+keep its on-chain price near the stock’s.
+Standard Metrics. Market-data platforms and decentralized fi-
+nance (DeFi) protocols value tokens with a few standard metrics,
+which are price and price change on every platform (
+), mar-
+ket cap and fully diluted valuation (FDV) in rankings, listings and
+indices [14] (
+), liquidity on DEX screeners (
+) and
+portfolio value in wallets and lending protocols (
+). The
+icons mark the pairing biases of Section 1 that affect each metric.
+Each metric sums quantities valued at routed USD prices.
+3
+Model
+3.1
+Graph-structured markets
+We model the market as a directed graph 𝐺= (𝑉, 𝐸) whose nodes
+are tokens and whose edges are the trading venues. We use US dol-
+lars as the anchor, the unit in which prices and values are reported,
+as crypto markets do. Any reporting currency works the same way,
+such as yen for stocks listed in Japan. The sink set U ⊆𝑉holds
+the USD stablecoins and a usd node, counted at $1. A token exits
+when it is converted into a sink. Token 𝑖’s circulating supply is 𝑞𝑖.
+A venue is a DEX pool or an order book. A pool 𝑃holds reserves
+𝑅𝑃over its coin set 𝐶(𝑃) ⊆𝑉, |𝐶(𝑃)| ≥2. For coins 𝑢≠𝑣of 𝑃,
+its exchange function Ψ𝑢𝑣
+𝑃(Δ;𝑅𝑃) is the amount of 𝑣it pays out for
+an input Δ ≥0 of 𝑢at the current reserves 𝑅𝑃. It is zero at zero,
+increasing and concave in Δ (price impact), and never exceeds the
+reserve 𝑅𝑃(𝑣). The price of𝑢in units of 𝑣is the marginal rate of Ψ𝑢𝑣
+𝑃
+at zero before fees (e.g., 𝑅𝑃(𝑣)/𝑅𝑃(𝑢) for Uniswap v2). Each pool
+contributes an edge 𝑢→𝑣for every ordered pair of its coins. A
+CEX book 𝑏sells its token 𝑣(𝑏) for usd at its visible bids, up to their
+total value 𝐷𝑏, and contributes the edge 𝑣(𝑏) →usd. A market is a
+star market if every venue has at most one coin that is not a sink.
+Otherwise it is graph-structured (such as AMM and FX markets).
+A route of token 𝑖is a directed path in 𝐺from 𝑖to a sink, and the
+price is the product of the prices along the path. Standard metrics
+price each token along one route, its price route, usually the one
+with the deepest liquidity, and this price is the token’s mark 𝑝𝑖.
+The price routes form a price forest whose roots are sinks. The
+next token on the price route of 𝑖is its quote asset, and its local
+rate ℓ𝑖is its price in units of its quote asset, with ℓ𝑖= 1 for a sink.
+The upstream nodes up(𝑖) are the non-sink tokens after 𝑖on its
+price route, so 𝑝𝑖= ℓ𝑖
+Î
+𝑣∈up(𝑖) ℓ𝑣, and the downstream set of ℎis
+down(ℎ) = {𝑖: ℎ∈up(𝑖)}. A token can be paired with several
+tokens and has many routes, which need not agree on a price. The
+price forest is only the price feed’s choice of edges, and the market
+remains graph-structured, with trades on all edges.
+A token with a nonempty downstream set is a hub, and every
+other token that is not a sink is a leaf. The leaves of a hub ℎare
+the leaves in down(ℎ). A designated hub is a quote asset set by
+convention or platform rule, such as ETH, BNB, SOL, VIRTUAL,
+ZORA and AERO. Every other hub is a local hub.
+3.2
+The star market and standard metrics
+A standard metric is a linear aggregate of marks, Í
+𝑣𝑥𝑣𝑝𝑣, in which
+the weight 𝑥𝑣≥0 is a quantity of token 𝑣, such as its supply, its
+reserves in pools or a wallet’s holdings. Market cap values a token’s
+circulating supply, 𝑀𝑖= 𝑞𝑖𝑝𝑖, and 𝑀(𝑆) = Í
+𝑖∈𝑆𝑀𝑖for a set 𝑆of
+
+
+The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets
+tokens. Liquidity values the reserves that trade within a fixed band
+around a token’s price in its neighbour pools, commonly ±2%, and
+portfolio value values holdings.
+In a star market, standard metrics err only through illiquidity. A
+mark is a marginal price, so it overstates what a large sale returns,
+but this error depends only on a token’s own venues and adds up
+across tokens. We do not study it.
+In a graph-structured market, a token’s price route passes through
+upstream nodes, and standard metrics treat each of them as if it
+were the anchor. Each upstream node 𝑎opens three channels into a
+token’s metrics, one each for prices, sales and purchases. A channel
+distorts the metrics only as far as 𝑎departs from the anchor in one
+of three properties, each measured by an indicator.
+P1: negligible quote-asset risk. The quote asset 𝑎is far less volatile
+than the tokens it prices. The USD return of token 𝑖, 𝑟𝑖= Δlog𝑝𝑖, is
+its local return 𝑟ℓ
+𝑖= Δlog ℓ𝑖plus 𝑟𝑖−𝑟ℓ
+𝑖imported from its upstream
+nodes. Its indicator is the imported volatility share of each 𝑖∈
+down(𝑎), the share of the variance of 𝑟𝑖due to the imported part,
+𝑠𝑖= Cov 𝑟𝑖−𝑟ℓ
+𝑖, 𝑟𝑖
+
+Var(𝑟𝑖)
+.
+(1)
+P2: independent exits. The tokens in down(𝑎) do not compete for
+the markets through which 𝑎exits, so their standalone sale values
+add up. Its indicator is how far a joint sale falls short of their sum.
+P3: negligible price impact from the tokens it prices. Trading the
+tokens in down(𝑎) barely moves the price of 𝑎. Its indicator is the
+response of 𝑎’s return to net purchases of these tokens.
+A star market has no upstream nodes, so these channels do not
+exist. A fiat currency, such as the yen for Japanese stocks reported
+in USD, is an upstream node that nearly satisfies all three properties
+(Section 1). Many on-chain quote assets, such as platform hubs and
+local hubs, fall far short of them, which produces the pairing biases.
+4
+Three Pairing Biases
+Standard metrics see a market only through supplies and marks,
+so they cannot tell apart markets with different routes, venues and
+reserves. Figure 2 illustrades the mechanisms and the corresponding
+valuation tools. In a graph-structured market, the upstream nodes
+on a price route can fail each property of Section 3.2, and each
+failure produces one pairing bias,
+risk import from P1,
+exit
+sharing from P2 and
+value backflow from P3.
+4.1
+Bias I: risk import
+The mark of a token with upstream nodes is a product of the
+prices along its price route, so the price moves of every upstream
+node pass into it. For a route 𝐴→𝐵→ETH →USD, 𝑀𝐴=
+𝑞𝐴𝑝𝐴/𝐵𝑝𝐵/ETH 𝑝ETH, so the local hub 𝐵and the designated hub
+ETH each contribute one factor. Standard metrics report only the
+product. A hub’s volatility, through this product, is imported into
+the price of every token quoted through it (Figure 2).
+Decomposition. Let token 𝑖= 𝑣0 have upstream nodes 𝑣1, . . . , 𝑣𝑛
+in route order, and take returns over a period in which the price
+forest does not change. Taking logarithms of the mark gives
+Δlog 𝑀𝑖= Δlog𝑞𝑖+
+𝑛
+∑︁
+𝑘=0
+𝑟ℓ
+𝑣𝑘.
+By the bilinearity of covariance, Var(𝑟𝑖) = Í
+𝑘Cov(𝑟ℓ
+𝑣𝑘,𝑟𝑖), so the
+level shares Cov(𝑟ℓ
+𝑣𝑘,𝑟𝑖)/Var(𝑟𝑖) sum to one, and 𝑠𝑖is the sum of
+the upstream shares. When a price feed averages several routes
+with weights 𝑤𝜌, a 1% move in the local rate of a node 𝑣, with
+the other local rates fixed, moves 𝑝𝑖by 𝛽𝑖(𝑣)%, where the exposure
+𝛽𝑖(𝑣) = Í
+𝜌∋𝑣𝑤𝜌∈[0, 1] is the total weight of the routes through 𝑣.
+Arbitrage between the routes then moves the local rates themselves.
+What standard metrics misread. Reading the product alone mis-
+reads a token in three ways. If a hub’s USD price doubles while
+everything below it stays fixed, the market cap of every token it
+prices doubles, so rankings across hubs move with relative hub
+prices. If a token’s own local rate stays fixed, all of its market-cap
+move comes from upstream, yet a standard metric reports it as a
+move of the token. Holdings 𝑥carry the exposure Í
+𝑖𝑥𝑖𝑝𝑖𝛽𝑖(𝑣)
+to each node 𝑣, so a portfolio spread over the tokens of one hub
+is concentrated on that hub. For example, VIRTUAL agent tokens
+are priced through VIRTUAL and ETH and vary along with them,
+and when ETH or BNB falls by 10% or more, the USD prices of
+tokens quoted in it fall almost one for one while their local rates
+barely move (Figure 4). Two corrections follow. A metric can report
+market cap in units of an upstream node 𝑣, 𝑀(𝑣)
+𝑖
+= 𝑞𝑖𝑝𝑖/𝑣, where
+𝑝𝑖/𝑣is the product of the local rates from 𝑖up to, but excluding,
+𝑣. Since 𝑀𝑖= 𝑀(𝑣)
+𝑖
+𝑝𝑣, this removes 𝑣and every node above it, as
+constant-currency reporting does for a local currency. Or it can
+report its exposures to each upstream node, as Section 5 does.
+4.2
+Bias II: exit sharing
+A token without a deep market against USD exits along its route.
+For example, a memecoin quoted in a hub is first sold for the hub,
+and the hub is then sold for USD, so the memecoin borrows the
+hub’s channel to USD. The hub’s own holders and every other token
+priced through the hub share the same channel. When they sell
+together, they compete for it, and each realizes less than it would
+alone. We call this exit sharing. Even a token sold alone is limited by
+the thinnest leg of the channel it borrows, and the shared channel
+can sit at any upstream node (Figure 2).
+A liquidation plan for a set 𝑆sells at most a share 𝛾∈(0, 1]
+of the supply of every token in 𝑆through a sequence of trades,
+and its proceeds are the sink set (USD and stablecoins). The joint
+realizable value 𝐽𝛾(𝑆) is the most a plan can return. We compare
+three tiers, the standard value of the amount sold 𝑇1 = 𝛾𝑀(𝑆), the
+sum of the standalone sales 𝑇2 = Í
+𝑖∈𝑆𝐽𝛾({𝑖}), and the joint sale
+𝑇3 = 𝐽𝛾(𝑆). 𝑇1 −𝑇2 is what the tokens lose even when each is sold
+alone. 𝑇2 −𝑇3 is what they lose to each other by shared exits. The
+joint realizable value is hard to compute, but a pool can pay out
+at most its reserves and a book can absorb at most its bids, so the
+value that can flow from 𝑆to the sink set is limited. Give each pool
+edge 𝑢→𝑣the capacity 𝑝𝑣𝑅𝑃(𝑣), the reserve it pays out valued at
+its mark, and each book edge the depth 𝐷𝑏of its bids. The cut value
+Cut(𝑆) is the maximum flow along these edges from the tokens in 𝑆,
+each supplying at most its market cap, to the sink set. By max-flow
+min-cut, it equals the capacity of the narrowest set of edges that
+separates 𝑆from the sinks, the exit cut.
+Cut bound. In a no-arbitrage state, where pool prices agree with
+the marks and no bid exceeds them, three facts follow. (i) The cut
+value bounds any sale, 𝐽𝛾(𝑆) ≤min{𝛾𝑀(𝑆), Cut(𝑆)}. (ii) Unlike
+
+
+Weilin Li and Jiahua Xu
+Market structure and standard metrics
+Topology-aware valuation
+Star market
+a
+b
+c
+USD
+Independent exits
+Standard metrics
+M(S) = P
+i qipi
+Sale mark: γM(S)
+Applied unchanged
+Graph-structured market
+a
+b
+g
+h
+c
+USD
+local hub
+hub
+AMM
+CEX
+Joint sale value
+Joint routing
+Min cut
+Sale proceeds ≤
+GFVγ(S)
+≤
+Cut(S)
+Lower bound
+Upper bound
+Hub exposure β
+S
+a
+b
+c
+g
+h
+0
+1
+α
+1
+Risk import
+a
+g
+h
+a/g, g/h
+h/USD
+a/USD
+×
+=
+pa = pa/g pg/h ph
+Exit sharing
+a
+b
+g
+h
+c
+USD
+Shared cut
+Separate
+Joint
+loss
+GFVγ(S) ≤Cut(S)
+Value backflow
+USD
+h
+c
+Buy h
+Buy c
+Induced demand
+price ↑
+g
+a
+Repricing
+↑
+Figure 2: Overview of the pairing bias. Standard metrics, built for a star market, are applied unchanged to a graph-structured
+market in which leaves 𝑎and 𝑏are priced through the local hub 𝑔, and 𝑔and 𝑐through the hub ℎ. In risk import, 𝑎’s USD price
+𝑝𝑎= 𝑝𝑎/𝑔𝑝𝑔/ℎ𝑝ℎmoves with 𝑔and ℎeven when its own local rate is flat. In exit sharing, the sales of 𝑎, 𝑏and 𝑐cross one shared
+cut to USD, so a joint sale returns less than separate sales. In value backflow, a USD purchase of 𝑐first buys ℎ, and the rise in ℎ’s
+price reprices 𝑎through 𝑔. Topology-aware valuation brackets GFV𝛾(𝑆) for 𝑆= {𝑎,𝑏,𝑐} between the proceeds of a routed joint
+sale and the cut value Cut(𝑆). The exposure vector reports the share of the proceeds that passes through each hub.
+market cap, the cut value does not add up, Cut(𝑆∪𝑆′) ≤Cut(𝑆) +
+Cut(𝑆′), since 𝑆and 𝑆′ may compete for the same bottleneck. Non-
+additivity under illiquidity is known [2], but here it couples distinct
+tokens. (iii) Leaves that exit only through their hub add market
+cap but no cut value, since any cut that separates the hub from the
+sinks also separates them, so the hub and its leaves share one cut.
+Illiquidity versus pairing. The gap 𝑇1 −𝑇2 has two sources: the
+illiquidity of the tokens’ own pools and the illiquidity of the up-
+stream legs they borrow. The former also exists in star markets
+while the latter is a pairing bias. To separate them, we split each sale
+into legs. A leg that sells 𝑥units of 𝑎for 𝑦units of 𝑏loses 𝑝𝑎𝑥−𝑝𝑏𝑦,
+and the losses of a completed sale sum to the standard value sold
+minus the proceeds. In the standalone sale of 𝑖, the legs that sell 𝑖
+form its own-market loss, and the legs that sell an upstream node 𝑣
+form the upstream loss at 𝑣. The pairing-specific loss is the upstream
+loss plus the shared-exit gap 𝑇2 −𝑇3. It is zero in a star market.
+What standard metrics misread. Standard metrics treat each to-
+ken’s exit as its own, so summed market cap, liquidity and portfolio
+value overstate what a set can be sold for, and liquidity counts one
+hub exit once per leaf. CoinGecko even sums market cap over whole
+ecosystems [13], whose tokens share one hub exit. For example,
+ten Ethereum tokens priced through ELEVATE, whose own price
+rests on $17.7k of ETH, carry $1.91bn of float market cap, yet with
+ELEVATE their cut value is $99.7k.
+4.3
+Bias III: value backflow
+To buy a leaf quoted by a hub, one must first buy the hub with USD
+and then the leaf with the hub. So demand for the leaf raises the
+hub’s price. Seeding leaf-hub pools also locks hub tokens. Value cre-
+ated downstream thus flows back into the hub, and through it into
+other downstream tokens. We call this value backflow (Figure 2).
+Hub response and amplification. Take the price route𝑇𝑛→· · · →
+𝑇1 →𝑇0 = USD of a token 𝑇𝑛, and suppose each 𝑇𝑘on it is also
+priced along the rest of this route, so 𝑇1 is a hub when 𝑛≥2. Pool
+𝑗trades 𝑇𝑗against 𝑇𝑗−1, and its exchange function gives its price
+impact 𝜂𝑗, the relative rise of its local price per dollar spent in it. For
+example, a constant-product pool has 𝜂𝑗= 2/𝐿𝑗, with 𝐿𝑗the USD
+value of its 𝑇𝑗−1 reserve. Buying 𝑋dollars of 𝑇𝑛along the route
+first buys 𝑇1 in pool 1. Each pool 𝑗then receives about 𝑋dollars
+and its local price rises by 𝜂𝑗𝑋, so the mark of 𝑇𝑘rises by about
+𝑋Í
+𝑗≤𝑘𝜂𝑗. The combined market cap of all tokens on the route, 𝑇1
+to 𝑇𝑛, therefore rises by about 𝐴0𝑋(Eq. 2). Only the term 𝑗= 𝑛,
+𝜂𝑛𝑀𝑛, in which the purchased token reprices in its own pool, would
+arise in a star market. The terms with 𝑗< 𝑛, in which each hub’s
+pool reprices and lifts every token below it, are the backflow.
+𝐴0 =
+𝑛
+∑︁
+𝑗=1
+𝜂𝑗
+∑︁
+𝑘≥𝑗
+𝑀𝑘.
+(2)
+What standard metrics misread. Standard metrics book a hub’s
+market cap as its own worth, although part of it rests on leaves
+being bought through the hub. One dollar spent on a leaf thus adds
+about 𝐴0 dollars of market cap across the route. This demand is
+
+
+The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets
+real, as memecoin traders on pump.fun need SOL to trade. Foreign
+buyers of Japanese stocks likewise need yen, but the yen market
+is so deep that they barely move it, whereas leaf flows can move
+a hub’s price far. The problem is that this part of a hub’s value
+depends on leaf flows, which standard metrics do not show.
+4.4
+Exploiting the biases
+Issuers and platforms choose their topology and can exploit the
+three biases to inflate their tokens’ standard metrics, which we call
+topology manipulation. Through Bias I, a token can borrow a
+hub’s volatility. A token quoted in USD keeps its price without
+trades, but a token quoted in ETH moves accordingly, so in a bull
+market it rises with ETH without new demand and looks popular.
+Through Bias II, an issuer can inflate market cap with almost no
+capital. It mints tokens 𝐴and 𝐵, pools them deeply against each
+other, and links 𝐵to a stablecoin through a pool of 𝜀dollars. The
+market cap of 𝐴can then be arbitrarily large, yet 𝐴and 𝐵together
+sell for at most 𝜀. Many tokens can be priced through the same
+𝐵. Terra had this shape, with the conversion between LUNA and
+UST as the deep pool [8, 29]. On 1 May 2022, UST and LUNA had a
+combined market cap of $46.0bn, but their Ethereum exit pools held
+only 1.5% of that (CEX not counted). With Bias III, a platform can
+make its own token the hub of other tokens, so that their demand
+becomes demand for its token. Virtuals and Zora do so by placing
+their own tokens on the routes of their launches.
+5
+Topology-Aware Valuation
+A topology-aware metric keeps the inputs of the standard metrics,
+venues and marks, but must meet two requirements. (i) It must be
+exit-aware, valuing a sale by the set’s joint exits to USD (Bias II). In
+a star market this reduces to the usual liquidity adjustment [2]. (ii)
+It must be hub-aware, reporting exposure to each upstream node
+without folding it into one number (Bias I). Value backflow can
+only be disclosed. We propose GFV for the first requirement and
+an exposure vector for the second (Figure 2).
+Generalized flow valuation. GFV writes the joint sale of Sec-
+tion 4.2 as a flow through the venues. Let 𝑥𝑢𝑣
+𝑃≥0 be the amount
+of 𝑢sold into pool 𝑃for 𝑣, which returns Ψ𝑢𝑣
+𝑃(𝑥𝑢𝑣
+𝑃;𝑅𝑃) of 𝑣. A CEX
+book 𝑏enters as a pool of 𝑣(𝑏) and usd whose exchange function
+fills its bids from the best down, up to 𝐷𝑏. For a set 𝑆of non-sink
+tokens and a liquidation parameter 𝛾∈(0, 1],
+GFV𝛾(𝑆) = max
+𝑥≥0
+∑︁
+𝑢∈U
+∑︁
+𝑃,𝑣
+Ψ𝑣𝑢
+𝑃(𝑥𝑣𝑢
+𝑃;𝑅𝑃)
+s.t.
+∑︁
+𝑃,𝑣
+𝑥𝑖𝑣
+𝑃≤𝛾𝑞𝑖+
+∑︁
+𝑃,𝑣
+Ψ𝑣𝑖
+𝑃(𝑥𝑣𝑖
+𝑃;𝑅𝑃), 𝑖∈𝑆,
+∑︁
+𝑃,𝑣
+𝑥𝑖𝑣
+𝑃≤
+∑︁
+𝑃,𝑣
+Ψ𝑣𝑖
+𝑃(𝑥𝑣𝑖
+𝑃;𝑅𝑃), 𝑖∉𝑆∪U,
+𝑥𝑢𝑣
+𝑃= 0, 𝑢∈U.
+(3)
+Tokens in 𝑆sell at most a share 𝛾of their supply plus what they
+receive, other tokens only pass through, and sinks are never sold.
+Every Ψ is concave, so this is a convex optimal routing problem.
+Properties. In a no-arbitrage state, a sale returns at most the
+marked value it sells. Every dollar it returns also crosses the exit
+cut, so GFV𝛾(𝑆) ≤min{𝛾𝑀(𝑆), Cut(𝑆)}. Shrinking all flows by a
+factor 𝑡≤1 keeps them feasible and, since Ψ is concave, returns at
+least 𝑡times as much, so GFV𝛾(𝑆)/𝛾rises as 𝛾falls. As 𝛾→0 each
+token sells along its best route at marginal rates, so GFV𝛾(𝑆)/𝛾
+tends to 𝑀(𝑆). Market cap is thus the zero-stress limit of GFV,
+pricing every unit at the marginal price. Like the cut value, GFV is
+subadditive, as a joint sale returns no more than the separate sales.
+Manipulation. Every dollar a sale of 𝑆returns must leave through
+the venues that trade its tokens, so GFV never exceeds what these
+venues hold of other tokens. Pools, trades and mints inside 𝑆do
+not change these holdings, so they cannot lift GFV above them,
+although they can inflate market cap without bound. They can still
+raise GFV up to this cap, as when a pool links a token without exits
+to an unused exit, since that liquidity is real.
+Exposure. Next to GFV, we report how its proceeds depend on
+each upstream node. Decompose the sale into paths 𝜌, each return-
+ing 𝑔𝜌dollars, and let 𝛽𝛾
+𝑆(𝑣) = Í
+𝜌∋𝑣𝑔𝜌/GFV𝛾(𝑆) be the share of
+the proceeds that passes through 𝑣. As𝛾→0 it tends to the market-
+cap-weighted exposure of Section 4.1, but a token with large market
+cap and thin liquidity carries little weight.
+6
+Measurement
+6.1
+Data and methodology
+We read the pools of the whitelisted DEX factories on Ethereum,
+Base and BSC on 2026-10-01 and keep those with at least $1k of
+liquidity (43,236, 12,780 and 53,200 pools). Each token is priced in its
+deepest pool, and its supply𝑞𝑖is a holder-adjusted float, total supply
+minus identified burn, bridge, treasury and platform balances. A
+token’s pool backing is the USD value of the other tokens held in
+its pools, each capped by the liquidity behind its own price. Time
+series end at this snapshot and come from on-chain events, also on
+Robinhood Chain, Binance hourly closes, CoinMarketCap (CMC)
+daily listings [14] and stock prices.
+Estimating GFV. We sell on DEX pools with their exact formulas
+or a fork of the deployed contracts, and on the order books of 12
+CEXs at the snapshot. Each sale of a share 𝛾∈{0.1%, 1%, 5%, 10%}
+is split into chunks, each sold along the best path of at most four
+swaps. These sales are feasible, so their proceeds are lower bounds
+on GFV. Making the routing optimal is outside our scope [4, 6].
+6.2
+The graph topology of on-chain markets
+We follow each token’s price route to USD and classify it by its
+first upstream node (Table 2), excluding ETH, BTC, BNB, their
+wrappers and stablecoins. Graph structure is the norm, as tokens
+with pools against at least two other tokens hold 51.7–65.0% of
+the pool backing. Pairing with tokens other than stablecoins is
+also prevalent, as 78.3–93.0% of tokens and 59.5–76.3% of value are
+priced through at least one non-USD node. Platform and local hubs
+price many tokens but carry little value.
+USD stablecoins quote a rising share of new pools, 23.5–31.8%
+of new leaf pools in 2026, but new hub layers keep appearing. On
+Base, 36.1% are quoted in other tokens, mostly Zora content coins
+quoted in their creator’s coin, which is quoted in ZORA, and on
+BSC tokenized stocks quote 13.5%.
+6.3
+Standard vs. topology-aware metrics
+Table 1 compares standard and topology-aware metrics on five
+hubs and their leaves, namely the native hubs ETH (on Ethereum
+
+
+Weilin Li and Jiahua Xu
+Table 1: Standard and topology-aware metrics on five hubs and their leaves. (I) Hub share: share of daily changes in the cohort’s
+total / each token’s market cap (value-weighted). (II) 𝑇1: market value sold; 𝑇2, 𝑇3: proceeds of separate and joint sales (𝑇3
+estimates GFV). Added gap: extra loss, over 𝑇2, when the hub’s holders also sell 𝛾. Cut ratio: hub in leaf pools over the hub’s
+uncapped exit capacity to USD. (III) Hub in leaf pools: share of the hub’s AMM inventory / supply. Hub price change: price rise
+after buying 𝛾of the hub in leaf pools at once.
+ETH leaves
+ETH leaves
+VIRTUAL leaves
+ZORA leaves
+BNB leaves
+(Ethereum)
+(Base)
+(Base)
+(Base)
+(BSC)
+Risk import (I): leaves tracked daily from Jan. 2025 to Sep. 2026, market cap at the snapshot (3,041 / 965 / 277 / 22 / 7,161 tokens)
+Market cap, USD / hub units
+$123.6bn / 46.0M ETH
+$42.0bn / 15.6M ETH
+$555.0M / 689M VIRTUAL
+$1.52M / 191M ZORA
+$82.4bn / 107M BNB
+Hub share, total / per token
+77.1% / 59.9%
+51.2% / 40.6%
+61.9% / 45.2%
+41.6% / 34.8%
+75.8% / 58.0%
+Exit sharing (II): all screened leaves at the snapshot, data at 𝛾= 1% / 10% (3,317 / 1,408 / 273 / 24 / 3,602 tokens)
+Market cap, sum (standard)
+$167.1bn
+$43.9bn
+$271.0M
+$1.54M
+$79.1bn
+GFV / market cap, 𝑇3/𝑇1
+16.5% / 2.37%
+5.89% / 1.21%
+50.1% / 15.7%
+94.6% / 72.5%
+8.18% / 1.48%
+Shared-exit gap, (𝑇2 −𝑇3)/𝑇2
+0.34% / 1.43%
+10.9% / 18.0%
+0.53% / 5.81%
+0.44% / 1.13%
+10.1% / 28.0%
+Added gap from hub’s sale
+26.1% / 41.3%
+0.04% / 4.86%
+15.2% / 82.8%
+11.9% / 82.1%
+44.3% / 45.8%
+Cut ratio
+0.53×
+0.16×
+1.07×
+0.20×
+1.45×
+Value backflow (III): hubs at the snapshot, data at 𝛾= 0.1% / 1%
+Hub in leaf pools, AMM / supply
+52.9% / 0.17%
+38.6% / 0.031%
+77.8% / 2.34%
+82.9% / 0.90%
+82.4% / 0.55%
+Hub price change
+0.23 / 3.7 bp
+0.07 / 0.61 bp
+3.7 / 16.6 bp
+1.9 / 13.8 bp
+3.6 / 51.5 bp
+Table 2: Tokens by the first upstream node of their price
+route, in % of tokens, of float market cap and of pool backing,
+excluding Volatile hub (ETH, BNB, BTC and their staked and
+wrapped versions) and stablecoins. Platform hub: launch-
+platform and DEX tokens such as VIRTUAL, ZORA and
+AERO. †Omitted, as market cap on BSC is distorted by to-
+kens with extreme marks.
+Ethereum
+Base
+BSC
+Tok. Float Back. Tok. Float Back. Tok. Float† Back.
+USD
+7.0
+23.7
+21.2 11.7
+40.5
+33.6 21.7
+–
+38.6
+Volatile hub
+91.2
+74.7
+75.1 62.2
+57.5
+55.4 72.4
+–
+55.0
+Platform hub
+0.0
+0.0
+0.0 20.2
+0.4
+6.6
+0.0
+–
+0.0
+Tokenized stock
+0.1
+0.0
+0.0
+0.0
+0.0
+0.0
+2.6
+–
+0.4
+Local hub
+1.7
+1.6
+3.7
+6.0
+1.6
+4.5
+3.3
+–
+6.0
+Any non-USD node 93.0
+76.3
+78.8 88.3
+59.5
+66.4 78.3
+–
+61.4
+≥2 paired tokens
+11.2
+56.3
+55.5 14.1
+11.8
+65.0
+9.0
+–
+51.7
+Tokens
+8,287
+3,084
+13,123
+and Base) and BNB (on BSC) and the platform hubs VIRTUAL and
+ZORA (on Base). Its three blocks measure how far each hub departs
+from properties P1, P2 and P3 of a star-market anchor (Section 3.2).
+Bias I. The hub’s price accounts for 41.6–77.1% of the daily changes
+in each cohort’s market cap, and for 34.8–59.9% per token. Report-
+ing market cap in hub units removes this imported volatility. For
+VIRTUAL leaves, the total share of 61.9% splits into 38.4 points from
+VIRTUAL’s rate against ETH and 23.5 from ETH’s USD price.
+Bias II. At𝛾= 1% the joint sale, by our GFV estimation, realizes only
+5.89–16.5% of the market cap sold for the ETH and BNB cohorts.
+Much of this shortfall is own-market slippage, which a liquidity
+adjustment also captures in star markets, but pairing adds a loss
+that no per-token adjustment sees. This loss is small when only
+the leaves of deep hubs are sold, but grows with stress. When the
+hub is also sold, shared exits cost the leaves a further 11.9–44.3% of
+their standalone proceeds, as the hub’s own sale takes most of its
+exit depth, except for ETH on Base. At 𝛾= 10% the leaves of BNB
+and of ETH on Base lose 28.0% and 18.0% without the hub’s sale.
+Bias III. We have no topology-aware metric for this bias. Leaf pools
+hold about 80% of the AMM inventory of VIRTUAL, ZORA and
+BNB, against about half for ETH, so the same relative inflow into
+leaf pools moves these hubs 4 to 84 times as much as ETH.
+6.4
+Bias I: risk import
+Imported volatility share. Figure 3 compares the share 𝑠𝑖of (1),
+estimated from 4-hour USD returns, for leaves quoted in a hub and
+for USD-paired leaves measured against the same hub. For every
+hub, hub-paired leaves import more of the hub’s volatility than
+USD-paired leaves, with a median share of 0.25 to 0.35, in every
+year from 2023 to 2026 (Appendix A.1). The groups are not matched,
+and the common market factor of crypto assets [30] also moves
+some USD-paired tokens with the hub.
+ETH
+(Ethereum)
+n=937/135
+BNB
+(BSC)
+n=405/415
+ETH
+(Base)
+n=159/35
+VIRTUAL
+(Base)
+n=66/35
+0.0
+0.4
+0.8
+1.2
+Imported volatility share
+Δ = 0.13
+[0.09, 0.19]
+Δ = 0.24
+[0.21, 0.30]
+Δ = 0.19
+[0.08, 0.26]
+Δ = 0.21
+[-0.01, 0.31]
+median
+mean
+hub-paired leaves
+USD-paired leaves
+Figure 3: Imported volatility share per token-year, from 4-
+hour USD returns, 2023–2026. USD-paired leaves are mea-
+sured against the same hub. Δ: median difference with its 95%
+bootstrap interval; 𝑛: token-years, hub-paired / USD-paired.
+Hub drawdowns. We take every time ETH or BNB price drops
+greatly (closed at least 10% below its 1-day high). Shown in Figure 4,
+
+
+The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets
+−24
+0
+24
+48
+Hours from trigger
+−15
+−10
+−5
+0
+Cumulative log return (%)
+ETH (67 events)
+−24
+0
+24
+48
+Hours from trigger
+BNB (48 events)
+Hub
+Hub-paired, USD price
+Hub-paired, local rate
+USD-paired, USD price
+Figure 4: Mean cumulative log return around ETH and BNB
+drawdowns of at least 10%, 2021–2026, for Ethereum and BSC
+leaves. Tokens are averaged within each event, then over
+events; bands are 95% bootstrap intervals.
+at the trigger, hub-paired leaves have fallen 6–8 log points more
+than USD-paired leaves, though their local rates against the hub
+have fallen less than 2 points. Most of their fall comes from the hub.
+Market cap and rankings. At the snapshot, 48.6% of the market
+cap of ETH leaves on Ethereum sat in pools without a price-moving
+trade within 24 hours, yet their USD prices kept moving with ETH.
+These also move rankings, as the ETH price explains 26.8% of the
+30-day rank changes of ETH leaves in the CMC top 5,000.
+6.5
+Bias II: exit sharing
+Hub ecosystems. Beyond the five hubs of Table 1, Figure 5 (left)
+compares, for every hub, the hub held in its leaves’ pools with
+the hub’s own exit capacity to USD, whose ratio is the cut ratio
+of Table 1. Hubs below the line, such as ETH, AERO and ZORA,
+have room to spare. For VIRTUAL and BNB, leaf sales alone can
+fill the hub’s exit. Local hubs with at least three leaves or $1M of
+downstream float market cap have far thinner exits, and 36 of the
+other 117 hubs lie above the line (Table 4), 9 of them more than 10
+times, such as ELEVATE of Section 4.2 at 42 times, whose tokens
+lose 19.1% of 𝑇2 to the shared exit when sold together at 𝛾= 1%.
+What pairing adds to thin liquidity. Thin liquidity inflates market
+cap [33], and would do so in a star market too. Pairing adds two
+things. A token’s pool against its hub can be deep while the hub
+itself is thin, so its own pools hide how little it can be sold for
+(topology manipulation in Section 4.4). And many tokens can share
+one thin hub, so their summed market cap rests on one exit. Tokens
+priced through local hubs whose leaves carry more than 100 times
+their cut value hold $1.2–10.0bn of float market cap per chain, 0.5–
+2.9% of the total. On BSC, another 48 tokens priced through tokens
+whose contracts block sales carry $23.5bn on $157k of cut value.
+6.6
+Bias III: value backflow
+Downstream liquidity. Leaf pools hold most of the AMM inventory
+of VIRTUAL, ZORA and BNB (Table 1), a share that has risen over
+time (Figure 5, middle), and on BSC eight tokenized stocks each
+price 134 to 1,105 memecoins. The inflows simulated in Table 1 are
+of a size seen daily, as the median absolute daily net flow into leaf
+pools in July–September 2026 was 0.09–1.08% of the hub held there.
+Hub price vs. leaf inflows. Each hour, we regress the hub’s return
+on the net amount of the hub that buyers pay into its leaf pools, as
+a share of supply, with Newey–West standard errors. Before each
+hub’s first Binance perpetual listing, a net inflow of 0.01% of supply
+comes with a 0.68% rise in VIRTUAL’s price and a 0.75% rise in
+ZORA’s (both 𝑝< 0.01, significant; Table 5). After the listing, the
+positive relation disappears, consistent with CEXs taking over price
+discovery, as for BNB, which trades on CEXs throughout.
+Tokenized stocks. Tokenized stocks are minted and redeemed on
+weekdays only, but memecoins quoted in them trade all weekend,
+so buying these memecoins can raise the price of the stock token
+they are quoted in. Over the last weekend of August 2026, buyers
+of GLD-quoted memecoins drew GLD into their pools, from 10%
+to 42% of its fixed supply, and its quote rose to an hourly median
+of $1,382 against a Friday close of $409 until Monday (Figure 5,
+right). Across 105 stock tokens the evidence is weaker, as a share in
+memecoin pools 10 points higher comes with 0.8% more deviation
+from the last close on weekends than on weekdays (𝑝= 0.10).
+7
+Discussion
+Recommendations. The biases arise where metrics are produced, so
+the fixes belong to the platforms and websites that publish them.
+For Bias I, aggregators and wallets can show a token’s market cap
+in units of its hub next to its USD market cap, together with the
+exposure vector 𝛽. For Bias II, listing criteria and lending protocols
+can value a token, or a set of tokens that share an exit, by its GFV
+at a given 𝛾. For Bias III, which has no corrective metric, platforms
+can disclose the share of a hub’s AMM inventory held in its leaves’
+pools. Since issuers choose their pairings, the metrics that platforms
+report can in turn shape these choices. Reporting realizable value
+limits topology manipulation, as pools and trades inside a set of
+tokens cannot lift its GFV above what its exits hold (Section 5).
+Limitations. Three limitations qualify our results.
+• Snapshot data. The structural measurements, from prevalence
+to sale proceeds and cut values, are read at one snapshot, 2026-
+10-01 00:00 UTC, so a sale cannot see market makers quoting
+or cancelling, or AMM liquidity moving, while it proceeds. CEX
+books enter as the visible spot depth of the exchanges we cover,
+and the DEX venues we read hold 90.8–96.7% of the DEX total
+value locked (TVL) that DefiLlama [17] reports on each chain.
+• Self-selection. Issuers choose their pairings, so differences be-
+tween hub-paired and USD-paired tokens may reflect which
+tokens choose a hub, and we report them as associations.
+• No causal estimate. Leaf inflows and hub returns rise together
+(Section 6.6) for two possible reasons. Demand for leaves may lift
+the hub, or attention to a project may draw buyers to both. Our
+data cannot separate them. That the relation disappears once
+the hub trades on a CEX is consistent with the pairing channel,
+though the listing also comes as each hub matures. The weekend
+evidence on Robinhood Chain is significant only at the 10% level.
+These limitations point to next steps. Realizable value can be
+measured as liquidity responds to a sale, and natural experiments
+can identify how far demand for leaves moves their hubs.
+
+
+Weilin Li and Jiahua Xu
+104
+106
+108
+Hub's exit capacity (USD)
+104
+106
+108
+Hub in leaf pools (USD)
+designated
+local
+ETH (Base)
+ELEVATE (Base)
+VIRTUAL
+AERO
+ZORA
+ETH (Ethereum)
+ELEVATE (Eth.)
+BNB
+2022
+2024
+2026
+0
+20
+40
+60
+80
+100
+Leaf share of AMM inventory (%)
+ETH (Ethereum)
+ETH (Base)
+BNB
+VIRTUAL
+ZORA
+400
+1,000
+2,000
+GLD (USD)
+ Monday
+ mint
+on-chain quote
+last close
+Sat
+Sun
+Mon
+20
+40
+In meme
+pools (%)
+Figure 5: Exit sharing and value backflow. Left: for each hub, the hub held in its leaves’ pools against the hub’s uncapped exit
+capacity to USD. Above the dashed line, selling the leaves alone brings more of the hub than its exit can convert. Circles, squares
+and triangles mark Ethereum, Base and BSC. Middle: month-end share of each hub’s AMM inventory held in leaf pools, with
+ETH at the snapshot for reference. Right: the GLD stock token on Robinhood Chain over the weekend of 29 August 2026, with
+its on-chain quote against the last close and the GLD held in memecoin pools.
+8
+Related Work
+Vehicle currencies and international finance. Foreign exchange is
+a graph-structured market whose hub is a vehicle currency, the
+dollar [18, 27]. This literature explains why a vehicle emerges and
+persists [18, 25, 32, 34] and which currency invoices trade [22].
+Related work studies how dollar moves pass into trade prices [23],
+how shared markets spread fire sales and liquidity spirals [9, 11],
+and how convenience demand raises the dollar’s value [24, 26].
+These studies ask how the hub affects prices and real outcomes.
+We ask instead how metrics that treat a hub as the unit of account
+misread the assets priced through it, and trace all three distortions
+to the market topology.
+Financial networks. Systemic-risk models spread losses between
+institutions through claims [1, 19, 20, 35] or a commonly held as-
+set [11], whereas our graph couples distinct assets through the
+pools on their routes to USD.
+Liquidity-adjusted valuation and optimal liquidation. Under illiq-
+uidity, portfolio value is a nonlinear function of the holdings and
+of the investor’s liquidity policy [2], and optimal-execution mod-
+els minimize price-impact costs [7] or trade them against timing
+risk [3], with a cross-impact matrix through which trading one
+asset moves another’s price. Non-additivity is therefore not new,
+but there the coupling is a parameter. In exit sharing it comes from
+the graph, as assets reach USD through shared upstream nodes, and
+the cut value bounds their joint proceeds by a minimum USD cut.
+AMMs and DeFi measurement. CFMM theory finds the best execu-
+tion of a trade across pools, including the sale of a basket of tokens,
+by convex optimization [4, 6]. We do not study how to route, but
+take the proceeds of the best sale as what holdings can realize and
+ask how far standard metrics depart from it. Most Uniswap tokens
+trade directly against WETH in a core–periphery network [28, 42],
+the graph on which the biases act. Unlike Lehar and Parlour [28],
+who count tokens, we weight by value and follow routes of every
+depth. TVL counts nested claims more than once [31], and market
+cap does the same with wrapped and staked claims, as equity mar-
+ket cap does with cross-holdings [21]. Double counting is a different
+problem, and the pairing biases remain even when every claim is
+counted once. According to the closest work, 88.1% of memecoins
+with a reported cap above $1B have liquidity below 0.1% of it, as
+small trades in thin pools inflate their prices [33]. Other measure-
+ment work documents wash trading [15, 38], manipulation and
+sniper bots [10, 37] and scam tokens [40]. These distort the prices
+that standard metrics read, whereas the pairing bias arises even
+when every price is honest. This also happens in star markets, so it
+is not a pairing bias, and Section 6.5 separates what pairing adds to
+it. Models of platform tokens explain how users’ demand gives a
+token its value [16, 36]. We study where this demand lands on the
+market graph, as buying a leaf also lifts every hub on its route.
+9
+Conclusion
+Cryptocurrency web platforms inherit the standard metrics of
+traditional finance, which ignore what the topology of a graph-
+structured market means for pricing and valuation. Applied to
+on-chain markets, these metrics introduce the pairing bias in three
+forms, risk import, exit sharing and value backflow. Issuers, who
+choose the pairings, can exploit it to inflate their tokens’ metrics.
+We formalized the pairing bias, measured it on three chains, and
+proposed topology-aware metrics that report hub exposure and
+realizable value. The pairing bias arises in any graph-structured
+market, especially in AMMs. As more assets, including tokenized
+stocks, trade on chain and join this topology, such metrics will let
+traders and platforms see the risk and the realizable value behind
+the numbers they rely on.
+References
+[1] Daron Acemoglu, Asuman Ozdaglar, and Alireza Tahbaz-Salehi. 2015. Systemic
+Risk and Stability in Financial Networks. American Economic Review 105, 2 (2015),
+
+
+The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets
+564–608. doi:10.1257/aer.20130456
+[2] Carlo Acerbi and Giacomo Scandolo. 2008. Liquidity Risk Theory and Coher-
+ent Measures of Risk. Quantitative Finance 8, 7 (2008), 681–692. doi:10.1080/
+14697680802373975
+[3] Robert Almgren and Neil Chriss. 2001. Optimal Execution of Portfolio Transac-
+tions. Journal of Risk 3, 2 (2001), 5–39. doi:10.21314/JOR.2001.041
+[4] Guillermo Angeris, Akshay Agrawal, Alex Evans, Tarun Chitra, and Stephen
+Boyd. 2022. Constant Function Market Makers: Multi-Asset Trades via Convex
+Optimization. In Handbook on Blockchain. Springer, 415–444. doi:10.1007/978-3-
+031-07535-3_13
+[5] Guillermo Angeris, Tarun Chitra, Theo Diamandis, Alex Evans, and Kshitij
+Kulkarni. 2023. The Geometry of Constant Function Market Makers. arXiv
+preprint arXiv:2308.08066 (2023).
+[6] Guillermo Angeris, Alex Evans, Tarun Chitra, and Stephen Boyd. 2022. Optimal
+Routing for Constant Function Market Makers. In Proceedings of the 23rd ACM
+Conference on Economics and Computation (EC ’22). 115–128. doi:10.1145/3490486.
+3538336
+[7] Dimitris Bertsimas and Andrew W. Lo. 1998. Optimal Control of Execution Costs.
+Journal of Financial Markets 1, 1 (1998), 1–50. doi:10.1016/S1386-4181(97)00012-8
+[8] Antonio Briola, David Vidal-Tomás, Yuanrong Wang, and Tomaso Aste. 2023.
+Anatomy of a Stablecoin’s Failure: The Terra-Luna Case. Finance Research Letters
+51 (2023), 103358. doi:10.1016/j.frl.2022.103358
+[9] Markus K. Brunnermeier and Lasse Heje Pedersen. 2009. Market Liquidity
+and Funding Liquidity. Review of Financial Studies 22, 6 (2009), 2201–2238.
+doi:10.1093/rfs/hhn098
+[10] Federico Cernera, Massimo La Morgia, Alessandro Mei, Alberto Maria Mongar-
+dini, and Francesco Sassi. 2023. Ready, Aim, Snipe! Analysis of Sniper Bots and
+their Impact on the DeFi Ecosystem. In Companion Proceedings of the ACM Web
+Conference 2023. 1093–1102. doi:10.1145/3543873.3587612
+[11] Rodrigo Cifuentes, Gianluigi Ferrucci, and Hyun Song Shin. 2005. Liquidity
+Risk and Contagion. Journal of the European Economic Association 3, 2-3 (2005),
+556–566. doi:10.1162/jeea.2005.3.2-3.556
+[12] CoinGecko. 2026. CoinGecko: Cryptocurrency Prices, Charts, and Market Capi-
+talizations. Accessed Oct 24, 2026. https://www.coingecko.com/
+[13] CoinGecko. 2026.
+Top Virtuals Protocol Ecosystem Coins by Market Cap.
+Accessed Oct 24, 2026.
+https://www.coingecko.com/en/categories/virtuals-
+protocol-ecosystem
+[14] CoinMarketCap. 2026.
+CoinMarketCap.
+Accessed Oct 24, 2026.
+https:
+//coinmarketcap.com/
+[15] Lin William Cong, Xi Li, Ke Tang, and Yang Yang. 2023. Crypto Wash Trading.
+Management Science 69, 11 (2023), 6427–6454. doi:10.1287/mnsc.2021.02709
+[16] Lin William Cong, Ye Li, and Neng Wang. 2021. Tokenomics: Dynamic Adoption
+and Valuation. Review of Financial Studies 34, 3 (2021), 1105–1155. doi:10.1093/
+rfs/hhaa089
+[17] DefiLlama. 2026. DefiLlama - DeFi Dashboard. Accessed Oct 24, 2026. https:
+//defillama.com/
+[18] Michael B. Devereux and Shouyong Shi. 2013. Vehicle Currency. International
+Economic Review 54, 1 (2013), 97–133. doi:10.1111/j.1468-2354.2012.00727.x
+[19] Larry Eisenberg and Thomas H. Noe. 2001. Systemic Risk in Financial Systems.
+Management Science 47, 2 (2001), 236–249. doi:10.1287/mnsc.47.2.236.9835
+[20] Matthew Elliott, Benjamin Golub, and Matthew O. Jackson. 2014. Financial
+Networks and Contagion. American Economic Review 104, 10 (2014), 3115–3153.
+doi:10.1257/aer.104.10.3115
+[21] Kenneth R. French and James M. Poterba. 1991. Were Japanese Stock Prices Too
+High? Journal of Financial Economics 29, 2 (1991), 337–363. doi:10.1016/0304-
+405X(91)90006-6
+[22] Linda S. Goldberg and Cédric Tille. 2008. Vehicle Currency Use in International
+Trade. Journal of International Economics 76, 2 (2008), 177–192. doi:10.1016/j.
+jinteco.2008.07.001
+[23] Gita Gopinath, Emine Boz, Camila Casas, Federico J. Díez, Pierre-Olivier Gourin-
+chas, and Mikkel Plagborg-Møller. 2020. Dominant Currency Paradigm. American
+Economic Review 110, 3 (2020), 677–719. doi:10.1257/aer.20171201
+[24] Gita Gopinath and Jeremy C. Stein. 2021. Banking, Trade, and the Making of
+a Dominant Currency. Quarterly Journal of Economics 136, 2 (2021), 783–830.
+doi:10.1093/qje/qjaa036
+[25] Dong He and Xiangrong Yu. 2016.
+Network Effects in Currency Interna-
+tionalisation: Insights from BIS Triennial Surveys and Implications for the
+Renminbi.
+Journal of International Money and Finance 68 (2016), 203–229.
+doi:10.1016/j.jimonfin.2016.07.009
+[26] Zhengyang Jiang, Arvind Krishnamurthy, and Hanno Lustig. 2021. Foreign Safe
+Asset Demand and the Dollar Exchange Rate. Journal of Finance 76, 3 (2021),
+1049–1089. doi:10.1111/jofi.13003
+[27] Paul Krugman. 1980. Vehicle Currencies and the Structure of International
+Exchange. Journal of Money, Credit and Banking 12, 3 (1980), 513–526. doi:10.
+2307/1991725
+[28] Alfred Lehar and Christine Parlour. 2025. Decentralized Exchange: The Uniswap
+Automated Market Maker. Journal of Finance 80, 1 (2025), 321–374. doi:10.1111/
+jofi.13405
+[29] Jiageng Liu, Igor Makarov, and Antoinette Schoar. 2026. Anatomy of a Run: The
+Terra Luna Crash. Journal of Financial Economics 184 (2026), 104359. doi:10.1016/
+j.jfineco.2026.104359
+[30] Yukun Liu, Aleh Tsyvinski, and Xi Wu. 2022. Common Risk Factors in Cryp-
+tocurrency. Journal of Finance 77, 2 (2022), 1133–1177. doi:10.1111/jofi.13119
+[31] Yichen Luo, Yebo Feng, Jiahua Xu, and Paolo Tasca. 2026. Piercing the Veil of
+TVL: DeFi Reappraised. In Financial Cryptography and Data Security (FC 2025)
+(LNCS). Springer, 3–19. doi:10.1007/978-3-032-07035-7_1
+[32] Kiminori Matsuyama, Nobuhiro Kiyotaki, and Akihiko Matsui. 1993. Toward
+a Theory of International Currency. Review of Economic Studies 60, 2 (1993),
+283–307. doi:10.2307/2298058
+[33] Alberto Maria Mongardini and Alessandro Mei. 2026. A Midsummer Meme’s
+Dream: Investigating Market Manipulations in the Meme Coin Ecosystem. In
+35th USENIX Security Symposium (USENIX Security 26). 3931–3949.
+[34] Hélène Rey. 2001. International Trade and Currency Exchange. Review of
+Economic Studies 68, 2 (2001), 443–464. doi:10.1111/1467-937X.00176
+[35] Leonard C. G. Rogers and Luitgard A. M. Veraart. 2013. Failure and Rescue in
+an Interbank Network. Management Science 59, 4 (2013), 882–898. doi:10.1287/
+mnsc.1120.1569
+[36] Michael Sockin and Wei Xiong. 2023. A Model of Cryptocurrencies. Management
+Science 69, 11 (2023), 6684–6707. doi:10.1287/mnsc.2023.4756
+[37] Nicolas Szwajcok, Taro Tsuchiya, Enze Liu, Kyle Soska, Mathias Payer, and Nico-
+las Christin. 2026. Meme Coin Factories: Uncovering Large-Scale Manipulations
+on pump.fun. In Proceedings of the 2026 ACM SIGSAC Conference on Computer
+and Communications Security (CCS ’26). arXiv:2609.10246
+[38] Friedhelm Victor and Andrea Marie Weintraud. 2021. Detecting and Quantifying
+Wash Trading on Decentralized Cryptocurrency Exchanges. In Proceedings of
+the Web Conference 2021 (WWW ’21). 23–32. doi:10.1145/3442381.3449824
+[39] Virtuals Protocol. 2026. About Virtuals Protocol. Accessed Oct 23, 2026. https:
+//whitepaper.virtuals.io/about-virtuals/about-virtuals-protocol
+[40] Pengcheng Xia, Haoyu Wang, Bingyu Gao, Weihang Su, Zhou Yu, Xiapu Luo,
+Chao Zhang, Xusheng Xiao, and Guoai Xu. 2021. Trade or Trick? Detecting and
+Characterizing Scam Tokens on Uniswap Decentralized Exchange. Proceedings
+of the ACM on Measurement and Analysis of Computing Systems 5, 3 (2021), 1–26.
+doi:10.1145/3491051
+[41] Jiahua Xu, Krzysztof Paruch, Simon Cousaert, and Yebo Feng. 2023. SoK: De-
+centralized Exchanges (DEX) with Automated Market Maker (AMM) Protocols.
+Comput. Surveys 55, 11 (2023), 1–50. doi:10.1145/3570639
+[42] Tao Yan and Claudio J. Tessone. 2025. Network Analysis of Uniswap: Cen-
+tralization and Fragility in the Decentralized Exchange Market. In Proceedings
+of Blockchain Kaigi 2024 (BCK24), JPS Conference Proceedings, Vol. 44. 011013.
+doi:10.7566/JPSCP.44.011013
+[43] Zora. 2026. Coins Protocol: Architecture. Accessed Oct 23, 2026. https://docs.
+zora.co/coins/contracts/architecture
+A
+Additional Results
+A.1
+Risk import
+Imported volatility share. The gap of Section 6.4 holds in every
+year (Figure 7). From 2023 to 2026, the median hub-paired token
+imports more of its return variance from the hub than USD-paired
+tokens share with it, on Ethereum and on BSC. The share of ETH-
+paired tokens rises from 0.21 in 2023 to 0.32 in 2026, and that of
+BNB-paired tokens falls to 0.11 in 2026, still far above the 0.004 of
+USD-paired tokens. The gap remains with daily returns and among
+tokens whose prices update most often, at 0.10 on Ethereum, where
+the interval for frequently updated prices includes zero, and 0.21
+on BSC (Table 3).
+
+
+Weilin Li and Jiahua Xu
+Table 3: Hub-paired tokens import more of their volatility
+from the hub than USD-paired tokens, pooled 2023–2026:
+median shares and their difference with 95% CI.
+Variant
+Hub-paired
+USD-paired
+Difference
+Ethereum (ETH)
+4-hour returns
+.266
+.132
+.133 [.086, .185]
+Daily returns
+.293
+.193
+.101 [.038, .137]
+Frequently updated prices
+.269
+.165
+.104 [−.004, .155]
+BSC (BNB)
+4-hour returns
+.252
+.008
+.244 [.207, .299]
+Daily returns
+.253
+.018
+.236 [.200, .269]
+Frequently updated prices
+.226
+.015
+.210 [.178, .250]
+Rankings. Hub prices also reorder aggregator rankings. In the
+CMC top 5,000 on 1,087 days from October 2023 to September
+2026, the median hub-paired token sits 52 ranks from the rank it
+would hold with its hub’s price fixed at its 1 January 2025 level.
+VIRTUAL-paired tokens move most, by a median of 594 ranks,
+against 63 for ETH-paired and 31 for BNB-paired tokens (Figure 6,
+left). Hub moves alone replace 17.3 tokens of the top 1,000 a day on
+average, and 40 a day in April 2025 (right). The hub price accounts
+for 26.8% of the 30-day rank changes of ETH-paired tokens, 37.7%
+for VIRTUAL-paired and 19.1% for BNB-paired tokens.
+ETH
+(676)
+BNB
+(309)
+VIRTUAL
+(12)
+101
+102
+103
+Rank displacement
+2024
+2025
+2026
+0
+10
+20
+30
+40
+Daily changes in top 1,000
+Figure 6: Hub prices reorder the CMC top 5,000, October
+2023 to September 2026. Left: how far a token’s rank moves
+from its rank at its hub’s 1 January 2025 price, median and
+interquartile range (tokens in parentheses). Right: tokens
+of the top 1,000 replaced each day by hub moves, monthly
+mean; dashed: overall mean.
+A.2
+Exit sharing
+Hubs with thin exits. Table 4 lists the hubs of Figure 5 (left). Among
+the designated hubs, only VIRTUAL and BNB have less exit capacity
+than the hub held in their leaves’ pools. The nine local hubs whose
+ratio exceeds 10 have exits of $16k to $12.5M, while the tokens
+priced through them carry $10.7M to $3.0bn of market cap. On
+Base, ten tokens with $367M of market cap are priced through
+ELEVATE, whose exit to USD is $16k and whose leaves’ pools hold
+305 times that.
+Table 4: Local hubs carry large market caps on thin exits:
+tokens priced through each hub of Figure 5 (left) and their
+market cap, the hub’s exit capacity to USD and the hub held
+in its leaves’ pools (USD millions), and their ratio, the cut
+ratio of Table 1.
+Hub
+Chain
+Tokens
+Mkt cap
+Exit
+In leaf pools
+Ratio
+Designated hubs
+ETH
+Ethereum
+3,317
+167,054
+756
+400
+0.53
+ETH
+Base
+1,408
+43,887
+434
+70.0
+0.16
+VIRTUAL
+Base
+273
+271
+11.4
+12.1
+1.07
+AERO
+Base
+3
+4.2
+35.2
+0.286
+0.01
+ZORA
+Base
+24
+1.5
+2.1
+0.416
+0.20
+BNB
+BSC
+3,602
+79,081
+199
+288
+1.45
+Local hubs, ratio above 10
+ELEVATE
+Base
+10
+367
+0.016
+4.7
+305
+VGOLD
+BSC
+1
+119
+0.020
+2.3
+114
+Anome
+BSC
+1
+10.7
+0.077
+7.0
+91
+GREEN
+Base
+2
+75.5
+0.016
+1.3
+85
+ELEVATE
+Ethereum
+10
+1,912
+0.100
+4.2
+42
+ADS
+Base
+95
+570
+0.206
+8.3
+40
+SENTIS
+BSC
+2
+177
+1.0
+35.7
+36
+WIN
+Ethereum
+1
+679
+0.069
+1.8
+26
+MGC
+BSC
+6
+3,045
+12.5
+137
+11
+A.3
+Value backflow
+Hub prices and leaf flows. VIRTUAL’s price and the hub flowing
+into its leaves’ pools rose together until January 2025, when the
+leaves’ pools had drawn 2.9% of its supply on net, and fell together
+afterwards (Figure 8). ZORA’s leaves kept drawing the hub, up to
+3.1% of its supply in July 2026, while its price fell from its August
+2025 peak, after its Binance perpetual listing. The regressions agree
+(Table 5). The relation is strong before each hub’s Binance perpetual
+listing and disappears after it.
+
+
+The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets
+2023
+2024
+2025
+2026*
+0.0
+0.1
+0.2
+0.3
+0.4
+Median share (95% CI)
+Ethereum: hub = ETH
+ETH-paired
+USD-paired
+2023
+2024
+2025
+2026*
+BSC: hub = BNB
+BNB-paired
+USD-paired
+*2026: Jan-Sep
+Figure 7: The volatility gap holds in every year: median share of a token’s USD return variance that comes from its hub,
+hub-paired and USD-paired tokens, with 95% CIs. 2026 covers January to September.
+Table 5: Hub returns rise with leaf inflows before each hub’s Binance perpetual listing (VIRTUAL December 2024, ZORA July
+2025): same-hour response 𝑏0 and six-hour response Í𝑏𝑘, in bp of hourly return per bp of supply flowing into leaf pools, with
+𝑝-values.
+VIRTUAL
+ZORA
+Specification
+𝑏0
+Í𝑏𝑘
+𝑏0
+Í𝑏𝑘
+Main
+38.6 (<.001)
+49.9 (<.001)
+17.0 (.073)
+42.8 (.028)
+Before Binance perpetual
+68.3 (<.001)
+86.0 (<.001)
+74.7 (.003)
+205.2 (<.001)
+After Binance perpetual
+−14.4 (.014)
+−5.7 (.456)
+8.7 (.265)
+20.4 (.101)
+Extreme flows trimmed
+32.3 (<.001)
+50.9 (<.001)
+46.0 (<.001)
+86.1 (<.001)
+Daily data
+54.9 (<.001)
+71.9 (<.001)
+52.2 (.012)
+77.3 (.023)
+Binance hub return as control, listed hours
+1.10 (.185)
+−1.03 (.423)
+1.06 (.344)
+−0.31 (.711)
+10−1
+100
+USD price
+VIRTUAL
+10−2
+10−1
+ZORA
+2025
+2026
+0
+1
+2
+3
+Net drawn into leaf
+pools (% of supply)
+2026
+0
+1
+2
+3
+Figure 8: Hub prices and the hub drawn into leaf pools on Base: USD price (top, log scale) and the hub its leaves’ pools have
+drawn on net, in percent of supply (bottom).
