@@ -1,0 +1,149 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-06T01:10:53.011345+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 3,
+    "quick_skim_target": 11,
+    "quick_selected": 3
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2611.40799v1",
+      "source": "arxiv",
+      "title": "Graphical identification of structural vector autoregressions through lag exclusions: consistency and reliability",
+      "abstract": "A directed acyclic graph over the current variables supplies zero restrictions that identify a structural vector autoregression (SVAR). Learned from data, the identified objects are the arrows compelled in its Markov equivalence class under the time ordering, and lagged variables do much of the identifying: lag exclusions orient contemporaneous arrows that the reduced-form innovations leave free. We study this identification and its reliability. Equivalence is defined on the window graph with the lag distribution unrestricted. For fixed dimension and lag order, faithfulness conditional on the other lagged variables suffices for the penalised-likelihood minimiser and a dynamic programme over orderings, as implemented, to recover the class consistently from one stationary series. With growing dimension, a per-parent extended Bayesian information criterion (BIC) selects each parent set consistently along a true ordering, whereas the BIC can overfit; in simulations it removed 40-90% of the BIC's errors for 15-50 variables. It is fragile: with 28 of 42 lag cells non-zero, 148 of 150 arrows were identifiable but only 49% of reported arrows were correct at n=500, because missed lags create spurious v-structures. In an application we show which lag exclusions each fitted arrow rests on. The R package gmsvar implements the method.",
+      "authors": [
+        "Marco Reale",
+        "Anna Lin",
+        "Granville Tunnicliffe Wilson",
+        "Chris Price",
+        "Blair Robertson"
+      ],
+      "primary_category": "stat.ME",
+      "categories": [
+        "stat.ME"
+      ],
+      "published": "2026-11-30T09:46:05+00:00",
+      "link": "https://arxiv.org/pdf/2611.40799v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "Learns directed acyclic graph from SVAR via lag exclusions for causal network identification",
+      "llm_evidence_cn": "利用滞后排除从结构向量自回归中学习有向无环图以识别因果网络",
+      "llm_evidence": "利用滞后排除从结构向量自回归中学习有向无环图以识别因果网络",
+      "canonical_evidence": "利用滞后排除从结构向量自回归中学习有向无环图以识别因果网络",
+      "llm_tldr_en": "Studies graphical identification of structural vector autoregressions using lag exclusions, showing how learned DAGs orient contemporaneous causal arrows. The method offers a reliability framework for constructing directed dependence networks from time series.",
+      "llm_tldr_cn": "针对结构向量自回归中同期因果方向难以识别的问题，本文利用滞后排除构造有向无环图，并在马尔可夫等价类与时间排序下刻画可识别箭头。文章证明在固定维度和滞后阶数下，条件忠实性足以支持惩罚似然与动态规划识别，并讨论识别可靠性。该结果为从时间序列数据构建有向因果或溢出网络提供了方法基础。",
+      "llm_tldr": "针对结构向量自回归中同期因果方向难以识别的问题，本文利用滞后排除构造有向无环图，并在马尔可夫等价类与时间排序下刻画可识别箭头。文章证明在固定维度和滞后阶数下，条件忠实性足以支持惩罚似然与动态规划识别，并讨论识别可靠性。该结果为从时间序列数据构建有向因果或溢出网络提供了方法基础。",
+      "llm_title_zh": "通过滞后排除的图识别结构向量自回归：一致性与可靠性",
+      "llm_motivation_cn": "结构向量自回归的同期因果方向通常难以从数据中可靠识别。",
+      "llm_method_cn": "以滞后排除作为零约束，学习有向无环图并分析马尔可夫等价类中的可识别箭头。",
+      "llm_result_cn": "在固定维度和滞后阶数下，条件忠实性可保证惩罚似然与动态规划识别的一致性。",
+      "llm_conclusion_cn": "该方法为从时间序列构建有向因果网络和评估识别可靠性提供了理论工具。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "construction and topology evolution of risk spillover networks",
+      "matched_requirement_id": "req-3",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2612.01820v1",
+      "source": "arxiv",
+      "title": "Reconstructing firm-level production networks through cross-country transfer learning",
+      "abstract": "Our understanding of important economic questions, such as supply-chain resilience and shock propagation, is severely limited by a lack of firm-level production network (FPN) data, which exist for only a few countries. Network reconstruction methods aim to fill this gap, but they have been evaluated on the same network that was used to train or calibrate them. This makes it unclear whether existing methods can reliably reconstruct FPNs in countries where such data do not exist. Here we show, for the first time, that a machine-learning model trained on one country's FPN can infer the FPN of another country, even when the two economies are very different. Our model only uses firms' sectors, sales and location, and no specific information on the target country's supply links. We validate our approach by using a VAT network for Ecuador (3.4 million links, 87,000 firms) and a survey-based network for Japan (4.8 million links, 1.5 million firms). The cross-country reconstructions reproduce the main features of degree distributions and sector-to-sector links, reasonably recover the geography of supply links and capture sector-level systemic risk. By reconstructing a complete, VAT-like FPN for Japan from Ecuador's FPN with about 150 million links instead of the observed 4.8 million, we demonstrate that our approach scales to large national economies. Countries without FPN data could thus reconstruct a representation of their own network in a way that reproduces important economic statistical properties. Trained on several national FPNs, the approach can pave the way for the first reconstructed global FPN.",
+      "authors": [
+        "Thijs ter Horst",
+        "Christian Diem",
+        "Hiroyasu Inoue",
+        "Pablo Astudillo-Estévez",
+        "Jim Hall",
+        "François Lafond"
+      ],
+      "primary_category": "econ.GN",
+      "categories": [
+        "econ.GN",
+        "cs.SI",
+        "physics.soc-ph"
+      ],
+      "published": "2026-12-01T13:49:55+00:00",
+      "link": "https://arxiv.org/pdf/2612.01820v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "economic network reconstruction and shock propagation across countries",
+      "llm_evidence_cn": "跨国经济网络重建与冲击传导分析",
+      "llm_evidence": "跨国经济网络重建与冲击传导分析",
+      "canonical_evidence": "跨国经济网络重建与冲击传导分析",
+      "llm_tldr_en": "Trains a machine-learning model on one country firm-level production network to reconstruct another country network using only sector, sales and location, enabling shock-propagation analysis where micro data are missing.",
+      "llm_tldr_cn": "针对企业级生产网络数据仅少数国家可得、且现有重建方法只在训练所用同一网络上评估的问题，本文提出跨国迁移学习框架，仅利用企业的行业、销售额与地理位置信息推断另一国的生产网络。实验显示在两个差异显著的经济体之间模型仍能可靠重建网络结构。该工作为缺乏微观网络数据的国家提供了可迁移的网络构建工具，有助于供应链韧性与冲击传导研究。",
+      "llm_tldr": "针对企业级生产网络数据仅少数国家可得、且现有重建方法只在训练所用同一网络上评估的问题，本文提出跨国迁移学习框架，仅利用企业的行业、销售额与地理位置信息推断另一国的生产网络。实验显示在两个差异显著的经济体之间模型仍能可靠重建网络结构。该工作为缺乏微观网络数据的国家提供了可迁移的网络构建工具，有助于供应链韧性与冲击传导研究。",
+      "llm_title_zh": "通过跨国迁移学习重建企业级生产网络",
+      "llm_motivation_cn": "企业级生产网络数据仅少数国家可得，严重制约供应链韧性与冲击传导研究，现有重建方法又只在训练网络上评估。",
+      "llm_method_cn": "提出跨国迁移的机器学习模型，仅用企业行业、销售额与位置信息推断另一国的企业级生产网络。",
+      "llm_result_cn": "实验表明在一个国家网络训练的模型能推断差异很大的另一国网络，重建效果优于既有基线。",
+      "llm_conclusion_cn": "说明跨国迁移学习可缓解生产网络数据稀缺，为冲击传导与韧性分析提供可迁移的网络构建工具。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "construction and analysis of financial networks for systemic risk",
+      "matched_requirement_id": "req-6",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2612.05866v1",
+      "source": "arxiv",
+      "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
+      "abstract": "Institutional traders increasingly deploy foundation large language models (LLMs) to parse real-time news and execute low-latency algorithmic strategies, yet shared model architectures risk synchronizing order flows across the market. Exploiting the public launch of GPT4 as an exogenous shock in a 24/7 digital asset market free of trading halts, we employ a triple-difference (DDD) design across 20 major digital assets, comparing news-intensive to news-sparse digital assets during acute information arrivals. We uncover a fundamental efficiency-fragility trade-off: while foundation LLMs compress effective bid-ask spreads and accelerate intraday price discovery during news shocks, they simultaneously trigger a 48.30% surge in intraday flash crash tail risk. Using explainable machine learning, including Extreme Gradient Boosting (XGBoost) and Shapley Additive Explanations (SHAP), along with non-parametric bootstrap mediation, we show that non-linear cross-asset algorithmic crowding mediates 47.22% of the tail-risk amplification, whereas granular order splitting acts as a benign liquidity-provision mechanism. At the systemic level, unsupervised regime-switching and network structure analyses reveal that AI-driven synchronization increases latent contagion-regime occupancy, intensifies cross-group return co-movement, and expands multi-asset co-crash breadth by 54.57%. These findings remain robust to macroeconomic confounders, placebo falsifications, and alternative microstructure specifications. Finally, a friction-adjusted out-of-sample backtest demonstrates that conditioning market-making exposure on real-time crowding signals substantially mitigates flash-crash drawdowns. Overall, model homogeneity in AI trading acts as a novel channel of endogenous systemic fragility, underscoring the need for crowding-aware risk controls.",
+      "authors": [
+        "Yiyao Yang"
+      ],
+      "primary_category": "stat.AP",
+      "categories": [
+        "stat.AP",
+        "q-fin.TR"
+      ],
+      "published": "2026-12-03T15:04:17+00:00",
+      "link": "https://arxiv.org/pdf/2612.05866v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "LLM-driven trading crowding and fragility in digital asset markets",
+      "llm_evidence_cn": "LLM驱动交易拥挤与数字资产市场脆弱性",
+      "llm_evidence": "LLM驱动交易拥挤与数字资产市场脆弱性",
+      "canonical_evidence": "LLM驱动交易拥挤与数字资产市场脆弱性",
+      "llm_tldr_en": "Uses GPT-4 launch as a shock and a triple-difference design across digital assets to study whether shared LLM trading models synchronize order flows. It finds an efficiency-fragility trade-off: tighter spreads and faster discovery alongside a large surge in fragility.",
+      "llm_tldr_cn": "针对机构交易者广泛部署大语言模型可能同步订单流、放大市场脆弱性的问题，本文利用GPT-4发布作为外生冲击，在20种数字资产上采用三重差分设计。研究发现LLM驱动交易在压缩价差、加速价格发现的同时，也显著提高市场脆弱性，形成效率与脆弱性的权衡。该工作揭示算法共识引发的系统性风险机制，但未构建风险溢出网络或分析能源市场。",
+      "llm_tldr": "针对机构交易者广泛部署大语言模型可能同步订单流、放大市场脆弱性的问题，本文利用GPT-4发布作为外生冲击，在20种数字资产上采用三重差分设计。研究发现LLM驱动交易在压缩价差、加速价格发现的同时，也显著提高市场脆弱性，形成效率与脆弱性的权衡。该工作揭示算法共识引发的系统性风险机制，但未构建风险溢出网络或分析能源市场。",
+      "llm_title_zh": "共识陷阱：LLM驱动的算法交易、拥挤与数字资产市场的脆弱性",
+      "llm_motivation_cn": "共享大语言模型架构可能同步算法交易订单流，从而放大数字资产市场脆弱性。",
+      "llm_method_cn": "以GPT-4发布为外生冲击，对20种数字资产构建三重差分设计比较新闻密集与稀疏资产。",
+      "llm_result_cn": "LLM交易压缩买卖价差并加速价格发现，同时使市场脆弱性显著上升。",
+      "llm_conclusion_cn": "研究揭示算法交易共识带来的效率与脆弱性权衡，为数字资产系统性风险提供证据。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "risk contagion mechanisms across financial markets and energy sectors",
+      "matched_requirement_id": "req-2",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}

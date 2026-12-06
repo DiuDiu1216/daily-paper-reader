@@ -1,0 +1,57 @@
+{
+  "date": "20261206",
+  "date_label": "",
+  "generated_at": "2026-12-06 01:11:21 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.40799v1",
+      "route": "202612/06/2611.40799v1-graphical-identification-of-structural-vector-autoregressions-through-lag-exclusions-consistency-and-reliability",
+      "title": "Graphical identification of structural vector autoregressions through lag exclusions: consistency and reliability",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "利用滞后排除从结构向量自回归中学习有向无环图以识别因果网络",
+      "first_seen_at": "2026-12-06 01:11:21 UTC",
+      "updated_at": "2026-12-06 01:11:21 UTC"
+    },
+    {
+      "paper_id": "2612.01820v1",
+      "route": "202612/06/2612.01820v1-reconstructing-firm-level-production-networks-through-cross-country-transfer-learning",
+      "title": "Reconstructing firm-level production networks through cross-country transfer learning",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "跨国经济网络重建与冲击传导分析",
+      "first_seen_at": "2026-12-06 01:11:21 UTC",
+      "updated_at": "2026-12-06 01:11:21 UTC"
+    },
+    {
+      "paper_id": "2612.05866v1",
+      "route": "202612/06/2612.05866v1-the-consensus-trap-llm-driven-algorithmic-trading-crowding-and-fragility-in-digital-asset-markets",
+      "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "LLM驱动交易拥挤与数字资产市场脆弱性",
+      "first_seen_at": "2026-12-06 01:11:21 UTC",
+      "updated_at": "2026-12-06 01:11:21 UTC"
+    }
+  ]
+}

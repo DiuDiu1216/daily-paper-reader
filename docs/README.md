@@ -48,17 +48,17 @@
 <section class="dpr-home-dashboard-card dpr-home-report-card">
   <div class="dpr-home-dashboard-header">
     <div>
-      <span class="dpr-home-dashboard-kicker">2026-12-05</span>
+      <span class="dpr-home-dashboard-kicker">2026-12-06</span>
       <h3 class="dpr-home-dashboard-title">今日汇总</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">共 2 篇</strong>
+    <strong class="dpr-home-dashboard-count">共 3 篇</strong>
   </div>
   <dl class="dpr-home-dashboard-stats">
     <div class="dpr-home-dashboard-stat"><dt>累计更新</dt><dd>1 次</dd></div>
     <div class="dpr-home-dashboard-stat"><dt>精读</dt><dd>0</dd></div>
-    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>2</dd></div>
+    <div class="dpr-home-dashboard-stat"><dt>速读</dt><dd>3</dd></div>
   </dl>
-  <p class="dpr-home-dashboard-body">最近更新：2026-12-05 02:02:11 UTC<br>状态：成功</p>
+  <p class="dpr-home-dashboard-body">最近更新：2026-12-06 01:11:21 UTC<br>状态：成功</p>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-brief-card">
   <div class="dpr-home-dashboard-header">
@@ -69,9 +69,7 @@
     <strong class="dpr-home-dashboard-count">AI</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<p>今日共生成 2 篇推荐（精读 0 篇，速读 2 篇）</p>
-<p>速读：《The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets》（6.0/10）, 《Logic Gate Graph Neural Networks with Exact Count-Preserving Rules》（6.0/10）</p>
-<p>这些结果覆盖了当下较热的方向，建议先看精读区论文的关键问题与方法。</p>
+<p>今日速读3篇、精读0篇，三篇均获6.0分，分别关注结构VAR的图形识别、跨国迁移学习重建企业生产网络，以及LLM算法交易在数字资产市场的拥挤与脆弱性。最值得看的是后两篇：一篇讨论用迁移学习补齐企业级生产网络数据，另一篇提醒LLM驱动的交易策略可能加剧“共识陷阱”和市场脆弱性。普通读者可优先浏览这两篇摘要，判断是否与自己的研究或投资关注点相关。</p>
   </div>
 </section>
 <section class="dpr-home-dashboard-card dpr-home-deep-card">
@@ -93,12 +91,12 @@
       <span class="dpr-home-dashboard-kicker">今日累计</span>
       <h3 class="dpr-home-dashboard-title">速读推荐</h3>
     </div>
-    <strong class="dpr-home-dashboard-count">2 篇</strong>
+    <strong class="dpr-home-dashboard-count">3 篇</strong>
   </div>
   <div class="dpr-home-dashboard-body">
-<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets">The Pairing Bias: Pricing and Liquidity Distortions in Graph-Structured Markets</span></li><li><span class="dpr-home-dashboard-paper-title" title="Logic Gate Graph Neural Networks with Exact Count-Preserving Rules">Logic Gate Graph Neural Networks with Exact Count-Preserving Rules</span></li></ul>
+<ul class="dpr-home-dashboard-paper-list"><li><span class="dpr-home-dashboard-paper-title" title="Graphical identification of structural vector autoregressions through lag exclusions: consistency and reliability">Graphical identification of structural vector autoregressions through lag exclusions: consistency and reliability</span></li><li><span class="dpr-home-dashboard-paper-title" title="Reconstructing firm-level production networks through cross-country transfer learning">Reconstructing firm-level production networks through cross-country transfer learning</span></li><li><span class="dpr-home-dashboard-paper-title" title="The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets">The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets</span></li></ul>
   </div>
-  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">risk-network <strong>2</strong></span></div>
+  <div class="dpr-home-dashboard-tags"><span class="dpr-home-dashboard-tag">risk-network <strong>3</strong></span></div>
 </section>
 </div>
 
