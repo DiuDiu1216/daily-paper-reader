@@ -1,0 +1,57 @@
+{
+  "date": "20261208",
+  "date_label": "",
+  "generated_at": "2026-12-08 07:01:14 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.06554v1",
+      "route": "202612/08/2612.06554v1-graph-based-machine-learning-for-cascading-failure-severity-prediction-in-wind-integrated-power-systems",
+      "title": "Graph-based machine learning for cascading failure severity prediction in wind-integrated power systems",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "基于图机器学习预测风电并网电力系统的级联故障严重程度",
+      "first_seen_at": "2026-12-08 07:01:14 UTC",
+      "updated_at": "2026-12-08 07:01:14 UTC"
+    },
+    {
+      "paper_id": "2612.07323v1",
+      "route": "202612/08/2612.07323v1-a-mean-field-model-of-default-contagion-common-jumps-from-independent-shocks",
+      "title": "A mean-field model of default contagion: common jumps from independent shocks",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "均值场违约传染模型与系统性崩溃机制",
+      "first_seen_at": "2026-12-08 07:01:14 UTC",
+      "updated_at": "2026-12-08 07:01:14 UTC"
+    },
+    {
+      "paper_id": "2612.07490v1",
+      "route": "202612/08/2612.07490v1-cumulant-neural-networks",
+      "title": "Cumulant Neural Networks",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "risk-network"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "利用四阶累积量图偏置的图神经网络建模多路关系",
+      "first_seen_at": "2026-12-08 07:01:14 UTC",
+      "updated_at": "2026-12-08 07:01:14 UTC"
+    }
+  ]
+}

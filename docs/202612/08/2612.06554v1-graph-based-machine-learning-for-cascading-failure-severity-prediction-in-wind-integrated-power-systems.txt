@@ -1,0 +1,2004 @@
+Graph-based Machine Learning for Cascading Failure Severity Prediction in
+Wind-Integrated Power Systems
+Samita Rani Pania, Pallav Kumar Berab,∗, Rajat Kanti Samalc
+aSchool of Electrical Engg., KIIT Deemed to be University, Bhubaneswar, Odisha, India - 751024
+bSchool of Engg. and Applied Sciences, Western Kentucky University, Bowling Green, KY, USA - 42101
+cDepartment of Electrical Engg., Veer Surendra Sai University of Technology, Burla, Odisha, India - 768018
+Abstract
+The increasing integration of wind power into conventional power grids introduces significant challenges
+to system stability and operational resilience. Assessing system vulnerability and accurately predicting
+cascade size have therefore become critical for ensuring reliable grid operation. This study proposes a
+data-driven framework for cascade size prediction in wind-integrated power systems by combining graph-
+theoretic metrics with advanced machine learning models. Cascading failures are simulated using an
+OPA-style model under both N−1 and N−2 contingencies on the MATPOWER case30 test system. Load
+and wind uncertainties are incorporated through the Point Estimate Method to create diverse operating
+scenarios. For each scenario, spectral metrics, including spectral radius and natural connectivity, along
+with centrality measures such as average degree, maximum degree, and closeness centrality, are extracted
+from post-contingency network topologies. The most influential features are selected by permutation
+importance recomputed within each training fold and used to train tree- and boosting-based models, and
+Shapley Additive Explanations is applied to interpret how those models use the selected features. Results
+demonstrate that spectral-based indicators exhibit better predictive capability for cascade size than the
+centrality measures: under group-wise validation the two spectral metrics alone reach macro F1-scores
+of 0.63–0.79, against 0.50–0.54 for three degree- and closeness-based centrality metrics. Performance is
+reported under group-wise cross-validation, in which every operating scenario of a contingency is held out
+together. Tree- and boosting-based learners then attain macro F1-scores of 0.61–0.84, against 0.78–0.82
+under conventional stratified splitting. For N−2 contingencies a stricter line-disjoint partition, in which a
+test pair shares no line with any training pair, gives 0.55 and 0.63. Six line-loading statistics outperform
+∗Corresponding author
+Email address: pallav.bera@wku.edu (Pallav Kumar Bera)
+arXiv:2612.06554v1  [eess.SP]  3 Dec 2026
+
+
+the spectral pair by 0.115–0.151 macro F1 across all four scenarios, although at equal dimensionality the
+spectral pair is ahead. Overall, the proposed framework provides an interpretable approach for cascading
+failure prediction that, once trained, requires only the post-contingency power flow rather than a full
+cascade simulation, offering valuable insights for enhancing the resilience of modern power systems with
+high renewable penetration.
+Keywords:
+Cascading failures, Contingency analysis, Wind energy integration, Spectral graph
+metrics, Point estimate method, OPA model, Machine learning, Feature importance, Explainable
+AI, Power system resilience.
+1. Introduction
+Cascading failure refers to a phenomenon in which initial failures in the power system trigger a chain
+reaction, ultimately leading to large-scale blackouts. These widespread outages can significantly hinder a
+country’s social, economic, and industrial development. Several notable blackouts have been documented
+in the literature, including: the U.S. blackouts on July 2 and August 10, 1996; the North American
+blackout on August 14, 2003; the Italy blackout on September 28, 2003 [1]; the European blackout on
+November 4, 2006; and the two major outages in India on July 30 and 31, 2012 [2]. The seriousness of these
+incidents has driven researchers to study and analyze previous blackout events, aiming to develop real-time
+proactive prediction models that can help prevent large-scale power outages. Accurately predicting the
+likelihood of cascading failures under specific operating conditions and contingencies enables Transmission
+System Operators to respond swiftly and effectively. Additionally, the anticipated growth in electricity
+demand and the increasing integration of intermittent renewable energy sources highlight the need to
+enhance the power grid’s resilience against such failures [3, 4].
+1.1. Motivation
+The integration of renewable sources, particularly wind power, while essential for sustainable energy
+goals, introduces additional variability and uncertainty into system operation.
+This uncertainty can
+alter power flows, affect reserve margins, and increase the likelihood of stress conditions that trigger
+cascading events.
+Traditional reliability assessment methods are not designed to fully capture these
+evolving risks, as they often overlook the complex, nonlinear interactions that govern failure propagation.
+Recent advances in data analytics, machine learning, and topological metrics offer new opportunities
+to identify early warning signals of instability before failures propagate. The motivation for this study
+2
+
+
+arises from the pressing need to leverage these advanced tools to develop robust, predictive frameworks
+that can assess vulnerability, enhance situational awareness, and support preventive decision-making in
+renewable-integrated grids.
+1.2. Research gaps and contributions
+Despite considerable progress in cascading failure analysis, limited work has focused on data-driven
+prediction of cascade size in wind-integrated power systems under uncertainty. Most existing studies
+rely on simplified DC-based models or consider deterministic operating conditions, thereby neglecting
+the impact of load and wind variability. The spectral properties of the post-contingency network remain
+underexploited, interpretability and systematic feature selection are often absent, and N−2 conditions are
+rarely evaluated; Section 1.3 documents these gaps against the individual studies. Against this backdrop,
+the contributions of this work are as follows:
+• This study formulates cascade size prediction as a supervised classification problem using post-
+contingency spectral graph metrics (spectral radius and natural connectivity) as primary predictive
+features in a wind-integrated power system. While prior studies such as [5] and [6] incorporate node
+degree and betweenness centrality, we are not aware of prior work using the spectral decomposition
+of a flow-weighted post-contingency adjacency matrix for this purpose. An ablation supports the
+choice (Table 7): the two spectral metrics alone outperform three centrality metrics under both
+validation protocols.
+• An end-to-end uncertainty-aware pipeline chains the point estimate method, OPA (ORNL–PSerc–
+Alaska) [7]-based cascade simulation and graph-theoretic feature extraction into a unified frame-
+work. Its value lies in the combination rather than in any component: the contribution is their
+integration under a common evaluation protocol spanning two uncertainty sources and two contin-
+gency classes. Studies such as [8] consider only a single contingency type, while [9] incorporates
+wind uncertainty but does not model cascade propagation. The simulation solves a full AC power
+flow at every stage, in contrast to the DC formulations predominant in this literature, and enu-
+merates contingencies exhaustively — all 41 single-line and 820 two-line outages for each of the 46
+operating scenarios.
+• Shapley additive explanations (SHAP)-based feature importance is applied across four scenario
+combinations (N−1 and N−2 contingencies under load and wind uncertainty) showing that spectral
+3
+
+
+radius and natural connectivity consistently dominate degree-based measures, with spectral radius
+ranking first under load uncertainty and natural connectivity first under wind uncertainty. The
+two are themselves strongly correlated (r = 0.87–0.96) and largely redundant; SHAP is used as an
+explanatory attribution of model behaviour, not as evidence of a physical mechanism.
+• Feature augmentation is evaluated by comparing three- and four-feature configurations across all
+scenarios, under both validation protocols. Adding maximum degree yields a small but statistically
+significant improvement under load uncertainty when folds are drawn by stratified splitting (paired
+tests on identical folds, p < 0.01), but the effect does not survive group-wise validation: the three-
+feature configuration equals or exceeds the four-feature one in three of the four scenarios.
+• The learning pipeline is evaluated under a conventional stratified validation with fold-wise prepro-
+cessing in which normalisation, oversampling and feature selection are fitted only on training folds,
+with results reported as means and 95% confidence intervals, compared against non-topological
+baselines and tested for pairwise significance. A group-wise validation by contingency yields the
+study’s most consequential methodological finding: withholding all operating scenarios of a contin-
+gency together reduces macro F1 from 0.809 to 0.555 for N−1 load and from 0.806 to 0.709 for N−2
+load, while leaving the wind scenarios unchanged. A second, stricter partition isolates the combina-
+torial overlap specific to N−2 events, whose 677 usable pairs are drawn from only 41 distinct lines:
+holding out lines rather than pairs reduces macro F1 further, to 0.546 for N −2 load and 0.633 for
+N −2 wind. A direct operational baseline of line-loading statistics is also reported (Section 5.3),
+against which the spectral representation is predictive but not competitive as a standalone one.
+1.3. Literature review
+When a power system undergoes initial disturbances and the likelihood of cascading failures arises,
+forecasting the characteristics of the cascade helps in assessing the system’s condition and determining
+suitable mitigation strategies. Such predictive analysis includes estimating the size of the cascade, its
+progression over time, and the paths and regions through which it may spread. The study in [10] investi-
+gated cascade size distribution by considering the location of initial failures within different communities
+of the power system, using a Markov chain model to analyze the patterns.
+Similarly, [11] examined
+how influential component failures affect the cascade size distribution using an influence-based modeling
+approach.
+Most existing studies on modeling the probability distribution of cascade sizes rely heav-
+ily on statistical and data-driven techniques, with limited use of Machine Learning (ML) approaches.
+4
+
+
+Among the few available efforts, the study in [5] employed methods like linear and polynomial regression,
+decision trees, and deep neural networks to estimate the total number of component failures following
+initial disturbances, incorporating topological metrics such as node degree and betweenness. In [12], an
+expectation-maximization algorithm was used to learn the interaction patterns among transmission lines,
+enabling the estimation of the likelihood of small, medium, or large cascade events based on line outages.
+In [6], ML algorithms were employed to classify cascading failures in power grids into no, small, and
+large cascades using a dataset generated from a custom simulation framework. The study utilized both
+operational and topological features and applied regression to predict the extent of failures. Similarly,
+[13] investigates cascade severity and minimum cascade size using classification-based ML techniques,
+including decision trees, random forests, k-nearest neighbors, and artificial neural networks. This study
+highlighted that prediction accuracy was initially low at the onset of a cascade but improved significantly
+after the first few stages. In [14], several ML algorithms were employed to predict the onset time of cas-
+cading failures. The problem was formulated as a multi-class classification task where varying onset time
+categories were classified for UIUC 150-bus power system dataset. Recent studies have explored Graph
+Neural Networks to model cascading failures by capturing interactions between network components and
+predicting post-contingency system vulnerability [15].
+The most widely used methods for simulating cascading failure mechanisms are quasi-steady-state
+models, such as the OPA (ORNL-PSerc-Alaska) [7] and Manchester [16] models. A more recent devel-
+opment in this category is the Cascades [17] model, which has been applied in studies for assessing the
+vulnerability of grid assets [18] and for planning transmission system expansions [19]. In recent years,
+there has been a growing interest in applying ML techniques to predict cascading failures. A decision tree
+algorithm was used to assess the vulnerability of the IEEE 39-bus test system, trained on data generated
+through DC power flow-based cascading failure simulations, as demonstrated in [8]. The study considered
+only one initial contingency and emphasized the need to develop separate ML models for different initial
+failures or combinations of simultaneous outages. The authors in [9] proposed a convolutional neural net-
+work model to classify the initial events that trigger cascading failures in the IEEE 39-bus system with
+significant wind generation integration. However, the study did not consider the system’s behavior follow-
+ing the initial contingency. In [20], a predictive approach was proposed to estimate the Post-Contingency
+Flow Overload (PCFO) associated with each potential line outage. The authors in [21] generated a com-
+prehensive dataset using a DC power flow-based cascading failure model that accounted for a broad range
+5
+
+
+of initial outages. A graph neural network was then trained to accelerate the identification of cascad-
+ing failure scenarios, which were further analyzed through physics-based simulations. A comprehensive
+review of cascading failure prediction and recovery in large-scale critical infrastructure networks was pre-
+sented in [22]. The study in [23] proposed a method for predicting link failures in complex networks using
+Bayesian Belief Networks (BBN) combined with Technique for Order of Preference by Similarity to Ideal
+Solution (TOPSIS). It identified key failure factors and modelled their interrelationships and weights to
+enable accurate failure prediction. In [24], a Graph Physics-Informed Attention Network (GPIAN) was
+proposed to predict cascading failures by integrating power grid physical laws with graph neural network
+attention mechanisms. A new risk assessment approach was presented in [25], where Random Chemistry
+was employed to identify critical contingencies causing cascading blackouts, and outage probabilities were
+used to estimate overall risk. In [26], a proactive blackout prediction model was developed for smart grid
+early warning systems, combining probabilistic evaluation of system performance with ML. A Support
+Vector Machine trained on historical data from steady and contingency states was used to forecast cas-
+cading failures, demonstrating effectiveness on the IEEE 30-bus system to enhance grid resilience. Cavus
+et al. [27] embed thermodynamic constraints in a composite loss for a climate-aware digital twin and
+use SHAP to verify physical consistency of PV, wind, and storage forecasts. In [28], the authors embed
+permutation-based feature attribution directly within model training for a stochastic MPC controller,
+linking forecast trustworthiness to constraint satisfaction under component degradation. Both studies
+integrate interpretability with model training rather than treating it purely as a post hoc check, which
+parallels the fold-wise permutation importance used here to select features; SHAP is applied separately, as
+a post hoc interpretation of the trained classifiers. In [29], a data-mining-based method was proposed to
+predict post-contingency vulnerability in real time using phasor measurement unit (PMU) data and em-
+pirical orthogonal functions (EOFs) for dynamic vulnerability region identification. A three-stage decision
+tree-based prediction model was proposed in [30] to estimate the size of potential blackouts during cas-
+cading failures. The model used PowerFactory simulations and real-time brittleness indices from WAMS
+to classify blackout severity into three levels—α, β, and γ —demonstrated on the IEEE 39-bus and Iran
+1063-bus systems. In [31], the Integrated Transmission Experience-based Propagation and Vulnerability
+(ITEPV) model was proposed to analyze cascading failure propagation in power systems by combining
+engineering principles with ML. Using Bayesian networks trained on simulated cascading failure chains
+under varying operating conditions and N−1 contingencies, the model effectively predicted likely failure
+paths. In [32], a model was proposed to analyze the widespread correlations in N −k cascading failures
+6
+
+
+by examining power flow transfer similarity. In [33], an online framework was developed to identify the
+causes of cascading event sequences in power systems with integrated renewable generation, accounting
+for uncertainties in operating conditions, contingencies, and renewable output. In [34], a spatio-temporal
+Graph Convolutional Network (GCN)-based ML framework was proposed for predicting cascading fail-
+ures in power systems with integrated renewable energy sources. In [35], a risk assessment method for
+cascading failure sequences in AC/DC hybrid power grids was proposed by defining four quantitative in-
+dices based on topology, AC/DC interaction, power flow distribution, and AC support capacity. However,
+a closer examination of the existing literature reveals several critical gaps. Studies employing ML for
+cascade prediction, such as [5, 6, 13], rely primarily on operational features or degree-based topological
+metrics, without exploiting the spectral properties of the post-contingency network. Works incorporating
+wind uncertainty, such as [9] and [33], do not extend their analysis to cascade size estimation under joint
+load-wind variability. Furthermore, studies evaluating N −2 contingencies, such as [32] , do not couple
+this with uncertainty modeling or ML-based classification. Studies applying SHAP-based interpretability
+to compare feature influence across several contingency types and uncertainty sources at once appear to
+be uncommon. The present study is specifically designed to address this intersection.
+In [36], cascading and spectral graph indices were computed under load and wind uncertainty modelled
+by the point estimate method and used to rank transmission lines by vulnerability on the IEEE 30- and
+57-bus systems; the output is an ordering of lines rather than a prediction of how far a cascade will
+propagate. That work and [14] above therefore target a line ranking and a cascade onset time respectively;
+the present work predicts cascade size from post-contingency spectral and centrality metrics.
+1.4. Organization of the paper
+The remainder of this paper is organized as follows. Section 2 formulates the cascade size prediction
+problem and introduces the framework used in this study. Section 3 describes the proposed methodology,
+including uncertainty modelling using the Point Estimate Method, contingency generation, and graph-
+based feature extraction, dataset preparation, and SHAP-based analysis to explain the contribution
+of different network features to cascade prediction.
+Section 4 describes the ML framework.
+Section
+5 discusses the experimental results and compares the performance of various models under different
+contingency and uncertainty scenarios. Section 6 sets out the limitations of the study and the scope.
+Section 7 concludes the paper and highlights the key findings.
+7
+
+
+2. Problem formulation
+The central objective of this study is to predict the cascade size resulting from line-outage contingencies
+in a power network by using spectral metrics and centrality measures as predictive features. In this
+framework, the cascade size serves as the target variable for ML models, while the selected features
+capture both the global structural vulnerability and the local criticality of the network under contingency
+conditions. A cascade is defined as a sequence of dependent outages triggered by an initial contingency,
+and in this work, the cascade size is quantified as the number of transmission lines that trip due to
+overloads following the initiating failure(s). This cascade size is obtained from simulations conducted
+using the OPA model. Larger cascade sizes correspond to higher vulnerability and indicate a greater risk
+of widespread blackouts.
+Two categories of contingencies are considered in this study: N −1 contingencies, representing single
+line failures, and N−2 contingencies, representing double line failures. Both are enumerated exhaustively
+rather than sampled, and the corresponding cascade sizes are computed using OPA. To facilitate the
+prediction task, the cascade size is further categorized into discrete classes as:
+Ys ∈{Class 0, Class 1}
+(1)
+where each class represents a different level of cascade severity. The predictive features are derived from
+the post-contingency network topology after the initial outage but before the cascade evolves further.
+These features are grouped into two categories.
+The first group consists of spectral metrics, which
+provide global indicators of structural robustness.
+The second group consists of centrality measures,
+which capture node- or edge-level criticality.
+Based on these inputs, the problem is formulated as a
+supervised learning task, where a mapping is established between the feature vector and the cascade size:
+fs : Xs →Ys,
+s ∈{Load, Wind}
+(2)
+where Xs denotes the set of spectral and centrality features under scenario s, and Ys represents the
+corresponding cascade size.
+This formulation enables the development of predictive models that can
+estimate cascade severity directly from structural characteristics of the network. The base case shown
+in Fig. 1 is the nominal, deterministic operating point; it enters the load-uncertainty datasets as the
+mean-load scenario (Section 3.4), and no separate base-case results are reported.
+8
+
+
+3. Proposed framework
+The proposed methodology integrates graph-theoretic analysis, cascading failure simulation, and ML
+to develop a predictive model for cascade size.
+The workflow is designed to generate ground-truth
+labels from OPA, extract vulnerability-related features from the post-contingency network, and train
+predictive algorithms that can generalize to unseen scenarios. Flow diagram of the proposed cascading
+failure prediction framework integrating uncertainty modeling, cascading simulation, graph-based feature
+extraction, and ML is detailed in Fig.1. The remainder of this section follows the four stages of that
+framework in order: uncertainty modelling, which determines the operating scenarios to be studied
+(Section 3.1); cascade simulation, which generates the contingency outcomes and the cascade-size labels
+(Section 3.2); feature extraction, which computes the spectral and centrality descriptors of the post-
+contingency network (Section 3.3); and the learning pipeline, comprising dataset preparation and fold-wise
+feature selection (Section 3.4), interpretability analysis (Section 3.5) and the classifiers and evaluation
+protocol (Section 4).
+3.1. Uncertainty modelling using the point estimate method
+In wind-integrated power systems, the primary sources of uncertainty arise from temporal variations
+in load demand and wind generation. Load uncertainty is typically modeled using a normal distribution,
+where the active power demand (Pd) follows a Gaussian profile, and the reactive power demand (Qd)
+is derived assuming a constant power factor. In this work, load and wind uncertainties are represented
+using normal and Weibull probability distributions, respectively. The probability density function (PDF)
+and cumulative distribution function (CDF) of the normal distribution are given in (3) and (4), where
+µ and σ denote the mean and standard deviation. The normal distribution is symmetric with skewness
+Sk = 0 and kurtosis Ku = 3.
+The wind speed is modeled using the Weibull distribution, whose PDF and CDF are given in (5)
+and (6). Here, k and c represent the shape and scale parameters, respectively. These parameters govern
+the variability and magnitude of wind speed. The statistical moments of the Weibull distribution, in-
+cluding mean, standard deviation, skewness, and kurtosis, are provided in (7a)–(7d), offering a complete
+characterization of wind variability.
+f(Pd) =
+1
+σ
+√
+2π exp
+
+−(Pd −µ)2
+2σ2
+
+(3)
+9
+
+
+Start
+Scenarios
+Base Case (No Uncertainty)
+Load Uncertainty using 2m PEM
+Wind Uncertainty using 2m + 1 PEM
+Generate Contingencies
+Compute Spectral & Centrality Metrics
+OPA Simulation
+Cascade Size
+Dataset (Features + Labels)
+Outer CV split: repeated stratified (5 folds
+× 5 repeats) and group-wise by contingency
+Training fold only: Yeo–Johnson →fold-wise
+permutation feature selection →SMOTE
+→inner 3-fold hyperparameter search
+Train ML Models
+Evaluate on untouched held-out
+fold (original class prevalence)
+Cascade Size Classification
+Figure 1: Solution methodology.
+F(Pd) =
+Z Pd
+−∞
+1
+σ
+√
+2π exp
+
+−(t −µ)2
+2σ2
+
+dt
+(4)
+f(v) = kvk−1
+ck
+exp
+
+−
+v
+c
+k
+(5)
+F(v) = 1 −exp
+
+−
+v
+c
+k
+(6)
+10
+
+
+µ = c·Γ(1 + 1/k)
+(7a)
+σ = c·
+
+Γ(1 + 2/k) −Γ2(1 + 1/k)
+1/2
+(7b)
+Sk = Γ(1 + 3/k)c3 −3µσ2 −µ3
+σ3
+(7c)
+Ku = c4Γ
+ 1 + 4
+k
+
+−4Skσ3µ −6µ2σ2 −µ4
+σ4
+(7d)
+3.1.1. The 2m + 1 point estimate method
+To incorporate uncertainty efficiently, the point estimate method (PEM) is adopted. Compared to
+Monte Carlo simulation, PEM approximates probabilistic behavior using a limited number of determin-
+istic evaluations, thereby reducing computational complexity.
+In the 2m + 1 PEM framework, each uncertain variable is represented by three concentration points
+determined as
+xi,k = µi + ζi,kσi
+(8)
+where i = 1, 2, . . . , m indexes the random variables, m being their number, and k indexes the estimate
+points.
+The location parameter ζi,k is given by
+ζi,k = Sk,i
+2
++ (−1)3−k
+r
+Ku,i −3
+4S2
+k,i
+(9)
+For the 2m + 1 scheme, k = 1, 2 correspond to off-mean points, while ζi,3 = 0 represents the mean
+point. The associated weights are computed as
+wi,k =
+(−1)3−k
+ζi,k(ζi,1 −ζi,2),
+k = 1, 2
+(10)
+wi,3 = 1
+m −
+1
+Ku,i −S2
+k,i
+(11)
+The two uncertainty sources are not treated identically. For the skewed wind variables, ζi,k and the
+weights are evaluated exactly from the Weibull skewness and kurtosis of each wind site using (7c) and
+(7d). For the symmetric load variables, zero skewness and Ku,i = m reduce the location parameters to
+11
+
+
+ζi,1 = +√m and ζi,2 = −√m for every load bus, which avoids estimating higher-order moments separately
+for each of the 20 load buses. This is the 2m point estimate scheme of Hong [37], derived for probabilistic
+power flow by Morales and Pérez-Ruiz [38], so the placement is a property of the scheme rather than an
+assumption about the load distribution. Under it the mean point carries no positive quadrature weight;
+the mean-load condition is nevertheless retained as an operating scenario to be simulated, giving 41 load
+scenarios. The two sources therefore use different schemes deliberately: the skewed wind variables use
+the full 2m + 1 scheme with the Weibull moments evaluated exactly, the symmetric load variables the
+2m scheme.
+Using these concentration points, 2m + 1 deterministic input vectors are constructed. For the ith
+variable, the input vector is defined as
+Xj(i, k) = [µ1, . . . , µi−1, xi,k, µi+1, . . . , µm]
+(12)
+and the mean input vector is given by
+X2m+1 = [µ1, µ2, . . . , µm]
+(13)
+Each input vector is used to solve a deterministic optimal power flow (OPF) problem, yielding output
+variables Yn(i, k). The statistical moments of the outputs are computed as
+µn =
+m
+X
+i=1
+3
+X
+k=1
+wi,kYn(i, k)
+(14)
+E[Y 2
+n ] =
+m
+X
+i=1
+3
+X
+k=1
+wi,k (Yn(i, k))2
+(15)
+σn =
+p
+E[Y 2
+n ] −µ2n
+(16)
+where µn and σn denote the mean and standard deviation of the nth output variable, respectively.
+These quadrature weights and moment estimators characterise the output distributions of the point
+estimate method only; they are not carried into the learning pipeline. Every concentration point enters
+the dataset as a single, equally weighted sample, so the class prevalences of Table 1 and all performance
+figures in Section 5 are properties of this deterministic set of operating conditions rather than probability-
+weighted performance under the assumed distributions. For the load variables, weighting would only
+12
+
+
+remove the mean-load scenario, since the 2m scheme gives every off-mean point the same weight and the
+mean point none; for wind, a probability-weighted evaluation is possible but not reported here.
+3.2. Cascade simulation using an OPA-style fast-timescale model
+Contingency scenarios are enumerated exhaustively rather than sampled, representing every possible
+initiating failure of the classes considered. Two types of contingencies are considered: single line outages
+(N −1) and double line outages (N −2). For the N −1 case, each in-service branch is tripped individ-
+ually and sequentially, resulting in 41 contingency events per PEM scenario on the 30-bus system. For
+the N −2 case, all unique pairs of in-service branches are enumerated using the combinatorial selection
+ 41
+2
+
+= 820 pairs, and each pair is evaluated as a distinct contingency event. All power flow computations
+within the cascade propagation loop are performed using the AC power flow solver available in MAT-
+POWER. All power-flow and optimal-power-flow solutions use MATPOWER’s default Newton–Raphson
+AC power flow (runpf) and default AC-OPF (runopf) with default tolerances and iteration limits. An
+OPF redispatch is attempted once the cascade has stabilised, not at every intermediate stage. The solver
+sequence is: AC-OPF once per operating scenario at the base point, outside the event loop; an AC power
+flow for the post-contingency snapshot from which all features are computed; and, within each cascade
+step, an AC power flow at the top of the loop and again after island load shedding. AC-OPF recurs
+only when the overload set is empty, hence at most once per event and never during propagation; this
+terminal redispatch is not reached if the cascade ends by divergence or at the step limit.
+It is acknowledged that the classical OPA model, as originally formulated by Carreras et al. [7], encom-
+passes two coupled timescales: a slow engineering timescale governing long-term grid evolution driven
+by load growth and network upgrades, and a fast operational timescale governing cascade propagation
+through sequential overload-driven line tripping. The simulation framework adopted here corresponds to
+the fast-timescale operational component of OPA, in which cascading failures are triggered by initial con-
+tingencies, power flows are redistributed after each trip, and overloaded lines are removed iteratively until
+the system reaches a stable state. This operational cascade model is consistent with the fast-dynamics
+layer of OPA and has been widely adopted in the literature for generating cascading failure datasets
+for ML-based prediction [21, 6], where the objective is to characterize cascade severity under specific
+contingency and operating conditions rather than to study long-run grid evolution.
+13
+
+
+3.2.1. Line thermal limits and tripping rule
+Each transmission line l is assigned a thermal rating RATE_Al as specified in the MATPOWER case
+data for the 30-bus system. An overload threshold parameter α = 1.25 is applied uniformly to all lines,
+so that line l is flagged as overloaded and subject to tripping if:
+Sl > α · RATE_Al,
+α = 1.25
+(17)
+where Sl=
+q
+p2
+fl + q2
+fl is the apparent power flow in line l. In case30, RATE_Al is the continuous rating,
+and no separate short-term or emergency rating is provided. Accordingly, α = 1.25 is used as an assumed
+temporary-overload stress parameter relative to the continuous rating: a line is flagged for tripping
+when its apparent flow exceeds 125% of RATE_Al. This is a modelling assumption for the OPA-style
+simulation, not a calibrated emergency rating or a representation of actual protection-relay characteristics.
+All lines satisfying the overload condition and currently in service are tripped simultaneously at each
+cascade stage. This simultaneous deterministic tripping rule where every overloaded line trips within
+the same cascade step is a defining feature of the OPA model implemented here, distinguishing it from
+sequential or probabilistic tripping formulations. The post-contingency weighted adjacency matrix used
+for spectral and centrality feature extraction is constructed from the surviving in-service lines, with
+fractional line loading (wl) as weight of the lines connected. The wl can be computed by using (18).
+wl =
+|pfl|
+RATE_Al
+(18)
+where |pfl| is the magnitude of the active power flow in line l and RATE_Al its continuous rating,
+so that wl is the dimensionless fractional loading of the line. The tripping test uses the apparent flow Sl,
+whereas this weight uses the active flow.
+3.2.2. Islanding detection and treatment
+Following each set of line trips, the updated network topology is analyzed for electrical islands. Each
+island is treated independently in the subsequent load shedding step. Islands are not classified a priori as
+viable or passive; instead, the generation capacity available within each island is evaluated numerically
+as described below, and load shedding is applied accordingly.
+14
+
+
+3.2.3. Load shedding procedure
+Within each island Iisl, the total load demand Pd,tot and total available generation capacity Pg,max,tot
+are computed as:
+Pd,tot =
+X
+b ∈Iisl
+Pd,b,
+Pg,max,tot =
+X
+b ∈Iisl
+Pg,max,b
+(19)
+where Pd,b is the active load demand at bus b and Pg,max,b is the aggregated maximum generation capacity
+at bus b. Two load shedding conditions are applied sequentially.
+Condition 1 — No generation available: If Pg,max,tot ≤10−6 MW, the island contains no usable
+generation. All load within the island is immediately shed by setting Pd,b = 0 for all b ∈Iisl, and the
+total shed is recorded as Pd,tot.
+Condition 2 — Generation deficit: If a generation deficit exists such that Pd,tot −Pg,max,tot >
+10−6 MW, proportional load shedding is applied uniformly across all load buses in the island:
+P new
+d,b
+= Pd,b
+
+1 −Pd,tot −Pg,max,tot
+Pd,tot
+
+,
+∀b ∈Iisl
+(20)
+The shedding fraction is clamped to the interval [0, 1] to prevent numerical infeasibility. Following load
+shedding, an AC power flow is re-solved on the updated network. If this power flow fails to converge, the
+cascade step is logged and the cascade for that event terminates immediately. If the island is self-sufficient
+(Pg,max,tot ≥Pd,tot), no load shedding is applied and the power flow proceeds without modification.
+3.2.4. Stopping criteria
+The cascade propagation loop runs for a maximum of MAX_STEP = 30 iterations per contingency
+event. Within this loop, the cascade terminates at a given stage under one of the following three condi-
+tions:
+1. No overloads detected: Following load shedding and AC power flow re-solution, no in-service
+line satisfies Sl > 1.25 · RATE_Al. An OPF redispatch is then attempted on the post-cascade
+network as a final optimization step; if the OPF converges, the updated dispatch is adopted as the
+terminal state.
+2. Power flow divergence: The AC power flow solver fails to converge following load shedding at
+any cascade stage. The current stage is logged with zero additional trips and the event cascade
+terminates.
+15
+
+
+Algorithm 1 OPA-style cascading failure simulation
+Require: MATPOWER case, contingency list, α = 1.25, MAX_STEP = 30
+Ensure: Cascade size CascadeSizee, spectral and centrality features per event
+1: Solve AC-OPF (runopf)
+2: for each contingency event e do
+3:
+Reset network to base operating point
+4:
+Remove initiating line(s); record in all_tripped
+5:
+Solve AC power flow; build weighted adjacency matrix Apost with wl =
+|pfl|
+RATE_Al
+6:
+Extract spectral metrics (ρG, λG) and closeness ¯CC from Apost
+7:
+Extract degree measures (¯k, kmax) from the unweighted ˜
+Apost
+8:
+for step = 1 to MAX_STEP do
+9:
+Solve AC power flow on current network
+10:
+Detect islands
+11:
+for each island Iisl do
+12:
+if Pg,max,tot ≤10−6 then
+13:
+Shed all load in island
+14:
+else if Pd,tot > Pg,max,tot then
+15:
+Apply proportional load shedding
+16:
+end if
+17:
+end for
+18:
+Re-solve AC power flow; if diverges →log, break
+19:
+Compute Sl =
+q
+p2
+fl + q2
+fl for all in-service lines
+20:
+Identify overloaded set: O = {l : Sl > 1.25 · RATE_Al}
+21:
+if O = ∅then
+22:
+Attempt OPF redispatch; log zero trips; break
+23:
+else
+24:
+Trip all lines in O simultaneously; update topology
+25:
+Log |O| trips for this step
+26:
+end if
+27:
+end for
+28:
+CascadeSizee ←P
+step TrippedThisStep
+29: end for
+3. Maximum iteration limit reached: The cascade has propagated through all 30 permitted stages
+without satisfying either of the above conditions.
+Upon termination under any condition, the cascade size for contingency event e is computed as the
+total number of transmission line trips accumulated across all cascade stages due to thermal overload,
+excluding the initiating contingency lines:
+CascadeSizee =
+Se
+X
+step=1
+TrippedThisStepstep
+(21)
+where Se is the number of cascade stages executed before termination and TrippedThisStep is the count
+of lines tripped at each stage due to overload. This quantity serves as the target variable Ys for the
+supervised ML classification task. The complete simulation procedure is summarized in Algorithm 1.
+16
+
+
+3.3. Feature extraction from post-contingency networks
+For each contingency scenario, the modified network topology is obtained immediately after the initial
+outage(s) but before further cascade propagation. From this post-contingency network, two groups of
+graph-theoretic features are computed:
+3.3.1. Spectral metrics
+Spectral graph analysis is an effective approach for examining the structural characteristics of networks
+through the eigenvalues and eigenvectors of matrices associated with the graph. By representing the
+network using an adjacency matrix and analyzing its spectral properties, it becomes possible to identify
+patterns related to connectivity, robustness, and overall system dynamics. The vulnerability metrics in
+this study are obtained by the spectral decomposition of the weighted adjacency matrix of (18).
+The vulnerability metrics utilized in this research are as follows [36]:
+1. Spectral radius ρG: It corresponds to the largest eigenvalue of the Adjacency matrix.
+2. Natural connectivity λG:
+λG = ln
+ 
+1
+N
+N
+X
+i=1
+eλi
+!
+(22)
+where λi represents the ith eigenvalue of the Adjacency matrix.
+The spectral radius ρG plays a crucial role in dynamic network processes, where a lower value indicates
+a more robust system in the unweighted setting in which the metric is usually defined. In the flow-weighted
+matrix used here ρG rises with line loading as well as with connectivity, so a reduced value after an outage
+indicates lost transfer capacity rather than greater robustness, which is the sense in which Section 3.5
+associates low ρG with larger cascades. The metric λG assesses the weighted total of closed walks of all
+lengths, which helps in assessing the redundancy of other network paths.
+3.3.2. Centrality measures
+Three standard aggregate centrality measures are computed, and not all on the same graph. The two
+degree measures use the unweighted graph ˜A, where ˜Aij = 1 whenever Aij > 0, so ki = P
+j ˜Aij counts
+incident lines carrying non-zero flow rather than summing their loadings; closeness uses the weighted
+matrix, as below. The average degree ¯k = 1
+N
+P
+i ki measures overall connectivity. The maximum degree
+kmax = maxi∈V ki identifies the most heavily connected hub.
+The closeness centrality of node i is
+17
+
+
+CC(i) = 1/ P
+j d(i, j), where d(i, j) is the shortest-path distance on the weighted matrix with the loadings
+wl used as path lengths, so closeness, unlike the degree measures, varies with the operating point. Where
+an outage disconnects the graph, unreachable pairs are assigned a distance of N rather than infinity, and
+its network average ¯CC = 1
+N
+P
+i CC(i) measures how short the loading-weighted paths across the network
+are on average.
+The spectral metrics and closeness use the weighted matrix Apost. Its edge weights wl = |pfl|/RATE_Al
+depend on the power flow, so they vary across PEM scenarios with load and wind. For the same topo-
+logical outage, these three features therefore change with the operating point. The two degree measures
+use the unweighted graph. They depend only on topology and are the same in every operating scenario
+of an outage.
+Figure 2: MATPOWER case30 test system: 30 buses, 6 generators, 41 lines. Conventional units at buses 1, 2, 13 and 23,
+wind farms WF1 and WF2 at buses 22 and 27
+3.4. Data preparation and feature selection
+The proposed cascading failure prediction framework is evaluated on the case30 test system available
+in the MATPOWER simulation package, which consists of 30 buses, 6 generators, and 41 transmission
+lines. The system topology is illustrated in Fig. 2. The system has 20 load buses. For load uncertainty,
+18
+
+
+40 concentration-point scenarios are generated using the symmetric 2m point estimate scheme, with the
+nominal mean-load condition retained as an additional operating scenario, yielding 41 scenarios. For
+wind uncertainty, two wind farms are integrated at two distinct buses by replacing two conventional
+thermal generators. Each wind farm consists of 50 wind turbines with a rated capacity of 1.5 MW per
+turbine, resulting in an installed capacity of 75 MW per wind farm and a total wind capacity of 150
+MW. The two wind farms replace the conventional generators at buses 22 and 27 of the MATPOWER
+case30 test system. Each aggregate wind farm is represented by a piecewise-linear power curve, with
+zero output below the cut-in speed of 3 m/s, a linear ramp to rated power between cut-in and the rated
+speed of 12 m/s, constant output at rated power between rated speed and the cut-out speed of 25 m/s,
+and zero output above cut-out. Wind speed at each site follows a Weibull distribution with shape and
+scale parameters k = 2, c = 10 m/s for Wind Farm 1 and k = 2.2, c = 12 m/s for Wind Farm 2. Based
+on this configuration, five point estimates are obtained to represent wind power variability under fixed
+load conditions. Load uncertainty is modelled by assigning each of the 20 non-zero load buses a standard
+deviation equal to 10% of its nominal demand. Each contingency event is thus represented by a feature
+vector and the corresponding cascade size.
+The original cascade size values were converted into a binary classification problem to identify the
+severity of cascading failures. A single boundary of 4 is applied to all four scenarios: cascade sizes in
+[0, 4] form Class 0 (self-arresting) and [5, 15] Class 1 (propagating). It was selected by sweeping every
+admissible integer cut-point and retaining the value that most nearly equalises the classes over the pooled
+load-uncertainty datasets, which hold the large majority of events. Otsu’s method applied to the same
+histograms returns 3.5 for N−1 load, N−2 load and N−2 wind and 5.5 for N−1 wind. The boundary used
+is the class-balance value of 4. It leaves the load datasets close to balanced (35.6% and 40.0% Class 1)
+and the wind datasets imbalanced (81.6% and 79.9%), since wind-driven cascades concentrate at larger
+sizes; that residual imbalance is handled by the Synthetic Minority Oversampling Technique (SMOTE)
+during training.
+Events are excluded only where the post-contingency power flow fails to converge and the features
+cannot be computed. No event was discarded as trivial or as total collapse: all cascade sizes fall within
+[0, 15], so exclusion rules of that kind do not restrict the present results, although they would on sys-
+tems where full collapse occurs. Table 1 reports the generated, discarded and retained counts with the
+resulting class distribution. The exclusion is structural rather than random: the same 3 of 41 single-line
+contingencies and 143 of 820 line pairs fail in every operating scenario (7.3% and 17.4% of the respective
+19
+
+
+lists). Every excluded event carries a Class 0 label, and the mechanism makes that label misleading:
+when an outage immediately fragments the network the power flow fails at the first stage, no further
+trips occur, and the event is recorded with cascade size zero despite being operationally severe. The
+excluded contingencies are therefore not benign, and the results describe the 38 N −1 contingencies and
+677 N −2 pairs for which a converged operating point exists. Fig. 3 shows each pooled distribution with
+the adopted boundary and the Otsu value marked.
+The prediction task is accordingly narrowed: the models predict overload-propagation severity for
+contingencies that admit a converged post-contingency solution, and contingencies that fragment the
+network or render it infeasible lie outside the scope of the target variable. Shed load and island count
+are recorded per cascade stage and included in the dataset, so a severity label built on either is a direct
+extension; Section 6 identifies it as the most useful direction for further work. The five features of Sec-
+tion 3.3 enter the dataset as closeAvg_post, degAvg_post, degMax_post, SpecR_Post and NatC_Post,
+each evaluated on the post-contingency network. Missing values were removed using row-wise deletion
+to ensure consistency between features and labels.
+Figure 3: Pooled cascade-size distributions: (a) N −1 load, (b) N −2 load, (c) N −1 wind, (d) N −2 wind.
+Feature selection techniques have been increasingly applied in power system analysis to identify the
+most influential variables and enhance the accuracy and interpretability of ML models [39].
+Permu-
+tation feature importance analysis reveals that spectral radius (SpecR_Post) and natural connectivity
+20
+
+
+Table 1: Dataset size, discarded samples and class balance for each contingency and uncertainty scenario (boundary = 4).
+Scenario
+Generated
+Discarded
+Final
+Class 0
+Class 1
+Class 1 (%)
+events
+(PF fail)
+N
+N −1 Load
+1681
+123
+1558
+1003
+555
+35.6
+N −2 Load
+33620
+5863
+27757
+16659
+11098
+40.0
+N −1 Wind
+205
+15
+190
+35
+155
+81.6
+N −2 Wind
+4100
+715
+3385
+679
+2706
+79.9
+(NatC_Post) consistently exert the greatest influence on cascade prediction across all operating scenar-
+ios. Spectral radius ranks first in both load-uncertainty scenarios, whereas natural connectivity ranks
+first in both wind-uncertainty scenarios. Average degree (degAvg_post) exhibits the lowest importance,
+and therefore, the top three and four most influential features were retained for training the ML models
+to enhance generalization while reducing model complexity. Fig. 4 shows the permutation feature im-
+portance of the network metrics across different contingency scenarios (N −1 and N −2) under load and
+wind variations.
+Permutation importance for feature selection is recomputed inside every outer training fold, using a
+model fitted on that fold alone and an internal hold-out partition drawn from it, so that no validation-fold
+label informs which features enter the model. The importances plotted in Fig. 4 are a separate analysis,
+computed on the outer validation folds for interpretation only (Section 3.5).
+The selection is highly
+stable: the subset {SpecR_Post, NatC_Post, closeAvg_post} is chosen in 25 of 25 folds for N −1 load,
+N−2 load and N−2 wind, and in 17 of 25 folds for N−1 wind, whose smaller sample makes the ranking
+of the third feature less determinate.
+Feature normalization was performed using the Yeo–Johnson Power Transformation, which stabilizes
+variance and reduces skewness in the data. The dataset exhibited class imbalance, which can bias ML
+models toward the majority class.
+To mitigate this issue, SMOTE was applied.
+SMOTE generates
+synthetic minority samples by interpolating between existing minority samples: A synthetic sample is
+defined as:
+xnew = xi + δ(xnn −xi)
+(23)
+where xi represents a minority class sample, xnn denotes one of its nearest neighbors, and δ is a random
+value sampled from a uniform distribution between 0 and 1. The training data was resampled to obtain
+balanced classes for both N −1 and N −2 conditions.
+SMOTE is applied to the extracted feature vectors. Each synthetic point is a convex combination of a
+21
+
+
+Figure 4: Fold-wise permutation importance of the five metrics.
+real minority sample and one of its k = 3 nearest like-class neighbours, hence lies within the convex hull
+of the observed minority class; Table 2 verifies this containment per feature. Resampling is confined to
+training folds, so all reported metrics are measured on real events at their original prevalence. The caveat
+is strongest for N −1 wind, where 28 real minority samples per fold generate a further 96, leaving three
+quarters of the minority training data interpolated. Table 6 compares no resampling, class weighting,
+random oversampling and SMOTE on identical folds. For load uncertainty the four differ by at most
+0.003 macro F1, so the results do not depend materially on synthetic data, while SMOTE raises minority
+recall by about four to six points at no cost. For wind uncertainty SMOTE improves minority recall
+by twelve and nine points but costs 0.008 and 0.013 macro F1, random oversampling attaining the best
+macro F1 for N−1 wind. The wind results therefore favour minority-class detection over aggregate macro
+F1.
+One caveat applies specifically to maximum degree. This feature is integer-valued on the present
+network, taking values in {5, 6, 7}, and convex interpolation between two integers yields fractional values
+that do not correspond to any realisable node degree. The effect on a tree ensemble is limited, since such
+values merely fall between the split points induced by the real data, but it is a genuine departure from
+physical realisability and it does not arise with random oversampling, which duplicates real rows rather
+than interpolating. We record it here, and note in Section 6 that random oversampling is the preferable
+choice where a discrete feature is present.
+22
+
+
+Table 2: Synthetic-sample audit, one training fold per scenario. Containment: every synthetic value lies inside the real
+minority range.
+Scenario
+Minority
+Real min.
+Synthetic
+% of
+% of
+Contained
+class
+per fold
+created
+train set
+minority
+N −1 Load
+1
+444
+358
+22.3
+44.6
+yes
+N −2 Load
+1
+8877
+4450
+16.7
+33.4
+yes
+N −1 Wind
+0
+28
+96
+38.7
+77.4
+yes
+N −2 Wind
+0
+544
+1620
+37.4
+74.9
+yes
+In every scenario synthetic samples span a strictly narrower region than real minority samples in each continuous feature.
+Normalisation, oversampling, feature selection and hyperparameter search are all encapsulated in a
+single pipeline that is fitted independently on each training fold, so that the Yeo–Johnson transformation
+and SMOTE never observe validation data and the validation folds retain their original class distribution.
+Model evaluation uses Repeated Stratified K-Fold Cross Validation with five folds and five independent
+repeats, giving 25 outer evaluations per model; reported values are means over these 25 folds together
+with 95% confidence intervals obtained from the Student t distribution, rather than the spread across
+the five folds of a single split.
+Because every contingency is simulated once per operating scenario, the resulting samples are not
+independent: the same line outage appears in 41 load scenarios or 5 wind scenarios with different power-
+flow-weighted feature values. To quantify the effect of this dependence, a second evaluation uses Stratified
+Group K-Fold cross-validation with the contingency index as the grouping variable, so that all operating
+scenarios of a given contingency fall entirely within either the training or the validation partition of each
+fold. Both sets of results are reported in Section 5.
+3.5. SHAP-based interpretability of cascade prediction
+SHAP has also been used to interpret the influence of network features on cascade size prediction.
+SHAP is a game-theoretic approach that assigns each feature a contribution value based on its marginal
+effect on the model output. SHAP decomposes a given prediction f(x) as:
+f(x) = ϕ0 +
+M
+X
+i=1
+ϕi
+(24)
+where ϕ0 is expected model output, ϕi is Shapley value of feature i, and M is the number of features.
+Each Shapley value is computed using the following equation:
+23
+
+
+ϕi =
+X
+S⊆F \{i}
+|S|!(M −|S| −1)!
+M!
+[f(S ∪{i}) −f(S)]
+(25)
+Since the proposed framework employs tree-based models the SHAP values are computed using Tree-
+Explainer [40]. This derives the Shapley values analytically by traversing the tree structure. To avoid
+attributing the model’s behaviour on data it has already seen, both the permutation importances of Fig. 4
+and the SHAP values of Fig. 5 are obtained fold-wise: a Random Forest is fitted on each training fold
+and the attributions are evaluated on the corresponding held-out fold, with the resulting values pooled
+across folds. The interpretability models are deliberately kept untuned, and are therefore distinct from
+the tuned classifiers benchmarked in Section 5. Here, SHAP values were computed for Class 1 which
+correspond to larger cascade events. So, positive SHAP values mean that a feature helps predict big
+cascades, while negative values mean that it helps predict small cascades, or Class 0.
+Figure 5: SHAP summary plots: (a) N−1 wind, (b) N−1 load, (c) N−2 wind, (d) N−2 load. Positive values favour large
+cascades.
+Figure 5 presents SHAP summary plots for four operating scenarios: N −1 and N −2 contingencies
+under wind and load variations. Each plot shows both the importance and directional impact of the 5
+features considered.
+24
+
+
+For N−1 wind variation, natural connectivity (NatC_Post, mean |SHAP| = 0.178) is the feature the
+model relies on most, followed by spectral radius (SpecR_Post, 0.139) and average closeness centrality
+(closeAvg_post, 0.098); the degree-based metrics contribute an order of magnitude less (0.023 and 0.004)
+(Fig. 5(a)). Lower spectral radius values are associated with predictions of larger cascades. The same
+ordering holds for N −2 wind variation, with natural connectivity at 0.175, spectral radius at 0.130 and
+closeness centrality at 0.088 (Fig. 5(c)).
+Under load variation the ordering reverses, with spectral radius ranking first in both contingency
+classes: 0.146 against 0.126 for natural connectivity and 0.098 for closeness centrality under N −1
+(Fig. 5(b)), and 0.186 against 0.103 and 0.065 under N −2 (Fig. 5(d)). Maximum degree is also more
+influential under load variation (0.075 and 0.060) than under wind variation (0.023 and 0.019). This
+matches the small gain from this fourth feature for the load datasets under stratified validation (Sec-
+tion 5.3). That gain does not survive group-wise validation. The broader spread of SHAP values under
+N −2 indicates greater variability in the model’s use of these features under severe contingencies.
+SHAP values quantify how the trained classifier uses its inputs; they are an attribution of model
+behaviour and not a demonstration of physical causality. With that caveat, the attributions admit a
+plausible interpretation in terms of power-flow redistribution. A lower spectral radius indicates fewer
+strong alternative transfer paths, so flow from a tripped line concentrates onto a limited set of remaining
+corridors, driving them past the trip threshold and sustaining the cascade, which is consistent with
+the model associating low spectral radius with larger predicted cascades. Higher natural connectivity,
+reflecting greater redundancy of parallel routes, allows post-trip flow to spread among more electrically
+coupled neighbors, propagating overloads across a wider region under N−2 stress. Closeness uses the line
+loadings as path lengths, so it does not measure electrical distance. A high value means that buses are
+linked through lightly loaded paths. Such paths leave headroom for redistributed flow, and the SHAP
+values of closeness should be read in that sense.
+The two spectral metrics should not, however, be read as independent and competing influences.
+Natural connectivity, λG = ln
+ (1/N) P
+i eλi
+, is dominated by the leading eigenvalue, so for a network
+with a well-separated spectral gap λG ≈ρG −ln N, and both quantities increase with line loading in the
+flow-weighted adjacency matrix. Measured on the datasets used here, the two features are strongly cor-
+related in every scenario, with Pearson coefficients of 0.87, 0.88, 0.94 and 0.96 and Spearman coefficients
+of 0.86, 0.87, 0.87 and 0.90 for N −1 load, N −2 load, N −1 wind and N −2 wind respectively. Because
+Shapley attributions are not uniquely determined for strongly correlated inputs and may distribute credit
+25
+
+
+between them with opposing signs, the opposite directions obtained for ρG and λG are attributable to this
+redundancy rather than to a physical trade-off between network strength and propagation pathways. The
+consistently supported reading is the single direction that the model associates reduced global transfer
+capacity with larger predicted cascades; establishing the underlying mechanism would require a controlled
+physical study rather than feature attribution alone.
+4. Machine Learning Framework
+4.1. Machine learning models
+The proposed cascade size prediction framework integrates bagging (Random Forest) and boosting
+(AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost) to model cascade severity prediction.
+Random Forest [41] aggregates decision trees grown on bootstrap samples with random feature subsets.
+The five boosting learners differ in how successive weak learners are fitted: AdaBoost [42] reweights
+misclassified samples; Gradient Boosting [43] fits each stage to the gradient of a differentiable loss;
+XGBoost [44] adds regularisation and efficient sparse handling; LightGBM [45] uses histogram-based
+leaf-wise growth; and CatBoost [46] uses ordered boosting with symmetric trees to limit prediction shift.
+All six are standard implementations used without modification, and each is tuned within every training
+fold as described in Section 4.2.
+4.2. Hyperparameter optimisation and leakage control
+To achieve optimal predictive performance, hyperparameters of all ML models were tuned using
+Randomized Search Cross-Validation. Unlike exhaustive grid search, randomized search samples a fixed
+number of parameter combinations from predefined distributions, enabling efficient exploration of large
+hyperparameter spaces with reduced computational cost.
+For each model, a set of candidate hyperparameters was defined based on prior knowledge and em-
+pirical considerations.
+During optimization, 40 random combinations were evaluated using an inner
+3-fold cross-validation nested within each outer training fold. The search ranges are scaled to the size
+of the dataset: shallower trees, fewer estimators and larger minimum leaf sizes are used for the small
+wind-uncertainty datasets. Because SMOTE already balances the training partition, class-reweighting
+hyperparameters are excluded from the search spaces to avoid correcting the imbalance twice. The ob-
+jective function for model selection was the macro-averaged F1-score, which is suitable for imbalanced
+classification problems.
+26
+
+
+The optimal hyperparameter set θ∗is obtained as:
+θ∗= arg max
+θ∈Θ F1macro(θ)
+(26)
+where Θ denotes the hyperparameter search space. This criterion favours balanced performance across
+the two classes. It does not by itself ensure generalisation to unseen contingencies. Section 5 assesses
+that by group-wise validation.
+All data-dependent preprocessing is confined to the training fold, as described in Section 3.4. Feature
+selection is likewise nested: the permutation-importance ranking that determines the three- and four-
+feature subsets is recomputed from each outer training fold alone, so that no ranking is ever informed
+by a validation label. All performance figures reported in Section 5 are therefore obtained without any
+global preprocessing or selection step.
+4.3. Evaluation metrics and statistical testing
+Performance is assessed by accuracy, (TP + TN)/(TP + TN + FP + FN), by the macro-averaged
+F1-score, the unweighted mean over classes of the harmonic mean of precision TP/(TP + FP) and recall
+TP/(TP + FN), and by AUC-ROC, the probability that a randomly chosen positive instance is ranked
+above a randomly chosen negative one. Accuracy alone is misleading on imbalanced data, and macro F1
+is therefore used as the primary metric because it weights the minority class equally with the majority.
+In addition to the aggregate metrics, class-wise precision and recall and the pooled confusion matrix
+are reported so that performance on the minority class is visible rather than absorbed into an overall
+accuracy figure. Differences between models are assessed for statistical significance on identical folds
+using the Wilcoxon signed-rank test together with the Nadeau–Bengio corrected resampled t-test, which
+accounts for the overlap between training partitions in repeated K-fold cross-validation and which the
+uncorrected paired t-test would otherwise understate. Holm’s step-down procedure is applied to control
+the family-wise error rate across the 15 pairwise comparisons in each configuration. The same paired
+tests are used to decide whether the four-feature configuration improves on the three-feature one.
+5. Results and Discussion
+The six classifiers are evaluated on the top three and four features, under both protocols of Section 3.4.
+Group-wise cross-validation is the primary protocol for every generalisation claim made in this section;
+27
+
+
+the stratified figures are retained alongside it because the gap between the two is itself one of the findings.
+The predictive performance of the evaluated classifiers under load and wind uncertainty for N −1 and
+N −2 contingencies is summarized in Table 3.
+Table 3: Six classifiers at three and four features. Last two columns: group-wise macro F1.
+Model
+Stratified, 3F
+Stratified, 4F
+Group CV
+Acc (%)
+F1
+AUC
+Acc (%)
+F1
+AUC
+F1 3F
+F1 4F
+N −1 Load
+RF
+80.98
+0.798
+0.890
+82.30
+0.809
+0.899
+0.578
+0.555
+GB
+80.74
+0.794
+0.879
+82.25
+0.809
+0.893
+0.556
+0.562
+Ada
+75.76
+0.749
+0.834
+75.99
+0.751
+0.843
+0.594
+0.606
+XGB
+80.72
+0.795
+0.883
+82.17
+0.808
+0.896
+0.584
+0.589
+LGBM
+79.90
+0.785
+0.878
+81.23
+0.798
+0.888
+0.570
+0.554
+Cat
+81.05
+0.797
+0.886
+82.77
+0.814
+0.898
+0.559
+0.575
+N −2 Load
+RF
+79.25
+0.786
+0.878
+81.24
+0.806
+0.897
+0.712
+0.709
+GB
+78.14
+0.777
+0.869
+79.92
+0.794
+0.886
+0.716
+0.711
+Ada
+72.18
+0.720
+0.802
+72.19
+0.720
+0.811
+0.709
+0.709
+XGB
+78.23
+0.777
+0.869
+80.15
+0.796
+0.889
+0.708
+0.705
+LGBM
+78.16
+0.777
+0.869
+80.45
+0.799
+0.890
+0.709
+0.704
+Cat
+78.08
+0.776
+0.868
+79.98
+0.795
+0.887
+0.711
+0.706
+N −1 Wind
+RF
+83.79
+0.756
+0.847
+84.32
+0.763
+0.842
+0.839
+0.770
+GB
+85.47
+0.773
+0.825
+84.74
+0.762
+0.815
+0.786
+0.741
+Ada
+85.16
+0.767
+0.820
+85.16
+0.767
+0.821
+0.779
+0.752
+XGB
+84.74
+0.760
+0.849
+83.68
+0.746
+0.835
+0.761
+0.757
+LGBM
+83.89
+0.756
+0.822
+84.74
+0.766
+0.822
+0.755
+0.736
+Cat
+85.89
+0.777
+0.834
+84.95
+0.762
+0.809
+0.789
+0.758
+N −2 Wind
+RF
+87.88
+0.817
+0.915
+87.60
+0.814
+0.917
+0.815
+0.816
+GB
+86.87
+0.805
+0.908
+87.23
+0.811
+0.912
+0.805
+0.800
+Ada
+81.10
+0.746
+0.866
+81.22
+0.747
+0.867
+0.750
+0.746
+XGB
+86.52
+0.801
+0.905
+86.49
+0.801
+0.909
+0.796
+0.794
+LGBM
+86.30
+0.799
+0.904
+86.46
+0.801
+0.908
+0.800
+0.804
+Cat
+86.71
+0.803
+0.909
+86.60
+0.804
+0.911
+0.799
+0.799
+Mean over 25 outer folds. Stratified F1 half-widths ≤0.011, 0.003, 0.039, 0.008 in scenario order. Grouped, they reach
+±0.187 and ±0.182 for the N −1 cases, where no ordering is supportable. Best per column in bold.
+5.1. Load and wind variation scenarios
+Under the conventional stratified validation with fold-wise preprocessing, macro F1-scores lie between
+0.72 and 0.82 and AUC-ROC between 0.80 and 0.92 across all four scenarios (Table 3). The best config-
+28
+
+
+urations are CatBoost with four features for N −1 load (82.77% accuracy, F1 = 0.814, AUC = 0.898),
+Random Forest with four features for N −2 load (81.24%, 0.806, 0.897), CatBoost with three features
+for N −1 wind (85.89%, 0.777, 0.834) and Random Forest with three features for N −2 wind (87.88%,
+0.817, 0.915). Estimates obtained when feature ranking, normalisation or oversampling is applied to the
+complete dataset before splitting are appreciably higher — by roughly nine percentage points of accu-
+racy on the load-uncertainty datasets in our own trials — which is why the nested protocol is adopted
+throughout.
+Repeating the same six-model comparison under group-wise validation gives a lower picture, and it is
+this one on which the paper’s generalisation claims rest. The grouped macro F1 of every model is given
+in the last two columns of Table 3. The best macro F1 per scenario becomes 0.606 [0.427, 0.785] for N−1
+load (AdaBoost, four features), 0.716 [0.680, 0.752] for N −2 load (Gradient Boosting, three features),
+0.839 [0.702, 0.975] for N−1 wind (Random Forest, three features) and 0.816 [0.806, 0.827] for N−2 wind
+(Random Forest, four features). The best model is not the same under the two protocols, and in the two
+N −1 scenarios the intervals are too wide for any ordering among the six learners to be supportable.
+Confidence intervals scale with dataset size rather than with uncertainty source: the 95% CI half-
+width on accuracy is at most 0.30 points for N −2 load (N = 27757) but reaches 2.57 points for N −1
+wind (N = 190). Differences between models are frequently not significant: after Holm correction, 5 of
+15 pairwise comparisons reach α = 0.05 for N −1 load with four features, 9 of 15 for N −2 load, 5 of 15
+for N −2 wind, and none for N −1 wind — the expected consequence of comparing six models on 190
+samples. The consistent exception is AdaBoost, significantly worse than the other learners in both load
+scenarios. Table 4 gives the Holm-adjusted p-values of the best model against each competitor; only for
+N −2 load is a single model separable from all five others.
+Class-wise metrics show that the two classes are not predicted equally well. For N −2 load with
+four features, Random Forest attains precision and recall of 0.855 and 0.828 on Class 0 but 0.754 and
+0.789 on Class 1, so roughly one in five propagating cascades is missed. The pattern reverses under wind
+uncertainty, where Class 1 is the majority: for N −2 wind the same model reaches 0.934 precision and
+0.909 recall on Class 1 but only 0.674 and 0.744 on Class 0. High aggregate accuracy in the wind scenarios
+therefore partly reflects the 80% prevalence of Class 1 rather than uniformly good discrimination, which
+is why macro F1 rather than accuracy is the primary metric throughout. The corresponding confusion
+matrices are shown in Fig. 6.
+Comparison with non-topological baselines confirms that the graph-theoretic features carry predictive
+29
+
+
+Figure 6: Confusion matrices, 25 stratified folds, best four-feature model per scenario.
+content beyond the class prior (Table 10). A majority-class classifier reaches macro F1 of 0.375–0.392
+on the load datasets and 0.444–0.449 on the wind datasets, and a stratified random classifier attains
+AUC ≈0.50 by construction. Logistic regression on the same four features reaches F1 = 0.53–0.67, and
+a k-nearest-neighbour classifier 0.68–0.79, both below the tuned tree ensembles. A direct operational
+baseline built from line-loading aggregates is reported in Section 5.3 and Table 9.
+To separate the contribution of the features from that of the learning algorithms, Table 10 also reports
+the simplest possible classifier: a single cut-point on one feature, with the threshold and its direction
+fitted on each training fold and applied unchanged to the held-out fold. The best such rule attains macro
+F1 of 0.612, 0.655, 0.706 and 0.653 for N −1 load, N −2 load, N −1 wind and N −2 wind, against 0.814,
+0.806, 0.767 and 0.814 for the best four-feature tuned model in each scenario (CatBoost, Random Forest,
+AdaBoost and Random Forest respectively) on the same folds. The multivariate models therefore add
+between 0.061 and 0.202 macro F1 over the best univariate rule.
+Two observations follow. First, the relation between a spectral metric and cascade severity is not
+monotone: spectral radius ranks highest by fold-wise permutation importance in both load scenarios, yet
+30
+
+
+a single cut-point on it reaches only 0.521 macro F1 for N −1 load, against 0.738 when it is combined
+with natural connectivity (Table 7), so the gain arises from interaction rather than from either metric
+alone. Second, the direction of the univariate rule reverses between scenarios — Class 1 corresponds to
+low spectral radius in three scenarios but to high spectral radius for N −2 wind — consistently across
+all 25 folds. The fitted cut-points are stable within a scenario but differ between them, so any physical
+reading of these signs, and any operating point derived from them, is specific to a contingency class and
+uncertainty source rather than transferable.
+5.2. Comparison between N −1 and N −2 contingencies
+The two contingency classes are distinct datasets that share no fold partition. They cannot be com-
+pared with the paired tests used elsewhere in this section, so they are compared by their 95% confidence
+intervals. The comparison uses Random Forest with three features under stratified validation (Table 3).
+Under load variation, macro F1 is 0.798 for N−1 and 0.786 for N−2, so N−2 shows no improvement. Un-
+der wind variation, macro F1 rises from 0.756 [0.725, 0.787] for N−1 to 0.817 [0.810, 0.824] for N−2, and
+AUC-ROC from 0.847 to 0.915. These intervals do not overlap. This stratified gain does not, however,
+survive stricter validation. Under the line-disjoint partition below, N −2 wind falls to 0.633 (Table 8).
+This is below the group-wise N −1 wind figure of 0.770 (Table 5). The N −2 results are therefore not
+claimed to be better than the N −1 results.
+These narrower intervals do not rest on a correspondingly larger body of independent evidence. The
+N −2 events are the
+ 41
+2
+
+pairings of the same 41 lines, so the distinct structural units number 41 rather
+than 820, and an interval computed as though the 677 usable pairs were independent draws is narrower
+than the evidence warrants. The group-wise validation of Table 5 removes the repetition of a contingency
+across operating scenarios but treats each pair as its own group, leaving this overlap unaddressed; a
+line-disjoint partitioning is required.
+That partitioning confirms the concern (Table 8). The 41 lines rather than the 820 pairs are parti-
+tioned: a pair enters the test partition only if both of its lines are held out and the training partition
+only if neither is, so no line appears on both sides of a split, at the cost of discarding about a third of
+the pairs in every fold. Macro F1 falls to 0.546 [0.513, 0.580] for N −2 load and 0.633 [0.607, 0.658] for
+N−2 wind, so the N−2 load results carry a two-stage inflation rather than one(0.806 →0.709 →0.546),
+whereas for N −2 wind the whole fall occurs at the second stage (0.814 →0.816 →0.633). For N −2
+wind contingency-wise grouping had left performance essentially unchanged, so it is the overlap between
+31
+
+
+pairs sharing a line, not the repetition of a contingency across operating scenarios, that was carrying the
+apparent result.
+The comparison between stratified and group-wise cross-validation is the more consequential one for
+the load scenarios (Table 5). Under grouping, macro F1 for N −1 load falls from 0.809 to 0.555 and for
+N−2 load from 0.806 to 0.709, whereas the wind scenarios are essentially unaffected (0.763 →0.770 and
+0.814 →0.816). The interpretation is direct: each load contingency is repeated across 41 PEM scenarios,
+so under stratified splitting near-duplicate versions of the same outage appear on both sides of the split
+and inflate the apparent performance; the wind datasets contain only five scenarios per contingency.
+Under grouped validation no pairwise model difference is statistically significant in either load scenario,
+and conclusions about generalisation to unseen contingencies should be based on the group-wise columns
+of Table 3 and on Table 5, not on the stratified columns.
+The higher stratified N −2 score under wind variation reflects the data, not lower physical severity.
+The N −2 case has far more events per scenario (820 line pairs against 41 single lines). Its wind dataset
+is therefore much larger (3385 against 190 usable samples). This alone explains most of the gap and
+the fivefold narrower intervals. Greater system stress also pushes cascades more clearly into Class 0 or
+Class 1. This leaves fewer ambiguous events near the class boundary of 4. The SHAP values of the
+spectral metrics also spread more widely under N−2 (Fig. 5(c)–(d)). These factors explain the stratified
+gap only. They do not imply better generalisation to unseen N −2 events.
+Table 4: Best model against every other (four features, stratified CV). Holm-adjusted Nadeau–Bengio p-values; bold is
+p < 0.05.
+Scenario
+Best model
+RF
+GB
+Ada
+XGB
+LGBM
+Cat
+N −1 Load
+CatBoost
+1.000
+1.000
+0.0004
+1.000
+0.121
+–
+N −2 Load
+Random Forest
+–
+0.0002
+<0.0001
+0.0011
+0.0092
+0.0033
+N −1 Wind
+AdaBoost
+1.000
+1.000
+–
+1.000
+1.000
+1.000
+N −2 Wind
+Random Forest
+–
+1.000
+<0.0001
+0.827
+0.235
+0.749
+Table 5: Effect of group-wise validation, grouping by contingency (Random Forest, four features).
+Scenario
+Stratified CV
+Group CV
+Change
+Acc (%)
+F1
+Acc (%)
+F1
+Acc
+F1
+N −1 Load
+82.30
+0.809
+59.25
+0.555
+−23.1
+−0.254
+N −2 Load
+81.24
+0.806
+71.82
+0.709
+−9.4
+−0.097
+N −1 Wind
+84.32
+0.763
+85.36
+0.770
++1.0
++0.007
+N −2 Wind
+87.60
+0.814
+87.83
+0.816
++0.2
++0.002
+32
+
+
+Table 6: Resampling ablation, identical stratified folds (Random Forest, four features). Macro F1 / minority-class recall.
+Strategy
+N −1 Load
+N −2 Load
+N −1 Wind
+N −2 Wind
+No resampling
+0.816 / 0.731
+0.807 / 0.748
+0.770 / 0.577
+0.830 / 0.654
+Class-weighted RF
+0.814 / 0.724
+0.806 / 0.744
+0.781 / 0.571
+0.828 / 0.645
+Random oversampling
+0.813 / 0.763
+0.807 / 0.775
+0.796 / 0.680
+0.826 / 0.701
+SMOTE (k = 3)
+0.814 / 0.787
+0.806 / 0.788
+0.762 / 0.697
+0.817 / 0.746
+Untuned Random Forest (500 trees), so rows compare with one another but not with Table 3. The bottom row is used
+throughout Section 5.
+5.3. Impact of feature augmentation
+Under stratified validation, feature augmentation from three features (3F) to four features (4F) im-
+proves performance in load variation scenarios. Under both N −1 and N −2 contingencies (Table 3),
+adding the fourth feature, degMax_post, improves accuracy, F1-score and AUC-ROC across most mod-
+els. Paired tests on identical folds of the untuned Random Forest (Table 7) confirm that these gains are
+statistically significant: macro F1 rises from 0.804 to 0.814 for N −1 load (Wilcoxon p = 0.003, paired t
+p = 0.002) and from 0.786 to 0.806 for N −2 load (p < 0.001), though they are small in absolute terms
+(+0.010 and +0.020). The confidence intervals of the two configurations overlap, but because the com-
+parison is paired across identical folds the paired test rather than interval separation is the appropriate
+criterion.
+This gain does not, however, survive group-wise validation. In the right-hand panel of Table 7 the
+three-feature configuration equals or exceeds the four-feature one in three of the four scenarios, and the
+one positive difference (N −2 load, +0.003) lies inside its own confidence interval. The stratified gain
+is attributable to the same contingency repetition that inflates the absolute figures. Maximum degree
+counts the lines at the most connected bus. It is the same in every operating scenario of a given outage.
+It therefore helps identify which contingency a sample belongs to when near-duplicates straddle the
+split, and ceases to help when they do not. The three-feature configuration is accordingly preferred for
+generalisation. Tables 4, 5 and 8 and Fig. 6 report the four-feature model. For wind variation scenarios
+the impact is mixed: some models show slight improvements in AUC-ROC, while changes in accuracy
+and F1-score remain small or occasionally decrease. The change is not statistically significant in either
+contingency class (∆F1 = +0.0004, p = 0.82 for N−1 wind; ∆F1 = +0.0002, p = 0.84 for N−2 wind), so
+under wind uncertainty the four-feature configuration is neither better nor worse than the three-feature
+one.
+A feature ablation clarifies where the predictive signal originates (Table 7). Using the two spectral
+33
+
+
+metrics alone already yields macro F1 of 0.74–0.79, whereas the three centrality metrics alone collapse
+to 0.52–0.58; adding closeness centrality to the spectral pair raises F1 by 0.01–0.07, adding maximum
+degree gives the further stratified gain quantified above for load scenarios only, and retaining all five
+features provides no advantage over the four-feature set in any scenario. Among the five graph features,
+the predictive content therefore resides principally in the power-flow-weighted spectral metrics. This
+ablation only partly separates topological from flow-dependent features. The two degree measures use
+the unweighted graph, while closeness and the two spectral metrics use the weighted one. The centrality-
+only set mixes both kinds, so it is not a clean topology-only comparison.
+A direct operational baseline addresses whether the spectral transformation adds information be-
+yond simple line-loading variables, which the five features of Table 7 cannot answer, the degree mea-
+sures carrying no loading magnitude.
+Six operational quantities were therefore computed from the
+same post-contingency snapshot that supplies the adjacency matrix, using the apparent flow ul =
+q
+p2
+fl + q2
+fl/RATE_Al that the tripping test of Section 3.2.1 acts on: its maximum, mean, standard
+deviation and ninetieth percentile over the in-service lines, the number of lines with ul > 0.80, and the
+minimum continuous-rating headroom minl(1 −ul). Only five are independent, since the last equals
+1 −maxl ul.
+On identical group-wise folds these outperform the two spectral metrics in every scenario, by 0.115 to
+0.151 macro F1, and the loading-only model exceeds every group-wise configuration reported elsewhere
+in this paper (Table 9). Adding the spectral metrics on top changes macro F1 by −0.034, +0.023, +0.010
+and +0.004, so their contribution is inconsistent and small.
+At matched dimensionality the ordering reverses: two loading features, maximum and mean, reach
+0.536, 0.670, 0.705 and 0.764 against 0.627, 0.714, 0.740 and 0.794 for the spectral pair. The six-feature
+advantage therefore rests on the three distributional features (standard deviation, ninetieth percentile
+and count above 0.80) which retain the upper tail of the loading vector.
+Table 9 is computed on group-wise folds only.
+For the N −2 scenarios the line-disjoint partition
+of Table 8 lowered macro F1 well below its group-wise value, so these figures are subject to the same
+inflation and the margin between the two feature groups is not established under the stricter partition.
+Extending the comparison is not feasible: each line-disjoint test fold contains only 28–36 of the 820 pairs
+per operating scenario, too few to power a four-way feature comparison.
+This is partly structural. Both groups derive from the same power-flow solution, but the spectral
+metrics compress the active-power loading vector into two eigenvalue statistics that respond only weakly
+34
+
+
+to its upper tail, whereas the cascade label is generated by thresholding precisely that tail. We do not
+claim this isolates the cause, since ul also carries reactive power that the spectral features never see;
+recomputing the baseline from active power alone would separate the two, and Section 6 notes it as the
+natural next step. Two qualifications remain: the maximum loading partly reads the label rule, since
+whether it exceeds 1.25 decides whether any line trips at the first stage; and the weighted adjacency
+matrix cannot be built without the per-line flows, so the spectral metrics are not the cheaper option,
+only the more compressed one. We therefore report the graph-spectral approach as predictive but not
+competitive as a standalone representation. The validation analysis of Section 5.2 remains the study’s
+most consequential methodological finding, as stated in Section 1.2.
+Table 7: Feature ablation, macro F1, both protocols. Untuned Random Forest, so not comparable with Table 3.
+Feature set
+Stratified CV
+Group CV
+N1-L N2-L N1-W N2-W N1-L N2-L N1-W N2-W
+Spectral only (2F)
+0.738
+0.741
+0.752
+0.794
+0.627
+0.714
+0.740
+0.794
+Centrality only (3F)
+0.580
+0.537
+0.518
+0.542
+0.497
+0.525
+0.513
+0.540
+Top-3 (3F)
+0.804
+0.786
+0.761
+0.816
+0.632
+0.721
+0.774
+0.813
+Top-4 (4F)
+0.814
+0.806
+0.762
+0.817
+0.592
+0.724
+0.769
+0.811
+All (5F)
+0.815 0.806
+0.762
+0.813
+0.582
+0.724
+0.763
+0.810
+Mean over 25 outer folds.
+Under grouping the three-feature set equals or exceeds the four-feature set in three of four
+scenarios. Best per column in bold.
+Table 8: Line-disjoint cross-validation, N−2 scenarios: a pair is tested only if both its lines are held out (Macro F1, Random
+Forest, four features)
+Scenario
+Stratified
+Group
+Line-disjoint
+Folds
+Train n
+Test n
+Lines held
+N −2 Load
+0.806
+0.709
+0.546 [0.513, 0.580]
+25
+17,662
+1,009
+8/9
+N −2 Wind
+0.814
+0.816
+0.633 [0.607, 0.658]
+25
+2,154
+123
+8/9
+Sizes are means over 25 folds. Eight held-out lines admit only
+ 8
+2
+
+= 28 of 820 pairs, hence the small test folds. The intervals
+describe fold-to-fold variation, not independent-sample intervals.
+Table 9: Loading baseline against the spectral metrics, identical group-wise folds (untuned Random Forest). Macro F1;
+feature sets in Section 5.3.
+Feature set
+N −1 Load
+N −2 Load
+N −1 Wind
+N −2 Wind
+Spectral only (2F)
+0.627
+0.714
+0.740
+0.794
+Loading only (2F)
+0.536
+0.670
+0.705
+0.764
+Loading 2F + spectral (4F)
+0.652
+0.830
+0.772
+0.870
+Loading only (6F)
+0.742
+0.865
+0.890
+0.934
+Loading 6F + spectral (8F)
+0.708
+0.888
+0.900
+0.938
+35
+
+
+Table 10: Baselines and reference classifiers, stratified folds, macro F1 / AUC-ROC. Threshold rules use one fold-fitted
+cut-point; dummies use the true prevalences.
+Classifier
+N −1 Load
+N −2 Load
+N −1 Wind
+N −2 Wind
+Majority class
+0.392 / 0.500
+0.375 / 0.500
+0.449 / 0.500
+0.444 / 0.500
+Stratified random
+0.493 / 0.501
+0.496 / 0.502
+0.500 / 0.492
+0.500 / 0.502
+Single threshold on SpecR_Post
+0.521 / 0.555
+0.655 / 0.679
+0.640 / 0.602
+0.632 / 0.624
+Single threshold on NatC_Post
+0.557 / 0.540
+0.597 / 0.595
+0.706 / 0.591
+0.653 / 0.630
+Best single threshold, any feature
+0.612 / 0.611
+0.655 / 0.679
+0.706 / 0.591
+0.653 / 0.630
+Logistic regression
+0.655 / 0.747
+0.674 / 0.752
+0.556 / 0.632
+0.534 / 0.651
+k-NN (k = 15)
+0.789 / 0.885
+0.791 / 0.882
+0.677 / 0.795
+0.750 / 0.891
+Random Forest (untuned)
+0.814 / 0.903 0.806 / 0.897 0.762 / 0.834 0.817 / 0.920
+Computational cost is dominated by the nested hyperparameter search: mean training time per outer
+fold ranges from 0.6 s (XGBoost, N −1 wind) to 293 s (Gradient Boosting, N −2 load) on 13th Gen
+Intel(R) Core(TM) i9-13900K, while inference costs between 0.0008 and 0.85 ms per event, so screening
+all 820 N−2 contingencies takes under one second for every model considered. These are offline costs on
+a 30-bus system and do not establish real-time deployability on a transmission-scale network.
+6. Limitations and scope
+The evidence presented here is bounded in several respects, which we state explicitly so that the
+conclusions are not read more broadly than the study supports.
+Validation and transferability. All results are obtained on the MATPOWER case30 test system with 41
+lines, and neither the performance figures nor the feature ranking should be assumed to transfer without
+re-validation: the leading feature already changes with the uncertainty source within this single network.
+The same applies to the classification boundary, which is a property of this cascade-size distribution
+rather than a constant. The timings of Section 5.3 are offline costs on a 41-line system, and no end-to-
+end latency figure covering state estimation, topology processing and feature extraction is available, so
+real-time deployability is not demonstrated.
+Simulation model and severity metric. Cascades are generated exclusively by the fast-timescale op-
+erational layer of OPA. The slow engineering timescale of load growth and network reinforcement is not
+simulated, and dynamic stability, protection behaviour, hidden relay failures, operator intervention and
+transient phenomena are not represented. Cascade size captures neither shed load, islanding nor distur-
+bance duration, and is zero for an outage that fragments the network immediately, so the framework
+36
+
+
+discriminates self-arresting from propagating overload cascades rather than predicting total collapse. Ex-
+tending it would need a severity label based on shed load or islanding and a cascade model solvable
+under fragmentation, which we regard as the most useful direction for further work. The non-convergent
+events of Section 3.4 are excluded structurally rather than at random, so the results are silent about
+those contingencies.
+Sample dependence. The nominal counts of Table 1 overstate the independent information available,
+for three reasons: the point estimate method yields a designed quadrature rather than random draws;
+each contingency is repeated once per operating scenario; and the 820 N −2 events are combinatorial
+pairings of the same 41 lines. Group-wise validation (Table 5) quantifies the second and line-disjoint
+validation (Table 8) the third; the first is quantified nowhere, so no interval in this paper may be read
+as a sampling interval over the load and wind distributions. The stratified figures should accordingly be
+read as optimistic, and the N −1 wind results, resting on 190 usable events, carry intervals too wide to
+separate any model from any other.
+Data handling and uncertainty representation. For the reasons set out in Section 3.4, random over-
+sampling would be preferable to SMOTE in the two wind scenarios and wherever a discrete feature such
+as maximum degree is present; SMOTE is retained here for consistency across all reported results. The
+uncertainty model assumes a piecewise-linear turbine power curve, statistically independent wind sites, a
+fixed penetration level and a fixed load coefficient of variation, and omits spatial and temporal correlation
+between wind farms, forecast error and varying penetration.
+Interpretation and omitted baselines.
+SHAP attributions describe how the trained classifiers use
+their inputs; they are not evidence of a causal mechanism, and the power-flow interpretation in Section
+3.5 remains a hypothesis consistent with the attributions rather than a demonstrated result.
+Three
+comparisons remain absent: a graph-neural-network baseline, not meaningfully trainable on the 190
+usable samples of the N −1 wind dataset, and the active-power loading baseline of Section 5.3, which
+would separate the contribution of reactive power from that of the loading tail. The third is the loading-
+versus-spectral comparison of Table 9 under the line-disjoint partition: it is reported on group-wise folds
+only, and the 28–36 pairs per operating scenario in each line-disjoint test fold are too few to support it
+under the stricter split, as noted in Section 5.3.
+37
+
+
+7. Conclusion
+This article presents an ML-based framework for predicting cascade size in wind-integrated power
+systems using graph-theoretic features derived from post-contingency network topologies. By incorporat-
+ing both load and wind uncertainties under N −1 and N −2 contingency conditions, the study evaluates
+cascading failure behaviour across four contingency and uncertainty scenarios. The results show that
+the spectral features carry more predictive information than the centrality metrics and the non-learning
+baselines of Table 10. They carry less than the six line-loading statistics of Table 9. They enable useful
+prediction of cascade size on the 30-bus system studied (macro F1 of 0.78–0.82 under repeated stratified
+validation); under group-wise validation the two load scenarios fall to 0.61 and 0.72 while the wind sce-
+narios do not fall (0.84 and 0.82), and the N −2 cases fall further, to 0.55 and 0.63, under a line-disjoint
+partition. The grouped and line-disjoint figures are the ones that bear on generalisation; the N−2 results
+in particular rest on 677 usable pairs drawn from only 41 distinct lines, and should not be read as more
+precise than the N −1 results despite their narrower nominal intervals. The gap between stratified and
+stricter validation is the study’s most consequential methodological finding. Spectral radius and natural
+connectivity dominate cascade predictions across N−1 and N−2 scenarios, with spectral radius ranking
+first under load uncertainty and natural connectivity first under wind uncertainty, where lower spectral
+radius tends to be associated by the model with larger cascades. All six learners are tree ensembles.
+Under group-wise validation, no pairwise difference between them is significant in the two load scenarios.
+The proposed methodology offers an interpretable screening tool for ranking contingencies by likely cas-
+cade severity. It is not, however, a cheaper one than the line-loading statistics of Section 5.3, which are
+computed from the same power-flow solution and outperform the spectral pair on group-wise folds. Its
+conclusions are established for the MATPOWER case30 benchmark under simulated contingencies, and
+extending them to operational use would require validation on larger networks and evidence on end-to-end
+latency and deployment.
+Data availability
+The simulated dataset and the code used in this study are shared on GitHub.
+38
+
+
+References
+[1] G. Andersson, P. Donalek, R. Farmer, N. Hatziargyriou, I. Kamwa, P. Kundur, N. Martins,
+J. Paserba, P. Pourbeik, J. Sanchez-Gasca, R. Schulz, A. Stankovic, C. Taylor, and V. Vittal,
+“Causes of the 2003 major grid blackouts in north america and europe, and recommended means
+to improve system dynamic performance,” IEEE Transactions on Power Systems, vol. 20, no. 4,
+pp. 1922–1928, 2005.
+[2] Enquiry Committee, “The enquiry committee on grid disturbance in northern region on 30th july
+2012 and in northern, eastern and north-eastern region on 31st july 2012.” http://www.cercind.
+gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf, 2012.
+New Delhi, India, Aug. 16,
+2012.
+[3] B. Gjorgiev, J. B. Garrison, X. Han, F. Landis, R. van Nieuwkoop, E. Raycheva, M. Schwarz, X. Yan,
+T. Demiray, G. Hug, G. Sansavini, and C. Schaffner, “Nexus-e: A platform of interfaced high-
+resolution models for energy-economic assessments of future electricity systems,” Applied Energy,
+vol. 307, p. 118193, 2022.
+[4] S. Xu, H. Tu, and Y. Xia, “Resilience enhancement of renewable cyber–physical power system against
+malware attacks,” Reliability Engineering & System Safety, vol. 229, p. 108830, 2023.
+[5] A. Sturaro, S. Silvestri, M. Conti, and S. K. Das, “A realistic model for failure propagation in
+interdependent cyber-physical systems,” IEEE Transactions on Network Science and Engineering,
+vol. 7, no. 2, pp. 817–831, 2020.
+[6] R. A. Shuvro, P. Das, M. M. Hayat, and M. Talukder, “Predicting cascading failures in power grids
+using machine learning algorithms,” in 2019 North American Power Symposium (NAPS), pp. 1–6,
+2019.
+[7] B. A. Carreras, V. E. Lynch, I. Dobson, and D. E. Newman, “Critical points and transitions in
+an electric power transmission model for cascading failure blackouts,” Chaos: An Interdisciplinary
+Journal of Nonlinear Science, vol. 12, no. 4, pp. 985–994, 2002.
+[8] E. Aliyan, M. Aghamohammadi, M. Kia, A. Heidari, M. Shafie-khah, and J. P. Catalão, “Decision
+tree analysis to identify harmful contingencies and estimate blackout indices for predicting system
+vulnerability,” Electric Power Systems Research, vol. 178, p. 106036, 2020.
+[9] Y. Zhu, X. Liu, B. Chen, D. Sun, D. Liu, and Y. Zhou, “Identification method of cascading failure in
+high-proportion renewable energy systems based on deep learning,” Energy Reports, vol. 8, pp. 117–
+122, 2022. 2021 6th International Conference on Clean Energy and Power Generation Technology.
+[10] U. Nakarmi and M. Rahnamay-Naeini, “A markov chain approach for cascade size analysis in power
+grids based on community structures in interaction graphs,” in 2020 International Conference on
+Probabilistic Methods Applied to Power Systems (PMAPS), pp. 1–6, 2020.
+[11] X. Wu, D. Wu, and E. Modiano, “Predicting failure cascades in large scale power systems via the
+influence model framework,” IEEE Transactions on Power Systems, vol. 36, no. 5, pp. 4778–4790,
+2021.
+[12] J. Qi, “Utility outage data driven interaction networks for cascading failure analysis and mitigation,”
+IEEE Transactions on Power Systems, vol. 36, no. 2, pp. 1409–1418, 2021.
+39
+
+
+[13] N. M. Sami and M. Naeini, “Machine learning-based cascade size prediction analysis in power sys-
+tems,” in 2023 North American Power Symposium (NAPS), pp. 1–6, 2023.
+[14] S. R. Pani, P. K. Bera, and R. K. Samal, “Predicting cascading failures in power systems using
+machine learning,” in 2024 IEEE 11th Power India International Conference (PIICON), pp. 1–5,
+2024.
+[15] K. Bhaila and X. Wu, “Cascading failure prediction in power grid using node and edge attributed
+graph neural networks,” in 2024 IEEE Green Technologies Conference (GreenTech), pp. 155–156,
+2024.
+[16] D. P. Nedic, I. Dobson, D. S. Kirschen, B. A. Carreras, and V. E. Lynch, “Criticality in a cascading
+failure blackout model,” International Journal of Electrical Power & Energy Systems, vol. 28, no. 9,
+pp. 627–633, 2006. Selection of Papers from 15th Power Systems Computation Conference, 2005.
+[17] B. Gjorgiev et al., “Cascades platform.” https://ethz.ch/content/dam/ethz/special-interest/
+mavt/energy-technology/rre-dam/documents/Research/Cascades%20Platform.pdf, 2019. Ac-
+cessed: July 23, 2025.
+[18] B. Gjorgiev and G. Sansavini, “Identifying and assessing power system vulnerabilities to transmission
+asset outages via cascading failure analysis,” Reliability Engineering & System Safety, vol. 217,
+p. 108085, 2022.
+[19] B. Gjorgiev, A. E. David, and G. Sansavini, “Cascade-risk-informed transmission expansion planning
+of ac electric power systems,” Electric Power Systems Research, vol. 204, p. 107685, 2022.
+[20] M. Abedi, M. R. Aghamohammadi, and M. T. Ameli, “Svm based intelligent predictor for identifying
+critical lines with potential for cascading failures using pre-outage operating data,” International
+Journal of Electrical Power & Energy Systems, vol. 136, p. 107608, 2022.
+[21] Y. Liu, N. Zhang, D. Wu, A. Botterud, R. Yao, and C. Kang, “Searching for critical power system
+cascading failures with graph convolutional network,” IEEE Transactions on Control of Network
+Systems, vol. 8, no. 3, pp. 1304–1313, 2021.
+[22] B. Li, W. Hu, C. Yuan, X. Wang, Y. Li, and Y. Wu, “Cascading failure prediction and recovery
+in large-scale critical infrastructure networks: A survey,” Information and Software Technology,
+vol. 182, p. 107705, 2025.
+[23] N. Nakhaei, M. Ebrahimi, and A. Hosseini, “A solution technique to cascading link failure prediction,”
+Knowledge-Based Systems, vol. 258, p. 109920, 2022.
+[24] K. Yang, F. Xue, T. Huang, S. Lu, L. Jiang, and X. Xu, “Lightweight model for power grid cascading
+failures risk evaluation based on graph physics-informed attention network,” Expert Systems with
+Applications, vol. 291, p. 128468, 2025.
+[25] P. Rezaei, P. Hines, and M. Eppstein, “Estimating cascading failure risk with random chemistry,” in
+2015 IEEE Power & Energy Society General Meeting, pp. 1–1, 2015.
+[26] S. Gupta, R. Kambli, S. Wagh, and F. Kazi, “Support-vector-machine-based proactive cascade pre-
+diction in smart grid using probabilistic framework,” IEEE Transactions on Industrial Electronics,
+vol. 62, no. 4, pp. 2478–2486, 2015.
+40
+
+
+[27] M. Cavus, J. Jiang, A. Allahham, and H. Sun, “A physics-informed machine learning framework for
+climate-aware digital twins in decentralised energy systems,” Applied Energy, vol. 416, p. 128013,
+2026.
+[28] M. Cavus, J. Jiang, A. Allahham, and H. Sun, “Learning-enhanced stochastic model predictive
+control with trustworthy forecasting for resilient multi-energy microgrid operation,” Applied Energy,
+vol. 422, p. 128321, 2026.
+[29] J. C. Cepeda, J. L. Rueda, G. D. Colomé, and I. Erlich, “Data-mining-based approach for predicting
+the power system post-contingency dynamic vulnerability status,” International Transactions on
+Electrical Energy Systems, vol. 25, no. 10, pp. 2515–2546, 2015.
+[30] M. R. Salimian and M. R. Aghamohammadi, “A three stages decision tree-based intelligent blackout
+predictor for power systems using brittleness indices,” IEEE Transactions on Smart Grid, vol. 9,
+no. 5, pp. 5123–5131, 2018.
+[31] R. Pi, Y. Cai, Y. Li, and Y. Cao, “Machine learning based on bayes networks to predict the cascading
+failure propagation,” IEEE Access, vol. 6, pp. 44815–44823, 2018.
+[32] Y. Li, Y. Cai, Y. Cao, and Z. Li, “Boundary identification and mitigation of cascading failures based
+on power flow transfer correlation,” International Journal of Electrical Power & Energy Systems,
+vol. 170, p. 110964, 2025.
+[33] G. A. Nakas and P. N. Papadopoulos, “Online identification of cascading event sequences in power
+systems using deep learning,” International Journal of Electrical Power & Energy Systems, vol. 169,
+p. 110717, 2025.
+[34] T. Ahmad and P. N. Papadopoulos, “Prediction of cascading failures and simultaneous learning of
+functional connectivity in power system,” in 2022 IEEE PES Innovative Smart Grid Technologies
+Conference Europe (ISGT-Europe), pp. 1–5, 2022.
+[35] D. Zhu, W. Cheng, J. Duan, H. Wang, and J. Bai, “Identifying and assessing risk of cascading failure
+sequence in ac/dc hybrid power grid based on non-cooperative game theory,” Reliability Engineering
+& System Safety, vol. 237, p. 109359, 2023.
+[36] S. R. Pani and R. K. Samal, “Evaluation of power grid vulnerability indices accounting for wind
+power uncertainty,” Sustainable Energy, Grids and Networks, vol. 38, p. 101354, 2024.
+[37] H. Hong, “An efficient point estimate method for probabilistic analysis,” Reliability Engineering &
+System Safety, vol. 59, no. 3, pp. 261–267, 1998.
+[38] J. M. Morales and J. Perez-Ruiz, “Point estimate schemes to solve the probabilistic power flow,”
+IEEE Transactions on Power Systems, vol. 22, no. 4, pp. 1594–1601, 2007.
+[39] P. K. Bera and S. R. Pani, “Recurrence plot and change quantile-based deep supervised and semi-
+supervised protection for transmission lines connected to photovoltaic plants,” Engineering Applica-
+tions of Artificial Intelligence, vol. 163, p. 113034, 2026.
+[40] S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model predictions,” in Advances
+in Neural Information Processing Systems (NeurIPS), pp. 4768–4777, 2017.
+41
+
+
+[41] L. Breiman, “Random forests,” Machine learning, vol. 45, no. 1, pp. 5–32, 2001.
+[42] Y. Freund and R. E. Schapire, “A decision-theoretic generalization of on-line learning and an appli-
+cation to boosting,” Journal of computer and system sciences, vol. 55, no. 1, pp. 119–139, 1997.
+[43] J. H. Friedman, “Greedy function approximation: a gradient boosting machine,” Annals of statistics,
+pp. 1189–1232, 2001.
+[44] T. Chen and C. Guestrin, “Xgboost: A scalable tree boosting system,” in Proceedings of the 22nd
+ACM SIGKDD, pp. 785–794, 2016.
+[45] G. Ke et al., “Lightgbm: A highly efficient gradient boosting decision tree,” in Advances in neural
+information processing systems, pp. 3149–3157, 2017.
+[46] L. Prokhorenkova et al., “Catboost: unbiased boosting with categorical features,” NeurIPS, pp. 6639–
+6649, 2018.
+42

@@ -1,0 +1,4286 @@
+A mean-field model of default contagion:
+common jumps from independent shocks
+Rama Cont and Archi De
+Mathematical Institute, University of Oxford
+2026
+Abstract
+We study a particle system with mean-field interactions and heavy tailed noise, representing a
+model of firm growth with default contagion. Dynamics are driven by common and independent
+shocks, the latter having a finite fourth moment and regularly varying lower tail. Firms default
+when their value reaches zero; each default induces a multiplicative loss on all surviving firms.
+In the limit of large number of firms and small time step, we show that the behaviour of the
+system is governed by a single rare-event rate.
+If this rate vanishes, defaults disappear in
+the limit; if it diverges, systemic collapse occurs. In the critical regime, the joint empirical
+distribution of firm values and exposures converges to the solution of a mean-field stochastic
+partial differential equation, driven by a Brownian motion and a simple counting process. The
+jumps, common to all firms, arise from extreme values of the independent shocks; their intensity
+is an explicit functional of the distribution of firm values. We prove uniqueness in law for the
+limit equation, give a conditional McKean–Vlasov representation, and present examples with
+self-exciting defaults and with a stationary regime.
+Keywords: interacting particle system; functional limit theorems; point processes; heavy tails; ex-
+treme value theory; McKean-Vlasov equations; common noise; stochastic partial differential equa-
+tion; stochastic jump intensity; self-exciting point processes; stochastic evolution equation with
+jumps.
+1
+arXiv:2612.07323v1  [math.PR]  4 Dec 2026
+
+
+Contents
+1
+Introduction
+3
+1.1
+Relation to previous work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+1.2
+Outline
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2
+A stochastic growth model with mean-field interaction and heavy-tailed noise
+7
+3
+Scaling limit
+8
+3.1
+Notations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+3.2
+Assumptions
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+3.3
+Double Limits and Role of the Scaling Relation . . . . . . . . . . . . . . . . . . . . .
+11
+3.4
+Asymptotic behaviour: stochastic PDE limits . . . . . . . . . . . . . . . . . . . . . .
+12
+3.5
+Connection to extreme value theory
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+4
+Proof of Theorem 3.2
+20
+5
+Uniqueness of the SPDE solution
+26
+5.1
+Weak measure-valued solutions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+28
+5.2
+Uniqueness theorem
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+30
+5.3
+Conditional McKean–Vlasov representation . . . . . . . . . . . . . . . . . . . . . . .
+34
+5.4
+Application to Theorem 3.2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+39
+6
+Examples
+40
+6.1
+Self-exciting defaults and collective fragility . . . . . . . . . . . . . . . . . . . . . . .
+40
+6.2
+An exactly reducible nonlinear growth model
+. . . . . . . . . . . . . . . . . . . . . .
+41
+6.3
+Heterogeneous exposures, mean-reversion and stationary solutions
+. . . . . . . . . .
+43
+A Technical proofs
+49
+B Tightness for Scaling Limit
+51
+C Identification of the limit
+54
+C.1
+Proof of Lemma 4.3
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+54
+C.2
+Proof of Proposition 4.2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+55
+2
+
+
+1
+Introduction
+In many large systems with interacting components, idiosyncratic fluctuations are typically av-
+eraged out at the aggregate level, leading to a deterministic evolution in the absence of common
+noise. Yet interactions between agents may amplify micro-level fluctuations and generate aggregate
+shocks that persist in large populations. An important example is default contagion in financial
+systems, where the failure of a single institution may result in a aggregate losses across the sys-
+tem. This raises a natural question: under what conditions can large idiosyncratic shocks generate
+aggregate-level discontinuities in the dynamics of a large population, without an exogenous source
+of common jump risk?
+We investigate this question in a stochastic model of firm growth with mean-field interactions
+through default contagion. We study how idiosyncratic tail events generate aggregate jump risk
+in a large population of firms linked by default contagion. Firm values evolve in discrete time
+under common and idiosyncratic shocks, with growth rates and volatilities that may depend on
+the empirical distribution of firm values. Firms default when their updated value becomes non-
+positive and are immediately replaced, maintaining a constant population size. Defaults induce
+proportional losses across the population at the following update. The exposure of firm i to the
+number of defaults is described by a random function fi. The single-default exposures αi = fi(1)
+are independent and identically distributed with law G, satisfy 0 < αi ≤1 −ϵ for some ϵ > 0, and
+remain attached to their firm labels after replacement. The idiosyncratic shocks have finite fourth
+moments and a regularly varying lower tail with exponent a > 4.
+We consider a scaling limit in which the number of firms N increases and the time step ∆N
+decreases. The asymptotic behaviour of the system is governed by the aggregate rare-event rate
+κN := N
+∆N
+P(ϵi,N
+k
+≤−∆−1/2
+N
+).
+In Theorem 3.2 we identify three scaling regimes:
+• No defaults: If κN →0, defaults vanish asymptotically on fixed time horizons and the
+distribution of firm values is the solution of a stochastic PDE driven by Brownian motion.
+• Systemic collapse: If κN →∞, the number of defaults diverges in probability, the empirical
+distribution µN
+t of firm values concentrates at zero.
+• Critical regime: when κN →κ ∈(0, ∞), the joint empirical distribution ΓN
+t of firm values and
+exposures converges to the solution of a stochastic PDE driven by a Brownian motion and a
+counting process with stochastic intensity, corresponding to defaults. For a Pareto lower tail
+P(ϵ ≤−z) ∼A z−a, this corresponds to ∆N ∼c0N−2/(a−2), giving κ = Ac(a−2)/2
+0
+.
+In the critical regime, the limiting state is the joint distribution Γt of firm values and exposures,
+whose first marginal is the distribution µt of firm values. This joint distribution solves a measure-
+valued stochastic evolution equation driven by common Brownian noise and a simple counting
+3
+
+
+process J. The default intensity is
+λt = κ
+Z
+σ1(x, µt−)a µt−(dx),
+κ = lim
+N→∞κN,
+where σ1 is the idiosyncratic volatility. At a jump time of J, the joint distribution is updated as
+Γt = T#Γt−,
+T (x, u) = ((1 −u)x, u).
+Although each firm carries weight 1/N in the empirical distribution, a single default triggers propor-
+tional losses across the population whose magnitudes do not vanish as N increases. Under critical
+scaling, the aggregate rate of defaults remains finite. Ordinary fluctuations of the idiosyncratic
+shocks produce the diffusive dynamics, while their extremes survive through the default counting
+process: aggregate jumps arise although the shocks have finite fourth moments and there is no
+exogenous common jump. After a default, firm values and exposures generally become dependent,
+so the distribution µt of firm values alone does not determine the next jump.
+The convergence argument in the proof of Theorem 3.2 combines tightness with identification
+of the limit. Under additional assumptions on the effective drift and diffusion coefficients, Theorem
+5.5 establishes uniqueness in law in the class of weak measure-valued solutions, yielding convergence
+of the full sequence in the critical and vanishing-default regimes. Regular variation of the lower
+tail plays a crucial role: it ensures that contagion does not alter the asymptotic order of default
+probabilities, in contrast to the case of Gaussian shocks (Remark 3.6).
+We also provide a conditional McKean–Vlasov representation of the limit (Proposition 5.6).
+When the growth rate and the idiosyncratic volatility are bounded and Lipschitz in the firm value
+and in the distribution of firm values, with the volatility bounded away from zero, every weak
+solution whose initial joint distribution is deterministic and belongs to the Wasserstein space P3(E)
+is the conditional law, given the common noise, of a representative firm carrying a fixed exposure
+mark. The limiting equation is generally nonlinear, since both the firm dynamics and the default
+intensity may depend on that distribution.
+Explicit solutions are available in selected cases.
+The examples in Section 6 illustrate self-
+exciting defaults, an exact separation of the population mean and relative firm values in a nonlinear
+growth model, and the existence of a stationary regime with heterogeneous default exposures.
+1.1
+Relation to previous work
+Emergence of common noise in mean-field systems
+Simultaneous jumps in interacting
+particle systems are studied by Andreis, Dai Pra and Fischer [ADF18], who establish well-posedness
+of the McKean–Vlasov limit and propagation of chaos. In their scaling, collateral jumps of size
+1/N contribute an averaged drift in the limit. Erny, L¨ocherbach and Loukianova [ELL21, ELL22]
+show how centered simultaneous jumps at the microscopic level generate common Brownian noise
+or common martingale measures in the mean-field limit, leading to conditional propagation of
+4
+
+
+chaos. L¨ocherbach, Loukianova and Marini [LLM25a, LLM25b] obtain common stable noise by
+aggregating scaled heavy-tailed collateral jumps. Conditional McKean–Vlasov equations driven by
+common Poissonian noise, with distribution-dependent intensity kernels, are studied by Hern´andez-
+Hern´andez and Ricalde-Guerrero [HHRG25], who establish conditional propagation of chaos for
+particle systems with common noise.
+In contrast, in our model the common counting process is not specified at the microscopic level
+but emerges from extreme values of idiosyncratic shocks under a critical joint scaling of population
+size and interaction frequency. Ordinary idiosyncratic fluctuations generate diffusive dynamics,
+while rare threshold exceedances induce common jumps of nonvanishing magnitude. Unlike mod-
+els in which common stable noise arises through the aggregation of infinite-variance shocks, this
+mechanism operates with input noise having finite fourth moments. The intensity of the resulting
+finite-activity counting process is determined by the tail behavior of the microscopic noise and
+the distribution of particle states. Faggionato, Jara and Landim [FJL09] provide a further exam-
+ple in which microscopic heavy-tailed randomness can survive at the macroscopic scale, through
+random hydrodynamic limits for exclusion processes with heavy-tailed inverse conductances. In
+our setting, the heavy tail enters through threshold exceedances, while the contagion interaction
+determines their aggregate impact.
+Contagion through threshold crossings
+The interaction mechanism in our model is close
+to that of Delarue, Inglis, Rubenthaler and Tanr´e [DIRT15a, DIRT15b], where interactions are
+mediated through counts of threshold crossings. The scaling and limiting dynamics are different:
+their interactions involve population-normalized firing counts, whereas our critical scaling retains
+an unnormalized aggregate default point process, with each event producing a nonvanishing mul-
+tiplicative loss.
+Its stochastic intensity arises from extreme idiosyncratic shocks rather than a
+diffusion-generated boundary flux. The model of [DIRT15b] inspired a range of models of default
+contagion based on absorbed diffusions interacting through threshold hitting times [HL17], with
+common noise and endogenous contagion [HS19, HLS19, NS19, LS21, HPR+25], which can gen-
+erate macroscopic default cascades and discontinuities in the limiting loss process. In the present
+model, aggregate jumps are triggered by tail events of independent noise terms, with a propor-
+tional contagion loss whose size is fixed for each firm and may differ across firms. In particular,
+whereas discontinuities in the loss process of threshold models correspond to a non-zero fraction of
+firms defaulting over a vanishing time interval, our model generates systemic jumps from isolated
+defaults. This distinction is economically relevant: substantial losses across financial institutions
+need not be accompanied by mass defaults.
+Default clustering and credit contagion
+Our model provides a bridge between structural
+models of default risk, where default events are modeled as level crossing times [BC76, Mer74]
+and intensity-based models, which specify default intensities exogenously [DS12]. In our setting,
+defaults are modeled at the firm level as threshold-crossing events, while the aggregate default
+5
+
+
+intensity emerges endogenously in the scaling limit from the tail behavior of firm-level shocks.
+Our analysis thus provides a link between bottom-up and top-down models of portfolio credit risk
+[Gie08].
+The construction in Section 6 provides a micro-foundation for self-exciting models of aggregate
+defaults, which have been the focus of many studies in the credit risk literature [EGG10, CMZ12].
+The self-exciting feature arises when contagion affects the distribution of firm values in a way that
+increases volatility of shocks.
+Empirical evidence motivates accounting for unobserved heterogeneity and dependence in de-
+fault risk. Das, Duffie, Kapadia and Saita [DDKS07] find default clustering beyond that explained
+by their fitted observable-factor model, rejecting the joint hypothesis of correctly specified inten-
+sities and doubly stochastic defaults. Duffie, Eckner, Horel and Saita [DEHS09] model residual
+dependence through a common latent frailty process, together with firm-specific latent heterogene-
+ity. The heterogeneous exposures αi represent persistent differences in susceptibility to contagion.
+When unobserved, they are analogous to latent firm characteristics, acting through contagion losses
+and the subsequent firm-value dynamics. This mechanism complements frailty-based explanations
+of clustering: defaults reduce surviving firms’ values and can thereby increase subsequent default
+intensities.
+Earlier models of credit contagion include those of Giesecke and Weber [GW04, GW06], based
+on local interactions on a lattice, a geometry which is difficult to justify for economic linkages, and
+the mean-field models of Dai Pra, Runggaldier, Sartori and Tolotti [DRST09] and Dai Pra and
+Tolotti [DT09], who establish large-population limits, large deviations and fluctuation results for
+empirical quantities and portfolio losses in intensity-based models of financial distress, the latter
+with heterogeneous firm characteristics. Giesecke, Spiliopoulos, Sowers and Sirignano [GSSS15]
+derive a measure-valued large-portfolio limit whose density satisfies a nonlinear SPDE.
+SPDEs with jumps and conditional McKean-Vlasov representation
+The limiting behav-
+ior of the system is described in terms of a mean-field stochastic PDE with jumps. Properties of
+such equations have been studied by Dumitrescu, Øksendal and Sulem [DØS18]. In the absence of
+jumps, the limit is a stochastic nonlinear Fokker–Planck equation with common noise; such equa-
+tions have been studied by Coghi and Gess [CG19]. The tightness and identification strategy follows
+the general scaling limit methodology for interacting particle systems [KL13]. The conditional-law
+description in Section 5 uses techniques developed in the study of mean-field systems with common
+noise [CDL16] and the superposition theorem of Lacker, Shkolnikov and Zhang [LSZ23]. We prove
+uniqueness through coupling estimates for representative processes. A compatible Poisson repre-
+sentation and Kurtz’s weak and strong solution theory [Kur14] then yield uniqueness in law in the
+full class of weak measure-valued solutions.
+6
+
+
+1.2
+Outline
+Section 2 describes the model and the scaling regime we are interested in. Section 3 states the
+assumptions, classifies the scaling regimes and identifies the limiting equation. Section 4 gives the
+proof of Theorem 3.2, with technical estimates and limit-identification arguments in Appendices A–
+C. Section 5 establishes uniqueness and the conditional McKean–Vlasov representation, completing
+the full-sequence convergence argument.
+Section
+6 presents examples with stochastic default
+intensity, self-exciting defaults, nonlinear firm growth, and a stationary regime.
+2
+A stochastic growth model with mean-field interaction and heavy-
+tailed noise
+Consider N firms labeled i = 1, . . . , N evolving over a time grid tk = k∆N, k = 0, 1, ... The net value
+(equity) of each firm i is represented by a positive process (Xi,N
+k
+, k ∈N). The system progresses
+through the time steps k = 0, 1, . . . , as follows.
+Ri,N
+k
+:= 1 + b
+
+Xi,N
+k
+, µN
+k∆N
+
+∆N + σ0
+p
+∆N ϵ0,N
+k
++ σ1
+
+Xi,N
+k
+, µN
+k∆N
+ p
+∆N ϵi,N
+k
+−fi
+ DN
+k
+
+and
+Xi,N
+k+1 =
+(
+Xi,N
+k
+Ri,N
+k
+,
+Xi,N
+k
+Ri,N
+k
+> 0
+ηi,N
+k+1,
+otherwise
+(1)
+where
+• µN
+t := 1
+N
+PN
+i=1 δXi,N
+k
+for k∆N ≤t < (k + 1)∆N denotes the empirical distribution at t;
+• b (x, µ) represents the growth rate of the firm, which can depend on the firm’s net worth x and
+the distribution µ of firm values; in accordance with empirical observations on firm growth
+[FS82, Fer02] we will consider examples where x 7→b(x, µ) is non-increasing in Sec. 6.
+• DN
+k
+= PN
+i=1 1{Xi,N
+k−1Ri,N
+k−1≤0} = PN
+i=1 1{Ri,N
+k−1≤0} represents the number of defaults ( firm re-
+placements ) at the time step k ≥1 with DN
+0 ≡0.
+• fi : N ∪{0} →[0, ∞) represents the exposure of the return of firm i to defaults of other firms
+in the system. We will allow this quantity to be heterogeneous by modeling fi as independent
+random functions (see Assumption 4 below).
+• (ϵi,N
+k
+, i = 1, . . . , N, N ≥1, k ≥1) is a family of independent identically distributed (IID)
+random variables representing the idiosyncratic component of the return of the ith firm in
+the absence of exits.
+7
+
+
+• (ϵ0,N
+k
+, N ≥1, k ≥1) is an IID family of random variables representing the common component
+of return for all firms in the system.
+• σ0 ≥0 represents the volatility (standard deviation) of common shocks;
+• σ1 : R×P3(R) 7→[0, ∞) represents the volatility of idiosyncratic (firm-specific) shocks, which
+is a function of the firm’s net worth and the present firm value distribution;
+• When a firm defaults, it is replaced by another firm with state ηi,N
+k
+, where (ηi,N
+k
+, i = 1, . . . , N, N ≥
+1, k ≥1) is an IID family.
+The first equation in (1) may be rewritten as
+Ri,N
+k
+−1 = b(Xi,N
+k
+, µN
+k∆N )∆N + σ
+p
+∆N
+
+ρk ϵ0,N
+k
++
+q
+1 −ρ2
+k ϵi,N
+k
+
+−fi(DN
+k )
+(2)
+where σ =
+p
+σ2
+0 + σ2
+1 now represents the volatility of the returns, and
+ρk = ρi,N
+k
+=
+σ0
+q
+σ2
+0 + σ2
+1(Xi,N
+k
+, µN
+k∆N )
+∈[0, 1]
+(3)
+represents the correlation between the growth rate of firm i and the common shock, which is in
+general a function of Xi,N
+k
+and the distribution µN
+k∆N .
+A version of this multiplicative stochastic growth model with default/exit, but without the
+interaction terms fi, was studied in [SC97], who showed that it leads to stationary distributions
+with heavy (Pareto) tails for firm size.
+3
+Scaling limit
+We study the behavior of the empirical distribution process µN as N →∞and ∆N →0. The
+three regimes in Figure 1 are determined by the aggregate rare-event rate κN defined in (10).
+Vanishing defaults
+κN →0
+J = 0
+Continuous SPDE
+Critical regime
+κN →κ ∈(0, ∞)
+J: counting process
+SPDE with jumps
+Systemic collapse
+κN →+∞
+JN
+t
+→+∞in probability
+µt = δ0 (t > 0)
+Figure 1: Scaling regimes for regularly varying lower tails.
+8
+
+
+3.1
+Notations
+We use the following notations.
+• Cb(E) : space of bounded continuous functions on the Euclidean space E.
+• Cc(E) : space of continuous functions with compact support in E.
+• Ck
+b (E) : space of functions in Cb(E) with k bounded continuous derivatives.
+• Ck
+c (E) : space of functions in Cc(E) with k bounded continuous derivatives.
+• D([0, T], M) : space of M-valued RCLL paths on the time interval [0, T], where M is a
+topological space, equipped with the Skorokhod topology.
+• L(X): probability distribution of the random variable X.
+• L(X|F) : the conditional distribution of the random variable X given the σ-algebra F.
+• P(M) : space of probability measures on the topological space M, equipped with the topology
+of weak convergence.
+• ⟨ν, g⟩:=
+R
+E g(x)ν(dx) for probability measure ν on E and function g on E.
+• Pp(E) the space of probability measures on E with finite p-th moment for p ≥1, equipped
+with the p-Wasserstein distance
+Wp(µ, ν) :=
+inf
+(X,Y )∼Π(µ,ν) (E|X −Y |p)1/p
+where Π(µ, ν) denotes the set of all couplings of µ and ν.
+3.2
+Assumptions
+A sequence of probability distributions νN on EN is called ν-chaotic for ν ∈P(E) if for any k ∈N,
+and any function φk ∈Cb(Ek),
+⟨νN, φk ⊗1⊗N−k⟩N→∞
+−→⟨ν⊗k, φk⟩
+In other words, the joint law of any k coordinates converges weakly to ν⊗k on Ek.
+We now state the assumptions on the model.
+Assumption 1 (Common Noise). (ϵ0,N
+k
+, N ≥1, k ≥0) are mean-zero IID random variables with
+a compact support and variance 1.
+9
+
+
+Assumption 2 (Idiosyncratic shocks). (ϵi,N
+k
+, i = 1, . . . , N, N ≥1, k ≥0) is a family of IID
+random variables, independent from the common noise (ϵ0,N
+k
+, N ≥1, k ≥0) and satisfying the
+following moment conditions.
+E
+h
+ϵi,N
+k
+i
+= 0, E
+
+ϵi,N
+k
+2
+= 1, E
+ϵi,N
+k
+
+4
+< ∞
+Assumption 3 (Regular variation of the lower tail). There exists a > 4 such that the lower tail
+of the idiosyncratic noise term satisfies
+F −(z) := P(ϵi,N
+k
+≤−z) z→∞
+∼
+L(z)
+za ,
+(4)
+where L is a positive function slowly varying at infinity: L(cz)/L(z) →1 as z →∞for every c > 0.
+By the uniform convergence theorem for regularly varying functions [Res07],
+F −(cz)
+F −(z) −→c−a,
+z →∞,
+(5)
+uniformly for c in compact subsets of (0, ∞). In particular, the pure-power tail is the special case
+L(z) →ctail ∈(0, ∞).
+Assumption 4 (Heterogeneous exposure to defaults). The random functions (fi)i≥1 are inde-
+pendent and identically distributed, independent of the initial values, replacement values and all
+driving shocks. There exists ϵ ∈(0, 1) such that, almost surely,
+fi(0) = 0,
+0 < αi := fi(1) ≤fi(d) ≤1 −ϵ,
+d ≥1.
+We denote G := L(αi) the law of αi = fi(1).
+Assumption 5 (Regularity of coefficients). The following functions are jointly Lipschitz continuous
+b : R × P3(R) 7→R,
+σ1 : R × P3(R) 7→[0, ∞),
+where the 3-Wasserstein metric is used on the second coordinate, and
+|b(x, µ)| ≤∥b∥∞,
+0 < σ1 ≤σ1(x, µ) ≤σ1,
+x ∈R+, µ ∈P3(R)
+(6)
+Assumption 6 (Initial Conditions).
+10
+
+
+• (X1,N
+0
+, .., XN,N
+0
+) is an exchangeable µ0-chaotic array of random variables, independent from
+(ϵi,N
+k
+, i = 0, . . . , N, N ≥1, k ≥0)
+• Strict positivity and moment condition:
+∀N ≥1, ∀i = 1..N,
+Xi,N
+0
+> 0;
+sup
+i,N
+E
+Xi,N
+0
+
+4
+< ∞
+In particular DN
+0 = 0.
+Assumption 7 (Replacement).
+n
+ηi,N
+k
+, k ≥0, 1 ≤i ≤N
+o
+are independent identically distributed
+positive random variables, independent of (Xi,N
+0
+, ϵ0,N
+k
+, ϵi,N
+k
+, k ≥0, 1 ≤i ≤N, k ≥0) and
+E
+ηi,N
+k
+
+4
+< ∞
+Remark 3.1. We give an example where Assumptions 2 and 3 are both satisfied. Fix a > 4 and
+define
+ga(x) :=
+(a −2)a/2
+2a(a−2)/2|x|a+1 ,
+|x| ≥
+√a −2
+√a
+Then ga is a density function. Let ϵi,N
+k
+IID
+∼ga. Then,
+P
+h
+ϵi,N
+k
+≤y
+i
+=
+Z y
+−∞
+(a −2)a/2
+2a(a−2)/2|x|a+1 dx = (a −2)a/2
+2aa/2|y|a ,
+y ≤−
+√a −2
+√a
+which satisfies Assumption 3 with the constant slowly varying function L(z) = (a −2)a/2/(2aa/2).
+Finally, as a > 4, it is easy to see that the distribution corresponding to ga has a finite fourth
+moment.
+Further, the distribution ga has mean zero and variance 1.
+Hence, Assumption 2 is
+satisfied.
+3.3
+Double Limits and Role of the Scaling Relation
+We highlight the importance of considering scaling limits for the system under Assumptions 1-7.
+Here, we consider the (N, ∆)−systems instead without any scaling relation between N and ∆.
+For fixed N, conditional on the current states, exposures, default count and the fresh common
+innovation, the default threshold for an idiosyncratic innovation is of the form −cN,∆
+k,i /
+√
+∆, where
+cN,∆
+k,i
+is bounded above and bounded away from zero, uniformly over the conditioning variables
+11
+
+
+for sufficiently small ∆. By (5), the conditional default probability is of order F −(∆−1/2), uni-
+formly in the history. The probability of at least one default on [0, T] is therefore bounded by
+CT NF −(∆−1/2)/∆, which tends to zero for fixed N since a > 4 and L is slowly varying. For fixed
+N ∈N, this forces that defaults disappear in the limit ∆→0. Then, the well-known approximation
+results for diffusion limits ( e.g. Kushner [Kus84]) can be leveraged to show weak convergence in
+the space D([0, T], RN) to the following mean-field system of diffusions which we refer to as the
+N-diffusion system.
+dXi,N
+t
+= Xi,N
+t
+b(Xi,N
+t
+, µN
+t )dt + σ0 Xi,N
+t
+dW 0,N
+t
++ σ1
+
+Xi,N
+t
+, µN
+t
+
+Xi,N
+t
+dW i,N
+t
+, i = 1, . . . , N
+where W j,N, j ≥0 are independent Brownian motions. The empirical distribution of the above
+particle system has a well studied McKean-Vlasov SPDE limit [CG19]. On the other hand, for
+fixed ∆, it is clear that
+inf
+i,N P
+h
+Ri,N,∆
+0
+≤0 | Xj,N,∆
+0
+, j ≤N, ϵ0,N,∆
+0
+i
+≥c > 0
+(7)
+It follows that DN,∆
+1
+diverges as N →∞.
+Hence, the asymptotic behaviour of the default count is trivial when separate double limits are
+considered. However, we will show that this is not the case when there is a scaling relation between
+N and ∆.
+3.4
+Asymptotic behaviour: stochastic PDE limits
+With heterogeneous exposures, the critical limit is described by the joint distribution of firm value
+and exposure to a single default. Set
+I := [0, 1 −ϵ],
+E := [0, ∞) × I,
+πx(x, u) := x,
+and define
+ΓN
+t := 1
+N
+N
+X
+i=1
+δ(Xi,N
+⌊t/∆N ⌋,αi),
+µN
+t = (πx)#ΓN
+t .
+(8)
+µN
+t
+is the distribution of firm values at time t and ΓN
+t
+is the joint distribution of firm values Xi
+t
+and single-default exposures αi.
+The space P3(E) is equipped with the 3-Wasserstein metric associated with the Euclidean metric
+on E. Independence of the exposures and the initial values implies that ΓN
+0 converges in probability
+to µ0 ⊗G in this space.
+Write T (x, u) := ((1 −u)x, u). We will show below that, in the critical scaling regime, the
+limiting joint distribution formally satisfies
+dΓt = (T#Γt−−Γt−) dJt −σ0∂x(xΓt−) dWt
+−∂x
+ xb(x, µt)Γt
+
+dt + 1
+2∂xx
+ x2 σ2
+0 + σ2
+1(x, µt)
+
+Γt
+
+dt,
+µt = (πx)#Γt.
+(9)
+12
+
+
+Here derivatives act only on the value coordinate, in the distributional sense; no density is assumed.
+The Brownian motion W represents common noise, and J is a simple counting process with pre-
+dictable intensity λt = κ⟨µt−, σa
+1(·, µt−)⟩. The following theorem gives the precise weak formulation
+and describes all three regimes. Its proof is given in Section 4.
+Theorem 3.2 (Scaling limits with heterogeneous exposures). Suppose that Assumptions 1–7 hold,
+with the exposures specified by Assumption 4.
+Assume ∆N →0 and define the reference tail
+probability and aggregate rare-event rate
+p∗
+N := F −(∆−1/2
+N
+),
+κN := N
+∆N
+p∗
+N ∼N∆a/2−1
+N
+L(∆−1/2
+N
+).
+(10)
+Define
+W N
+t
+:=
+X
+(k+1)∆N≤t
+p
+∆N ϵ0,N
+k
+,
+JN
+t
+:=
+X
+(k+1)∆N≤t
+DN
+k ,
+0 ≤t ≤T,
+and let ΓN be given by (8). For every T > 0, the following conclusions hold.
+1. Vanishing defaults: κN →0. The sequence (ΓN, W N, JN) is tight in
+D([0, T], P3(E) × R × R) .
+Every weak limit has the form (Γ, W, 0), where W is a Brownian motion relative to the joint
+limiting filtration and Γt = µt ⊗G. µ starts from µ0, has continuous paths in P3([0, ∞)) and
+satisfies, for every φ ∈C3
+b (R), almost surely for all t ∈[0, T],
+⟨µt, φ⟩−⟨µ0, φ⟩=
+Z t
+0
+⟨µs, xb(x, µs)φ′(x)⟩ds
++ 1
+2
+Z t
+0
+
+µs, x2 σ2
+0 + σ2
+1(x, µs)
+
+φ′′(x)
+
+ds
++ σ0
+Z t
+0
+⟨µs, xφ′(x)⟩dWs,
+0 ≤t ≤T.
+(11)
+2. Systemic collapse: κN →+∞. For every t > 0,
+JN
+t
+P−→+∞.
+and firm values collapse to zero: µt = δ0 for t > 0. For every 0 < τ < T,
+lim
+N→∞E
+"
+sup
+τ≤t≤T
+W4(µN
+t , δ0)4
+#
+= 0,
+sup
+τ≤t≤T
+W3(ΓN
+t , δ0 ⊗G) P−→0
+(12)
+and (ΓN, W N) converges weakly to (δ0 ⊗G, W) on [τ, T].
+13
+
+
+3. Critical regime: κN →κ ∈(0, ∞). The sequence (ΓN, W N, JN) is tight in
+D([0, T], P3(E) × R × R) .
+Every weak limit (Γ, W, J) satisfies the following properties, with µt := (πx)#Γt. Let (Ft) be
+the usual augmentation of its joint natural filtration and let Gt := Ft ∨σ(Wr : 0 ≤r ≤T),
+with the usual augmentation.
+(a) W is a Brownian motion relative to the joint limiting filtration. The initial joint distri-
+bution is Γ0 = µ0 ⊗G, and the second marginal of Γt is G at every time.
+(b) J is a simple counting process, with J0 = 0 and (Gt)-intensity
+λt = Λ(µt−) := κ ⟨µt−, σa
+1(·, µt−)⟩,
+κ := lim
+N→∞κN.
+(13)
+(c) For every φ ∈C3
+b (R), the value marginal satisfies, almost surely for all t ∈[0, T],
+⟨µt, φ⟩−⟨µ0, φ⟩=
+Z t
+0
+Z
+E
+
+φ((1 −u)x) −φ(x)
+
+Γs−(dx, du) dJs
++
+Z t
+0
+⟨µs, xb(x, µs)φ′(x)⟩ds + σ0
+Z t
+0
+⟨µs−, xφ′(x)⟩dWs
++ 1
+2
+Z t
+0
+
+µs, x2 σ2
+0 + σ2
+1(x, µs)
+
+φ′′(x)
+
+ds
+0 ≤t ≤T.
+(14)
+(d) Evolution of the joint distribution of values and marks: For ψ(x, u) = Pm
+ℓ=1 φℓ(x)hℓ(u),
+with φℓ∈C3
+b (R) and hℓ∈C(I), define
+Lx
+µψ(x, u) := xb(x, µ)∂xψ(x, u) + x2
+2
+ σ2
+0 + σ2
+1(x, µ)
+
+∂xxψ(x, u).
+Then, almost surely for all t ∈[0, T],
+⟨Γt, ψ⟩−⟨µ0 ⊗G, ψ⟩=
+Z t
+0
+⟨Γs−, ψ((1 −u)x, u) −ψ(x, u)⟩dJs
++
+Z t
+0
+⟨Γs, Lx
+µsψ⟩ds + σ0
+Z t
+0
+⟨Γs−, x∂xψ⟩dWs.
+(15)
+In particular, at a jump time of J,
+Γt = T#Γt−,
+T (x, u) := ((1 −u)x, u).
+(16)
+If Assumptions 8 and 9 also hold, the limiting evolution has a unique law in the vanishing-
+default and critical regimes, and the corresponding full sequences converge weakly. In the critical
+regime, this uniqueness assertion concerns the marked system (13) and (15).
+14
+
+
+Power-law scaling and slowly varying corrections
+If ∆N ∼c0N−β for c0 > 0 and β > 0,
+then
+κN ∼c(a−2)/2
+0
+N1−β(a−2)/2L(∆−1/2
+N
+).
+Since a positive slowly varying function and its reciprocal grow more slowly than every positive
+power, the vanishing-default regime occurs for β > βc := 2/(a −2) and systemic collapse for
+0 < β < βc. At β = βc, however, the limit of κN depends on the slowly varying factor. In the pure-
+power case L(z) →ctail ∈(0, ∞), the original critical scaling is recovered with κ = ctailc(a−2)/2
+0
+.
+More generally, a slowly varying correction to the time step may be needed.
+For instance, if
+L(z) ∼c(log z)γ for c > 0 and γ ∈R, then
+∆N ∼CN−2/(a−2)(log N)−2γ/(a−2)
+=⇒
+κN →cC(a−2)/2(a −2)−γ
+for every C > 0. No power-law relation is needed in the theorem. If κN does not converge, the
+theorem applies along subsequences on which it has a limit in [0, ∞].
+Remark 3.3. The measure µt is not sufficient for describing the evolution of the system: its jump
+term depends on Γt−, because firm values and their single-default exposures αi become dependent
+after default events. One cannot therefore replace Γt(dx, du) by µt(dx)G(du) or replace u by its
+mean. For G = δα, the joint equation reduces to the homogeneous exposure model. Only fi(1)
+enters the critical limit; multiple-default steps have vanishing probability.
+The following proposition gives a more detailed description of systemic collapse when κN →+∞:
+Proposition 3.4 (Systemic collapse). Suppose that Assumptions 1–7 hold, with iid random expo-
+sures specified by Assumption 4. In particular, αi = fi(1) has common law G with G({0}) = 0.
+Assume ∆N →0 and κN →+∞, with p∗
+N and κN defined by (10). Then, for every 0 < τ < T < ∞,
+the distribution of firm values concentrates at zero, and
+lim
+N→∞E
+"
+sup
+τ≤t≤T
+W4(µN
+t , δ0)4
+#
+= 0
+(17)
+and for every p ∈[1, 4],
+sup
+τ≤t≤T
+Wp(µN
+t , δ0) P−→0.
+Proof. Write δ := ∆N. The microscopic filtration Fk,N, defined in Section 4, includes the fixed
+exposures. Set
+FN
+k := Fk,N,
+HN
+k := FN
+k ∨σ(ϵ0,N
+k
+).
+Set
+bN
+k,i := b(Xi,N
+k
+, µN
+kδ),
+vN
+k,i := σ1(Xi,N
+k
+, µN
+kδ),
+qN
+k,i := 1 −fi(DN
+k ).
+15
+
+
+By Assumption 4, ϵ ≤qN
+k,i ≤1. All constants below are independent of N, k, i and the realised
+exposures. Constants indexed by h may depend on a fixed exposure threshold h > 0. We consider
+sufficiently large N throughout.
+Conditional on HN
+k , the default threshold is
+−
+qN
+k,i + bN
+k,iδ + σ0
+√
+δ ϵ0,N
+k
+vN
+k,i
+√
+δ
+.
+The numerator is at least ϵ/2 for large N, uniformly over the history, by the bounded drift and
+common-shock assumptions. Writing σ := ∥σ1∥∞, regular variation in (5) therefore gives
+P(Ri,N
+k
+≤0 | HN
+k ) ≤P
+
+ϵi,N
+k
+≤−
+ϵ
+2σ
+√
+δ
+
+≤Cp∗
+N.
+(18)
+The same bound holds conditional on FN
+k . Let
+ZN
+k,i := σ0ϵ0,N
+k
++ vN
+k,iϵi,N
+k
+,
+Ri,N
+k
+= qN
+k,i + bN
+k,iδ +
+√
+δ ZN
+k,i.
+Conditional on FN
+k , ZN
+k,i is centred and has uniformly bounded absolute moments of orders 2, 3, 4.
+Expanding the fourth power, the linear noise term vanishes and the remaining noise terms have
+orders δ, δ3/2, δ2. Hence
+E[(Ri,N
+k
+)4 | FN
+k ] ≤(qN
+k,i)4 + Cδ.
+Using the update rule, the independence of replacements, and (18), we obtain
+E[(Xi,N
+k+1)4 | FN
+k ] ≤
+ (qN
+k,i)4 + Cδ
+
+(Xi,N
+k
+)4 + Cp∗
+N
+≤
+
+1 −c(αi)1{DN
+k ≥1} + Cδ
+
+(Xi,N
+k
+)4 + Cp∗
+N,
+(19)
+where c(u) := 1 −(1 −u)4. The last inequality uses fi(0) = 0 and fi(d) ≥αi for d ≥1, as specified
+in Assumption 4.
+We first establish a bound which does not require a lower bound on αi. Set
+V N
+k,i :=
+ 1 + bN
+k,iδ +
+√
+δ ZN
+k,i
+
++,
+¯V N
+k,i := E[V N
+k,i | FN
+k ],
+where z+ := max{z, 0}. The same fourth-moment expansion gives
+E[(V N
+k,i)4 | FN
+k ] ≤1 + Cδ.
+Since z+ ≥z, and by conditional Jensen’s inequality,
+1 −Cδ ≤¯V N
+k,i ≤1 + Cδ,
+E
+
+
+ 
+V N
+k,i
+¯V N
+k,i
+!4  FN
+k
+
+≤1 + Cδ.
+16
+
+
+For 0 ≤ℓ≤k ≤KN := ⌊T/δ⌋, define
+P i,N
+ℓ,k :=
+k−1
+Y
+j=ℓ
+V N
+j,i ,
+Mi,N
+ℓ,k :=
+k−1
+Y
+j=ℓ
+V N
+j,i
+¯V N
+j,i
+,
+with empty products equal to one. For fixed ℓ, the process (Mi,N
+ℓ,k )k≥ℓis a nonnegative martingale.
+Iteration of the conditional fourth-moment bound and Doob’s L4 inequality yield
+E
+
+max
+ℓ≤k≤KN(Mi,N
+ℓ,k )4  FN
+ℓ
+
+≤CT .
+Also P i,N
+ℓ,k = Mi,N
+ℓ,k
+Qk−1
+j=ℓ¯V N
+j,i and the latter product is bounded by eCT . Consequently,
+E
+
+max
+ℓ≤k≤KN(P i,N
+ℓ,k )4  FN
+ℓ
+
+≤CT .
+(20)
+Because fi ≥0, one has (Ri,N
+k
+)+ ≤V N
+k,i. Between successive replacements, the firm’s value is
+therefore bounded by its value at the beginning of that interval multiplied by the corresponding
+product P. Thus, pathwise,
+max
+0≤k≤KN(Xi,N
+k
+)4 ≤(Xi,N
+0
+)4
+max
+0≤k≤KN(P i,N
+0,k )4 +
+KN
+X
+ℓ=1
+(ηi,N
+ℓ
+)41{Ri,N
+ℓ−1≤0}
+max
+ℓ≤k≤KN(P i,N
+ℓ,k )4.
+For h ∈(0, 1 −ϵ), put Li(h) := 1{αi<h} and gh := G([0, h)). Multiply the preceding inequality
+by Li(h) and use (20), conditioning at each replacement time index ℓ. Independence of the initial
+values and replacements from the exposures gives
+E[Li(h)(Xi,N
+0
+)4] = ghE[(Xi,N
+0
+)4],
+and, by (18),
+E
+h
+Li(h)(ηi,N
+ℓ
+)41{Ri,N
+ℓ−1≤0}
+i
+≤Cghp∗
+N.
+It follows that
+E
+
+Li(h)
+max
+0≤k≤KN(Xi,N
+k
+)4
+
+≤CT gh
+ 1 + KNp∗
+N
+
+≤CT gh.
+(21)
+Here KNp∗
+N ≤Tp∗
+N/δ →0 by regular variation and a > 4. The constant is independent of h,
+because no contraction was used in this step. In particular,
+E
+"
+sup
+0≤t≤T
+1
+N
+N
+X
+i=1
+1{αi<h}(Xi,N
+⌊t/δ⌋)4
+#
+≤CT G([0, h)).
+(22)
+17
+
+
+Fix h ∈(0, 1 −ϵ) and set Hi(h) := 1{αi≥h} and ch := 1 −(1 −h)4 > 0. Choose ℓ∗> 0 so large
+that
+ϵj,N
+k
+≤−ℓ∗/
+√
+δ
+=⇒
+Rj,N
+k
+≤0
+uniformly in the history. This is possible since qN
+k,j ≤1, the drift and common innovations are
+bounded, and vN
+k,j is bounded away from zero. Define
+pN := P(ϵj,N
+k
+≤−ℓ∗/
+√
+δ) ∼ℓ−a
+∗p∗
+N,
+rN := 1 −(1 −pN)N−1.
+(23)
+For k ≥1, let
+A−i,N
+k−1 :=
+[
+j̸=i
+{ϵj,N
+k−1 ≤−ℓ∗/
+√
+δ}.
+Then A−i,N
+k−1 ⊆{DN
+k ≥1} and its conditional probability given HN
+k−1 is rN. Conditional on this
+sigma-field, the exposures and previous states are fixed. The event A−i,N
+k−1
+depends only on the
+other firms’ fresh idiosyncratic shocks, whereas Xi,N
+k
+depends only on firm i’s fresh shock and
+replacement. They are conditionally independent, and Hi(h) is already measurable. Therefore,
+E
+h
+Hi(h)1{DN
+k ≥1}(Xi,N
+k
+)4i
+≥rNE[Hi(h)(Xi,N
+k
+)4].
+(24)
+Let
+mN
+k,h := 1
+N
+N
+X
+i=1
+E[Hi(h)(Xi,N
+k
+)4].
+Multiply (19) by Hi(h), use c(αi) ≥ch on this event, take expectations, and apply (24). Averaging
+over i gives
+mN
+k+1,h ≤(1 −chrN + Cδ)mN
+k,h + Cp∗
+N,
+k ≥1.
+(25)
+The estimate at k = 0 and the initial moment bound give supN mN
+1,h < ∞. The tail estimate gives
+rN ≍min{Np∗
+N, 1},
+rN/δ ≍min{κN, δ−1} −→∞.
+(26)
+For fixed h, take N large enough that Cδ ≤chrN/2. Iteration of (25) then yields
+mN
+k,h ≤Che−chrN(k−1)/2 + Ch
+p∗
+N
+rN
+,
+k ≥1.
+(27)
+To control the supremum on [τ, T], we apply the maximal moment estimate (20) with starting index
+ℓ= kτ := ⌊τ/δ⌋, rather than summing the one-time moment bounds over all grid points. Indeed,
+for kτ ≤k ≤KN, the same decomposition according to the last replacement gives, pathwise,
+max
+kτ≤k≤KN(Xi,N
+k
+)4 ≤(Xi,N
+kτ )4
+max
+kτ≤k≤KN(P i,N
+kτ,k)4
++
+KN
+X
+ℓ=kτ+1
+(ηi,N
+ℓ
+)41{Ri,N
+ℓ−1≤0}
+max
+ℓ≤k≤KN(P i,N
+ℓ,k )4.
+18
+
+
+Multiply by Hi(h), condition at the starting index of each product and apply (20) and (18). Av-
+eraging over i and using the supremum of the average bounded by the average of the suprema, we
+obtain
+E
+"
+sup
+τ≤t≤T
+1
+N
+N
+X
+i=1
+Hi(h)(Xi,N
+⌊t/δ⌋)4
+#
+≤CT mN
+kτ,h + CT KNp∗
+N
+≤Ch,T
+
+exp
+
+−chτrN
+4δ
+
++ p∗
+N
+rN
++ p∗
+N
+δ
+
+−→0.
+(28)
+Here kτ −1 ≥τ/(2δ) for sufficiently large N; rN/δ →∞by (26); p∗
+N/rN ≤C(N−1 + p∗
+N) →0; and
+p∗
+N/δ →0 by regular variation. Thus no restriction on how fast κN diverges is required.
+Since W4(µN
+t , δ0)4 = N−1 P
+i(Xi,N
+⌊t/δ⌋)4, split this sum according to αi < h and αi ≥h. Combin-
+ing (22) and (28) gives, for every fixed h,
+lim sup
+N→∞
+E
+"
+sup
+τ≤t≤T
+W4(µN
+t , δ0)4
+#
+≤CT G([0, h)).
+Finally, G([0, h)) →G({0}) = 0 as h ↓0 by Assumption 4. This proves (17). The conclusions for
+Wp follow from Wp ≤W4 for 1 ≤p ≤4 and Markov’s inequality.
+Remark 3.5 (Initial layer). The convergence holds uniformly on each [τ, T] with τ > 0. If µ0̸ = δ0,
+the limiting values µt = δ0 for t > 0 cannot be combined with µ(0) = µ0 to give a right-continuous
+path. Thus the conclusion is not convergence in D([0, T], P3([0, ∞))) with the prescribed initial
+condition; there is an initial layer whose duration tends to zero.
+3.5
+Connection to extreme value theory
+The critical scaling in Theorem 3.2 has a natural interpretation in terms of extreme value the-
+ory [Res07, Section 4.5.1]. Under Assumption 3, in the critical regime κN →κ ∈(0, ∞), regular
+variation implies that, for each z > 0,
+N
+∆N
+F −(z∆−1/2
+N
+) = κN
+F −(z∆−1/2
+N
+)
+F −(∆−1/2
+N
+)
+−→κz−a.
+For T > 0, define
+MN(T) :=
+max
+1≤i≤N
+0≤k<⌊T/∆N⌋
+
+−
+p
+∆N ϵi,N
+k
+
+.
+Independence of the idiosyncratic innovations and the preceding tail limit yield
+P(MN(T) < z) =
+
+1 −F −(z∆−1/2
+N
+)
+N⌊T/∆N⌋
+−→exp(−Tκz−a),
+z > 0.
+(29)
+19
+
+
+Thus MN(T) converges in law to a Fr´echet random variable with shape parameter a and scale
+parameter (Tκ)1/a.
+The critical scaling therefore corresponds to the regime in which the largest negative idiosyn-
+cratic innovations, measured in return units before multiplication by the volatility, remain of order
+one. Although ordinary idiosyncratic fluctuations give rise to diffusive dynamics, these extreme
+innovations survive in the limit and trigger aggregate jumps through the contagion mechanism.
+Remark 3.6 (Role of regular variation). Regular variation plays a role beyond determining the
+critical scaling relation. For a proportional contagion loss α ∈(0, 1), the ratio
+F −((1 −α)z)
+F −(z)
+−→(1 −α)−a,
+z →∞,
+shows that contagion increases the one-step default probability without changing its asymptotic
+order.
+Together with the bounds on exposures and volatility, this ensures that, under critical
+scaling, the conditional expected number of defaults per time step remains of order ∆N, even
+immediately following a default. By contrast, for Gaussian idiosyncratic shocks,
+Φ(−(1 −α)z)
+Φ(−z)
+∼
+1
+1 −α exp
+α(2 −α)
+2
+z2
+
+−→+∞.
+In the constant-volatility model with zero drift and no common shocks, a scaling yielding a finite
+positive arrival rate for the first default then leads to a diverging expected number of defaults at
+the following time step under homogeneous exposures. Assumption 3 thus allows nonvanishing
+contagion losses to coexist with isolated default events, without generating instantaneous default
+cascades.
+4
+Proof of Theorem 3.2
+We include the exposures in the microscopic information:
+Fk,N := σ
+ fi : i ≥1; Xi,N
+0
+, ηi,N
+j
+: j ≤k, i ≤N; ϵi,N
+j
+: j < k, 0 ≤i ≤N
+
+.
+Write Ek,N for conditional expectation given this sigma-field and set HN
+k := Fk,N ∨σ(ϵ0,N
+k
+).
+Lemma 4.1. Under Assumptions 1–7 and ∆N →0, with p∗
+N and κN defined by (10), the following
+estimates hold uniformly in the conditioning variables. If supN κN < ∞, then
+sup
+1≤i≤N
+P(Ri,N
+k
+≤0 | HN
+k ) ≤C ∆N
+N ,
+P
+
+
+[
+k∆N≤T
+{DN
+k ≥2}
+
+≤CT ∆N.
+20
+
+
+If κN →κ ∈(0, ∞), then, on {DN
+k ≤1},
+P(DN
+k+1 = 1 | HN
+k ) = κ
+*
+ΓN
+k∆N ,
+σa
+1(x, µN
+k∆N )
+(1 −uDN
+k )a
++
+∆N + o(∆N).
+If κN →0, then P(DN
+k+1 > 0 | HN
+k ) = o(∆N) and E[JN
+T ] →0. In the systemic-collapse regime
+κN →+∞, JN
+T →+∞in probability for every T > 0.
+Proof. Write vN
+k,i := σ1(Xi,N
+k
+, µN
+k∆N ) and pN
+k,i := P(Ri,N
+k
+≤0 | HN
+k ). Conditional on HN
+k , the default
+indicators are independent. Set
+cN
+k,i =
+1 −fi(DN
+k ) + b(Xi,N
+k
+, µN
+k∆N )∆N + σ0
+√∆N ϵ0,N
+k
+vN
+k,i
+.
+By the bounds on drift, volatility, common noise and exposure, cN
+k,i lies in a fixed compact subset
+of (0, ∞) for all sufficiently large N. Hence the uniform convergence in (5) yields, uniformly in the
+history,
+pN
+k,i = F −(cN
+k,i∆−1/2
+N
+) = p∗
+N
+ 
+(vN
+k,i)a
+(1 −fi(DN
+k ))a + o(1)
+!
+.
+(30)
+Indeed cN
+k,i = (1 −fi(DN
+k ))/vN
+k,i + O(√∆N) uniformly. The volatility and exposure bounds conse-
+quently give
+cp∗
+N ≤pN
+k,i ≤Cp∗
+N.
+(31)
+When κN has a finite limit, using (10), we obtain
+pN
+k,i =
+
+
+
+
+
+κ(vN
+k,i)a
+(1 −fi(DN
+k ))a
+∆N
+N + o(∆N/N),
+κN →κ ∈(0, ∞),
+o(∆N/N),
+κN →0.
+(32)
+In particular, whenever supN κN < ∞,
+sup
+1≤i≤N
+pN
+k,i ≤C ∆N
+N .
+(33)
+Put SN
+k := P
+i pN
+k,i. Conditional independence gives
+0 ≤SN
+k −P(DN
+k+1 = 1 | HN
+k ) ≤(SN
+k )2,
+P(DN
+k+1 ≥2 | HN
+k ) ≤1
+2(SN
+k )2.
+In the critical regime, sum (32) over i and use fi(DN
+k ) = αiDN
+k on {DN
+k ≤1} to obtain the stated
+expansion. In the vanishing regime, SN
+k = o(∆N) uniformly. Since SN
+k = E[DN
+k+1 | HN
+k ], summing
+21
+
+
+these conditional expectations gives E[JN
+T ] →0, and P(DN
+k+1 > 0 | HN
+k ) ≤SN
+k . If supN κN < ∞,
+SN
+k = O(∆N), so a union bound over KN := ⌊T/∆N⌋steps gives
+P
+
+
+[
+k∆N≤T
+{DN
+k ≥2}
+
+≤CKN∆2
+N ≤CT ∆N.
+Finally, if κN →+∞, conditional independence and (31) imply, for each θ > 0,
+E[e−θDN
+k+1 | HN
+k ] =
+Y
+i
+ 1 −(1 −e−θ)pN
+k,i
+
+≤e−c(1−e−θ)Np∗
+N .
+The same bound holds conditional on Fk,N. Since JN
+T = PKN−1
+k=1
+DN
+k , iteration gives, for m ≥0,
+P(JN
+T ≤m) ≤exp
+
+θm −c(1 −e−θ)N(KN −1)p∗
+N
+
+−→0,
+because N(KN −1)p∗
+N ∼TκN →∞.
+Proof of Theorem 3.2. Write KN := ⌊T/∆N⌋. All microscopic conditional expectations below in-
+clude the fixed exposures, as specified in Fk,N. We first treat the regimes κN →κ ∈[0, ∞).
+1. Tightness of the joint empirical distribution. Set
+AN
+k := 1{DN
+j ≤1, 0≤j≤k},
+ˆJN
+t
+:=
+X
+(k+1)∆N≤t
+AN
+k DN
+k ,
+and, for k = ⌊t/∆N⌋, define
+ˆΓN
+t := 1
+N
+N
+X
+i=1
+δ(AN
+k Xi,N
+k
+,αi),
+ˆµN
+t := (πx)#ˆΓN
+t .
+By Lemma 4.1,
+P
+ AN
+k = 0 for some k ≤KN
+
+≤CT ∆N −→0.
+Theorem B.3 gives tightness of the stopped triples (ˆΓN, W N, ˆJN) in D([0, T]; P3(E)×R2). Since the
+stopped and original triples coincide on [0, T] with probability tending to one, the original triples
+are tight and have the same subsequential limits.
+2.
+Identification in the critical regime.
+Suppose κN →κ ∈(0, ∞) and take any convergent
+subsequence. Independence of the iid marks from the initial values, together with chaoticity and
+the fourth-moment bound, gives ΓN
+0 →µ0 ⊗G in probability in P3(E). The second marginal of ΓN
+t
+and of ˆΓN
+t
+is GN := N−1 P
+i δαi at every time. Since GN →G almost surely, the limiting second
+marginal is G.
+22
+
+
+Proposition 4.2 gives (15) for the stated tensor tests.
+On the event of a single default the
+exposure of label i is αi, so the limiting jump is precisely Γt = T#Γt−. Taking tests independent of
+u gives (14).
+Proposition 4.4 identifies W as a Brownian motion in the joint natural filtration and J as a
+simple counting process with intensity (13), also after adjoining the entire common-noise path. To
+see why this intensity contains no additional exposure factor, note that
+E
+
+∆N
+X
+k<KN
+AN
+k 1{DN
+k =1}
+
+≤CT ∆N −→0.
+The leading term of the enhanced one-step intensity following a default is bounded uniformly by
+κ∥σ1∥a
+∞ϵ−a, and the remainder is uniformly o(1). Its contribution to the compensator therefore van-
+ishes. On {DN
+k = 0} all exposures are zero, and the leading one-step intensity is κ⟨µN
+k∆N , σa
+1(·, µN
+k∆N )⟩.
+This proves all the critical-regime assertions for subsequential limits.
+3. The vanishing-default regime. If κN →0, Lemma 4.1 gives E[JN
+T ] →0, hence every limit has
+J ≡0. The marked equation with J = 0, together with the moment bound, implies continuity in
+P3(E).
+It remains to show that values and marks remain independent in the limit.
+Construct an
+auxiliary system ¯Xi,N with zero exposures and the same initial values, shocks and replacements.
+Its values are independent of the marks, and it agrees with the original value system on {JN
+T = 0}.
+For bounded φ and h, conditional on the auxiliary values,
+QN
+t := 1
+N
+N
+X
+i=1
+φ( ¯Xi,N
+⌊t/∆N⌋)
+ h(αi) −⟨G, h⟩
+
+has mean zero and conditional variance at most ∥φ∥2
+∞VarG(h)/N. Therefore QN
+t →0 in probability
+at every fixed t. The agreement event transfers this conclusion to the original system. Passing to
+the limit on rational times and on countable determining families of continuous tests, then using
+continuity, gives Γt = µt ⊗G for every t almost surely. Taking h ≡1 in the marked equation yields
+(11).
+4. Systemic collapse. If κN →+∞, Lemma 4.1 gives JN
+t
+→+∞in probability for each t > 0.
+Proposition 3.4 proves (12) under Assumption 4, without a deterministic positive lower bound on
+the exposures. Coupling (Xi,N
+k
+, αi) with (0, αi) gives
+W3(ΓN
+t , δ0 ⊗G) ≤W3(µN
+t , δ0) + W3(GN, G).
+The first term tends to zero uniformly on each [τ, T], τ > 0, in probability; the second tends to zero
+almost surely because I is compact. The functional central limit theorem for W N and Slutsky’s
+theorem give the asserted joint convergence on [τ, T]. If µ0̸ = δ0, right continuity at zero rules out
+a path limit on [0, T] having the prescribed initial value and equal to δ0 at every positive time.
+23
+
+
+5. Uniqueness and convergence of the full sequence. Assume additionally 8 and 9. In both the
+critical and the vanishing-default regimes, every subsequential limit identified above is a weak
+measure-valued solution in the sense of Definition 5.3, with initial joint distribution µ0 ⊗G and
+the corresponding value of κ in (34). In the critical regime the intensity assertion in the enlarged
+filtration in particular gives the intensity in the joint natural filtration, by predictability and the
+tower property.
+In the vanishing-default regime, J ≡0 and Γt = µt ⊗G.
+Theorem 5.5(iii)
+establishes joint uniqueness in law in the entire weak solution class. Tightness and identification of
+subsequential limits therefore imply weak convergence of the full sequence (ΓN, W N, JN) in both
+regimes.
+Proposition 4.2. Suppose that supN κN < ∞. Every weak limit (Γ, W, J) of (ˆΓN, W N, ˆJN) in
+D([0, T], P3(E) × R × R) satisfies Γ0 = µ0 ⊗G and, for every finite sum ψ(x, u) = Pm
+ℓ=1 φℓ(x)hℓ(u)
+with φℓ∈C3
+b (R) and hℓ∈C(I),
+⟨Γt, ψ⟩−⟨µ0 ⊗G, ψ⟩=
+Z t
+0
+⟨Γs−, ψ ◦T −ψ⟩dJs +
+Z t
+0
+⟨Γs, Lx
+µsψ⟩ds + σ0
+Z t
+0
+⟨Γs−, x∂xψ⟩dWs
+almost surely for 0 ≤t ≤T, where µt = (πx)#Γt. In particular, µ satisfies (14).
+The proof of Proposition 4.2 uses the following continuity lemma.
+Lemma 4.3 (Continuity of marked integral functionals). Let H : E × P3([0, ∞)) →R be jointly
+continuous and satisfy |H(x, u, m)| ≤C(1 + x2) for all (x, u, m). Then
+FH(γ) :=
+Z
+E
+H(x, u, (πx)#γ) γ(dx, du)
+is continuous on P3(E). Moreover, if (γn, an) →(γ, a) in D([0, T]; P3(E) × Rd) with the Skorokhod
+J1 topology, then, for any finite collection H1, . . . , Hm satisfying the same conditions,
+ FH1(γn), . . . , FHm(γn), an
+−→
+ FH1(γ), . . . , FHm(γ), a
+
+in D([0, T]; Rm+d).
+The proof is given in Appendix C.
+Proof of Proposition 4.2. Apply the Taylor expansion and martingale decomposition of Appendix C
+to ψ(x, u) = φ(x)h(u). Since the mark is fixed, all derivatives are in x. On {DN
+k ≤1} the exposure
+is fi(DN
+k ) = αiDN
+k . The coefficient of the jump AN
+k DN
+k is
+1
+N
+X
+i
+h(αi)
+
+φ((1 −αi)AN
+k Xi,N
+k
+) −φ(AN
+k Xi,N
+k
+)
+
+= ⟨ˆΓN
+k∆N , ψ ◦T −ψ⟩.
+The replacement, idiosyncratic-martingale and Taylor remainder estimates are unchanged apart
+from factors of ∥h∥∞; the exposures are uniformly bounded by 1 −ϵ. The common-noise term and
+drift terms give the three terms in the stated equation, using Lemma 4.3. Linearity gives the result
+for finite sums. Taking h ≡1 gives (14), and taking φ ≡1 shows that the mark marginal remains
+G.
+24
+
+
+The following proposition identifies the limiting common noise and the compensator of the
+aggregate default process.
+Proposition 4.4. Suppose that κN →κ ∈[0, ∞), and let (Γ, J, W) be a weak limit of (ˆΓN, ˆJN, W N).
+Write µt = (πx)#Γt, and let (Ft) and (Gt) be the usual augmentations of
+Ft := σ(Γs, Js, Ws : s ≤t),
+Gt := Ft ∨σ(Wr : 0 ≤r ≤T).
+Then W is an (Ft)-Brownian motion. In the critical regime, J is a simple (Gt)-counting process
+with predictable intensity (13). In the vanishing-default regime, J ≡0.
+Proof. Use the shifted processes
+Zi,N
+k
+:= (1 −fi(DN
+k ))Xi,N
+k
+,
+ˆΓZ,N
+t
+:= 1
+N
+X
+i
+δ(AN
+k Zi,N
+k
+,αi),
+ˆIN
+t
+:=
+X
+j∆N≤t
+AN
+j DN
+j ,
+where k = ⌊t/∆N⌋, and put ˆµZ,N
+t
+:= (πx)#ˆΓZ,N
+t
+.
+The time change of Lemma B.2, matching
+identical marks, shows that (ˆΓZ,N, ˆIN, W N) has the same weak limits as (ˆΓN, ˆJN, W N).
+For g ∈C3
+b (R), boundedness of the common innovations and Taylor’s formula give
+1
+∆N
+E
+h
+g(W N
+(k+1)∆N ) −g(W N
+k∆N ) | Fk,Ni
+= 1
+2g′′(W N
+k∆N ) + O(
+p
+∆N).
+Pass the associated martingale identities to the joint weak limit, testing against bounded continuous
+functions of its past, as in [Kus84, Chapter 3, Theorem 2.8]. Thus g(Wt) −1
+2
+R t
+0 g′′(Ws) ds is an
+(Ft)-martingale. Continuity of W follows from the vanishing common-noise increments, so W is
+an (Ft)-Brownian motion.
+In the critical regime, set
+Gk,N := Fk,N ∨σ(ϵ0,N
+l
+: (l + 1)∆N ≤T).
+Conditional on this sigma-field, fresh idiosyncratic shocks remain independent. For ϕ ∈Cb(R),
+Lemma 4.1 yields
+1
+∆N
+E
+h
+ϕ(ˆIN
+(k+1)∆N ) −ϕ(ˆIN
+k∆N ) | Gk,Ni
+= AN
+k
+
+ϕ(ˆIN
+k∆N + 1) −ϕ(ˆIN
+k∆N )
+
+(
+κ
+D
+ˆµZ,N
+k∆N , σa
+1(·, ˆµZ,N
+k∆N )
+E
+1{DN
+k =0}
++ κ
+*
+ˆΓN
+k∆N ,
+σa
+1(x, ˆµN
+k∆N )
+(1 −u)a
++
+1{DN
+k =1}
+)
++ o(1).
+25
+
+
+Here ˆµN = (πx)#ˆΓN, and it equals ˆµZ,N when DN
+k = 0. The second coefficient is uniformly bounded
+because 1 −u ≥ϵ. Moreover,
+E
+
+∆N
+X
+k∆N≤T
+AN
+k 1{DN
+k =1}
+
+≤CT ∆N −→0,
+and the probability of stopping tends to zero. Thus only the DN
+k = 0 intensity contributes in the
+limit. Passing the martingale identities to the limit, now also testing against bounded continuous
+functions of the full common-noise path, shows that
+ϕ(Jt) −ϕ(J0) −
+Z t
+0
+λs
+
+ϕ(Js−+ 1) −ϕ(Js−)
+
+ds
+is an (Gt)-martingale. The processes ˆIN have unit jumps and uniformly bounded conditional jump
+rates; their Skorokhod limits are simple counting processes. Localization with truncated linear
+tests, using boundedness of λ, gives that Jt −
+R t
+0 λs ds is an (Gt)-martingale. This identifies the
+intensity.
+In the vanishing-default regime, Lemma 4.1 gives E[ ˆJN
+T ] ≤E[JN
+T ] →0, so J ≡0.
+5
+Uniqueness of the SPDE solution
+Dumitrescu, Øksendal and Sulem [DØS18] establish well-posedness and stochastic maximum prin-
+ciples for Hilbert space-valued mean-field SPDEs with Brownian and Poisson noise.
+Their as-
+sumptions do not directly cover our setting, which concerns a measure-valued stochastic evolution
+equation with measure-dependent coefficients and jump intensity.
+In this section we establish
+uniqueness and a conditional McKean–Vlasov representation for our equation under the assump-
+tions of the model, using in particular the conditional superposition theorem of Lacker, Shkolnikov
+and Zhang [LSZ23].
+Throughout this section, let E = R or E = [0, ∞), I = [0, 1−ϵ], and E = E ×I. The application
+to Theorem 3.2 uses E = [0, ∞), the natural state space for firm value. The coefficient assumptions
+are imposed on the chosen value space E. We write πx(x, u) = x, πu(x, u) = u, and
+µt = (πx)#Γt,
+T (x, u) = ((1 −u)x, u).
+The state variable is the joint distribution Γt ∈P3(E) of firm value and fixed exposure, with
+(πu)#Γt = G. Its initial value is a deterministic Γ0 ∈P3(E) with second marginal G; in Theorem 3.2,
+Γ0 = µ0 ⊗G.
+We study the joint equation (15) which implies (14). Define
+D3 := span{φ(x)h(u) : φ ∈C3
+b (R), h ∈C(I)}.
+26
+
+
+All derivatives below act only on x. Tensor tests determine the joint distribution. By approximation
+on compact sets and moment localization, the weak equation also holds for bounded continuous
+tests having bounded continuous first three derivatives in x. In particular, it applies to the rescaled
+tests used below and to restrictions of C∞
+c (R2) functions.
+Throughout the critical and vanishing-default regimes, set
+κ := lim
+N→∞κN ∈[0, ∞),
+κN = N
+∆N
+F −(∆−1/2
+N
+),
+(34)
+where κN is defined in (10). The critical regime corresponds to κ > 0 and the vanishing-default
+regime to κ = 0. The finite-intensity equation considered here does not describe the systemic-
+collapse regime.
+For a continuous function c : I →(0, ∞), define
+Sc(x, u) = (c(u)x, u),
+Θcν = (Sc)#ν,
+mc(ν) = (πx)#Θcν.
+If ν, η have second marginal G, a coupling with equal exposure coordinates can be written as
+π(dx, dy, du), with (x, u)-marginal ν and (y, u)-marginal η. Such couplings exist by disintegration,
+and each satisfies
+W3(mc(ν), mc(η))3 ≤
+Z
+|c(u)(x −y)|3 π(dx, dy, du)
+≤∥c∥3
+∞
+Z
+|x −y|3 π(dx, dy, du).
+(35)
+This replaces the scalar dilation identity in the homogeneous-exposure case. For a value distribution
+m ∈P3(E), put
+Λ(m) := κ
+Z
+E
+σa
+1(x, m) m(dx).
+(36)
+Thus the intensity associated with a joint distribution Γ is Λ((πx)#Γ).
+In addition to Assumption 5, we use conditions on the effective coefficients bσ(x, m) = xσ1(x, m)
+and bb(x, m) = xb(x, m).
+Assumption 8. There exists L∗< ∞such that
+|bσ(x, m) −bσ(y, n)| ≤L∗
+ |x −y| + W3(m, n)
+
+(37)
+for x, y ∈E and m, n ∈P3(E).
+Write M = ∥σ1∥∞.
+Remark 5.1. Assumption 8 does not follow from Assumption 5, which gives only
+|xσ1(x, m) −yσ1(y, n)| ≤M|x −y| + L|y|
+ |x −y| + W3(m, n)
+
+.
+The extra factor |y| cannot generally be removed. The stronger condition is used in the uniqueness
+estimate, whereas conditional superposition requires the integrability verified below.
+27
+
+
+Assumption 9 (One-sided bound for the effective drift). Write ∥m∥3 = (
+R
+E |x|3m(dx))1/3. There
+is a nondecreasing map R 7→KR ≥0 such that
+(x −y)
+ xb(x, m) −yb(y, m)
+
+≤KR|x −y|2
+(38)
+for x, y ∈E and ∥m∥3 ≤R.
+If Lb is a joint Lipschitz constant for b, then
+|bb(x, m) −bb(x, n)| ≤Lb|x|W3(m, n).
+(39)
+No global Lipschitz bound in the measure variable is needed.
+Remark 5.2 (Examples and scope of the drift condition). Global joint Lipschitz continuity of bb
+is a stronger sufficient condition. On E = [0, ∞), it suffices that x 7→b(x, m) is nonincreasing: for
+x ≥y ≥0,
+xb(x, m) −yb(y, m) = (x −y)b(x, m) + y(b(x, m) −b(y, m)) ≤(x −y)b(0, m).
+For example, b(x, m) = b0 + c tanh(m1(m) −x), with c > 0 and m1(m) =
+R
+E y m(dy), is bounded,
+jointly Lipschitz, and satisfies this condition. The affine rate b(x, m) = b0 + c(m1(m) −x) also
+satisfies
+(x −y)(bb(x, m) −bb(y, m)) =
+
+b0 + cm1(m) −c(x + y)
+
+|x −y|2
+≤(b+
+0 + cR)|x −y|2,
+∥m∥3 ≤R,
+x, y ≥0.
+(40)
+This last example illustrates the one-sided condition; its unbounded rate does not satisfy the
+boundedness requirement in Assumption 5.
+5.1
+Weak measure-valued solutions
+Definition 5.3. A weak measure-valued solution with initial joint distribution Γ0 consists of a
+filtered probability space satisfying the usual conditions, an adapted process Γ ∈D([0, T]; P3(E)),
+a Brownian motion W, and an adapted simple counting process J with J0 = 0, such that Γ starts
+from Γ0, J has predictable intensity Λ(µt−), where µt = (πx)#Γt, and, for every ψ ∈D3, almost
+surely for all t ∈[0, T],
+⟨Γt, ψ⟩−⟨Γ0, ψ⟩=
+Z t
+0
+⟨Γs−, ψ ◦T −ψ⟩dJs + σ0
+Z t
+0
+⟨Γs−, x∂xψ⟩dWs
++
+Z t
+0
+
+Γs, xb(x, µs)∂xψ + 1
+2x2(σ2
+0 + σ2
+1(x, µs))∂xxψ
+
+ds.
+(41)
+All Brownian and intensity assertions in this definition refer to the given filtration. Testing with
+ψ(x, u) = h(u) shows that (πu)#Γt = G at every time.
+28
+
+
+For the Poisson formulation, let N(ds, dz) be a Poisson random measure on (0, T] × (0, ¯λ], with
+intensity ds dz, where ¯λ = κMa, independent of W. Set
+JΓ
+t :=
+Z
+(0,t]×(0,¯λ]
+1{z≤Λ((πx)#Γs−)} N(ds, dz).
+(42)
+When κ = 0 this integral is zero. Compatibility means that the future increments of the pair
+(W, N) are independent of the joint past of the drivers and solution.
+Lemma 5.4 (Compatible Poisson representation). Let (Ω, F, (Ft)0≤t≤T , P) be a filtered probability
+space satisfying the usual conditions, supporting an (Ft)-Brownian motion W and an adapted simple
+counting process J, with J0 = 0 and predictable intensity λ such that 0 ≤λt ≤¯λ < ∞. On an
+extension with filtration ( bFt) there exists a Poisson random measure N on (0, T] × (0, ¯λ] with
+intensity ds dz, independent of W, such that the future increments of (W, N) are independent of bFt
+at every time t and
+Jt =
+Z
+(0,t]×(0,¯λ]
+1{z≤λs} N(ds, dz),
+0 ≤t ≤T,
+(43)
+almost surely. The extended filtration preserves the Brownian property of W and the intensity of
+J.
+Proof. The case ¯λ = 0 is immediate.
+Otherwise, let (τj) be the successive jump times of J.
+Boundedness of the intensity implies JT < ∞almost surely, and the compensator identity implies
+that almost surely J has no jumps on the predictable set {λ = 0}.
+On a product extension,
+take independent uniform random variables (Vj)j≥1 on (0, 1) and a Poisson random measure Π on
+(0, T] × (0, ¯λ] with intensity ds dz, independent of one another and of FT . Reveal Vj at τj and
+Π progressively, and let ( bFt) be the usual augmentation of the resulting filtration. The original
+martingales remain martingales in this filtration: indeed, they remain so even when the independent
+auxiliary randomness is adjoined at time zero. In particular, W remains Brownian and J retains
+its intensity. Set
+N(1)(ds, dz) =
+X
+τj≤T
+δ(τj,λτj Vj)(ds, dz),
+N(2)(ds, dz) = 1{z>λs}Π(ds, dz).
+By predictable marking, using that each mark is independent of the past and of the unmarked
+process, the compensator of N(1) in the progressively enlarged filtration is
+λs ds
+Z 1
+0
+δλsv(dz) dv = 1{0<z≤λs} ds dz.
+The compensator of N(2) is 1{λs<z≤¯λ} ds dz, by predictability of the thinning and independence of
+Π. The two measures almost surely have no simultaneous atoms in time, since Π is independent
+29
+
+
+of J and has diffuse time intensity. Thus N := N(1) + N(2) is simple in time and has compensator
+ds dz in ( bFt).
+To verify joint compatibility, fix θ ∈R and a bounded deterministic real-valued Borel function g
+on (0, ¯λ]. Itˆo’s formula and the vanishing covariation between continuous and purely discontinuous
+local martingales show that
+Zt = exp
+(
+iθWt + 1
+2θ2t + i
+Z
+(0,t]×(0,¯λ]
+g(z) N(ds, dz) −t
+Z ¯λ
+0
+(eig(z) −1) dz
+)
+is a complex-valued local martingale. Its modulus is bounded on [0, T] by a deterministic constant,
+so it is a martingale. For 0 ≤s ≤t ≤T, division by Zs yields
+E
+"
+exp
+(
+iθ(Wt −Ws) + i
+Z
+(s,t]×(0,¯λ]
+g(z) N(dr, dz)
+) 
+bFs
+#
+= exp
+(
+−1
+2θ2(t −s) + (t −s)
+Z ¯λ
+0
+(eig(z) −1) dz
+)
+.
+The conditional characteristic function is deterministic and factorizes into those of a Brownian
+increment and a Poisson random measure increment. Taking simple functions g and iterating over
+disjoint time intervals identifies the joint law and proves that the future increments of (W, N) are
+independent of bFs. In particular, N is a Poisson random measure independent of W. Since the
+atoms of N(1) lie below the intensity threshold and those of N(2) lie above it, (43) follows.
+5.2
+Uniqueness theorem
+Theorem 5.5 (Uniqueness for the nonlinear SPDE). Let Γ0 ∈P3(E) have second marginal G.
+Under Assumptions 5, 8, and 9 on E, and I = [0, 1 −ϵ] with ϵ > 0.
+(i) Uniqueness conditional on the common drivers. Two adapted P3(E)-valued solutions
+Γ1, Γ2 of (41) on the same filtered probability space, with the same initial joint distribution
+and the same Brownian motion W and finite simple counting process J, are indistinguishable:
+P(Γ1
+t = Γ2
+t for every t ∈[0, T]) = 1.
+(44)
+(ii) Pathwise uniqueness. If two compatible solutions use the same drivers (W, N) and the
+same initial joint distribution, and their counts are given by (42), then
+P
+ (Γ1
+t , J1
+t ) = (Γ2
+t , J2
+t ) for every t ∈[0, T]
+
+= 1.
+(45)
+(iii) Uniqueness in law. Any two weak measure-valued solutions in the sense of Definition 5.3
+with the same initial distribution have the same law. In particular, the law of
+(Γ, W, J)
+on
+D([0, T]; P3(E)) × C([0, T]; R) × D([0, T]; N0)
+is uniquely determined by Γ0. The law of (µ, W, J) is therefore also unique.
+30
+
+
+(iv) Strong representation.
+If a weak measure-valued solution exists, there is a compatible
+strong solution of (41)–(42), unique up to indistinguishability for the same drivers. Every
+compatible solution is a measurable functional of the drivers (W, N), with a nonanticipative
+version in the sense of compatibility.
+Proof. Boundedness and Lipschitz continuity of σ1 give 0 ≤Λ(m) ≤κMa = ¯λ and, by coupling
+the value distributions,
+|Λ(m) −Λ(n)| ≤2κaMa−1L W3(m, n),
+W3((πx)#γ, (πx)#η) ≤W3(γ, η).
+(46)
+In particular, a count with this intensity has finitely many jumps on [0, T]. For fixed common
+drivers (W, J), set
+ct(u) := (1 −u)Jt,
+νt := Θc−1
+t Γt.
+(47)
+Here c−1
+t (u) = 1/ct(u) and ϵJt ≤ct(u) ≤1. At each jump, Γt = T#Γt−, so the jumps of ν cancel.
+Each fixed rescaling is continuous on P3(E), and ν has continuous paths in that space. Between
+jumps, apply (41) to ψ(x/ct(u), u) to obtain
+⟨νt, ψ⟩−⟨Γ0, ψ⟩= σ0
+Z t
+0
+⟨νs, x∂xψ⟩dWs +
+Z t
+0
+⟨νs, As(x, u, νs)∂xψ⟩ds
++ 1
+2
+Z t
+0
+
+νs, (σ2
+0x2 + β2
+s(x, u, νs))∂xxψ
+
+ds,
+(48)
+where
+As(x, u, ν) := cs−(u)−1bb(cs−(u)x, mcs−(ν)) = xb(cs−(u)x, mcs−(ν))
+(49)
+βs(x, u, ν) := cs−(u)−1bσ(cs−(u)x, mcs−(ν)) = xσ1(cs−(u)x, mcs−(ν)).
+(50)
+Only the countably many deterministic rescalings u 7→(1 −u)j are used. The extension of the test
+class described above and their predictable versions justify this calculation simultaneously on all
+inter-jump intervals.
+For a fixed c with 0 < c := minI c ≤c ≤1, write Ac, βc for these coefficients and wc =
+W3(mc(ν), mc(η)). The following estimates compare points with the same exposure u:
+|βc(x, u, ν) −βc(y, u, η)| ≤L∗
+ |x −y| + c−1wc
+
+,
+(51)
+|βc(x, u, ν)| ≤M|x|.
+(52)
+If ⟨ν, |x|3⟩1/3 ≤R, then ∥mc(ν)∥3 ≤R, and the drift assumptions give
+(x −y)
+ Ac(x, u, ν) −Ac(y, u, ν)
+
+≤KR|x −y|2,
+(53)
+31
+
+
+|Ac(x, u, ν) −Ac(x, u, η)| ≤Lb|x|wc,
+(54)
+|Ac(x, u, ν)| ≤∥b∥∞|x|.
+(55)
+Unlike scalar rescaling, (51) need not have a constant uniform in the jump count; we therefore
+localize that count.
+Uniqueness for the transformed equation. Let us show that for two solutions ν1, ν2 with the
+same (W, J, Γ0),
+ν1 = ν2
+a.s. on [0, T].
+(56)
+Put m3(ν) = ⟨ν, |x|3⟩. For integers n > 2m3(Γ0), set
+ρn := inf{t : m3(ν1
+t ) + m3(ν2
+t ) ≥n or Jt ≥n} ∧T,
+¯νi
+t
+:= νi
+t∧ρn.
+(57)
+Let C = (Ct) be the common filtration generated by (W, J, ν1, ν2), with the usual augmentation.
+Its terminal sigma-field is countably generated before completion, and W remains Brownian. With
+It = 1{t≤ρn}, the stopped scalar coefficients are
+bi
+t(x, u) = ItAt(x, u, ¯νi
+t),
+γt(x) = Itσ0x,
+βi
+t(x, u) = Itβt(x, u, ¯νi
+t),
+ai
+t(x, u) = It
+ σ2
+0x2 + β2
+t (x, u, ¯νi
+t)
+
+.
+(58)
+Thus
+ai
+t(x, u) −γt(x)2 = (βi
+t(x, u))2 ≥0.
+(59)
+For the joint state (x, u) the drift is (bi
+t, 0) and the covariance is diag(ai
+t, 0); the exposure coordinate
+has neither drift nor diffusion. The moment bound m3(¯νi
+t) ≤n gives
+E
+Z T
+0
+Z
+E
+ |bi
+t(x, u)|3/2 + |ai
+t(x, u)|3/2
+¯νi
+t(dx, du) dt < ∞.
+(60)
+Conditional superposition [LSZ23, Theorem 1.3] therefore applies with p = 3/2 to this two-
+dimensional, possibly degenerate equation. One may adjoin an unused independent common Brow-
+nian coordinate to match the dimensions in that theorem; its coefficient is zero.
+For each frozen ¯νi, the SDE
+dYt = bi
+t(Yt, U) dt + γt(Yt) dWt + βi
+t(Yt, U) dBt,
+dUt = 0,
+(61)
+has a unique strong solution.
+Indeed, U is a fixed parameter, the drift is locally Lipschitz in
+x, and the diffusion is globally Lipschitz in x, with linear growth for both coefficients.
+These
+bounds are uniform in u after the indicated stopping. Standard stopped Itˆo and BDG estimates
+give nonexplosion and E supt≤T |Yt|3 < ∞. For E = [0, ∞), extend the value coefficients through
+x+; their vanishing at zero and uniqueness preserve nonnegativity. Coefficients can be extended
+constantly beyond the endpoints of I, since U never moves.
+32
+
+
+Superposition and uniqueness for the frozen SDE identify its conditional marginals, as in [LSZ23,
+Section 1.6]. Hence, on one product extension, construct both strong solutions using the same initial
+pair (Y0, U) ∼Γ0 and the same Brownian motion B, with the pair, B, and CT independent:
+dY i
+t = bi
+t(Y i
+t , U) dt + γt(Y i
+t ) dWt + βi
+t(Y i
+t , U) dBt,
+Y 1
+0 = Y 2
+0 = Y0.
+(62)
+They satisfy
+L((Y i
+t , U) | Ct) = L((Y i
+t , U) | CT ) = ¯νi
+t.
+(63)
+If E = R, the nonnegative square root supplied by superposition is converted to βi by a predictable
+sign change of its Brownian motion. The compatibility property preserves the stated independence.
+The unused common Brownian coordinate does not enter the unique strong solution and can be
+discarded. Let
+∆t = Y 1
+t −Y 2
+t ,
+wt := W3(mct−(¯ν1
+t ), mct−(¯ν2
+t )),
+Qt := E[|∆t|3 | Ct].
+The conditional coupling in (63) has the same U in both coordinates, so (35) gives w3
+t ≤Qt. Write
+Ft = b1
+t (Y 1
+t , U) −b2
+t (Y 2
+t , U) and Ht = β1
+t (Y 1
+t , U) −β2
+t (Y 2
+t , U). Since ct−(u) ≥ϵn for t ≤ρn,
+|Ht|2 ≤Cn(|∆t|2 + w2
+t ).
+The drift bound is
+|∆t|∆tFt ≤Kn1/3|∆t|3 + Lb|∆t|2|Y 2
+t |wt.
+(64)
+Itˆo’s formula for |∆|3, with localization justified by the third-power supremum estimates, gives
+E|∆t|3 ≤Cn
+Z t
+0
+E|∆s|3 ds + 3Lb
+Z t
+0
+E[|∆s|2|Y 2
+s |ws] ds
++ Cn
+Z t
+0
+E[|∆s|w2
+s] ds.
+(65)
+Conditional H¨older and (63) imply
+E[|∆s|2|Y 2
+s |ws | Cs] ≤wsQ2/3
+s
+m3(¯ν2
+s)1/3 ≤n1/3Qs,
+(66)
+and E[|∆s|w2
+s | Cs] ≤Qs. Gr¨onwall’s inequality and ∆0 = 0 therefore give
+¯ν1
+t = ¯ν2
+t
+a.s. for every t ∈[0, T].
+(67)
+Continuity makes the equality simultaneous in t. The continuous P3 paths have bounded third
+moments on [0, T] and JT < ∞, so ρn = T eventually, almost surely. This proves (56); applying
+Θct proves (i). The same localized estimates apply after a common stopping time, with a common
+random initial joint law: sample one shared initial pair from that conditional law.
+33
+
+
+Pathwise uniqueness and uniqueness in law. For (ii), enumerate the events of N as
+(T1, Z1), . . . , (TK, ZK),
+T1 < · · · < TK.
+(68)
+Applying (i) with no jumps before the first atom gives
+Γ1
+t = Γ2
+t ,
+0 ≤t < T1.
+(69)
+Therefore µ1
+T1−= µ2
+T1−, so
+∆J1
+T1 = 1{Z1≤Λ(µ1
+T1−)} = 1{Z1≤Λ(µ2
+T1−)} = ∆J2
+T1.
+(70)
+Both joint distributions are unchanged or both are pushed forward by T . Restart (i) after this
+atom and iterate. This proves (ii), including the case K = 0.
+Uniqueness in law in the full weak solution class. Let (Γ, W, J) be any weak measure-valued
+solution in the sense of Definition 5.3. Its predictable intensity λt = Λ((πx)#Γt−) is bounded by
+¯λ. By Lemma 5.4, on an extension it admits representation (42) with a Poisson random measure
+N independent of W. Moreover, the future increments of (W, N) are independent of the extended
+filtration at each time, so this is a compatible solution. Apply [Kur14, Theorem 1.5 and Lemma 2.10]
+with input (W, N) and output (Γ, J). The path spaces for the input and output are standard Borel
+spaces, the input law is fixed, and the solution constraints are compatible. Weak existence and
+pathwise uniqueness (ii) imply joint uniqueness in law of (Γ, J, W, N). Projecting onto (Γ, W, J)
+proves (iii) for all weak solutions, without an additional compatibility assumption in Definition 5.3.
+The same theorem gives a measurable map ΦΓ0 such that (Γ, J) = ΦΓ0(W, N) almost surely, with
+a nonanticipative version relative to the input filtration. This proves (iv) whenever weak existence
+holds.
+5.3
+Conditional McKean–Vlasov representation
+The joint SPDE is the stochastic Fokker–Planck equation of a representative firm with a given
+exposure parameter.
+Proposition 5.6 (Conditional McKean–Vlasov representation and moment estimates). Under As-
+sumption 5, let (Γ, W, J) be a weak measure-valued solution in the sense of Definition 5.3 on a
+common filtration C = (Ct), with deterministic initial joint distribution Γ0 ∈P3(E). There exists a
+constant CT < ∞, depending only on T, ∥b∥∞, ∥σ1∥∞and σ0, such that
+E
+"
+sup
+0≤t≤T
+Z
+E
+(1 −u)−3Jt|x|3 Γt(dx, du)
+#
+≤CT
+ 1 + ⟨Γ0, |x|3⟩
+
+.
+(71)
+On an extension, there are a Brownian motion B, an initial pair (X0, U) ∼Γ0, and an adapted
+c`adl`ag process X, such that (X0, U), B and CT are mutually independent and
+Xt = X0 +
+Z t
+0
+Xs−b(Xs−, µs−) ds + σ0
+Z t
+0
+Xs−dWs +
+Z t
+0
+Xs−σ1(Xs−, µs−) dBs −
+Z t
+0
+UXs−dJs.
+(72)
+34
+
+
+U has law G, and
+Γt = L((Xt, U) | Ct) = L((Xt, U) | CT ),
+µt = L(Xt | Ct),
+0 ≤t ≤T.
+(73)
+Moreover, the representative process satisfies
+E
+"
+sup
+0≤t≤T
+|Xt|3
+#
+≤CT
+ 1 + ⟨Γ0, |x|3⟩
+
+.
+(74)
+In particular, for Γ0 = µ0 ⊗G, X0 and U are independent, but Xt and U need not remain condi-
+tionally independent after defaults. The corresponding system is
+
+
+
+
+
+dXt = Xt−b(Xt−, µt−) dt + σ0Xt−dWt + Xt−σ1(Xt−, µt−) dBt −UXt−dJt,
+Γt = L((Xt, U) | Ct),
+µt = (πx)#Γt,
+λt = Λ(µt−) = κ E[σa
+1(Xt−, µt−) | Ct−].
+(75)
+Proof. Use ct(u) = (1 −u)Jt and νt = Θc−1
+t Γt. The jump-removal calculation uses only the weak
+equation and the finiteness of JT , and gives
+⟨νt, ψ⟩−⟨Γ0, ψ⟩=
+Z t
+0
+⟨νs, As∂xψ⟩ds + σ0
+Z t
+0
+⟨νs, x∂xψ⟩dWs + 1
+2
+Z t
+0
+⟨νs, (σ2
+0x2 + β2
+s)∂xxψ⟩ds,
+(76)
+with continuous P3(E) paths and coefficients
+As(x, u) = xb(cs−(u)x, µs−),
+βs(x, u) = xσ1(cs−(u)x, µs−).
+(77)
+A priori moment estimate. Write as(x, u) = σ2
+0x2 + β2
+s(x, u). The transformed coefficients have
+uniform linear-growth bounds
+|As(x, u)| ≤∥b∥∞|x|,
+0 ≤as(x, u) ≤(σ2
+0 + ∥σ1∥2
+∞)x2,
+independent of the number of defaults and of u. For V (x) = (1 + x2)3/2, we have |xV ′(x)| ≤3V (x)
+and x2|V ′′(x)| ≤6V (x). Define Asf = Asf′ + 1
+2asf′′ for functions of x. The growth bounds imply
+AsV ≤CV , with C depending only on the coefficient bounds. For R > 0, let
+gR(v) = R(1 −e−v/R),
+VR(x) = gR(V (x)).
+Then VR ∈C3
+b (R) and VR ↑V as R →∞. Since gR is increasing and concave and vg′
+R(v) ≤gR(v)
+for v ≥0, the chain rule gives
+AsVR = g′
+R(V )AsV + 1
+2asg′′
+R(V )(V ′)2 ≤Cg′
+R(V )V ≤CVR.
+35
+
+
+Using VR as a test in (76) yields
+⟨νt, VR⟩= ⟨Γ0, VR⟩+
+Z t
+0
+⟨νs, AsVR⟩ds
++ σ0
+Z t
+0
+⟨νs, xV ′
+R(x)⟩dWs.
+For fixed R, the drift integrand is bounded (both xV ′
+R and x2V ′′
+R are bounded), and |xV ′
+R(x)| ≤
+3V g′
+R(V ) ≤3R makes the stochastic integral a square-integrable martingale. Taking expectations
+and applying Gr¨onwall’s inequality gives
+E⟨νt, VR⟩≤eCt⟨Γ0, VR⟩.
+Monotone convergence, together with V (x) ≍1 + |x|3, implies
+sup
+0≤t≤T
+E⟨νt, |x|3⟩≤CT
+ 1 + ⟨Γ0, |x|3⟩
+
+.
+(78)
+In particular, the time integral of the transformed third moment is integrable, without any addi-
+tional assumption on J or on moments of the original solution.
+Conditional superposition. The common diffusion for the joint state is (σ0x, 0) and the residual
+covariance is diag(β2
+s, 0). By the growth bounds and (78),
+E
+Z T
+0
+Z
+E
+(|As|3/2 + |as|3/2) dνs ds
+≤CE
+Z T
+0
+(1 + ⟨νs, |x|3⟩) ds < ∞.
+(79)
+This verifies the integrability hypothesis of [LSZ23, Theorem 1.3] with p = 3/2.
+To apply that theorem on a countably generated terminal sigma-field, use the raw natural
+filtration C0
+t = σ(Γs, Ws, Js : 0 ≤s ≤t). Its terminal sigma-field is countably generated, since the
+processes have paths in Polish path spaces. The transformed coefficients are progressive in this
+filtration, W remains Brownian, and (76) continues to hold there. Adjoin an unused independent
+common Brownian coordinate to match the dimensions of the superposition theorem, as in the
+proof of Theorem 5.5. On E = [0, ∞) extend the value coefficients through x+ and extend the
+exposure argument constantly beyond the endpoints of I.
+The zero drift and diffusion of the
+exposure coordinate preserve U ∈I.
+Conditional superposition gives a continuous pair (Y, U) with U constant, an idiosyncratic
+Brownian motion, and conditional marginals νt given the common filtration and its terminal sigma-
+field. Its compatibility property ensures that the idiosyncratic Brownian motion remains Brownian
+after adjoining the common terminal sigma-field and the initial pair. Since Γ0 is deterministic, the
+initial pair, the idiosyncratic Brownian motion and the common terminal sigma-field are mutually
+36
+
+
+independent. If E = R, a predictable sign change of the first idiosyncratic Brownian coordinate
+(taking the sign to be 1 at zero) converts the nonnegative square root to βs; the Brownian property
+in this enlarged filtration preserves independence.
+With the measure and count processes fixed as random coefficients, As, βs are locally Lipschitz
+in x, uniformly in s, u on bounded sets, with linear growth. Hence the frozen SDE has a unique
+strong solution; the unused common Brownian coordinate does not enter this solution and may be
+discarded. On a product extension of the original space, take (Y0, U) ∼Γ0 and a Brownian motion
+B, independent of one another and of CT , and solve
+dYt = At(Yt, U) dt + σ0Yt dWt + βt(Yt, U) dBt,
+dUt = 0.
+(80)
+For E = [0, ∞), vanishing of the value coefficients at zero and pathwise uniqueness preserve nonneg-
+ativity. The localized strong-solution construction uses only the natural common paths, the initial
+pair and the idiosyncratic Brownian motion. Applying this construction on the superposition ex-
+tension with its initial pair and Brownian motion gives the superposition solution by pathwise
+uniqueness. The inputs have the same joint law on both extensions, so the joint laws of the result-
+ing solutions and the natural common paths coincide. In particular, L((Yt, U) | C0
+T ) = νt. Since the
+strong solution is measurable with respect to the natural common paths and the independent initial
+pair and Brownian motion, conditioning on the original CT gives the same conditional marginals.
+Thus, by the tower property and adaptedness of ν,
+L((Yt, U) | CT ) = L((Yt, U) | Ct) = νt.
+This argument does not require countable generation of the original common filtration.
+Maximal moment estimate and reconstruction. The uniform linear-growth bounds in (80) and
+the standard stopped Itˆo, Burkholder–Davis–Gundy and Gr¨onwall estimates yield
+E sup
+0≤t≤T
+|Yt|3 ≤CT
+ 1 + ⟨Γ0, |x|3⟩
+
+.
+The constant is independent of J, κ, ϵ and G. Taking conditional expectations given CT , first at
+rational times (and T) and then using continuity in P3(E), yields
+sup
+0≤t≤T
+⟨νt, |x|3⟩≤E
+"
+sup
+0≤s≤T
+|Ys|3 | CT
+#
+.
+Taking expectations and using ⟨νt, |x|3⟩=
+R
+E(1 −u)−3Jt|x|3 Γt(dx, du) proves (71).
+Set Xt = ct(U)Yt. Since dct(U) = −Uct−(U) dJt and Y is continuous, integration by parts
+gives (72). Taking conditional joint laws gives L((Xt, U) | CT ) = L((Xt, U) | Ct) = Θctνt = Γt.
+Since 0 < ct(U) ≤1, the maximal moment estimate for Y implies (74). The conditional path kernel
+and left limits give L((Xt−, U) | Ct−) = Γt−, with predictable versions. This proves (73) and the
+intensity identity in (75).
+37
+
+
+Proposition 5.7 (Conditional law of a strong solution satisfies the SPDE). Let C = (Ct) satisfy
+the usual conditions, W be a C-Brownian motion, and J be a finite simple C-adapted counting
+process with J0 = 0. Let (X0, U) ∼Γ0, the Brownian motion B, and CT be independent, and define
+Ht = Ct ∨σ(X0, U, Bs : 0 ≤s ≤t),
+with the usual augmentation. Suppose that X is an H-adapted c`adl`ag strong solution of
+dXt = Xt−b(Xt−, µt−) dt + σ0Xt−dWt + Xt−σ1(Xt−, µt−) dBt −UXt−dJt,
+(81)
+where the coefficients satisfy Assumption 5 and
+Γt = L((Xt, U) | Ct),
+µt = (πx)#Γt,
+(82)
+and Γ has an adapted c`adl`ag P3(E)-valued version. Then, for every t ∈(0, T],
+Γt−= L((Xt−, U) | Ct−),
+Ct−:= σ
+[
+s<t
+Cs
+
+.
+(83)
+For every ψ ∈D3, almost surely for all t,
+⟨Γt, ψ⟩−⟨Γ0, ψ⟩=
+Z t
+0
+⟨Γs−, ψ ◦T −ψ⟩dJs
++ σ0
+Z t
+0
+⟨Γs−, x∂xψ⟩dWs +
+Z t
+0
+⟨Γs, Lx
+µsψ⟩ds.
+(84)
+Here Lx
+µ is the operator in Theorem 3.2.
+Thus Γ satisfies (15), so µ satisfies (14).
+If J has
+C-predictable intensity Λ(µt−), then (Γ, W, J) is a weak measure-valued solution in the sense of
+Definition 5.3.
+Proof. Independence preserves the Brownian properties of W, B in H and of B after adjoining CT ,
+and gives
+E[Z | Ct] = E[Z | Cs],
+Z ∈L1(Hs),
+s ≤t ≤T,
+(85)
+Thus Γt = L((Xt, U) | CT ). The conditional path law has weakly c`adl`ag marginals by bounded
+convergence; agreement with Γ at rational times and T identifies all marginals and left limits.
+Hence, at every C-stopping time ρ ≤T,
+L((Xρ−, U) | CT ) = Γρ−= L((Xρ−, U) | Cρ−)
+on {ρ > 0},
+(86)
+The last equality uses that Γρ−is Cρ−-measurable. Taking ρ = t proves (83).
+Localize at τn := inf{t : Jt +
+R t
+0(1 + ⟨µs, |x|3⟩) ds ≥n} ∧T, with inf ∅= ∞.
+Set Hs =
+Xs−∂xψ(Xs−, U), Vs = σ1(Xs−, µs−)Hs, and F = ψ ◦T −ψ. Itˆo’s formula reads
+dψ(Xt, U) = Lx
+µtψ(Xt, U) dt + σ0Ht dWt + Vt dBt + F(Xt−, U) dJt.
+(87)
+38
+
+
+For Is = 1{s≤τn}, the Brownian integrands are square integrable and the drift is integrable. The
+identities in [LSZ23, Proposition 1.2 and Appendix B, Lemma B.1] apply by independence and (85),
+with predictable versions:
+E
+Z t
+0
+IsVs dBs
+ Ct
+
+= 0,
+(88)
+E
+Z t
+0
+IsHs dWs
+ Ct
+
+=
+Z t
+0
+IsE[Hs | Cs] dWs =
+Z t
+0
+Is⟨Γs−, x∂xψ⟩dWs.
+(89)
+Conditioning the finite stopped jump sum first on CT , using (86), and then on Ct gives
+E
+Z t
+0
+IsF(Xs−, U) dJs
+ Ct
+
+=
+Z t
+0
+Is⟨Γs−, F⟩dJs.
+(90)
+Conditional Fubini treats the drift, and the path kernel identifies the stopped conditional law as
+Γt∧τn. Thus conditioning (87) proves the stopped (84). Since JT < ∞and Γ has c`adl`ag P3 paths,
+τn = T eventually almost surely. Removing localization proves the claim, including the intensity
+assertion.
+5.4
+Application to Theorem 3.2
+In the critical regime, Theorem 3.2 provides weak limits (Γ, W, J) with Γ0 = µ0 ⊗G satisfying
+(13) and (15). They are weak measure-valued solutions in the sense of Definition 5.3. Under the
+additional Assumptions 8 and 9, Theorem 5.5(iii) makes their joint law unique in the entire weak
+solution class. Tightness and identification therefore imply convergence of the full sequence
+(ΓN, W N, JN) =⇒(Γ, W, J)
+in
+D([0, T]; P3(E) × R × R).
+(µN, W N, JN) thus converges by projection. The jump map is Γt = T#Γt−, and the marginal
+jump term is
+R
+E[φ((1 −u)x) −φ(x)] Γt−(dx, du); it cannot generally be replaced by averaging u
+independently against G.
+In the vanishing-default regime, κ = 0 and J = 0. The same uniqueness result gives convergence
+of the full sequence. Since the initial law is µ0 ⊗G and the continuous coefficients do not depend
+on u, the joint law remains Γt = µt ⊗G, with µ solving (11).
+Proposition 5.6 applies directly to every such weak limit, since Γ0 = µ0 ⊗G belongs to P3(E).
+The transformed third-moment bound (71) follows from the limiting SPDE itself and requires no
+extra integrability condition or fourth-moment estimate inherited from the particle system.
+In the systemic-collapse regime κN →+∞, Proposition 3.4 instead gives the positive-time limit
+Γt = δ0⊗G. No finite value of κ in (34) represents this regime, and, unless µ0 = δ0, its positive-time
+limit does not extend to a right-continuous path with initial law µ0 ⊗G. Finally, if G = δα, the
+marked equation and both representation results reduce to the homogeneous-exposure formulas
+with multiplier 1 −α.
+39
+
+
+6
+Examples
+We work in the critical regime on E = [0, ∞), with κ > 0, µ0 ∈P3(E) and µ0((0, ∞)) = 1.
+The examples illustrate feedback in default arrivals, an exact reduction of nonlinear growth, and
+the role of heterogeneous default exposures. The benchmark and the first two subsections have
+homogeneous exposures G = δα, with q = 1 −α ∈(0, 1); write Θrµ = (x 7→rx)#µ for r > 0.
+Remark 6.1 (Constant coefficients). For b(x, µ) = b and σ1(x, µ) = σ1 > 0, the value of a
+representative firm has the representation
+Xt = X0 qJt exp
+
+b −σ2
+0 + σ2
+1
+2
+
+t + σ0Wt + σ1Bt
+
+where X0 ∼µ0, J is a Poisson process with rate λ = κσa
+1 and B, W and J are independent. For
+t > 0, conditional on the common history, µt is a mixture of lognormal laws (a single lognormal
+law if µ0 is a point mass). This benchmark separates proportional stochastic growth from common
+default losses; its default intensity is constant.
+6.1
+Self-exciting defaults and collective fragility
+This example makes volatility depend on both individual firm value and collective financial fragility.
+For ℓ, s, η > 0 and b0 ∈R, set
+h(x) =
+ℓ
+ℓ+ x,
+F(µ) =
+Z
+E
+h(x) µ(dx),
+b(x, µ) = b0,
+σ1(x, µ) = s + ηF(µ)h(x).
+(91)
+Both h(x) and F(µ) increase when firm values fall. The default intensity is
+λt = Λ(µt−),
+Λ(µ) = κ
+Z
+E
+ s + ηF(µ)h(x)
+a µ(dx).
+(92)
+Proposition 6.2 (Increase of the default intensity after a default). The coefficients (91) satisfy
+Assumptions 5, 8 and 9. Moreover,
+κsa ≤Λ(µ) ≤κ(s + η)a,
+µ ∈P3(E),
+(93)
+Λ(Θqµ) > Λ(µ),
+µ((0, ∞)) > 0.
+(94)
+Thus each default strictly increases the post-default rate, while the default process is nonexplosive.
+Proof. The function h is ℓ−1-Lipschitz, so |F(µ) −F(ν)| ≤ℓ−1W3(µ, ν). Since xh(x) is bounded
+by ℓand is 1-Lipschitz,
+|xσ1(x, µ) −yσ1(y, ν)| ≤(s + η)|x −y| + ηW3(µ, ν).
+40
+
+
+These estimates, boundedness of σ1 and the linear drift verify the coefficient assumptions and the
+intensity bounds. Also, h(qx) ≥h(x), strictly for x > 0, so F(Θqµ) > F(µ) whenever µ((0, ∞)) > 0.
+Substitution in (92) proves the strict increase. The jump rule in (14) is µτ = Θqµτ−; bounded
+intensity gives nonexplosion.
+For the common history Ht generated by (µ, W, J), at a bounded default time τ and as h ↓0,
+P(Jτ+h −Jτ ≥1 | Hτ) = Λ(µτ)h + oL1(h).
+(95)
+This follows from bounded intensity and right-continuity of t 7→Λ(µt). Together with the scaling
+limit, the example gives a micro-foundation for self-exciting aggregate default arrivals: heavy-tailed
+idiosyncratic shocks generate defaults, whose contagion losses raise financial fragility and hence the
+next default rate. This connects to Hawkes’ self-exciting processes [Haw71] and their use in portfolio
+credit risk [EGG10]. The intensity here depends on the evolving distribution and need not have a
+linear Hawkes representation. Figure 2 illustrates excitation and the effect of growth on recovery;
+persistent distress can produce clusters of defaults, while (93) precludes infinitely many defaults in
+finite time.
+(a) Default intensity and count, b0 = 1.1.
+(b) Default intensity for different growth rates b0.
+Figure 2: Self-exciting defaults: ℓ= 1, s = 1, η = 1.5, α = 0.3, σ0 = 0.4, κ ≈1.12, a = 5.
+6.2
+An exactly reducible nonlinear growth model
+Proportional stochastic growth is a basic ingredient of models of firm-size dynamics; see, for ex-
+ample, Luttmer [Lut07]. Here the growth rate responds to mean firm value. The example admits
+41
+
+
+an exact reduction and shows that controlling the mean need not control relative dispersion. For
+K, σ > 0 and δ > r > 0, set
+m1(µ) =
+Z
+E
+x µ(dx),
+g(m) = r −δ
+m
+K + m,
+b(x, µ) = g(m1(µ)),
+σ1(x, µ) = σ.
+(96)
+The growth rate decreases with the mean, representing a common constraint on expansion. Since g
+is bounded and Lipschitz, |m1(µ) −m1(ν)| ≤W3(µ, ν) and g ≤r, the coefficients satisfy Assump-
+tions 5, 8 and 9. The default intensity is constant: λ = κσa.
+Proposition 6.3 (Exact reduction and relative dispersion). Set M0 = m1(µ0) > 0. Let M be a
+solution of
+dMt = Mt−g(Mt−) dt + σ0Mt−dWt −αMt−dJt.
+(97)
+where W is a Brownian motion and J an independent Poisson process with intensity λ. Let Z0 ∼
+Θ1/M0µ0 independent of (W, J), B an independent Brownian motion and define
+ρt = L
+
+Z0eσBt−σ2t/2
+.
+(98)
+Then the solution of (14) is
+µt = ΘMtρt,
+m1(µt) = Mt,
+(99)
+and its squared coefficient of variation satisfies
+Vt := ⟨µt, x2⟩
+M2
+t
+−1 = eσ2t(1 + V0) −1.
+(100)
+If σ0 = 0, then
+0 < Mt ≤max
+
+M0, Kr
+δ −r
+
+,
+t ≥0.
+(101)
+Proof. The scalar equation has a unique positive strong solution because m 7→mg(m) is globally
+Lipschitz and each jump multiplies M by q > 0. Set Zt = Z0eσBt−σ2t/2 and Xt = MtZt. The
+product rule gives
+dXt = Xt−g(Mt−) dt + σ0Xt−dWt + σXt−dBt −αXt−dJt.
+Independence and EZt = 1 identify its conditional law as ΘMtρt, with mean Mt. Bounded growth
+coefficients give finite third moments on finite intervals, so Proposition 5.7 and Theorem 5.5 identify
+the unique SPDE solution. The identity EZ2
+t = eσ2tEZ2
+0 proves (100). If σ0 = 0, between defaults
+˙M = Mg(M) has positive equilibrium Kr/(δ −r); downward jumps give (101).
+42
+
+
+The nonlinear distributional evolution thus reduces to the scalar process M and the determin-
+istic family (ρt) of relative firm-value distributions. When µ0 = δx0, µt is lognormal with log-mean
+log Mt −σ2t/2 and log-variance σ2t. In particular, a bounded mean when σ0 = 0 can coexist with
+growing relative dispersion. Common proportional losses leave Vt unchanged at default times.
+A default raises the subsequent per-capita growth rate, since g(qm) > g(m), but leaves the
+default intensity unchanged. Recovery in firm values therefore need not reduce the likelihood of
+further systemic events. Indeed, a sufficient condition for long-run decay of the mean is
+r −σ2
+0
+2 + λ log q < 0.
+(102)
+Applying Itˆo’s formula to log Mt, using g ≤r and the strong laws for Wt/t and Jt/t, gives
+lim supt→∞t−1 log Mt ≤r −σ2
+0/2 + λ log q almost surely.
+Thus (102) implies Mt →0 almost
+surely. This is long-time behavior within the critical regime, distinct from the systemic-collapse
+scaling regime.
+6.3
+Heterogeneous exposures, mean-reversion and stationary solutions
+This example combines heterogeneous contagion losses, self-exciting defaults and a restoring drift.
+It shows why the joint distribution of firm values and exposures matters, and how a stationary
+regime can coexist with endogenous default clustering. Let I = [0, 1 −ϵ], E = E × I, and let
+G((0, 1 −ϵ]) = 1, with ϵ ∈(0, 1). For example, independent fixed marks αi ∼G and fi(d) = αi for
+d ≥1, fi(0) = 0, satisfy Assumption 4. Take a > 4, θ, c, s, η > 0, σ0 ≥0, and set
+ς(x) = s + η
+θ
+θ + x,
+σ1(x, µ) = ς(x),
+b(x, µ) = σ2
+0 + ς(x)2
+2
++ cθ −x
+θ + x.
+(103)
+Write Γt = L((Xt, U) | Ct) and µt = (πx)#Γt, with Γ0 = µ0 ⊗G and U ∼G fixed.
+The
+representative-firm dynamics are
+dXt = Xt−b(Xt−) dt + σ0Xt−dWt + Xt−ς(Xt−) dBt −UXt−dJt,
+λt = Λ(µt−),
+Λ(µ) = κ
+Z
+E
+ς(x)a µ(dx).
+(104)
+At a default, Γt = T#Γt−, where T (x, u) = ((1 −u)x, u).
+Firm value and exposure therefore
+generally become dependent, although initially independent.
+For Yt = log Xt, the chosen drift yields
+dYt = cθ −Xt−
+θ + Xt−
+dt + σ0 dWt + ς(Xt−) dBt + log(1 −U) dJt.
+(105)
+Put ℓ(u) = −log(1 −u) and ¯λ = κ(s + η)a. If c > ¯λ| log ϵ|, the compensated logarithmic drift is
+positive below, and negative above, the restoring level
+x∗(u, λ) = θc −λℓ(u)
+c + λℓ(u) > 0,
+0 ≤λ ≤¯λ.
+(106)
+43
+
+
+This level decreases with vulnerability and with default intensity.
+Proposition 6.4 (Bounded default intensity and distributional stability). For (103), the following
+hold.
+(i) Assumptions 5, 8 and 9 hold. The marked limiting equation has a unique solution in law,
+positive initial values remain positive, and
+κsa ≤λt ≤¯λ = κ(s + η)a.
+(107)
+(ii) At each default time τ,
+Λ(µτ) = κ
+Z
+E
+ς((1 −u)x)a Γτ−(dx, du) > Λ(µτ−).
+(108)
+(iii) Set ¯v = σ2
+0 + (s + η)2 and V (x) = x4 + x−1, with V (0) = +∞. If
+c > cmin := max
+n
+2¯v, ¯v
+2 + ¯λ(ϵ−1 −1)
+o
+,
+⟨µ0, V ⟩< ∞,
+(109)
+then Γ admits an invariant probability law Π∗on SG = {γ ∈P3(E) : (πu)#γ = G} such that
+Z
+SG
+⟨γ, V ⟩Π∗(dγ) < ∞.
+(110)
+In particular, γ({0} × I) = 0 for Π∗-almost every γ.
+Proof. Both coefficients are bounded and Lipschitz, b is nonincreasing, and ς ≥s > 0. The effective
+coefficients xb(x) and xς(x) = sx + ηθx/(θ + x) are globally Lipschitz. Interlacing the diffusion
+with Poisson candidates of rate ¯λ gives existence, and Theorem 5.5 gives uniqueness. Multiplicative
+diffusion and jump factors in [ϵ, 1) preserve positivity. The bounds in (i) are immediate; strict
+decrease of ς and U > 0 give (ii).
+For (iii), let r(x) = (θ −x)/(θ + x) and v(x) = σ2
+0 + ς(x)2. The firm-value generator satisfies
+Aλ,uxp
+xp
+= pc r(x) + p2
+2 v(x) + λ{(1 −u)p −1},
+p ∈{4, −1}.
+Condition (109) makes these coefficients uniformly negative at infinity for p = 4 and at zero for
+p = −1. The other power is negligible at each respective boundary, and compact intervals contribute
+a bounded term. Hence Aλ,uV ≤C −dV , uniformly in u ∈I and 0 ≤λ ≤¯λ, for some C, d > 0.
+Localized Itˆo’s formula for edtV (Xt) and Fatou’s lemma give
+E⟨µt, V ⟩≤e−dt⟨µ0, V ⟩+ C
+d (1 −e−dt),
+t ≥0.
+(111)
+44
+
+
+In particular, for some C0 < ∞and all r, R > 0,
+sup
+t≥0
+Eµt((0, r)) ≤C0r,
+sup
+t≥0
+Eµt((R, ∞)) ≤C0R−4.
+(112)
+The same construction from every initial state in SG defines a Feller Markov process in W3.
+Indeed, couple solutions using the same common Brownian motion and Poisson candidates. Dif-
+fusion estimates give continuous dependence between candidates; the jump pushforward and Λ
+are continuous in W3. An independent continuous candidate mark equals the limiting acceptance
+threshold with probability zero. Induction over the finitely many candidates gives convergence in
+probability at every fixed time, and hence the Feller property.
+The lower semicontinuous functional FV (γ) = ⟨γ, V ⟩has compact sublevel sets in SG: the ex-
+posure coordinate is compact and
+R
+x>R x3 γ(dx, du) ≤FV (γ)/R. By (111), the time-averaged laws
+ΠT = T −1 R T
+0 L(Γt) dt are tight. The Krylov–Bogoliubov theorem gives an invariant subsequential
+limit [DPZ96, Theorem 3.1.1 and Corollary 3.1.2]. Lower semicontinuity and the averaged bound
+give
+R
+FV dΠ∗≤C/d, proving (110).
+The stationary regime is a law of the random joint distribution: initializing Γ0 ∼Π∗makes Γ,
+and hence µ, stationary. Uniqueness of this invariant law and convergence to it are not asserted.
+The example supplies a micro-foundation for bounded self-exciting default intensities in which
+recovery and heterogeneous losses act through the firm-value distribution.
+Numerical comparison at fixed average exposure
+Take
+a = 5,
+κ = 32,
+θ = c = 1,
+σ0 = 0.2,
+s = 0.3,
+η = 0.2,
+µ0 = δ1.
+(113)
+Compare G = 1
+2δαL + 1
+2δαH with (αL, αH) = (0.10, 0.40) in Case A and (0.05, 0.45) in Case B, taking
+ϵ = 1−αH. Both have EGU = 0.25, while B has more dispersed exposures. In both cases ¯v = 0.29,
+0.07776 ≤λt ≤1, and Λ(δ1) = 0.32768. For a default from the reference state Γ−= δ1 ⊗G,
+µ+ = 1
+2δ1−αL + 1
+2δ1−αH,
+Λ+ := Λ(µ+) = 16
+X
+u∈{αL,αH}
+
+0.3 +
+0.2
+2 −u
+5
+.
+(114)
+Case
+(αL, αH)
+cmin
+Λ+
+Varµ+(X)
+A
+(0.10, 0.40)
+0.81167
+0.396759
+0.0225
+B
+(0.05, 0.45)
+0.96318
+0.401738
+0.0400
+The post-default mean is 0.75 in both cases, but the intensity increases by approximately 21.08%
+in A and 22.60% in B. Here u 7→ς(1 −u)a is strictly convex, so the mean-preserving spread of
+exposures in B increases the post-default rate. Thus equal aggregate mean losses can have different
+implications for subsequent default risk. These are exact comparisons at the specified reference
+state; the distribution generally evolves before the first default. Both cases satisfy (109), so they
+admit the stationary regimes described above despite the self-excitation.
+45
+
+
+References
+[ADF18]
+Luisa Andreis, Paolo Dai Pra, and Markus Fischer, McKean–Vlasov limit for interacting
+systems with simultaneous jumps, Stochastic Analysis and Applications 36 (2018), no. 6,
+960–995.
+[Ald78]
+David Aldous, Stopping times and tightness, The Annals of Probability (1978), 335–340.
+[BC76]
+Fischer Black and John C. Cox, Valuing corporate securities: some effects of bond
+indenture provisions, The Journal of Finance 31 (1976), no. 2, 351–367.
+[CDL16]
+Ren´e Carmona, Fran¸cois Delarue, and Daniel Lacker, Mean field games with common
+noise, The Annals of Probability 44 (2016), no. 6, 3740–3803.
+[CG19]
+Michele Coghi and Benjamin Gess, Stochastic nonlinear Fokker–Planck equations, Non-
+linear Analysis 187 (2019), 259–278.
+[CMZ12]
+Jakˇsa Cvitani´c, Jin Ma, and Jianfeng Zhang, The law of large numbers for self-exciting
+correlated defaults, Stochastic Processes and their Applications 122 (2012), no. 8, 2781–
+2810.
+[DDKS07] Sanjiv R. Das, Darrell Duffie, Nikunj Kapadia, and Leandro Saita, Common failings:
+How corporate defaults are correlated, The Journal of Finance 62 (2007), no. 1, 93–117.
+[DEHS09]
+Darrell Duffie, Andreas Eckner, Guillaume Horel, and Leandro Saita, Frailty correlated
+default, The Journal of Finance 64 (2009), no. 5, 2089–2123.
+[DIRT15a] Fran¸cois Delarue, James Inglis, Sylvain Rubenthaler, and ´Etienne Tanr´e, Global solv-
+ability of a networked integrate-and-fire model of McKean–Vlasov type, The Annals of
+Applied Probability 25 (2015), no. 4, 2096–2133.
+[DIRT15b]
+, Particle systems with a singular mean-field self-excitation. Application to neu-
+ronal networks, Stochastic Processes and their Applications 125 (2015), no. 6, 2451–
+2492.
+[DØS18]
+Roxana Dumitrescu, Bernt Øksendal, and Agn`es Sulem, Stochastic control for mean-
+field stochastic partial differential equations with jumps, Journal of Optimization Theory
+and Applications 176 (2018), no. 3, 559–584.
+[DPZ96]
+Giuseppe Da Prato and Jerzy Zabczyk, Ergodicity for infinite dimensional systems, Lon-
+don Mathematical Society Lecture Note Series, vol. 229, Cambridge University Press,
+Cambridge, 1996.
+46
+
+
+[DRST09] Paolo Dai Pra, Wolfgang J. Runggaldier, Elena Sartori, and Marco Tolotti, Large port-
+folio losses: A dynamic contagion model, The Annals of Applied Probability 19 (2009),
+no. 1, 347–394.
+[DS12]
+Darrell Duffie and Kenneth J Singleton, Credit risk: Pricing, measurement, and man-
+agement, Princeton University Press, 2012.
+[DT09]
+Paolo Dai Pra and Marco Tolotti, Heterogeneous credit portfolios and the dynamics
+of the aggregate losses, Stochastic Processes and their Applications 119 (2009), no. 9,
+2913–2944.
+[EGG10]
+Eymen Errais, Kay Giesecke, and Lisa R. Goldberg, Affine point processes and portfolio
+credit risk, SIAM Journal on Financial Mathematics 1 (2010), no. 1, 642–665.
+[ELL21]
+Xavier Erny, Eva L¨ocherbach, and Dasha Loukianova, Conditional propagation of chaos
+for mean field systems of interacting neurons, Electronic Journal of Probability 26
+(2021), 1–25, Article no. 20.
+[ELL22]
+, White-noise driven conditional McKean–Vlasov limits for systems of parti-
+cles with simultaneous and random jumps, Probability Theory and Related Fields 183
+(2022), no. 3–4, 1027–1073.
+[Fer02]
+E Robert Fernholz, Stochastic portfolio theory, Springer, 2002.
+[FJL09]
+Alessandra Faggionato, Milton Jara, and Claudio Landim, Hydrodynamic behavior of
+1D subdiffusive exclusion processes with random conductances, Probability Theory and
+Related Fields 144 (2009), no. 3–4, 633–667.
+[FS82]
+Robert Fernholz and Brian Shay, Stochastic portfolio theory and stock market equilib-
+rium, The Journal of Finance 37 (1982), no. 2, 615–624.
+[Gie08]
+Kay Giesecke, Portfolio credit risk: top-down versus bottom-up approaches, Frontiers in
+Quantitative Finance: Volatility and Credit Risk Modeling (Rama Cont, ed.), Wiley,
+2008, pp. 251–267.
+[GSSS15]
+Kay Giesecke, Konstantinos Spiliopoulos, Richard B. Sowers, and Justin A. Sirignano,
+Large portfolio asymptotics for loss from default, Mathematical Finance 25 (2015),
+no. 1, 77–114.
+[GW04]
+Kay Giesecke and Stefan Weber, Cyclical correlations, credit contagion, and portfolio
+losses, Journal of Banking & Finance 28 (2004), no. 12, 3009–3036.
+[GW06]
+, Credit contagion and aggregate losses, Journal of Economic Dynamics and
+Control 30 (2006), no. 5, 741–767.
+47
+
+
+[Haw71]
+Alan G. Hawkes, Spectra of some self-exciting and mutually exciting point processes,
+Biometrika 58 (1971), no. 1, 83–90.
+[HHRG25] Daniel Hern´andez-Hern´andez and Joshu´e Hel´ı Ricalde-Guerrero, Conditional McKean–
+Vlasov differential equations with common Poissonian noise: Propagation of chaos,
+Stochastics and Dynamics 25 (2025), no. 7–8, 2550033.
+[HL17]
+Ben Hambly and Sean Ledger, A stochastic McKean–Vlasov equation for absorbing
+diffusions on the half-line, The Annals of Applied Probability 27 (2017), no. 5, 2698–
+2752.
+[HLS19]
+Ben Hambly, Sean Ledger, and Andreas Søjmark, A McKean–Vlasov equation with
+positive feedback and blow-ups, The Annals of Applied Probability 29 (2019), no. 4,
+2338–2373.
+[HPR+25] Ben Hambly, Alda¨ır Petronilia, Christoph Reisinger, Stefan Rigger, and Andreas
+Søjmark, Contagious McKean–Vlasov problems with common noise: From smooth to
+singular feedback through hitting times, Electronic Journal of Probability 30 (2025),
+1–53, Article no. 94.
+[HS19]
+Ben Hambly and Andreas Søjmark, An spde model for systemic risk with endogenous
+contagion, Finance and Stochastics 23 (2019), no. 3, 535–594.
+[Jak86]
+Adam Jakubowski, On the Skorokhod topology, Annales de l’IHP Probabilit´es et statis-
+tiques, vol. 22, 1986, pp. 263–285.
+[KL13]
+Claude Kipnis and Claudio Landim, Scaling limits of interacting particle systems,
+Springer, 2013.
+[KP91]
+Thomas G Kurtz and Philip Protter, Weak limit theorems for stochastic integrals and
+stochastic differential equations, The Annals of Probability (1991), 1035–1070.
+[Kur14]
+Thomas G. Kurtz, Weak and strong solutions of general stochastic models, Electronic
+Communications in Probability 19 (2014), no. 58, 1–16.
+[Kus84]
+Harold Joseph Kushner, Approximation and weak convergence methods for random pro-
+cesses, with applications to stochastic systems theory, vol. 6, MIT press, 1984.
+[LLM25a]
+Eva L¨ocherbach, Dasha Loukianova, and Elisa Marini, Strong propagation of chaos for
+systems of interacting particles with nearly stable jumps, Electronic Journal of Proba-
+bility 30 (2025), 1–41.
+[LLM25b]
+, Weak conditional propagation of chaos for systems of interacting particles with
+nearly stable jumps, arXiv preprint arXiv:2511.09220 (2025).
+48
+
+
+[LS21]
+Sean Ledger and Andreas Søjmark, At the mercy of the common noise: blow-ups in a
+conditional McKean–Vlasov problem, Electronic Journal of Probability 26 (2021), 1–39.
+[LSZ23]
+Daniel Lacker, Mykhaylo Shkolnikov, and Jiacheng Zhang, Superposition and mim-
+icking theorems for conditional McKean–Vlasov equations, Journal of the European
+Mathematical Society 25 (2023), no. 8, 3229–3288.
+[Lut07]
+Erzo G. J. Luttmer, Selection, growth, and the size distribution of firms, The Quarterly
+Journal of Economics 122 (2007), no. 3, 1103–1144.
+[Mer74]
+Robert C. Merton, On the pricing of corporate debt: the risk structure of interest rates,
+The Journal of Finance 29 (1974), no. 2, 449–470.
+[NS19]
+Sergey Nadtochiy and Mykhaylo Shkolnikov, Particle systems with singular interaction
+through hitting times: Application in systemic risk modeling, The Annals of Applied
+Probability 29 (2019), no. 1, 89–129.
+[Res07]
+Sidney I Resnick, Heavy-tail phenomena: probabilistic and statistical modeling, Springer,
+2007.
+[SC97]
+Didier Sornette and Rama Cont, Convergent multiplicative processes repelled from zero:
+power laws and truncated power laws, Journal de Physique I 7 (1997), no. 3, 431–444.
+A
+Technical proofs
+Throughout this appendix, we work under Assumptions 1- 7. κN is defined in (10).
+The filtration Fk,N includes all the fixed functions (fi)i≥1. Write KN := ⌊T/∆N⌋and I =
+[0, 1 −ϵ].
+Lemma A.1. For every 0 < T < ∞and every sequence ∆N →0, there exists CT < ∞such that
+sup
+N≥1
+sup
+1≤i≤N
+E
+
+max
+0≤k≤KN |Xi,N
+k
+|4
+
+≤CT .
+(115)
+In particular, the stopped empirical distributions satisfy
+sup
+N,i
+E
+
+max
+k≤KN AN
+k |Xi,N
+k
+|4
+
+≤CT ,
+sup
+N
+E
+"
+sup
+t≤T
+⟨ˆµN
+t , |x|4⟩
+#
+≤CT .
+More generally, for every bounded Borel function h : I →R,
+sup
+N
+E
+"
+sup
+t≤T
+⟨ˆΓN
+t , |h(u)| |x|4⟩
+#
+≤CT ∥h∥∞.
+49
+
+
+Proof. The maximal-product argument in (20) uses only ∆N →0, the coefficient and moment
+bounds, and 0 ≤fi(d) ≤1 −ϵ. Apply the same decomposition according to the last replacement,
+without the exposure indicator. Conditioning at each starting index ℓ, then using independence of
+replacements and (18), yields
+E max
+k≤KN |Xi,N
+k
+|4 ≤CT (1 + KNp∗
+N) ≤CT ,
+since
+KNp∗
+N ≤T p∗
+N
+∆N
+∼T∆a/2−1
+N
+L(∆−1/2
+N
+) −→0
+by regular variation and a > 4. This proves the uniform maximal moment estimate for any sequence
+∆N →0, without any restriction on κN.
+Lemma A.2. If supN κN < ∞then for each p ∈[0, 4], there is Cp,T < ∞, independent of N, i, k,
+such that
+E
+h
+AN
+k |Xi,N
+k
+|pDN
+k
+i
+≤Cp,T ∆N,
+k∆N ≤T,
+1 ≤i ≤N.
+For every bounded Borel function h : I →R, one also has
+E
+h
+AN
+k |h(αi)| |Xi,N
+k
+|pDN
+k
+i
+≤Cp,T ∥h∥∞∆N.
+Proof. It suffices to prove the unweighted estimate. The case k = 0 is immediate since DN
+0 = 0.
+For k ≥1, put
+HN
+k−1 := Fk−1,N ∨σ(ϵ0,N
+k−1),
+Bj := 1{Rj,N
+k−1≤0}.
+By Lemma 4.1,
+E[Bj | HN
+k−1] ≤C∆N/N,
+E[DN
+k | HN
+k−1] ≤C∆N.
+This proves the case p = 0. For p ∈(0, 4], the coefficient and innovation bounds give E[(Ri,N
+k−1)p
++ |
+HN
+k−1] ≤Cp, where r+ := max{r, 0}. The update rule and AN
+k DN
+k ≤1 imply
+AN
+k |Xi,N
+k
+|pDN
+k ≤AN
+k−1|Xi,N
+k−1|p(Ri,N
+k−1)p
++
+X
+j̸=i
+Bj + |ηi,N
+k
+|pBi.
+Conditional on HN
+k−1, all exposures and previous states are fixed, and the new idiosyncratic shocks
+are independent. Thus (Ri,N
+k−1)p
++ is independent of (Bj)j̸=i under this conditioning. The replacement
+ηi,N
+k
+is independent of these returns and of HN
+k−1. Consequently,
+E[AN
+k |Xi,N
+k
+|pDN
+k | HN
+k−1] ≤Cp∆NAN
+k−1|Xi,N
+k−1|p + Cp∆N/N.
+Take expectations and apply Lemma A.1, using |x|p ≤1+|x|4. The weighted estimate follows from
+|h(αi)| ≤∥h∥∞.
+50
+
+
+B
+Tightness for Scaling Limit
+Throughout this appendix, we work under Assumptions 1– 7, with ∆N →0 and
+sup
+N
+κN < ∞,
+where κN is defined in (10). Fix T > 0. Recall that I = [0, 1 −ϵ], E = [0, ∞) × I, and P3(E) carries
+the 3-Wasserstein metric associated with the Euclidean metric on E. The filtration Fk,N includes
+all the fixed functions (fi)i≥1.
+We prove tightness of the joint empirical distributions of firm value and exposure, together with
+the common noise and default count. Recall
+AN
+k := 1{DN
+j ≤1, 0≤j≤k},
+ˆJN
+t
+:=
+X
+(k+1)∆N≤t
+AN
+k DN
+k .
+For k = ⌊t/∆N⌋, define the shifted variables
+Zi,N
+k
+:= (1 −fi(DN
+k ))Xi,N
+k
+,
+ˆΓZ,N
+t
+:= 1
+N
+N
+X
+i=1
+δ(AN
+k Zi,N
+k
+,αi),
+ˆIN
+t
+:=
+X
+j∆N≤t
+AN
+j DN
+j .
+The unshifted joint empirical distribution and its value marginal are
+ˆΓN
+t := 1
+N
+N
+X
+i=1
+δ(AN
+k Xi,N
+k
+,αi),
+ˆµN
+t := (πx)#ˆΓN
+t .
+Likewise, ˆµZ,N
+t
+:= (πx)#ˆΓZ,N
+t
+. The marks are retained under replacement and stopping. Since
+ϵXi,N
+k
+≤Zi,N
+k
+≤Xi,N
+k
+, the moment bounds of Appendix A apply to both joint distributions. Also,
+ˆIN
+k∆N −ˆJN
+k∆N = AN
+k DN
+k . In the original variables, the loss caused by the defaults counted in DN
+k is
+applied one step later and is therefore predictable. The variables Zi,N
+k
+apply it at the step at which
+the defaults are counted, so that all jumps of the shifted process are triggered by new defaults,
+whose conditional probability is O(∆N). The one-step conditional estimates then follow directly.
+We use the test functions
+D := span{φ(x)h(u) : φ ∈C2
+b (R), h ∈C(I)}.
+Each ψ ∈D and its first two derivatives in x are bounded; no derivative in u is required.
+Lemma B.1. For every ψ ∈D and c1, c2 ∈R, the sequence
+Y N
+t
+:= ⟨ˆΓZ,N
+t
+, ψ⟩+ c1 ˆIN
+t + c2W N
+t ,
+0 ≤t ≤T,
+is tight in D([0, T], R).
+51
+
+
+Proof. Write δ = ∆N, K = ⌊T/δ⌋, Yk = Y N
+kδ , and M2,k = ⟨ˆµN
+kδ, x2⟩. Set
+¯Yk+1 := 1
+N
+X
+i
+ψ(AN
+k Xi,N
+k+1, αi) + c1 ˆIN
+kδ + c2W N
+(k+1)δ.
+Since AN
+k+1 = AN
+k unless DN
+k+1 ≥2, and ˆIN increases only at defaults, Yk+1 = Y k+1 on {DN
+k+1 = 0}.
+Hence
+|Yk+1 −¯Yk+1| ≤(2∥ψ∥∞+ |c1|)AN
+k 1{DN
+k+1>0}.
+(116)
+Its conditional first absolute and second moments are O(δ) by Lemma 4.1. Replacing Xi,N
+k+1 in ¯Yk+1
+by
+e
+Xi,N
+k+1 = Zi,N
+k
++ Xi,N
+k
+ bN
+k,iδ +
+√
+δ(σ0ϵ0,N
+k
++ vN
+k,iϵi,N
+k
+)
+
+,
+where bN
+k,i = b(Xi,N
+k
+, µN
+kδ) and vN
+k,i = σ1(Xi,N
+k
+, µN
+kδ), costs at most 2∥ψ∥∞AN
+k DN
+k+1/N; its conditional
+first absolute and second moments are O(δ/N). Taylor expansion and conditional centering of the
+fresh noise terms bound the conditional drift, while Jensen’s inequality and bounded ∂xψ bound
+the second moment. Together with (116), these give
+E[Yk+1 −Yk | Fk,N]
+ + E[(Yk+1 −Yk)2 | Fk,N] ≤Cδ(1 + M2,k),
+k < K.
+(117)
+Stop at νR = inf{k ≤K : M2,k > R} ∧K, with inf ∅= ∞, and put Y R
+k
+= Yk∧νR.
+The
+drift and conditional variance bounds in (117) give, for stopping indices LN ≤UN ≤K with
+(UN −LN)δ ≤θ + δ,
+E|Y R
+UN −Y R
+LN |2 ≤CR
+ (θ + δ) + (θ + δ)2
+.
+(118)
+Lemma 4.1 and Doob’s inequality give supN E[ˆIN
+T + supt≤T |W N
+t |2] ≤CT , hence compact contain-
+ment for Y N and its stopped versions. Thus (118) verifies Aldous’s tightness criterion [Ald78] for
+the stopped processes. Finally, Jensen’s inequality and Lemma A.1 yield
+sup
+N
+P
+
+max
+k≤K M2,k > R
+
+≤R−2 sup
+N
+E
+"
+sup
+t≤T
+⟨ˆµN
+t , x4⟩
+#
+≤CT /R2.
+Letting R →∞removes the stopping and proves tightness.
+The next lemma transfers tightness and weak limits from the shifted processes to the original
+ones.
+Lemma B.2. Let S = P3(E) × R × R. Let dS be the usual Skorokhod J1 metric on D([0, T], S),
+defined using the uniform time-change error and the product metric W3(ν, ν′) + |w −w′| + |j −j′|
+on S. Then
+dS
+
+(ˆΓZ,N, W N, ˆIN), (ˆΓN, W N, ˆJN)
+
+P
+−−−−→
+N→∞0.
+52
+
+
+Proof. Write δ = ∆N and K = ⌊T/δ⌋. For N sufficiently large that K ≥4, define
+λN(t) =
+
+
+
+
+
+
+
+
+
+2t,
+0 ≤t ≤δ,
+t + δ,
+δ ≤t ≤(K −2)δ,
+(K −1)δ + T −(K −1)δ
+T −(K −2)δ
+ t −(K −2)δ
+
+,
+(K −2)δ ≤t ≤T.
+This is a strictly increasing continuous bijection of [0, T], whether or not T is a grid point, and
+0 ≤λN(t) −t ≤δ.
+Coupling atoms with the same firm label leaves the exposure coordinate
+unchanged and gives, for k, ℓ≤K,
+W3
+
+ˆΓZ,N
+kδ , ˆΓN
+ℓδ
+3
+≤1
+N
+N
+X
+i=1
+|AN
+k Zi,N
+k
+−AN
+ℓXi,N
+ℓ
+|3.
+(119)
+Exclude multiple defaults and defaults in the last three grid indices by setting
+BN :=
+K
+[
+k=0
+{DN
+k ≥2} ∪
+K
+[
+j=K−2
+{DN
+j > 0}.
+Lemma 4.1 and its conditional one-step bound imply
+P(BN) ≤CT δ.
+(120)
+On Bc
+N, all AN
+k = 1. If k = ⌊t/δ⌋and ℓ= ⌊λN(t)/δ⌋, then ℓ∈{k, k + 1}. When ℓ= k + 1,
+ˆIN
+t
+= ˆJN
+λN(t) and the right-hand side of (119) is a one-step value increment. When ℓ= k, the time
+is in an initial or terminal interval: either k = 0 or k ≥K −2. In either case DN
+k = 0 on Bc
+N, so
+both the empirical distributions and the counts agree at these indices. Let
+UN :=
+K−1
+X
+k=0
+1
+N
+N
+X
+i=1
+AN
+k |Zi,N
+k
+−Xi,N
+k+1|3.
+On survival, Xi,N
+k+1 −Zi,N
+k
+is just the drift and noise increment displayed in the previous proof.
+On default, Xi,N
+k+1 = ηi,N
+k+1 and |Zi,N
+k
+| ≤|Xi,N
+k
+|. The third-moment bounds on the noise terms,
+independence of replacements, and Lemma 4.1 therefore give
+E
+h
+AN
+k |Zi,N
+k
+−Xi,N
+k+1|3  Fk,Ni
+≤CAN
+k
+
+δ3/2|Xi,N
+k
+|3 + δ
+N (1 + |Xi,N
+k
+|3)
+
+.
+Summing and applying Lemma A.1,
+E[UN] ≤CT (
+√
+δ + N−1) −→0,
+UN
+P
+−−−−→
+N→∞0.
+(121)
+53
+
+
+If B0 bounds the common noise terms, the indices k, ℓdiffer by at most one, so |W N
+t
+−W N
+λN(t)| ≤
+B0
+√
+δ. Consequently, on Bc
+N,
+sup
+t≤T
+h
+W3(ˆΓZ,N
+t
+, ˆΓN
+λN(t))3 + |ˆIN
+t −ˆJN
+λN(t)| + |W N
+t
+−W N
+λN(t)|
+i
+≤UN + B0
+√
+δ.
+Equations (120)–(121) and ∥λN −id ∥∞≤δ prove the claimed Skorokhod convergence.
+Theorem B.3. Both sequences
+
+(ˆΓZ,N, W N, ˆIN) : N ≥1
+	
+,
+
+(ˆΓN, W N, ˆJN) : N ≥1
+	
+are tight in D([0, T], P3(E)×R×R). Their value-marginal triples (ˆµZ,N, W N, ˆIN) and (ˆµN, W N, ˆJN)
+are consequently tight in D([0, T], P3(R) × R × R).
+Proof. We apply Jakubowski’s criterion [Jak86, Theorem 3.1] on S = P3(E)×R2. Since 0 ≤Zi,N
+k
+≤
+Xi,N
+k
+, Lemmas A.1 and 4.1, together with Doob’s inequality, give
+sup
+N
+E
+"
+sup
+t≤T
+⟨ˆΓZ,N
+t
+, x4⟩+ ˆIN
+T + sup
+t≤T
+|W N
+t |2
+#
+≤CT .
+The closed sets
+KR = {(ν, w, j) ∈S : ⟨ν, x4⟩≤R, |w| ≤R, 0 ≤j ≤R}
+are compact: I is compact, and the fourth-moment bound gives tightness and uniform integrability
+of third moments, hence compactness in P3(E). Markov’s inequality therefore establishes compact
+containment. The continuous family
+Q = {(ν, w, j) 7→⟨ν, ψ⟩+ c1j + c2w : ψ ∈D, c1, c2 ∈R}
+separates points and is closed under addition. Its scalar projections are tight by Lemma B.1, so
+Jakubowski’s criterion proves tightness of the shifted triples.
+Lemma B.2 transfers this to the
+unshifted triples.
+The value-marginal assertion follows because ν 7→(πx)#ν is 1-Lipschitz for
+W3.
+C
+Identification of the limit
+C.1
+Proof of Lemma 4.3
+Proof. Let γn →γ in P3(E) and put mn = (πx)#γn, m = (πx)#γ. Projection is 1-Lipschitz for
+W3, so mn →m, and the third moments of γn and γ are uniformly bounded by some R < ∞.
+Choose a continuous cutoff 0 ≤χL ≤1 equal to one on [0, L] and zero outside [0, 2L].
+Joint
+54
+
+
+continuity of H and compactness of [0, 2L] × I × ({mn : n ≥1} ∪{m}) imply uniform convergence
+H(·, ·, mn) →H(·, ·, m) there. Weak convergence of γn therefore gives
+Z
+χL(x)H(x, u, mn) γn(dx, du) −→
+Z
+χL(x)H(x, u, m) γ(dx, du).
+For L ≥1, the growth bound controls each omitted tail by CR(L−1 + L−3). Letting n →∞and
+then L →∞proves continuity of FH.
+For the path-space assertion, choose common time changes λn such that
+sup
+t≤T
+ |λn(t) −t| + W3(γn
+t , γλn(t)) + |an
+t −aλn(t)|
+
+−→0.
+(122)
+The range of the c`adl`ag path γ has compact closure. Continuity of each FHj consequently gives
+max
+1≤j≤m sup
+t≤T
+|FHj(γn
+t ) −FHj(γλn(t))| −→0.
+(123)
+Together with (122), this proves the joint convergence using the same time changes for every
+coordinate.
+C.2
+Proof of Proposition 4.2
+Proof. Let T > 0 and suppose that ∆N →0 and supN κN < ∞, where κN is defined in (10). Let
+ψ(x, u) = ϕ(x)h(u) be a tensor test function with ϕ ∈C3
+b (R) and h ∈C(I). We use the stopped
+processes of Section 4, and write δ = ∆N, K = ⌊T/δ⌋, ˆµN = (πx)#ˆΓN. Set
+yk,i = AN
+k Xi,N
+k
+,
+dk = AN
+k DN
+k ∈{0, 1},
+qk,i = 1 −αidk,
+Σt(g) =
+X
+(k+1)δ≤t
+1
+N
+X
+i
+gk,i,
+bk,i = b(yk,i, ˆµN
+kδ),
+vk,i = σ1(yk,i, ˆµN
+kδ),
+rk,i = bk,iδ +
+√
+δ(σ0ϵ0,N
+k
++ vk,iϵi,N
+k
+).
+The filtration Fk,N includes all fixed exposure functions; the coefficients are measurable with respect
+to it, whereas the current noise terms are independent of it. By Assumption 4, qk,iyk,i + yk,irk,i is
+the pre-replacement value multiplied by AN
+k .
+For γ ∈P3(E) and m = (πx)#γ, put
+T (x, u) = ((1 −u)x, u),
+Fψ(γ) = ⟨γ, ψ ◦T −ψ⟩,
+Bψ(γ) = ⟨γ, x∂xψ⟩,
+Dψ(γ) = ⟨γ, Lx
+mψ⟩.
+We estimate the residual
+ξψ
+t (γ, w, j) := ⟨γt, ψ⟩−⟨γ0, ψ⟩−
+Z t
+0
+Fψ(γs−) djs −
+Z t
+0
+Dψ(γs) ds −σ0
+Z t
+0
+Bψ(γs−) dws.
+55
+
+
+Telescoping the empirical increments and expanding at qk,iyk,i gives
+⟨ˆΓN
+t , ψ⟩−⟨ˆΓN
+0 , ψ⟩= HN
+t + BN
+t + CN
+t + MN
+t + QN
+t + EN
+t ,
+(124)
+where, with the arguments (qk,iyk,i, αi) understood in the derivatives,
+HN
+t
+= Σt
+ ψ(qk,iyk,i, αi) −ψ(yk,i, αi)
+
+,
+(125)
+BN
+t = δΣt(yk,i∂xψ bk,i),
+(126)
+CN
+t
+= σ0
+√
+δ Σt(yk,i∂xψ ϵ0,N
+k
+),
+(127)
+MN
+t
+=
+√
+δ Σt(yk,i∂xψ vk,iϵi,N
+k
+),
+(128)
+QN
+t = 1
+2Σt(y2
+k,i∂xxψ r2
+k,i).
+(129)
+The error EN comprises stopping, replacement and Taylor remainders. The first two are bounded
+in supremum norm by
+2∥ψ∥∞
+ 
+1{AN
+K=0} + 1
+N
+X
+k<K
+AN
+k DN
+k+1
+!
+,
+whose expectation is O(δ+N−1) by Lemma 4.1. Since E[|rk,i|3 | Fk,N] ≤Cδ3/2, Lemma A.1 bounds
+the Taylor remainder by Cδ3/2 P
+k<K N−1 P
+i E|yk,i|3 ≤CT
+√
+δ. Hence
+E sup
+t≤T
+|EN
+t | ≤CT (
+√
+δ + N−1).
+(130)
+Because dk ∈{0, 1} and ˆJN
+t
+= P
+(k+1)δ≤t dk, the jump term is exactly
+HN
+t
+=
+Z t
+0
+⟨ˆΓN
+s−, ψ ◦T −ψ⟩d ˆJN
+s .
+(131)
+At (k + 1)δ the integrand uses ˆΓN
+kδ, as required by the one-step delay of ˆJN.
+For j = 1, 2, the mean value theorem gives
+|∂j
+xψ(qk,iyk,i, αi) −∂j
+xψ(yk,i, αi)| ≤C|yk,i|dk.
+Conditioning on Fk,N to average the current noise terms and applying Lemma A.2 bounds the errors
+from removing qk,i in BN, CN, QN by O(δ), O(
+√
+δ), O(δ), respectively, in expected supremum norm.
+After this replacement, BN and CN are the first-order drift and common-noise integrals in ξψ, up
+to an O(δ) terminal drift interval. Conditional independence of the idiosyncratic noise terms and
+Doob’s inequality give
+E sup
+t≤T
+|MN
+t |2 ≤Cδ
+N2
+X
+k<K
+X
+i
+E|yk,i|2 ≤CT
+N .
+(132)
+56
+
+
+In QN, the terms in r2
+k,i involving bk,iδ have expected supremum norm O(
+√
+δ). For the remaining
+centered quadratic term, put
+ck,i = 1
+2y2
+k,i∂xxψ(yk,i, αi),
+ζk,i = (σ0ϵ0,N
+k
++ vk,iϵi,N
+k
+)2 −(σ2
+0 + v2
+k,i).
+Although ζk,i are dependent across firms through the common innovation, they have conditional
+mean zero and uniformly bounded conditional second moments.
+Thus LN
+t
+= δΣt(ck,iζk,i) is a
+martingale, and Doob’s and Jensen’s inequalities give
+E sup
+t≤T
+|LN
+t |2 ≤Cδ2
+N
+X
+k<K
+X
+i
+E|yk,i|4 ≤CT δ
+by Lemma A.1. Its predictable counterpart is
+δ
+2Σt
+ y2
+k,i∂xxψ(yk,i, αi)(σ2
+0 + v2
+k,i)
+
+= 1
+2
+Z ⌊t/δ⌋δ
+0
+D
+ˆΓN
+s , x2 σ2
+0 + σ2
+1(x, ˆµN
+s )
+
+∂xxψ
+E
+ds.
+(133)
+Extending the integral to t costs O(δ) by the maximal moment bound. Combining these estimates
+yields
+E sup
+t≤T
+|ξψ
+t (ˆΓN, W N, ˆJN)| ≤CT (
+√
+δ + N−1/2) −→0.
+(134)
+Passage to the limit. By Theorem B.3, consider any subsequential limit
+(ˆΓN, W N, ˆJN) =⇒(Γ, W, J)
+in D([0, T], P3(E) × R2).
+(135)
+The initial convergence under Assumption 6, proved in Section 4, gives Γ0 = µ0 ⊗G. Lemma 4.3
+gives joint Skorokhod convergence of the integrands in ξψ together with the driving processes. In
+the filtration FN
+t = F⌊t/δ⌋,N, W N is a martingale and ˆJN is adapted and nondecreasing, with
+sup
+N
+E[[W N]T ] ≤T,
+sup
+N
+E[ ˆJN
+T ] ≤CT ,
+where the second bound follows from Lemma 4.1. These estimates give uniform tightness of the
+semimartingale integrators (t, W N, ˆJN). Consequently, [KP91, Theorem 2.2], after localization,
+yields
+ξψ(ˆΓN, W N, ˆJN) =⇒ξψ(Γ, W, J)
+in D([0, T], R).
+(136)
+By (134), the limiting residual vanishes almost surely. Proposition 4.4 identifies W as Brownian
+in the joint limiting filtration, so this is the claimed weak equation. Linearity extends it to finite
+sums of tensor tests. Taking h ≡1 gives (14), while φ ≡1 shows that the mark marginal remains
+G; no independence between values and marks at positive times is used.
+57

@@ -1,0 +1,141 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-08T07:00:26.336554+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 3,
+    "quick_skim_target": 11,
+    "quick_selected": 3
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.06554v1",
+      "source": "arxiv",
+      "title": "Graph-based machine learning for cascading failure severity prediction in wind-integrated power systems",
+      "abstract": "The increasing integration of wind power into conventional grids challenges system stability and operational resilience, making accurate prediction of cascade size critical for reliable operation. This study proposes a data-driven framework for cascade size prediction in wind-integrated power systems that combines graph-theoretic metrics with machine learning. Cascading failures are simulated with an OPA-style model under N-1 and N-2 contingencies on the MATPOWER case30 system, and load and wind uncertainties are incorporated through the Point Estimate Method. For each scenario, spectral metrics (spectral radius and natural connectivity) and centrality measures (average degree, maximum degree and closeness centrality) are extracted from post-contingency network topologies. Features are selected by permutation importance recomputed within each training fold and used to train tree- and boosting-based models, and Shapley Additive Explanations is applied to interpret how the models use them. Spectral indicators predict cascade size better than centrality measures: under group-wise validation, in which every operating scenario of a contingency is held out together, the two spectral metrics alone reach macro F1-scores of 0.63-0.79, against 0.50-0.54 for three centrality metrics. Under this protocol the learners attain macro F1-scores of 0.61-0.84, against 0.78-0.82 under conventional stratified splitting. For N-2 contingencies a stricter line-disjoint partition, in which a test pair shares no line with any training pair, gives 0.55 and 0.63. Six line-loading statistics outperform the spectral pair by 0.115-0.151 macro F1, although at equal dimensionality the spectral pair is ahead. The framework provides an interpretable approach to cascading failure prediction that, once trained, requires only the post-contingency power flow rather than a full cascade simulation.",
+      "authors": [
+        "Samita Rani Pani",
+        "Pallav Kumar Bera",
+        "Rajat Kanti Samal"
+      ],
+      "primary_category": "eess.SP",
+      "categories": [
+        "eess.SP"
+      ],
+      "published": "2026-12-03T21:32:54+00:00",
+      "link": "https://arxiv.org/pdf/2612.06554v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "graph-based machine learning predicting cascading failure severity in wind-integrated power systems",
+      "llm_evidence_cn": "基于图机器学习预测风电并网电力系统的级联故障严重程度",
+      "llm_evidence": "基于图机器学习预测风电并网电力系统的级联故障严重程度",
+      "canonical_evidence": "基于图机器学习预测风电并网电力系统的级联故障严重程度",
+      "llm_tldr_en": "Proposes a data-driven framework combining graph-theoretic spectral and centrality metrics with machine learning to predict cascade size in wind-integrated power grids under N-1 and N-2 contingencies.",
+      "llm_tldr_cn": "论文针对风电大规模并网使电网稳定性与韧性承压、亟需准确预测级联故障规模的问题，提出结合图论指标与机器学习的数据驱动框架。作者在MATPOWER case30系统上用OPA风格模型模拟N-1与N-2故障，并通过点估计法纳入负荷与风电不确定性，提取谱半径、自然连通度及多种中心性指标作为特征。结果表明图特征能有效预测级联规模。研究为能源系统风险传播与关键节点识别提供了可迁移的图机器学习思路。",
+      "llm_tldr": "论文针对风电大规模并网使电网稳定性与韧性承压、亟需准确预测级联故障规模的问题，提出结合图论指标与机器学习的数据驱动框架。作者在MATPOWER case30系统上用OPA风格模型模拟N-1与N-2故障，并通过点估计法纳入负荷与风电不确定性，提取谱半径、自然连通度及多种中心性指标作为特征。结果表明图特征能有效预测级联规模。研究为能源系统风险传播与关键节点识别提供了可迁移的图机器学习思路。",
+      "llm_title_zh": "面向风电并网电力系统级联故障严重程度预测的图机器学习",
+      "llm_motivation_cn": "风电大规模并网加剧电网不稳定，准确预测级联故障规模对可靠运行至关重要。",
+      "llm_method_cn": "用OPA模型模拟故障并纳入不确定性，提取谱半径、自然连通度与中心性指标结合机器学习预测级联规模。",
+      "llm_result_cn": "在MATPOWER case30系统上的实验表明图论特征能有效预测级联故障严重程度。",
+      "llm_conclusion_cn": "研究为能源系统风险传播建模与关键节点识别提供了可迁移的图机器学习框架。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "systemic risk measurement and propagation in interconnected financial and energy markets",
+      "matched_requirement_id": "req-1",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2612.07323v1",
+      "source": "arxiv",
+      "title": "A mean-field model of default contagion: common jumps from independent shocks",
+      "abstract": "We study a particle system with mean-field interactions and heavy tailed noise, representing a model of firm growth with default contagion. Dynamics are driven by common and independent shocks, the latter having a finite fourth moment and regularly varying lower tail. Firms default when their value reaches zero; each default induces a multiplicative loss on all surviving firms. In the limit of large number of firms and small time step, we show that the behaviour of the system is governed by a single rare-event rate. If this rate vanishes, defaults disappear in the limit; if it diverges, systemic collapse occurs. In the critical regime, the joint empirical distribution of firm values and exposures converges to the solution of a mean-field stochastic partial differential equation, driven by a Brownian motion and a simple counting process. The jumps, common to all firms, arise from extreme values of the independent shocks; their intensity is an explicit functional of the distribution of firm values. We prove uniqueness in law for the limit equation, give a conditional McKean-Vlasov representation, and present examples with self-exciting defaults and with a stationary regime.",
+      "authors": [
+        "Rama Cont",
+        "Archi De"
+      ],
+      "primary_category": "math.PR",
+      "categories": [
+        "math.PR"
+      ],
+      "published": "2026-12-04T11:31:51+00:00",
+      "link": "https://arxiv.org/pdf/2612.07323v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "mean-field default contagion model with systemic collapse regime",
+      "llm_evidence_cn": "均值场违约传染模型与系统性崩溃机制",
+      "llm_evidence": "均值场违约传染模型与系统性崩溃机制",
+      "canonical_evidence": "均值场违约传染模型与系统性崩溃机制",
+      "llm_tldr_en": "The paper models firm growth with default contagion driven by common and independent heavy-tailed shocks. Using a mean-field particle system, it shows a single rare-event rate governs whether defaults vanish or systemic collapse occurs.",
+      "llm_tldr_cn": "现有违约传染研究多缺乏对共同冲击与独立冲击交互作用的极限刻画。本文构建带重尾噪声的均值场粒子系统模型，刻画企业价值增长与违约后对存活企业的乘性损失。结果表明系统行为由单一稀有事件率主导：该率消失则违约消失，发散则引发系统性崩溃。该框架为理解金融系统性风险的传染阈值提供了严格的理论工具。",
+      "llm_tldr": "现有违约传染研究多缺乏对共同冲击与独立冲击交互作用的极限刻画。本文构建带重尾噪声的均值场粒子系统模型，刻画企业价值增长与违约后对存活企业的乘性损失。结果表明系统行为由单一稀有事件率主导：该率消失则违约消失，发散则引发系统性崩溃。该框架为理解金融系统性风险的传染阈值提供了严格的理论工具。",
+      "llm_title_zh": "违约传染的均值场模型：由独立冲击引发的共同跳跃",
+      "llm_motivation_cn": "刻画共同冲击与独立冲击如何共同驱动企业违约传染，缺乏严格的极限理论描述。",
+      "llm_method_cn": "构建带重尾噪声与均值场相互作用的粒子系统，令企业价值触零即违约并造成乘性损失。",
+      "llm_result_cn": "证明系统行为由单一稀有事件率决定，其消失或发散分别对应违约消失与系统性崩溃。",
+      "llm_conclusion_cn": "临界情形下价值与暴露的联合经验分布收敛到均值场随机方程的解。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "risk contagion mechanisms across financial markets and energy sectors",
+      "matched_requirement_id": "req-2",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    },
+    {
+      "id": "2612.07490v1",
+      "source": "arxiv",
+      "title": "Cumulant Neural Networks",
+      "abstract": "Relational inductive biases encode known structure among data variables into neural networks, improving parameter efficiency and generalization. If these relations are unknown, statistical moments can provide a proxy for them. For example, CoVariance Neural Networks (VNNs) use the sample covariance as a graph inductive bias. This draws analogies with Principal Component Analysis (PCA), and improves expressivity and stability to finite-sample errors. Yet, the covariance captures only pairwise relations, thus neglecting multi-way interactions and non-Gaussian behaviors. To fill this gap, we introduce CUmulant NEural networks (CUNEs), graph neural networks that use fourth-order cumulants, contracted into a bank of graphs, as relational inductive biases. Via graph-spectral analysis, we show that CUNEs are the counterpart of algebraic Independent Component Analysis in the same way VNNs are of PCA. We prove that CUNEs are stable to finite-sample estimation errors of covariances and cumulants, with a perturbation that depends on the sharpness of the learned filters instead of the separation or absolute kurtosis of the sources in the data, as for algebraic ICA. On synthetic and real electrocardiography data, CUNEs outperform algebraic and neural baselines, with the largest gains when labels are scarce.",
+      "authors": [
+        "Andrea Cavallo",
+        "Elvin Isufi"
+      ],
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-04T13:48:57+00:00",
+      "link": "https://arxiv.org/pdf/2612.07490v1",
+      "tags": [
+        "keyword:risk-network",
+        "query:risk-network"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "GNN with fourth-order cumulant graph biases for multi-way relational modeling",
+      "llm_evidence_cn": "利用四阶累积量图偏置的图神经网络建模多路关系",
+      "llm_evidence": "利用四阶累积量图偏置的图神经网络建模多路关系",
+      "canonical_evidence": "利用四阶累积量图偏置的图神经网络建模多路关系",
+      "llm_tldr_en": "Introduces CUNEs, graph neural networks using fourth-order cumulants as relational inductive biases to capture multi-way interactions beyond covariance, improving expressivity and stability.",
+      "llm_tldr_cn": "针对协方差图神经网络仅能刻画成对关系、忽略多路交互与非高斯性的局限，本文提出累积量神经网络CUNE，将四阶累积量收缩为一组图作为关系归纳偏置。作者通过图谱分析说明，该结构可提升模型表达能力并增强有限样本下的稳定性。该工作为复杂网络中的高阶依赖建模提供了可迁移的图神经网络工具，可望用于风险传染等多路关联分析。",
+      "llm_tldr": "针对协方差图神经网络仅能刻画成对关系、忽略多路交互与非高斯性的局限，本文提出累积量神经网络CUNE，将四阶累积量收缩为一组图作为关系归纳偏置。作者通过图谱分析说明，该结构可提升模型表达能力并增强有限样本下的稳定性。该工作为复杂网络中的高阶依赖建模提供了可迁移的图神经网络工具，可望用于风险传染等多路关联分析。",
+      "llm_title_zh": "累积量神经网络",
+      "llm_motivation_cn": "协方差图神经网络只能编码成对关系，难以刻画多路交互与非高斯结构。",
+      "llm_method_cn": "提出CUNE，将四阶累积量收缩成图组作为图神经网络的归纳偏置。",
+      "llm_result_cn": "图谱分析表明该结构能提升表达能力和有限样本稳定性。",
+      "llm_conclusion_cn": "为复杂网络高阶依赖建模提供可迁移的图神经网络工具。",
+      "llm_tags": [
+        "query:risk-network"
+      ],
+      "matched_query_tag": "query:risk-network",
+      "matched_query_text": "graph neural networks for modeling risk contagion in interconnected markets",
+      "matched_requirement_id": "req-5",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}

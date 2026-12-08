@@ -1,0 +1,54 @@
+{
+  "label": "2026-12-08",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T07:01:16",
+  "count": 3,
+  "papers": [
+    {
+      "paper_id": "202612/08/2612.06554v1-graph-based-machine-learning-for-cascading-failure-severity-prediction-in-wind-integrated-power-systems",
+      "section": "quick",
+      "title_en": "Graph-based machine learning for cascading failure severity prediction in wind-integrated power systems",
+      "authors": "Samita Rani Pani, Pallav Kumar Bera, Rajat Kanti Samal",
+      "date": "2026-12-03",
+      "pdf": "https://arxiv.org/pdf/2612.06554v1",
+      "score": "6.0",
+      "evidence": "基于图机器学习预测风电并网电力系统的级联故障严重程度",
+      "tldr": "论文针对风电大规模并网使电网稳定性与韧性承压、亟需准确预测级联故障规模的问题，提出结合图论指标与机器学习的数据驱动框架。作者在MATPOWER case30系统上用OPA风格模型模拟N-1与N-2故障，并通过点估计法纳入负荷与风电不确定性，提取谱半径、自然连通度及多种中心性指标作为特征。结果表明图特征能有效预测级联规模。研究为能源系统风险传播与关键节点识别提供了可迁移的图机器学习思路。",
+      "tags": "query:risk-network",
+      "abstract_en": "The increasing integration of wind power into conventional grids challenges system stability and operational resilience, making accurate prediction of cascade size critical for reliable operation. This study proposes a data-driven framework for cascade size prediction in wind-integrated power systems that combines graph-theoretic metrics with machine learning. Cascading failures are simulated with an OPA-style model under N-1 and N-2 contingencies on the MATPOWER case30 system, and load and wind uncertainties are incorporated through the Point Estimate Method. For each scenario, spectral metrics (spectral radius and natural connectivity) and centrality measures (average degree, maximum degree and closeness centrality) are extracted from post-contingency network topologies. Features are selected by permutation importance recomputed within each training fold and used to train tree- and boosting-based models, and Shapley Additive Explanations is applied to interpret how the models use them. Spectral indicators predict cascade size better than centrality measures: under group-wise validation, in which every operating scenario of a contingency is held out together, the two spectral metrics alone reach macro F1-scores of 0.63-0.79, against 0.50-0.54 for three centrality metrics. Under this protocol the learners attain macro F1-scores of 0.61-0.84, against 0.78-0.82 under conventional stratified splitting. For N-2 contingencies a stricter line-disjoint partition, in which a test pair shares no line with any training pair, gives 0.55 and 0.63. Six line-loading statistics outperform the spectral pair by 0.115-0.151 macro F1, although at equal dimensionality the spectral pair is ahead. The framework provides an interpretable approach to cascading failure prediction that, once trained, requires only the post-contingency power flow rather than a full cascade simulation.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202612/08/2612.07323v1-a-mean-field-model-of-default-contagion-common-jumps-from-independent-shocks",
+      "section": "quick",
+      "title_en": "A mean-field model of default contagion: common jumps from independent shocks",
+      "authors": "Rama Cont, Archi De",
+      "date": "2026-12-04",
+      "pdf": "https://arxiv.org/pdf/2612.07323v1",
+      "score": "6.0",
+      "evidence": "均值场违约传染模型与系统性崩溃机制",
+      "tldr": "现有违约传染研究多缺乏对共同冲击与独立冲击交互作用的极限刻画。本文构建带重尾噪声的均值场粒子系统模型，刻画企业价值增长与违约后对存活企业的乘性损失。结果表明系统行为由单一稀有事件率主导：该率消失则违约消失，发散则引发系统性崩溃。该框架为理解金融系统性风险的传染阈值提供了严格的理论工具。",
+      "tags": "query:risk-network",
+      "abstract_en": "We study a particle system with mean-field interactions and heavy tailed noise, representing a model of firm growth with default contagion. Dynamics are driven by common and independent shocks, the latter having a finite fourth moment and regularly varying lower tail. Firms default when their value reaches zero; each default induces a multiplicative loss on all surviving firms. In the limit of large number of firms and small time step, we show that the behaviour of the system is governed by a single rare-event rate. If this rate vanishes, defaults disappear in the limit; if it diverges, systemic collapse occurs. In the critical regime, the joint empirical distribution of firm values and exposures converges to the solution of a mean-field stochastic partial differential equation, driven by a Brownian motion and a simple counting process. The jumps, common to all firms, arise from extreme values of the independent shocks; their intensity is an explicit functional of the distribution of firm values. We prove uniqueness in law for the limit equation, give a conditional McKean-Vlasov representation, and present examples with self-exciting defaults and with a stationary regime.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "202612/08/2612.07490v1-cumulant-neural-networks",
+      "section": "quick",
+      "title_en": "Cumulant Neural Networks",
+      "authors": "Andrea Cavallo, Elvin Isufi",
+      "date": "2026-12-04",
+      "pdf": "https://arxiv.org/pdf/2612.07490v1",
+      "score": "6.0",
+      "evidence": "利用四阶累积量图偏置的图神经网络建模多路关系",
+      "tldr": "针对协方差图神经网络仅能刻画成对关系、忽略多路交互与非高斯性的局限，本文提出累积量神经网络CUNE，将四阶累积量收缩为一组图作为关系归纳偏置。作者通过图谱分析说明，该结构可提升模型表达能力并增强有限样本下的稳定性。该工作为复杂网络中的高阶依赖建模提供了可迁移的图神经网络工具，可望用于风险传染等多路关联分析。",
+      "tags": "query:risk-network",
+      "abstract_en": "Relational inductive biases encode known structure among data variables into neural networks, improving parameter efficiency and generalization. If these relations are unknown, statistical moments can provide a proxy for them. For example, CoVariance Neural Networks (VNNs) use the sample covariance as a graph inductive bias. This draws analogies with Principal Component Analysis (PCA), and improves expressivity and stability to finite-sample errors. Yet, the covariance captures only pairwise relations, thus neglecting multi-way interactions and non-Gaussian behaviors. To fill this gap, we introduce CUmulant NEural networks (CUNEs), graph neural networks that use fourth-order cumulants, contracted into a bank of graphs, as relational inductive biases. Via graph-spectral analysis, we show that CUNEs are the counterpart of algebraic Independent Component Analysis in the same way VNNs are of PCA. We prove that CUNEs are stable to finite-sample estimation errors of covariances and cumulants, with a perturbation that depends on the sharpness of the learned filters instead of the separation or absolute kurtosis of the sources in the data, as for algebraic ICA. On synthetic and real electrocardiography data, CUNEs outperform algebraic and neural baselines, with the largest gains when labels are scarce.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}
